@@ -1,4 +1,4 @@
-# Smoke — 2.7.0-beta.1 Pathfinder Suit
+# Smoke — 2.7.0 Pathfinder Suit
 
 Runtime checks for a scratch dedicated server and the owner's render client. None were executed in the agent session (no Minecraft client or server was run). The unit tests that cover the same rules are named next to each row. Run the server rows on at least one 1.20.x cell (NBT items), one 1.21.x cell and 26.3.
 

@@ -1,4 +1,4 @@
-# Handover — Nerospace 2.7.0-beta.1 (Pathfinder Suit)
+# Handover — Nerospace 2.7.0 (Pathfinder Suit)
 
 Branch `feat/new-space-suit`, built on `main` (2.6.0) with the work from three earlier branches combined: the launch, clock and tick fixes, the gauge hover and save/privacy notes, and the first Pathfinder Suit pass. Nothing is committed, tagged or published.
 
@@ -7,7 +7,7 @@ Branch `feat/new-space-suit`, built on `main` (2.6.0) with the work from three e
 | Decision | Locked value | Where |
 |---|---|---|
 | Name | Pathfinder Suit, ids `suit_*` | lang `item.nerospace.suit_*` |
-| Version | 2.7.0-beta.1 (2.6.0 is the multi-version release already on `main`) | `gradle.properties` |
+| Version | 2.7.0 (2.6.0 is the multi-version release already on `main`) | `gradle.properties` |
 | Weave rule | all four pieces | `SuitProtection` |
 | Flight scope | `all` | `suit.flight.dimensionMode` |
 | Flight gate | Mk IV and `DEEP_SPACE` | `SuitFlight` |
@@ -60,3 +60,4 @@ Branch `feat/new-space-suit`, built on `main` (2.6.0) with the work from three e
 
 - Read the diff and commit when you are happy with it. Do not tag or publish until `docs/SMOKE-2.7.0.md` is done.
 - Sibling notes, if you want them filed in those repos later: `docs/HANDOVER-NEROTECH-SUIT.md`, `docs/HANDOVER-NERORUINS-SUIT.md`, `docs/HANDOVER-NEROCOMPANION-SUIT.md`. This repo does not edit those repos.
+- Release order: Neroland Core 1.26.0 (Titan clathrate ore), then Nerospace 2.7.0.

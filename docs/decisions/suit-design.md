@@ -1,6 +1,6 @@
 # Pathfinder Suit — design (Milestone S)
 
-Locked by the owner on 2026-11-22. Ids stay `suit_*`. Display name is Pathfinder Suit. Version is 2.7.0-beta.1 (2.6.0 shipped the multi-version builds first). All four pieces must carry a weave or lining. Flight defaults to every dimension and a server can restrict it. Flight needs Mk IV and Core `DEEP_SPACE`. Old suits convert on first hold or wear. A piece breaches and never breaks. Numbers are the brief's first pass. Charging is the Fabricator, Core `ItemEnergyLookup`, the Solar Skin, and the Suit Dock.
+Locked by the owner on 2026-11-22. Ids stay `suit_*`. Display name is Pathfinder Suit. Version is 2.7.0 (2.6.0 shipped the multi-version builds first). All four pieces must carry a weave or lining. Flight defaults to every dimension and a server can restrict it. Flight needs Mk IV and Core `DEEP_SPACE`. Old suits convert on first hold or wear. A piece breaches and never breaks. Numbers are the brief's first pass. Charging is the Fabricator, Core `ItemEnergyLookup`, the Solar Skin, and the Suit Dock.
 
 ## Slot data
 

@@ -5,7 +5,7 @@ All notable changes to **Nerospace** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.7.0] - 2026-11-27
 
 Client and server must run the same version.
 
@@ -29,12 +29,15 @@ Client and server must run the same version.
 - The sixteen old `oxygen_suit_*` items stay in the game so old worlds load. They leave the creative tab. Their recipes now make or upgrade the Pathfinder Suit at a crafting table, and an upgraded piece keeps its enchantments, name and modules. Guide steps keep their ids.
 - Mk II and later frames now give the armour the frame table promises (Mk II = the old Tier 2 suit), so a converted Tier 2, Thermal or Cryo suit keeps its armour. A breached piece gives no armour until repaired.
 - A flying suited player is no longer treated as flying illegally by the server. Vanilla's checks stay as they are for everyone else.
+- Requires Neroland Core 1.26.0 or newer.
 
 ### Fixed
 
 - **A launch whose destination is not loaded no longer destroys the rocket.** The climb stops, the hull returns to the pad with its fuel, the crew stays seated, and chat says the destination is not available.
 - **Missing world-clock markers no longer crash the sky or the solar panels.** On 26.x, Greenxertz and the other vanilla-time worlds fall back to the game clock after the first failure, and stay there.
 - **Planets do less work each tick, with the same result.** Gravity corrections cover only entities that are actually ticking. Oxygen-field updates are sent when that player's view changes. Checking whether you can breathe no longer loads chunks.
+- **Hovering a gauge shows its amount.** The oxygen bar and the weather cells now name themselves and their fill.
+- A missing cargo pad, an unreadable saved value and a storage-block alias that did not apply are now logged once instead of failing silently. The config file text lists every fuel and energy scale.
 
 ## [2.6.0] - 2026-11-27
 
