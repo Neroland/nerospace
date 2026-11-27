@@ -8,11 +8,14 @@ import net.minecraft.world.entity.player.Inventory;
 import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.suit.SuitFabricatorMenu;
 
-/** Suit Fabricator. Uses the shared machine panel and draws the charge as a per-mille bar. */
+/**
+ * Suit Fabricator. Its own panel ({@code textures/gui/suit_fabricator.png}: the piece and module sockets, the four
+ * piece columns and the energy trough at 80,20, 52x6) with the charge drawn as a per-mille bar in that trough.
+ */
 public class SuitFabricatorScreen extends TexturedContainerScreen<SuitFabricatorMenu> {
 
     private static final Identifier TEXTURE =
-            Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "textures/gui/oxygen_generator.png");
+            Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "textures/gui/suit_fabricator.png");
 
     public SuitFabricatorScreen(SuitFabricatorMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title, TEXTURE, 0xFF3CC8E6, 176, 166);

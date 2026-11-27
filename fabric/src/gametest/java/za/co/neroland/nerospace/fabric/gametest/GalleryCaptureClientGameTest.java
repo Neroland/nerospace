@@ -104,7 +104,40 @@ public final class GalleryCaptureClientGameTest implements FabricClientGameTest 
                     "fill ~-3 ~ ~7 ~4 ~ ~7 nerospace:solar_panel"),
                     new Vec3(0.5, 0.8, 1.5), 0.0F, 12.0F),
             // 9. Europa (2.4.0) at the eclipse phase: the ice plains under Jupiter, looking east. Pose not yet swept.
-            new Shot("europa_eclipse", "europa", "eclipse", List.of(), new Vec3(0, 2.0, 0), -90.0F, 4.0F));
+            new Shot("europa_eclipse", "europa", "eclipse", List.of(), new Vec3(0, 2.0, 0), -90.0F, 4.0F),
+            // 10. (2.7.0) The Pathfinder Suit: Mk I to Mk IV on armour stands on a Luna deck, facing the camera, with
+            // the Suit Fabricator and Suit Dock, Earthrise behind them in the east. Pose not yet swept.
+            new Shot("pathfinder_suit", "luna", "earthrise", List.of(
+                    "fill ~2 ~-1 ~-5 ~10 ~-1 ~5 nerospace:station_floor",
+                    "fill ~2 ~ ~-5 ~10 ~5 ~5 minecraft:air",
+                    "kill @e[type=minecraft:armor_stand,distance=..32]",
+                    "setblock ~5 ~ ~-5 nerospace:suit_fabricator",
+                    "setblock ~5 ~ ~5 nerospace:suit_dock",
+                    suitStand("~6 ~ ~-3", 0, ""),
+                    suitStand("~6 ~ ~-1", 1, "nerospace:thermal_weave"),
+                    suitStand("~6 ~ ~1", 2, "nerospace:cryo_weave"),
+                    suitStand("~6 ~ ~3", 3, "nerospace:adaptive_weave")),
+                    new Vec3(0, 1.2, 0), -90.0F, 6.0F));
+
+    /** A display armour stand at {@code pos} wearing a full Pathfinder Suit of one frame, facing west. */
+    static String suitStand(String pos, int frame, String weave) {
+        String asset = "nerospace:suit_mk" + (frame + 1);
+        String loadout = "\"nerospace:suit_loadout\":{frame:" + frame
+                + (weave.isEmpty() ? "" : ",weave:\"" + weave + "\"") + "}";
+        StringBuilder equipment = new StringBuilder();
+        String[][] pieces = {{"head", "suit_helmet"}, {"chest", "suit_chestplate"}, {"legs", "suit_leggings"},
+                {"feet", "suit_boots"}};
+        for (String[] piece : pieces) {
+            if (equipment.length() > 0) {
+                equipment.append(',');
+            }
+            equipment.append(piece[0]).append(":{id:\"nerospace:").append(piece[1]).append("\",count:1,components:{")
+                    .append(loadout).append(",\"minecraft:equippable\":{slot:\"").append(piece[0])
+                    .append("\",asset_id:\"").append(asset).append("\"}}}");
+        }
+        return "summon minecraft:armor_stand " + pos + " {Invulnerable:1b,NoGravity:1b,Rotation:[90f,0f],equipment:{"
+                + equipment + "}}";
+    }
 
     @Override
     public void runTest(ClientGameTestContext context) {

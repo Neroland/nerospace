@@ -1,9 +1,12 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "nerospace:suit_upgrade",
   "category": "equipment",
   "key": {
     "G": "nerolandcore:cindrite",
-    "H": "nerospace:oxygen_suit_t2_leggings"
+    "H": [
+      "nerospace:oxygen_suit_t2_leggings",
+      "nerospace:suit_leggings"
+    ]
   },
   "pattern": [
     " G ",
@@ -11,6 +14,13 @@
     " G "
   ],
   "result": {
-    "id": "nerospace:oxygen_suit_heat_leggings"
-  }
+    "id": "nerospace:suit_leggings",
+    "components": {
+      "nerospace:suit_loadout": {
+        "frame": 1,
+        "weave": "nerospace:thermal_weave"
+      }
+    }
+  },
+  "weave": "nerospace:thermal_weave"
 }

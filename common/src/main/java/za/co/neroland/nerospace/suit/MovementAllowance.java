@@ -47,6 +47,28 @@ public final class MovementAllowance {
         return Math.abs(blocks) <= grant.maxSpeedBlocksPerTick() + 1.0E-4;
     }
 
+    /** Whether vanilla's airborne counters may be zeroed this tick. Only while a grant is live. */
+    public static boolean suppressFlyingKick(Object player) {
+        return active(player);
+    }
+
+    /**
+     * The "moved too quickly" threshold to use, in vanilla's units (squared blocks per move packet). No grant →
+     * {@code vanilla} unchanged. With a grant, the suit's own cap squared (plus {@link #SPEED_SLACK}) if that is
+     * higher; never lower than vanilla, so a grant can only widen the check up to the suit's speed.
+     */
+    public static float tooQuicklyThreshold(Object player, float vanilla) {
+        Grant grant = grant(player);
+        if (grant == null) {
+            return vanilla;
+        }
+        double cap = grant.maxSpeedBlocksPerTick() + SPEED_SLACK;
+        return (float) Math.max(vanilla, cap * cap);
+    }
+
+    /** Blocks per tick of tolerance on the cap for rounding between client and server positions. */
+    public static final double SPEED_SLACK = 0.05D;
+
     /** Test hook. */
     public static void clearAll() {
         ACTIVE.clear();

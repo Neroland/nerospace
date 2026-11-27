@@ -29,6 +29,10 @@ public class SuitFabricatorMenu extends AbstractContainerMenu {
         super(ModMenuTypes.SUIT_FABRICATOR.get(), id);
         this.fabricator = fabricator;
         this.data = new SimpleContainerData(1);
+        if (inventory.player instanceof net.minecraft.server.level.ServerPlayer server) {
+            // Write the worn suit's live battery first, so a chest moved into the Fabricator carries it.
+            SuitFlight.flush(server, true);
+        }
         this.addSlot(new Slot(this.craft, 0, 26, 35) {
             @Override
             public boolean mayPlace(ItemStack stack) {

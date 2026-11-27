@@ -107,6 +107,11 @@ public record SuitLoadout(int frame, String weave, List<String> linings, List<St
                 this.liveryPattern);
     }
 
+    public SuitLoadout withToggles(int next) {
+        return new SuitLoadout(this.frame, this.weave, this.linings, this.modules, next, this.liveryColor,
+                this.liveryPattern);
+    }
+
     public SuitLoadout withLivery(int color, int pattern) {
         return new SuitLoadout(this.frame, this.weave, this.linings, this.modules, this.toggles, color, pattern);
     }

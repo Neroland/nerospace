@@ -24,6 +24,8 @@ Life support needs all four pieces, and none of them breached. The set's frame i
 
 Craft **Frame Plating** and apply it at the [Suit Fabricator](Suit-Fabricator). The upgrade keeps everything already installed.
 
+Mk II can also be made in a crafting table: a Mk I piece (or an old Tier 1 piece) with four Cindrite around it, the old Tier 2 recipe. In the same way, a Mk II piece (or an old Tier 2 piece) with four Cindrite gets a Thermal Weave, and with four Glacite a Cryo Weave. The result is the same piece with everything on it kept: enchantments, name, trim, durability and installed modules. No result shows if the piece is already Mk II or higher, or if its weave slot is missing or taken.
+
 A full Mk II or higher set keeps out Mars-strength cold, the same as a Tier 2 suit did.
 
 ## Weaves and linings

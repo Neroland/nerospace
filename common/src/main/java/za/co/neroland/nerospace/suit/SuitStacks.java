@@ -22,6 +22,7 @@ public final class SuitStacks {
         if (loadout != null && loadout.linings().contains(SuitIds.RAD_LINING)) {
             stack.set(ModDataComponents.RAD_LINING.get(), net.minecraft.util.Unit.INSTANCE);
         }
+        SuitArmor.apply(stack);
     }
 
     public static SuitCoreState core(ItemStack stack) {

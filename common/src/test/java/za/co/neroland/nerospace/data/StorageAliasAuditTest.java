@@ -1,4 +1,4 @@
-package za.co.neroland.nerospace.mixin;
+package za.co.neroland.nerospace.data;
 
 import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;

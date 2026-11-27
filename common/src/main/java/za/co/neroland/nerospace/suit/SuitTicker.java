@@ -14,8 +14,9 @@ import za.co.neroland.nerospace.config.NerospaceConfig;
 import za.co.neroland.nerospace.registry.ModDataComponents;
 
 /**
- * Server tick for a worn suit: legacy conversion, the breach clamp, and flushing the chest's energy onto its
- * component at most every 10 ticks. Runs from the same player tick as oxygen.
+ * Server tick for a worn suit: legacy conversion, the breach clamp, flight, module effects, and flushing the
+ * chest's energy onto its component at most every {@link SuitEnergyLedger#FLUSH_INTERVAL} ticks. Runs from the
+ * same player tick as oxygen.
  */
 public final class SuitTicker {
 
@@ -31,7 +32,9 @@ public final class SuitTicker {
         }
         clampWorn(player);
         SuitFlight.tick(player);
-        flush(player);
+        SuitModules.tick(player);
+        SuitFlight.flush(player, false);
+        SuitStatusSync.tick(player);
     }
 
     /** Replace a legacy stack in place. Idempotent. Never called for a client world. */
@@ -115,21 +118,13 @@ public final class SuitTicker {
             if (clamped != stack.getDamageValue()) {
                 stack.setDamageValue(clamped);
             }
+            SuitArmor.apply(stack);
         }
     }
 
-    private static void flush(ServerPlayer player) {
-        if (player.level().getGameTime() % 10 != 0) {
-            return;
-        }
-        ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
-        if (!(chest.getItem() instanceof SuitPieceItem piece) || piece.piece() != SuitPiece.CHEST) {
-            return;
-        }
-        SuitFlight.Live live = SuitFlight.live(player);
-        if (live == null) {
-            return;
-        }
-        SuitStacks.setCore(chest, new SuitCoreState(live.energy, live.rcs, live.heat));
+    /** Logout: write the worn chest's battery now and drop the in-memory records. */
+    public static void logout(ServerPlayer player) {
+        SuitFlight.forget(player);
+        SuitModules.forget(player);
     }
 }

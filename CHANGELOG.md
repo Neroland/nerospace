@@ -7,8 +7,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.7.0] - 2026-11-27
-
 Client and server must run the same version.
 
 ### Added
@@ -20,11 +18,17 @@ Client and server must run the same version.
 - The **Suit Fabricator** installs modules, applies frame plating, converts an old piece and charges the chest from a Core energy input (all faces set to input). The **Suit Dock** is a pad that charges the suit of a player standing on it.
 - Flight: the Jump-Jet hovers in short bursts from Mk III. The Flight Harness (Mk IV, after you have reached deep space) flies. Cost scales with local gravity and never drops below a quarter of Earth. The last 3% of the battery is a controlled descent. A server can limit dimensions, and a station can refuse flight inside its box.
 - An old suit still protects exactly as it did. The first time you hold or wear it, it becomes the matching Pathfinder piece and keeps its enchantments, name, trim and remaining durability. It starts with an empty battery. Pieces breach instead of breaking.
+- The **Suit Panel** key (V by default) lists every module in the suit you are wearing so you can switch each one on or off and fire the Survey Scanner. **Suit Brake** (Z by default) stops flight. Both can be rebound in Controls. A module you install starts switched on.
+- The HUD shows the suit's energy under the oxygen bar, its frame (`MK II`), a square per module (bright when on), and while flying the jet heat, your height above ground and the local gravity.
+- Module effects: Night Visor (night vision without flicker), Stride Servos (faster sprinting), Leap Servos (1.5 blocks higher jumps, less in low gravity), Shock Absorbers (half fall damage each, none with two), Glide Fins (slow fall), Kinetic Shield (absorbs up to 4 damage per hit from mobs, projectiles and explosions), Survey Scanner (a pulse that marks the nearest naturally generated ores with sparks for 10 seconds and names the nearest one), Spore Filter (keeps the Greenxertz spore bloom out with just the helmet on).
+- Each frame looks different when worn (Minecraft 1.21.4 and newer), and jets leave a plume while you hover or fly.
 - New server settings under `suit.*` (legacy conversion, battery and energy use, flight, scanner, solar skin, fabricator and dock charge rates, enchanting) and client settings `particles.jet.perPlayerPerTick`, `hud.suitEnergyBar`, `hud.suitModuleIcons`, `hud.suitScale`.
 
 ### Changed
 
-- The sixteen old `oxygen_suit_*` items stay in the game so old worlds load. They leave the creative tab. Their recipes now make or upgrade the Pathfinder Suit. Guide steps keep their ids.
+- The sixteen old `oxygen_suit_*` items stay in the game so old worlds load. They leave the creative tab. Their recipes now make or upgrade the Pathfinder Suit at a crafting table, and an upgraded piece keeps its enchantments, name and modules. Guide steps keep their ids.
+- Mk II and later frames now give the armour the frame table promises (Mk II = the old Tier 2 suit), so a converted Tier 2, Thermal or Cryo suit keeps its armour. A breached piece gives no armour until repaired.
+- A flying suited player is no longer treated as flying illegally by the server. Vanilla's checks stay as they are for everyone else.
 
 ### Fixed
 

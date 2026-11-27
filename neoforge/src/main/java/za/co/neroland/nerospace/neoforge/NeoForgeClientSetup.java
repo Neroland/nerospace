@@ -85,6 +85,12 @@ public final class NeoForgeClientSetup {
         *///?}
         modEventBus.addListener(NeoForgeClientSetup::onRegisterEntityRenderers);
         modEventBus.addListener(NeoForgeClientSetup::onRegisterGuiLayers);
+        // Pathfinder Suit keys (Suit Panel, Suit Brake), polled in the client tick below.
+        modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) -> {
+            for (net.minecraft.client.KeyMapping key : za.co.neroland.nerospace.client.SuitKeys.all()) {
+                event.register(key);
+            }
+        });
         modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent event) ->
                 za.co.neroland.nerospace.client.particle.ClientParticles.registerAll((type, factory) ->
                         event.registerSpriteSet(type, factory::apply)));
@@ -106,6 +112,7 @@ public final class NeoForgeClientSetup {
             ClientOxygenVisuals.tick();
             GalleryCaptureHarness.tick();
             za.co.neroland.nerospace.client.WeatherAmbience.tick();
+            za.co.neroland.nerospace.client.SuitClient.tick();
         });
         // World fog follows the planet sky profile (phase, position, weather, eclipse) on every NeoForge line; the
         // dimension's fog attribute stays the floor when the hook returns no colour.

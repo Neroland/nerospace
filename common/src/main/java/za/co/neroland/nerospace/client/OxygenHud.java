@@ -90,6 +90,9 @@ public final class OxygenHud {
         int x = HudLayout.anchorX(g.guiWidth());   // right of the hotbar, clamped on-screen
         int y = HudLayout.anchorY(g.guiHeight());  // icon top (~level with the hotbar)
         ClockHud.render(g, mc, player, x, y);
+        // Pathfinder Suit: energy bar (under the O2 bar when it shows), frame badge, module squares, flight block.
+        boolean o2Shown = OxygenFieldEvents.isFieldDimension(player.level().dimension()) && player.getMaxAirSupply() > 0;
+        SuitHud.render(g, mc, player, x, y, o2Shown);
 
         if (!OxygenFieldEvents.isFieldDimension(player.level().dimension())) {
             return;

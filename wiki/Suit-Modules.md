@@ -1,8 +1,8 @@
 # Suit modules
 
-Modules are installed only at the [Suit Fabricator](Suit-Fabricator). You toggle an installed module from the suit; you cannot swap them in the field.
+Modules are installed only at the [Suit Fabricator](Suit-Fabricator). Switch an installed module on or off with the **Suit Panel** key (V by default, rebindable in Controls); you cannot swap modules in the field. A newly installed module starts switched on.
 
-A module works from the piece it sits in, and only while you wear a full suit that is not breached. Weaves and linings are the exception that needs all four pieces to carry the same one. See [Pathfinder Suit](Oxygen-Suit).
+A module works from the piece it sits in, and only while you wear a full suit that is not breached (the Spore Filter is the one exception). Weaves and linings are the exception that needs all four pieces to carry the same one. See [Pathfinder Suit](Oxygen-Suit).
 
 | Module | Piece | From | What it does |
 |---|---|---|---|
@@ -14,8 +14,8 @@ A module works from the piece it sits in, and only while you wear a full suit th
 | Jump-Jet | chest | Mk III | A short hover. Heat-limited. |
 | Flight Harness | chest | Mk IV | Sustained flight, after deep space. Replaces the Jump-Jet. |
 | Night Visor | helmet | Mk I | Night vision, 1 FE a tick. |
-| Survey Scanner | helmet | Mk II | Marks world-generated ore near you. Not chests, not blocks you placed. |
-| Spore Filter | helmet | Mk I | Ignores Greenxertz spore nausea. |
+| Survey Scanner | helmet | Mk II | Fire it from the Suit Panel: 500 FE, then a cooldown. Marks world-generated ore near you with sparks for 10 seconds and names the nearest one on the action bar. Not chests, not blocks you placed. |
+| Spore Filter | helmet | Mk I | Keeps out the Greenxertz spore bloom with just the helmet on. It is the only module that works without the rest of the suit. No energy. |
 | Stride Servos | legs | Mk II | Faster while sprinting. |
 | Leap Servos | legs | Mk II | A higher jump, scaled by gravity. |
 | Shock Absorbers | boots | Mk I | Less fall damage. Two copies remove it. |

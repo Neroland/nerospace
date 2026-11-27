@@ -39,5 +39,6 @@ public final class ModRegistries {
         ModCreativeTab.init();
         za.co.neroland.nerospace.network.ModNetwork.init();
         za.co.neroland.nerospace.suit.SuitItems.init();
+        za.co.neroland.nerospace.suit.SuitRecipes.init();
     }
 }

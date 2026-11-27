@@ -42,6 +42,13 @@ import za.co.neroland.nerospace.world.planet.ClockSource;
 import za.co.neroland.nerospace.world.planet.PlanetClock;
 import za.co.neroland.nerospace.world.planet.PlanetDefinition;
 import za.co.neroland.nerospace.world.planet.PlanetWeather;
+import za.co.neroland.nerospace.suit.SuitEnergyMath;
+import za.co.neroland.nerospace.suit.SuitFrame;
+import za.co.neroland.nerospace.suit.SuitIds;
+import za.co.neroland.nerospace.suit.SuitItems;
+import za.co.neroland.nerospace.suit.SuitLoadout;
+import za.co.neroland.nerospace.suit.SuitPiece;
+import za.co.neroland.nerospace.suit.SuitStacks;
 import za.co.neroland.nerospace.world.planet.Planets;
 import za.co.neroland.nerospace.world.planet.WeatherEvent;
 import za.co.neroland.nerospace.world.planet.nyxara.worldgen.NyxaraBand;
@@ -63,6 +70,8 @@ public final class NerospaceDemoModule implements DemoModule {
     private static final int LAUNCH_Z = 7;
     private static final int MACHINE_Z = 17;
     private static final int TRAVEL_Z = 25;
+    /** 2.7.0: the Pathfinder Suit row, between the machine line and the travel pads. */
+    private static final int SUIT_Z = 21;
 
     /** How far an outpost deck stands above the ground it is built over, and the longest leg under it. */
     private static final int DECK_RISE = 3;
@@ -141,6 +150,7 @@ public final class NerospaceDemoModule implements DemoModule {
     public void build(DemoBuildContext ctx) {
         buildLaunchRow(ctx);
         buildMachineLine(ctx);
+        buildSuitRow(ctx);
         buildTravelPads(ctx);
     }
 
@@ -195,6 +205,72 @@ public final class NerospaceDemoModule implements DemoModule {
         rocket.addFuel(tier.fuelCapacity());
         rocket.addOxygen(tier.oxygenCapacity());
         level.addFreshEntity(rocket);
+    }
+
+    // --- Pathfinder Suit row -----------------------------------------------------------------------------------
+
+    /**
+     * A powered Suit Fabricator and Suit Dock, then the four frames on armour stands, each fitted the way a player
+     * would fit it on the world that frame is made for. The stands are invulnerable display pieces.
+     */
+    private static void buildSuitRow(DemoBuildContext ctx) {
+        int z = SUIT_Z;
+        ctx.set(ctx.at(4, 1, z),
+                za.co.neroland.nerolandcore.registry.ModBlocks.CREATIVE_BATTERY.get().defaultBlockState());
+        ctx.set(ctx.at(5, 1, z), ModBlocks.SUIT_FABRICATOR.get().defaultBlockState());
+        ctx.set(ctx.at(7, 1, z), ModBlocks.SUIT_DOCK.get().defaultBlockState());
+        ctx.label(ctx.at(6, 4, z), Component.translatable("demo.nerospace.label.suit_workshop"));
+
+        java.util.List<String> none = java.util.List.of();
+        suitStand(ctx, ctx.at(11, 1, z), SuitFrame.MK1, "", none,
+                java.util.List.of(SuitIds.NIGHT_VISOR), java.util.List.of(SuitIds.LIFE_SUPPORT_TANK),
+                java.util.List.of(), java.util.List.of(SuitIds.SHOCK_ABSORBERS));
+        suitStand(ctx, ctx.at(16, 1, z), SuitFrame.MK2, SuitIds.THERMAL_WEAVE, java.util.List.of(SuitIds.RAD_LINING),
+                java.util.List.of(SuitIds.SURVEY_SCANNER, SuitIds.NIGHT_VISOR),
+                java.util.List.of(SuitIds.O2_RECLAIMER, SuitIds.POWER_CELL),
+                java.util.List.of(SuitIds.STRIDE_SERVOS), java.util.List.of(SuitIds.SHOCK_ABSORBERS));
+        suitStand(ctx, ctx.at(21, 1, z), SuitFrame.MK3, SuitIds.CRYO_WEAVE, java.util.List.of(SuitIds.RAD_LINING),
+                java.util.List.of(SuitIds.SURVEY_SCANNER, SuitIds.NIGHT_VISOR),
+                java.util.List.of(SuitIds.JUMP_JET, SuitIds.KINETIC_SHIELD, SuitIds.POWER_CELL),
+                java.util.List.of(SuitIds.LEAP_SERVOS, SuitIds.STRIDE_SERVOS),
+                java.util.List.of(SuitIds.GLIDE_FINS, SuitIds.SHOCK_ABSORBERS));
+        suitStand(ctx, ctx.at(26, 1, z), SuitFrame.MK4, SuitIds.ADAPTIVE_WEAVE, java.util.List.of(SuitIds.RAD_LINING),
+                java.util.List.of(SuitIds.SURVEY_SCANNER, SuitIds.NIGHT_VISOR, SuitIds.SPORE_FILTER),
+                java.util.List.of(SuitIds.FLIGHT_HARNESS, SuitIds.POWER_CELL, SuitIds.KINETIC_SHIELD),
+                java.util.List.of(SuitIds.LEAP_SERVOS, SuitIds.STRIDE_SERVOS),
+                java.util.List.of(SuitIds.GLIDE_FINS, SuitIds.SHOCK_ABSORBERS, SuitIds.SHOCK_ABSORBERS));
+    }
+
+    private static void suitStand(DemoBuildContext ctx, BlockPos at, SuitFrame frame, String weave,
+            java.util.List<String> linings, java.util.List<String> helmet, java.util.List<String> chest,
+            java.util.List<String> legs, java.util.List<String> boots) {
+        ServerLevel level = ctx.level();
+        net.minecraft.world.entity.decoration.ArmorStand stand = new net.minecraft.world.entity.decoration.ArmorStand(
+                level, at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D);
+        //? if >=26.3 {
+        /*stand.setPermanentlyInvulnerable(true);
+        *///?} else {
+        stand.setInvulnerable(true);
+        //?}
+        stand.setYRot(180.0F); // face north, across the row towards the machine line
+        piece(stand, SuitPiece.HELMET, frame, weave, linings, helmet);
+        piece(stand, SuitPiece.CHEST, frame, weave, linings, chest);
+        piece(stand, SuitPiece.LEGS, frame, weave, linings, legs);
+        piece(stand, SuitPiece.BOOTS, frame, weave, linings, boots);
+        level.addFreshEntity(stand);
+        ctx.label(at.above(3), Component.translatable("demo.nerospace.label.suit_frame." + (frame.ordinal() + 1)));
+    }
+
+    private static void piece(net.minecraft.world.entity.decoration.ArmorStand stand, SuitPiece piece,
+            SuitFrame frame, String weave, java.util.List<String> linings, java.util.List<String> modules) {
+        ItemStack stack = new ItemStack(SuitItems.pieceItem(piece));
+        int toggles = modules.isEmpty() ? 0 : (1 << modules.size()) - 1;
+        SuitStacks.setLoadout(stack, new SuitLoadout(frame.ordinal(), weave, linings, modules, toggles, -1, 0));
+        if (piece == SuitPiece.CHEST) {
+            SuitStacks.setCore(stack, SuitStacks.core(stack).withEnergy(SuitEnergyMath.capacity(frame,
+                    SuitStacks.loadout(stack).moduleCount(SuitIds.POWER_CELL), 1.0D)));
+        }
+        stand.setItemSlot(za.co.neroland.nerospace.suit.SuitArmor.slot(piece), stack);
     }
 
     // --- machine line ----------------------------------------------------------------------------------------

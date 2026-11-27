@@ -33,6 +33,11 @@ public final class SuitFlight {
         public Mode mode = Mode.GROUNDED;
         public int flags;
         public boolean seeded;
+        /** The chest stack this record mirrors, compared by identity. */
+        ItemStack stack;
+        /** What {@link #stack} carried when this record last wrote or read it (see {@link SuitEnergyLedger}). */
+        int writtenEnergy;
+        int writtenRcs;
     }
 
     private static final Map<ServerPlayer, Live> LIVE = new WeakHashMap<>();
@@ -46,24 +51,24 @@ public final class SuitFlight {
 
     public static void input(ServerPlayer player, int flags) {
         Live live = LIVE.computeIfAbsent(player, key -> new Live());
-        live.flags = flags;
+        // ENGAGE is an edge: latch it until the next flight tick consumes it, so a press is never lost when two
+        // input packets land between server ticks.
+        live.flags = flags | (live.flags & SuitControl.INPUT_ENGAGE);
     }
 
     public static void tick(ServerPlayer player) {
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         if (!(chest.getItem() instanceof SuitPieceItem piece) || piece.piece() != SuitPiece.CHEST) {
             MovementAllowance.clear(player);
-            LIVE.remove(player);
+            Live gone = LIVE.remove(player);
+            if (gone != null) {
+                // Unequipped, dropped on death or moved into a Fabricator: write what the record still holds.
+                write(gone);
+            }
             return;
         }
         Live live = LIVE.computeIfAbsent(player, key -> new Live());
-        if (!live.seeded) {
-            SuitCoreState core = SuitStacks.core(chest);
-            live.energy = core.energy();
-            live.rcs = core.rcs();
-            live.heat = core.heat();
-            live.seeded = true;
-        }
+        sync(live, chest);
         SuitLoadout loadout = SuitStacks.loadout(chest);
         SuitProtection.Reading worn = SuitView.worn(player);
         boolean full = worn.suit() != za.co.neroland.nerospace.world.planet.HazardOrderRules.SuitClass.NONE;
@@ -89,6 +94,7 @@ public final class SuitFlight {
         boolean sprint = (live.flags & 4) != 0;
         boolean brake = (live.flags & 8) != 0;
         boolean engage = (live.flags & 16) != 0;
+        live.flags &= ~SuitControl.INPUT_ENGAGE;
         boolean allowed = flightAllowed(player) && (harness || jet);
         Input input = new Input(jump, sneak, sprint, brake, engage && harness, !player.onGround(), live.combat > 0,
                 allowed);
@@ -128,24 +134,90 @@ public final class SuitFlight {
     }
 
     private static void passive(ServerPlayer player, ItemStack chest, SuitLoadout loadout, Live live, boolean active) {
-        if (!active) {
-            return;
+        int capacity = capacity(chest);
+        if (active && loadout.hasModule(SuitIds.SOLAR_SKIN) && player.level().canSeeSky(player.blockPosition())) {
+            live.energy = (int) Math.min((long) capacity, (long) live.energy + NerospaceConfig.suitSolarSkinRate());
         }
-        double use = NerospaceConfig.suitEnergyUseMultiplier();
-        if (loadout.hasModule(SuitIds.SOLAR_SKIN) && player.level().canSeeSky(player.blockPosition())) {
-            live.energy = Math.min(Integer.MAX_VALUE, live.energy + NerospaceConfig.suitSolarSkinRate());
-        }
-        int capacity = SuitEnergyMath.capacity(loadout.frameEnum(), loadout.moduleCount(SuitIds.POWER_CELL),
-                NerospaceConfig.suitEnergyCapacityMultiplier());
-        live.energy = Math.min(live.energy, capacity);
-        if (loadout.hasModule(SuitIds.NIGHT_VISOR) && loadout.toggleOn(index(loadout, SuitIds.NIGHT_VISOR))) {
-            live.energy = Math.max(0, live.energy - SuitEnergyMath.cost(SuitEnergyMath.NIGHT_VISOR_PER_TICK, use));
-        }
-        SuitStacks.setCore(chest, new SuitCoreState(live.energy, live.rcs, live.heat));
+        live.energy = Math.max(0, Math.min(live.energy, capacity));
+        // Helmet, leg and boot modules are applied by SuitModules from the piece they are installed in. The
+        // component is written by flush(..), at most every SuitEnergyLedger.FLUSH_INTERVAL ticks.
     }
 
-    private static int index(SuitLoadout loadout, String id) {
-        return loadout.modules().indexOf(id);
+    /** Battery size of a chest stack. */
+    static int capacity(ItemStack chest) {
+        SuitLoadout loadout = SuitStacks.loadout(chest);
+        return SuitEnergyMath.capacity(loadout.frameEnum(), loadout.moduleCount(SuitIds.POWER_CELL),
+                NerospaceConfig.suitEnergyCapacityMultiplier());
+    }
+
+    /**
+     * Point the record at {@code chest}. A different stack writes the old one and re-seeds; the same stack folds
+     * in anything that charged it in place since the last write or read.
+     */
+    static void sync(Live live, ItemStack chest) {
+        if (live.seeded && live.stack != chest) {
+            write(live);
+            live.seeded = false;
+        }
+        SuitCoreState core = SuitStacks.core(chest);
+        if (!live.seeded) {
+            live.stack = chest;
+            live.energy = core.energy();
+            live.rcs = core.rcs();
+            live.heat = core.heat();
+            live.writtenEnergy = core.energy();
+            live.writtenRcs = core.rcs();
+            live.seeded = true;
+            return;
+        }
+        live.energy = SuitEnergyLedger.reconcile(live.energy, live.writtenEnergy, core.energy(), capacity(chest));
+        live.rcs = SuitEnergyLedger.reconcile(live.rcs, live.writtenRcs, core.rcs(), SuitCoreState.RCS_CAPACITY);
+        live.writtenEnergy = core.energy();
+        live.writtenRcs = core.rcs();
+    }
+
+    /** Write the record onto the stack it mirrors, folding in external changes first. Writes only on change. */
+    static void write(Live live) {
+        ItemStack stack = live.stack;
+        if (!live.seeded || stack == null || stack.isEmpty()) {
+            return;
+        }
+        SuitCoreState core = SuitStacks.core(stack);
+        int energy = SuitEnergyLedger.reconcile(live.energy, live.writtenEnergy, core.energy(), capacity(stack));
+        int rcs = SuitEnergyLedger.reconcile(live.rcs, live.writtenRcs, core.rcs(), SuitCoreState.RCS_CAPACITY);
+        SuitCoreState next = new SuitCoreState(energy, rcs, live.heat);
+        if (!next.equals(core)) {
+            SuitStacks.setCore(stack, next);
+        }
+        SuitCoreState stored = SuitStacks.core(stack);
+        live.energy = stored.energy();
+        live.rcs = stored.rcs();
+        live.heat = stored.heat();
+        live.writtenEnergy = stored.energy();
+        live.writtenRcs = stored.rcs();
+    }
+
+    /**
+     * Write the player's record onto the worn chest: every {@link SuitEnergyLedger#FLUSH_INTERVAL} ticks, or at
+     * once when {@code force} (logout, opening the Fabricator).
+     */
+    public static void flush(ServerPlayer player, boolean force) {
+        Live live = LIVE.get(player);
+        if (live == null || !live.seeded) {
+            return;
+        }
+        if (!force && !SuitEnergyLedger.flushDue(player.level().getGameTime())) {
+            return;
+        }
+        write(live);
+    }
+
+    /** Write and forget the record (logout). */
+    public static void forget(ServerPlayer player) {
+        Live live = LIVE.remove(player);
+        if (live != null) {
+            write(live);
+        }
     }
 
     private static boolean flightAllowed(ServerPlayer player) {

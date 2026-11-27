@@ -26,8 +26,10 @@ public final class SuitTransfers {
             next = loadout.withLinings(linings);
         } else {
             List<String> modules = new ArrayList<>(loadout.modules());
+            int index = modules.size();
             modules.add(id);
-            next = loadout.withModules(modules);
+            // A newly installed module starts switched off, whatever bit a removed one left behind.
+            next = loadout.withModules(modules).withToggle(index, true);
         }
         return new Move(next, cursorCount - 1, true);
     }
@@ -45,7 +47,8 @@ public final class SuitTransfers {
         }
         List<String> next = new ArrayList<>(source);
         next.remove(index);
-        SuitLoadout updated = kind == SuitSlotKind.LINING ? loadout.withLinings(next) : loadout.withModules(next);
+        SuitLoadout updated = kind == SuitSlotKind.LINING ? loadout.withLinings(next)
+                : loadout.withModules(next).withToggles(SuitModuleMath.removeToggleBit(loadout.toggles(), index));
         return new Move(updated, 1, true);
     }
 }

@@ -1,6 +1,6 @@
 # Handover for NeroRuins — suit loot
 
-Nerospace 2.6.0 keeps the old suit ids, so a loot table that still lists `nerospace:oxygen_suit_helmet`, `nerospace:oxygen_suit_boots` or `nerospace:rad_lining` keeps resolving. Those pieces convert when a player picks them up.
+Nerospace 2.7.0 keeps the old suit ids, so a loot table that still lists `nerospace:oxygen_suit_helmet`, `nerospace:oxygen_suit_boots` or `nerospace:rad_lining` keeps resolving. Those pieces convert when a player picks them up.
 
 When you next touch the oxygen-supply loot tag, prefer:
 

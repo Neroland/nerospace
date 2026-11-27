@@ -152,6 +152,32 @@ public final class NerospaceNeoForge {
                 event.setDamageMultiplier(0.0F);
             }
         });
+        // Pathfinder Suit: Kinetic Shield and Shock Absorbers take damage off before armour.
+        //? if >=1.21 {
+        NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent event) -> {
+            float next = za.co.neroland.nerospace.suit.SuitModules.adjustDamage(event.getEntity(), event.getSource(),
+                    event.getAmount());
+            if (next <= 0.0F) {
+                event.setCanceled(true);
+            } else if (next < event.getAmount()) {
+                event.setAmount(next);
+            }
+        });
+        //?} else {
+        /*NeoForge.EVENT_BUS.addListener((net.neoforged.neoforge.event.entity.living.LivingHurtEvent event) -> {
+            float next = za.co.neroland.nerospace.suit.SuitModules.adjustDamage(event.getEntity(), event.getSource(),
+                    event.getAmount());
+            if (next < event.getAmount()) {
+                event.setAmount(next);
+            }
+        });
+        *///?}
+        // Pathfinder Suit: write the worn chest's battery before the player is saved.
+        NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedOutEvent event) -> {
+            if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+                za.co.neroland.nerospace.suit.SuitTicker.logout(serverPlayer);
+            }
+        });
         // One-time welcome on join (Star Guide pointer + repo link).
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerLoggedInEvent event) -> {
             if (event.getEntity() instanceof ServerPlayer serverPlayer) {

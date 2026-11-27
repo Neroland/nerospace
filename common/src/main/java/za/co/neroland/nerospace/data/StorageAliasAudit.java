@@ -1,4 +1,4 @@
-package za.co.neroland.nerospace.mixin;
+package za.co.neroland.nerospace.data;
 
 /**
  * Whether the storage-alias injections landed on {@code MappedRegistry}. A miss is a warning, not a crash:

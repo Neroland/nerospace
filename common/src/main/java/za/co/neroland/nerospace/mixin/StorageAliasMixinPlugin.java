@@ -9,6 +9,8 @@ import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
 
+import za.co.neroland.nerospace.data.StorageAliasAudit;
+
 /**
  * Logs when the storage-alias injections do not land. The injectors stay {@code require = 0} so a
  * signature change cannot take the game down; this plugin is the warning that replace-by-hand is now

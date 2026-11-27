@@ -152,6 +152,12 @@ public final class NerospaceFabric implements ModInitializer {
         // (counterpart to NeoForge's LivingFallEvent; returning false vetoes the damage).
         ServerLivingEntityEvents.ALLOW_DAMAGE.register((entity, source, amount) ->
                 !(source.is(DamageTypes.FALL) && AlienGearAbilities.negatesFall(entity)));
+        // Pathfinder Suit: Kinetic Shield and Shock Absorbers. A partly absorbed hit is vetoed and re-applied
+        // once at the reduced amount (see SuitModules.allowDamage).
+        ServerLivingEntityEvents.ALLOW_DAMAGE.register(za.co.neroland.nerospace.suit.SuitModules::allowDamage);
+        // Pathfinder Suit: write the worn chest's battery before the player is saved.
+        ServerPlayConnectionEvents.DISCONNECT.register((handler, server) ->
+                za.co.neroland.nerospace.suit.SuitTicker.logout(handler.player));
 
         // The Battery / Fluid Tank / Gas Tank / Item Store endpoints now live in Neroland Core and expose
         // Core's own lookups. Energy crosses for free via Core's energy lookup and the Item Store is a

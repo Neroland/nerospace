@@ -58,6 +58,12 @@ public final class ForgeClientSetup {
     public static void init(BusGroup modBusGroup) {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
         EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::onRegisterEntityRenderers);
+        // Pathfinder Suit keys (Suit Panel, Suit Brake), polled in the client tick below.
+        //? if >=1.21.9 {
+        net.minecraftforge.client.event.RegisterKeyMappingsEvent.BUS.addListener(ForgeClientSetup::onRegisterKeys);
+        //?} else {
+        /*net.minecraftforge.client.event.RegisterKeyMappingsEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onRegisterKeys);
+        *///?}
         //? if >=26.1 {
         ModelEvent.BakeFluidModels.BUS.addListener(ForgeClientSetup::onBakeFluidModels);
         //?}
@@ -86,6 +92,7 @@ public final class ForgeClientSetup {
             ClientOxygenVisuals.tick();
             GalleryCaptureHarness.tick();
             za.co.neroland.nerospace.client.WeatherAmbience.tick();
+            za.co.neroland.nerospace.client.SuitClient.tick();
         });
         // World fog follows the planet sky profile (phase, position, weather, eclipse) on every Forge line; the
         // dimension's fog attribute stays the floor when the hook returns no colour.
@@ -108,6 +115,12 @@ public final class ForgeClientSetup {
         // from the server-side /nerospace gallery builder — a shared "nerospace" root would shadow it).
         RegisterClientCommandsEvent.BUS.addListener(event ->
                 GalleryCaptureHarness.registerClientCommands(event.getDispatcher()));
+    }
+
+    private static void onRegisterKeys(net.minecraftforge.client.event.RegisterKeyMappingsEvent event) {
+        for (net.minecraft.client.KeyMapping key : za.co.neroland.nerospace.client.SuitKeys.all()) {
+            event.register(key);
+        }
     }
 
     private static void onClientSetup(FMLClientSetupEvent event) {

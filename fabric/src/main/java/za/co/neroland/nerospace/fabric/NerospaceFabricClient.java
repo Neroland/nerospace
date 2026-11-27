@@ -113,6 +113,14 @@ public final class NerospaceFabricClient implements ClientModInitializer {
                         .register(type, sprites -> factory.apply(sprites)));
         *///?}
         registerOxygenHud();
+        // Pathfinder Suit keys (Suit Panel, Suit Brake), polled in the client tick below.
+        for (net.minecraft.client.KeyMapping key : za.co.neroland.nerospace.client.SuitKeys.all()) {
+            //? if >=26.1 {
+            net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper.registerKeyMapping(key);
+            //?} else {
+            /*net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper.registerKeyBinding(key);
+            *///?}
+        }
         // Planet sky profiles (client resources, reload with F3+T). Fabric API has no sky hook on 26.x: data-only.
         //? if >=26.1 {
         net.fabricmc.fabric.api.resource.v1.ResourceLoader.get(net.minecraft.server.packs.PackType.CLIENT_RESOURCES)
@@ -140,6 +148,7 @@ public final class NerospaceFabricClient implements ClientModInitializer {
             ClientOxygenVisuals.tick();
             GalleryCaptureHarness.tick();
             za.co.neroland.nerospace.client.WeatherAmbience.tick();
+            za.co.neroland.nerospace.client.SuitClient.tick();
         });
         // Client-side /nsgallery capture command tree (drives the local camera; separate dispatcher
         // from the server-side /nerospace gallery builder — a shared "nerospace" root would shadow it).

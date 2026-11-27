@@ -33,7 +33,7 @@ class LaunchFailureRulesTest {
         int drain = body.indexOf("this.fuelTank.drain(");
         int discard = body.indexOf("this.discard()");
         assertTrue(abort > 0 && drain > abort && discard > drain, body);
-        assertTrue(body.contains(LaunchFailureRules.DESTINATION_MISSING) || PodArrivalTest
-                .source("RocketEntity.java").contains(LaunchFailureRules.DESTINATION_MISSING));
+        assertTrue(PodArrivalTest.source("RocketEntity.java").contains("LaunchFailureRules.DESTINATION_MISSING"),
+                "the abort tells the crew why");
     }
 }

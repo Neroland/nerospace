@@ -125,6 +125,20 @@ public final class NerospaceForge {
                 event.setDamageMultiplier(0.0F);
             }
         });
+        // Pathfinder Suit: Kinetic Shield and Shock Absorbers take damage off before armour.
+        net.minecraftforge.event.entity.living.LivingHurtEvent.BUS.addListener(event -> {
+            float next = za.co.neroland.nerospace.suit.SuitModules.adjustDamage(event.getEntity(), event.getSource(),
+                    event.getAmount());
+            if (next < event.getAmount()) {
+                event.setAmount(next);
+            }
+        });
+        // Pathfinder Suit: write the worn chest's battery before the player is saved.
+        PlayerEvent.PlayerLoggedOutEvent.BUS.addListener(event -> {
+            if (event.getEntity() instanceof ServerPlayer serverPlayer) {
+                za.co.neroland.nerospace.suit.SuitTicker.logout(serverPlayer);
+            }
+        });
         PlayerEvent.PlayerLoggedInEvent.BUS.addListener(event -> {
             if (event.getEntity() instanceof ServerPlayer serverPlayer) {
                 PlayerJoinHandler.onPlayerJoin(serverPlayer);
