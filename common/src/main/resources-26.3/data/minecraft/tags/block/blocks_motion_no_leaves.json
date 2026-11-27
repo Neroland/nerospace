@@ -109,6 +109,8 @@
     "nerospace:smoker_chimney",
     "nerospace:deuterium_ice",
     "nerospace:oxidant_ice",
-    "nerospace:europium_lamp"
+    "nerospace:europium_lamp",
+    "nerospace:suit_fabricator",
+    "nerospace:suit_dock"
   ]
 }

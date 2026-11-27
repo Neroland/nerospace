@@ -260,14 +260,14 @@ class HazardModelTest {
         assertTrue(lining.contains("\"" + resultItemKey + "\":\"nerospace:rad_lining\""));
         for (String variant : List.of("t2", "heat", "cold")) {
             for (String slot : List.of("helmet", "chestplate", "leggings", "boots")) {
-                String id = "nerospace:oxygen_suit_" + variant + "_" + slot;
+                String id = "nerospace:suit_" + slot;
                 JsonObject r = load("/data/nerospace/recipe/oxygen_suit_" + variant + "_" + slot + "_rad_lining.json")
                         .getAsJsonObject();
                 assertEquals("minecraft:smithing_transform", r.get("type").getAsString());
                 assertEquals("nerospace:rad_lining", itemIngredient(r.get("template")));
                 assertEquals(id, itemIngredient(r.get("base")));
                 JsonObject result = r.getAsJsonObject("result");
-                assertEquals(id, result.get(resultItemKey).getAsString(), "the upgraded piece keeps its id");
+                assertEquals(id, result.get(resultItemKey).getAsString(), "the lining stays on the Pathfinder piece");
                 if (nbtItems) {
                     assertFalse(result.has("components"));
                 } else {
