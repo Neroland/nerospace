@@ -21,6 +21,30 @@ A module works from the piece it sits in, and only while you wear a full suit th
 | Shock Absorbers | boots | Mk I | Less fall damage. Two copies remove it. |
 | Glide Fins | boots | Mk II | Slow fall, toggled. |
 
+## Recipes
+
+Every module, weave and plating is crafted at a crafting table. A recipe unlocks when you pick up its key material. `N` Nerosteel Ingot, `C` Cindrite, `T` Titanium Ingot, `V` Voidglass, `G` Glass, `R` Redstone.
+
+| Part | Recipe |
+|---|---|
+| Mk II / Mk III / Mk IV Frame Plating | four `C` / `T` / `V` in a diamond |
+| Thermal / Cryo Weave | four Cindrite / Glacite in the corners around `N` |
+| Adaptive Weave | Thermal Weave, `N`, Cryo Weave in a row, `V` above and below |
+| Life Support Tank | four `N` around `G` |
+| O₂ Reclaimer | `N`, Life Support Tank, `N` in a row, `C` above and below |
+| Power Cell | `N` in the corners, `R` on the sides, `C` in the middle |
+| Solar Skin | three `G` over `C`, Solar Panel, `C` |
+| Kinetic Shield | `T R T` / `T G T` / ` T ` |
+| Jump-Jet | `T _ T` over Rocket Fuel Canister, `R`, Rocket Fuel Canister |
+| Flight Harness | `V`, Jump-Jet, `V` over `V N V` |
+| Night Visor | three `G` over `N` |
+| Survey Scanner | `C G C` over `N R N` |
+| Spore Filter | Xertz Fibre over `N` |
+| Stride Servos | `C _ C` over `N R N` |
+| Leap Servos | `C`, Slime Ball, `C` over `N _ N` |
+| Shock Absorbers | `N _ N` over `_ N _` |
+| Glide Fins | Phantom Membrane, gap, Phantom Membrane over `C N C` |
+
 The Hardpoint is registered and does nothing. It is not crafted and does not appear in the creative tab. Later milestones add an EVA thruster, mag clamps, a tool link and a pressure lining as more of these modules, not as new armour.
 
 ## Flight

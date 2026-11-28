@@ -34,6 +34,8 @@ Client and server must run the same version.
 - Titan terraforming: the dunes settle into soil, methane springs open and a cold steppe takes hold. The air never becomes breathable and the methane seas stay.
 - A **Worlds: Titan** Star Guide chapter, advancements, four Worlds Apart quests (with NeroQuests), the Titan Compass (creative), a Titan stop in the Nero Mods Demo world, the gallery sky states `saturn`, `methane_sea` and `methane_rain`, and a `titan_methane_sea` gallery shot.
 - Companion apps: each planet row in the link snapshot gains `thick_atmosphere` (additive, no schema change).
+- `/nerospace gallery` now shows the Pathfinder Suit: a row of Mk I to Mk IV on stands, each fitted for its world, beside a powered Suit Fabricator and a Suit Dock, one row south of the old suits. The suit pieces leave the item wall. The Titan Compass joins the other compasses in the item wall's creative group and in the tools highlight tag.
+- Crafting recipes, each unlocked when you pick up its key material, for every suit part that had none: Mk III Frame Plating (titanium), Mk IV Frame Plating (voidglass), Adaptive Weave (Thermal and Cryo Weave with voidglass), O₂ Reclaimer, Power Cell, Solar Skin, Survey Scanner, Stride Servos, Leap Servos and Glide Fins (Mk II, Cindrite), Kinetic Shield and Jump-Jet (Mk III, titanium), and Flight Harness (Mk IV, a Jump-Jet with voidglass). The other 2.7.0 suit and Titan recipes now unlock the same way. The Hardpoint and the Titan Compass still have no recipe.
 
 ### Changed
 

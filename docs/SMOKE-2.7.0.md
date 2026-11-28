@@ -31,6 +31,9 @@ Runtime checks for a scratch dedicated server and the owner's render client. Non
 - [ ] A Spore Filter helmet alone keeps the Greenxertz bloom nausea off inside a breathable base.
 - [ ] Nero Mods Demo: the suit row builds between the machine line and the travel pads, the four stands show four different frames, and nothing can knock the stands over.
 - [ ] `./gradlew :fabric:26.3:captureGallery` produces `nerospace_gallery_10_pathfinder_suit.png` with all four stands in frame; retune its pose if not.
+- [ ] `/nerospace gallery` (creative, flat ground): north-west of where you stand, the old suit row has a second row one step south with an endless battery, a Suit Fabricator and a Suit Dock under a label, then four stands named Pathfinder Mk I to Mk IV, each showing a different frame. The stands cannot be knocked over, `/nerospace gallery clear` removes them, and the item wall no longer shows the four suit pieces.
+- [ ] The item wall's Creative Travel Devices group shows the Titan Compass with the other compasses, with the tools highlight border; using it sends you to Titan and using it on Titan brings you back. Landing on a methane sea puts you in the methane (as other compasses do on water); swim out.
+- [ ] Crafting (survival, recipe book): picking up titanium, voidglass, Cindrite, a Life Support Tank, a Solar Panel, a Jump-Jet or a Phantom Membrane unlocks the matching new suit recipes. Each of the thirteen new suit recipes crafts its part, and the Fabricator installs it only on its frame (Mk II, III or IV). `SurvivalSources270Test` checks every 2.7.0 suit and Titan item has a recipe, drop or grinder row.
 
 ## Titan
 
@@ -61,4 +64,4 @@ None of these rows were run in the agent session. The unit tests that cover the 
 - [ ] Every Titan block, the stairs, slab and wall models, the bucket, resin and compass icons. Spawn egg icons (`item/methane_skimmer_spawn_egg.png`, `item/dune_drifter_spawn_egg.png`) were missing when the code pass finished.
 - [ ] Methane Skimmer and Dune Drifter models and skins (64x64 sheets); the Hazeborn skin and glow.
 - [ ] Nero Mods Demo: a ninth travel pad, the first of a second row three blocks south of the others, leads to the Titan `methane_sea` outpost.
-- [ ] `./gradlew :fabric:26.3:captureGallery` produces `nerospace_gallery_11_titan_methane_sea.png`: a frost shore and a methane pool with Saturn above; retune its pose if not.
+- [ ] `./gradlew :fabric:26.3:captureGallery` produces `nerospace_gallery_11_titan_methane_sea.png`: a methane lake with a ragged frost shoreline and tholin beaches running south-south-west into the haze, Saturn above it. Check no methane flows out of the lake, the far end and the sides of the staged ground do not show a cut cliff, and retune its pose if not.
