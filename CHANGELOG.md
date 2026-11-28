@@ -1009,7 +1009,7 @@ Cargo rockets and Cargo Pads, with a public route API for NeroLogistics.
   `ScheduleMode`, `RouteQuote`, `FlightRequest`/`FlightRequestResult`, and the `RouteEvents` bus
   (`PadRegistered`, `PadUnregistered`, `FlightDeparted`, `FlightArrived`, `FlightHeld`, `FlightDropped`).
   Shaped for NeroLogistics' `RouteProvider`/`ShipmentManager` seams — see
-  `docs/NEROLOGISTICS-HANDOVER.md`.
+  `docs/CARGO-ROCKETS.md`.
 - **Star Guide chapter "Freight"** (Cargo Pad → Cargo Rocket → first unattended delivery, code-granted).
 - NeroLink module section **`route`**: the requester's own Cargo Pads and cargo flights, by owner UUID only.
 - Config (Core-managed, server-authoritative): `cargoPadSlots`, `cargoFuelCapacity`,

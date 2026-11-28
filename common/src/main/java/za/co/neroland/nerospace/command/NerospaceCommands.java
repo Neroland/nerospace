@@ -486,6 +486,10 @@ public final class NerospaceCommands {
             guide.installBook(new ItemStack(ModItems.STAR_GUIDE_BOOK.get()));
         }
 
+        // PATHFINDER SUIT ROW (2.7.0), one row south of the legacy suits: a Suit Fabricator on an endless Core
+        // battery and a Suit Dock, then Mk I to Mk IV on stands, each fitted for its world (as in the demo exhibit).
+        buildPathfinderRow(level, floor, ax, az + 4, fy);
+
         // ROCKET ROW: every tier on the distinct pad footprint it now requires (the Phase-1 pad-tier
         // progression): T1 a SINGLE pad, T2 a full 3x3, T3 a 3x3 ringed with Station Wall, T4 the Heavy
         // Launch Complex (full 5x5 + a Launch Gantry on the ring — which renders as the animated service
@@ -921,7 +925,11 @@ public final class NerospaceCommands {
                 ModItems.OXYGEN_SUIT_HEAT_HELMET.get(), ModItems.OXYGEN_SUIT_HEAT_CHESTPLATE.get(),
                 ModItems.OXYGEN_SUIT_HEAT_LEGGINGS.get(), ModItems.OXYGEN_SUIT_HEAT_BOOTS.get(),
                 ModItems.OXYGEN_SUIT_COLD_HELMET.get(), ModItems.OXYGEN_SUIT_COLD_CHESTPLATE.get(),
-                ModItems.OXYGEN_SUIT_COLD_LEGGINGS.get(), ModItems.OXYGEN_SUIT_COLD_BOOTS.get());
+                ModItems.OXYGEN_SUIT_COLD_LEGGINGS.get(), ModItems.OXYGEN_SUIT_COLD_BOOTS.get(),
+                za.co.neroland.nerospace.suit.SuitItems.HELMET.get(),
+                za.co.neroland.nerospace.suit.SuitItems.CHESTPLATE.get(),
+                za.co.neroland.nerospace.suit.SuitItems.LEGGINGS.get(),
+                za.co.neroland.nerospace.suit.SuitItems.BOOTS.get());
         java.util.Set<Item> tools = java.util.Set.of(ModItems.NEROSIUM_PICKAXE.get(), ModItems.ROCKET_FUEL_BUCKET.get(),
                 ModItems.XERTZ_RESONATOR.get(), ModItems.CONFIGURATOR.get(), ModItems.PIPE_FILTER.get(),
                 ModItems.ADVANCED_PIPE_FILTER.get(), ModItems.SPEED_UPGRADE.get(), ModItems.CAPACITY_UPGRADE.get(),
@@ -1246,6 +1254,39 @@ public final class NerospaceCommands {
             rocket.addOxygen(oxygen);
         }
         level.addFreshEntity(rocket);
+    }
+
+    /**
+     * The Pathfinder Suit row centred on {@code z}, starting at {@code x}: an endless Core battery powering a Suit
+     * Fabricator, a Suit Dock, a label over the pair, then one stand per frame (Mk I to Mk IV) wearing a fitted suit
+     * and named for its frame. The stands face the same way as the legacy suit stands.
+     */
+    private static void buildPathfinderRow(ServerLevel level, BlockState floor, int x, int z, int fy) {
+        int stand0 = 6;
+        int last = stand0 + SUIT_SPACING * (za.co.neroland.nerospace.suit.SuitFrame.values().length - 1);
+        for (int dx = -1; dx <= last + 1; dx++) {
+            for (int dz = -2; dz <= 1; dz++) { // dz -2 joins the legacy suit row's floor
+                level.setBlockAndUpdate(new BlockPos(x + dx, fy, z + dz), floor);
+            }
+        }
+        level.setBlockAndUpdate(new BlockPos(x, fy + 1, z),
+                za.co.neroland.nerolandcore.registry.ModBlocks.CREATIVE_BATTERY.get().defaultBlockState());
+        level.setBlockAndUpdate(new BlockPos(x + 1, fy + 1, z), ModBlocks.SUIT_FABRICATOR.get().defaultBlockState());
+        level.setBlockAndUpdate(new BlockPos(x + 3, fy + 1, z), ModBlocks.SUIT_DOCK.get().defaultBlockState());
+        spawnLabelStand(level, new BlockPos(x + 2, fy + 3, z), Component.translatable("demo.nerospace.label.suit_workshop"));
+        int i = 0;
+        for (za.co.neroland.nerospace.suit.SuitFrame frame : za.co.neroland.nerospace.suit.SuitFrame.values()) {
+            BlockPos pos = new BlockPos(x + stand0 + SUIT_SPACING * i++, fy + 1, z);
+            ArmorStand stand = new ArmorStand(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+            za.co.neroland.nerospace.suit.SuitDisplay.dress(stand, frame);
+            stand.setCustomName(Component.translatable("demo.nerospace.label.suit_frame." + (frame.ordinal() + 1)));
+            stand.setCustomNameVisible(true);
+            makeInvulnerable(stand);
+            stand.setYRot(SUIT_YAW);
+            stand.setYBodyRot(SUIT_YAW);
+            stand.setYHeadRot(SUIT_YAW);
+            level.addFreshEntity(stand);
+        }
     }
 
     /** An invulnerable, named armor stand wearing the given four-piece suit. */

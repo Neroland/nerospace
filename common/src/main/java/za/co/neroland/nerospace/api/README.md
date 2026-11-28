@@ -99,8 +99,7 @@ No player data crosses this surface — endpoints, costs and durations only.
 
 The pad-level route API behind Cargo Pads, in the sub-package `za.co.neroland.nerospace.api.route`
 (same stability contract; interfaces only). Endpoints are pads and founded stations, never bare
-dimensions. See that package's `package-info.java`, `docs/CARGO-ROCKETS.md` §4/§7 and
-`docs/NEROLOGISTICS-HANDOVER.md`.
+dimensions. See that package's `package-info.java`, `docs/CARGO-ROCKETS.md` §4/§7.
 
 ```java
 RouteApi api = RouteApi.instance();

@@ -223,7 +223,7 @@
   `PlayerDataErasure` + `ErasureConformance` test, `CargoFlights` tick driver in all three loaders,
   `CargoFormulas` unit-tested) and the semver-stable `api/route/` package (`RouteApi`, handles,
   `RouteEvents`). Design + schema + config keys: `docs/CARGO-ROCKETS.md`; NeroLogistics binding:
-  `docs/NEROLOGISTICS-HANDOVER.md`; client checklist: `docs/RUNTIME-VERIFICATION.md` (NOT yet run — needs a
+  done in NeroLogistics' `compat/nerospace/NerospaceRouteProvider`; client checklist: `docs/RUNTIME-VERIFICATION.md` (NOT yet run — needs a
   dev client). Star Guide gained a 10th chapter (Freight). Lang: `en_us` + new `en_za`.
 - **DEFERRED for sign-off: upgrade-module migration to Core.** Core's `UpgradeType` enum is fixed
   {SPEED, EFFICIENCY, RANGE, CAPACITY}; Nerospace modules are {SPEED, EFFICIENCY, FORTUNE, SILK_TOUCH}.

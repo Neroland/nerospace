@@ -252,7 +252,7 @@ tree, which is this pass's baseline. Nothing from Titan was compiled, because no
 
 ## Progress (code pass, 2026-11-28)
 
-Everything in the spec and the expanded scope is written; see `docs/HANDOVER-2.7.0.md` "Titan" for the summary and
+Everything in the spec and the expanded scope is written; see
 `docs/SMOKE-2.7.0.md` "Titan" for the in-game checks. Nothing has been run in game.
 
 - Creature sheets fixed at 64x64; the islands are under "Creature UV layouts". No glow sheets.

@@ -28,7 +28,7 @@ No new saved store. The station flag `suit_flight_denied` is an optional boolean
 
 ## Review
 
-Reviewed against the brief's balance, griefing, save, performance and privacy rules while the code was written. No open MAJOR in the design itself. Residual risks are listed in `docs/HANDOVER-2.7.0.md` and are implementation gaps (movement mixin, custom crafting serializer, payload registration), not undecided design.
+Reviewed against the brief's balance, griefing, save, performance and privacy rules while the code was written. No open MAJOR in the design itself. Residual risks are implementation gaps (movement mixin, custom crafting serializer, payload registration), not undecided design.
 
 ## Art
 

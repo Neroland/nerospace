@@ -4,7 +4,6 @@ import java.util.List;
 import java.util.Set;
 
 import org.objectweb.asm.tree.ClassNode;
-import org.objectweb.asm.tree.MethodNode;
 import org.slf4j.LoggerFactory;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -50,21 +49,12 @@ public final class StorageAliasMixinPlugin implements IMixinConfigPlugin {
         if (mixinClassName == null || !mixinClassName.endsWith("MappedRegistryStorageAliasMixin") || targetClass == null) {
             return;
         }
-        boolean holderByKey = has(targetClass, "nerospace$aliasHolderByKey");
-        boolean holderById = has(targetClass, "nerospace$aliasHolderById");
-        boolean valueById = has(targetClass, "nerospace$aliasValueById");
+        boolean holderByKey = StorageAliasAudit.landed(targetClass, "nerospace$aliasHolderByKey");
+        boolean holderById = StorageAliasAudit.landed(targetClass, "nerospace$aliasHolderById");
+        boolean valueById = StorageAliasAudit.landed(targetClass, "nerospace$aliasValueById");
         String warning = StorageAliasAudit.warning(holderByKey, holderById, valueById);
         if (warning != null) {
             LoggerFactory.getLogger("Nerospace").warn(warning);
         }
-    }
-
-    private static boolean has(ClassNode node, String name) {
-        for (MethodNode method : node.methods) {
-            if (method.name != null && method.name.startsWith(name)) {
-                return true;
-            }
-        }
-        return false;
     }
 }
