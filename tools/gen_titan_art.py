@@ -8,12 +8,14 @@ Everything Titan draws is produced here from Nerospace's own palette, so the art
   tholin_bricks, titan_ice_bricks, cut_titan_ice.
 * ``textures/block/methane_still.png`` (16x256, 16 frames) and ``methane_flow.png`` (32x512, 16 frames) with their
   ``.png.mcmeta`` animation files.
-* ``textures/item/*.png``    16x16: methane_bucket, titan_compass, tholin_resin.
+* ``textures/item/*.png``    16x16: methane_bucket, titan_compass, tholin_resin, the two creature spawn eggs.
 * Neroland Core (``--core-out``): ``block/clathrate_ore.png`` and ``item/methane_clathrate.png``, drawn here because
   the ore is Titan's but lives in Core.
 * ``textures/sky/titan_saturn.png`` (256x256), ``titan_sun.png`` (128x128), ``titan_haze.png`` (512x512) and the flat
   ``textures/sky/square/titan_saturn.png`` / ``titan_sun.png`` variants for the square body style.
-* ``textures/entity/titan/methane_skimmer.png`` and ``dune_drifter.png`` (sheet size and UVs follow the models).
+* ``textures/entity/alien_villager_hazeborn.png`` + ``_glow`` (the Titan villager culture, on the shared 64x64
+  villager layout) and ``textures/entity/titan/methane_skimmer.png`` / ``dune_drifter.png`` (sheet size and UVs
+  follow the models).
 
 Palette: Titan = tholin orange-brown, grey-blue water ice, dark amber methane, pale Saturn gold.
 
@@ -24,7 +26,7 @@ Usage
     python3 tools/gen_titan_art.py                  # fill in whatever is missing
     python3 tools/gen_titan_art.py --force          # re-render every Titan asset this script owns
     python3 tools/gen_titan_art.py --out DIR        # render everything into DIR instead (review)
-    python3 tools/gen_titan_art.py --only block,sky # sections: block, fluid, item, sky, entity
+    python3 tools/gen_titan_art.py --only block,sky # sections: block, fluid, item, sky, entity, core
     python3 tools/gen_titan_art.py --core-out DIR   # also write Neroland Core's clathrate_ore / methane_clathrate
                                                     #   into Core's textures folder (DIR)
 """
@@ -573,7 +575,31 @@ def gen_tholin_resin():
     return lump(rows, resin, "tholin_resin", spots)
 
 
-ITEMS = {"methane_bucket": gen_methane_bucket, "titan_compass": gen_titan_compass, "tholin_resin": gen_tholin_resin}
+# The family's spawn-egg silhouette (tools/gen_textures.py _EGG_ROWS): row -> first and last column.
+EGG_ROWS = {2: (7, 9), 3: (6, 10), 4: (6, 10), 5: (5, 11), 6: (5, 11), 7: (4, 12), 8: (4, 12), 9: (4, 12),
+            10: (4, 12), 11: (4, 12), 12: (5, 11), 13: (5, 11), 14: (6, 10)}
+
+
+def spawn_egg(name, base, spot, outline):
+    """A spawn egg in the family style: base-coloured egg, accent spots, dark outline, top-left highlight."""
+    rng = random.Random(seed_for(name))
+    img = new_img()
+    px = img.load()
+    for y, (x0, x1) in EGG_ROWS.items():
+        for x in range(x0, x1 + 1):
+            edge = x in (x0, x1) or y - 1 not in EGG_ROWS or y + 1 not in EGG_ROWS
+            px[x, y] = rgba(outline if edge else (spot if rng.random() < 0.32 else base))
+    for x, y in ((7, 4), (8, 4), (6, 5)):
+        px[x, y] = rgba(tuple(min(255, v + 40) for v in px[x, y][:3]))
+    return img
+
+
+ITEMS = {"methane_bucket": gen_methane_bucket, "titan_compass": gen_titan_compass, "tholin_resin": gen_tholin_resin,
+         # carapace brown with amber spots; puff orange with kite-cream spots
+         "methane_skimmer_spawn_egg": lambda: spawn_egg("methane_skimmer_spawn_egg", (78, 48, 24), (214, 150, 60),
+                                                        (38, 22, 12)),
+         "dune_drifter_spawn_egg": lambda: spawn_egg("dune_drifter_spawn_egg", (190, 118, 58), (238, 196, 138),
+                                                     (92, 48, 22))}
 # The clathrate ore and its raw chunk are Neroland Core content: --core-out writes them into Core's texture folder.
 CORE = {"block/clathrate_ore.png": gen_clathrate_ore, "item/methane_clathrate.png": gen_methane_clathrate}
 
@@ -785,8 +811,339 @@ SKY = {"titan_saturn.png": gen_saturn, "titan_sun.png": gen_sun, "titan_haze.png
        "square/titan_saturn.png": gen_saturn_square, "square/titan_sun.png": gen_sun_square}
 
 
-# --- creature skins ---------------------------------------------------------------------------------------------
-ENTITIES = {}
+# --- creature and villager skins ----------------------------------------------------------------------------
+def faces(u, v, w, h, d):
+    """Box UV: {face: (x, y, width, height)} for a cube of size w x h x d at texOffs(u, v). Face names follow the
+    texture layout ('front' is the -Z face), the same convention as tools/gen_entity_skins.py."""
+    w, h, d = int(math.ceil(w)), int(math.ceil(h)), int(math.ceil(d))
+    return {"top": (u + d, v, w, d), "bottom": (u + d + w, v, w, d), "right": (u, v + d, d, h),
+            "front": (u + d, v + d, w, h), "left": (u + d + w, v + d, d, h), "back": (u + 2 * d + w, v + d, w, h)}
+
+
+SIDES = ("front", "back", "left", "right")
+
+
+class Sheet:
+    """An entity sheet plus its glow twin: anything painted with ``glow=True`` is copied to the glow sheet."""
+
+    def __init__(self, name, w=64, h=64):
+        self.w, self.h = w, h
+        self.img = Image.new("RGBA", (w, h), CLEAR)
+        self.px = self.img.load()
+        self.glow = Image.new("RGBA", (w, h), CLEAR)
+        self.gpx = self.glow.load()
+        self.rng = random.Random(seed_for(name))
+
+    def put(self, x, y, c, glow=False):
+        if 0 <= x < self.w and 0 <= y < self.h:
+            self.px[x, y] = rgba(c)
+            if glow:
+                self.gpx[x, y] = rgba(c)
+
+    def rect(self, r, c, glow=False):
+        x, y, w, h = r
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                self.put(xx, yy, c, glow)
+
+    def dot(self, r, dx, dy, c, glow=False):
+        if 0 <= dx < r[2] and 0 <= dy < r[3]:
+            self.put(r[0] + dx, r[1] + dy, c, glow)
+
+    def hline(self, r, row, c, glow=False, x0=0, x1=None):
+        row = row if row >= 0 else r[3] + row
+        for dx in range(x0, r[2] if x1 is None else x1):
+            self.dot(r, dx, row, c, glow)
+
+    def vline(self, r, col, c, glow=False, y0=0, y1=None):
+        col = col if col >= 0 else r[2] + col
+        for dy in range(y0, r[3] if y1 is None else y1):
+            self.dot(r, col, dy, c, glow)
+
+    def noise(self, r, palette, grain=0.4):
+        """Speckle a face: the first colour dominates, the rest break it up."""
+        x, y, w, h = r
+        for yy in range(y, y + h):
+            for xx in range(x, x + w):
+                self.put(xx, yy, self.rng.choice(palette) if self.rng.random() < grain else palette[0])
+
+    def cube(self, u, v, w, h, d, palette, grain=0.4, light=None, dark=None):
+        """Paint all six faces of a box: lit top, shadowed underside, a lit top row and a dark foot row on the sides."""
+        f = faces(u, v, w, h, d)
+        light = light or shade(palette[0], 1.22)
+        dark = dark or shade(palette[0], 0.66)
+        for name, r in f.items():
+            if name == "top":
+                self.noise(r, [mix(palette[0], light, 0.45)] + list(palette[1:]), grain * 0.6)
+            elif name == "bottom":
+                self.noise(r, [mix(palette[0], dark, 0.55)] + list(palette[1:]), grain * 0.6)
+            else:
+                self.noise(r, list(palette), grain)
+                if r[3] > 2:
+                    for dx in range(r[2]):
+                        self.put(r[0] + dx, r[1], mix(self.px[r[0] + dx, r[1]][:3], light, 0.4))
+                        self.put(r[0] + dx, r[1] + r[3] - 1, mix(self.px[r[0] + dx, r[1] + r[3] - 1][:3], dark, 0.5))
+        return f
+
+
+# The alien villager sheet (64x64), the islands every culture skin shares (tools/gen_entity_skins.py VILLAGER).
+VILLAGER = dict(head=(0, 28, 8, 8, 8), body=(0, 0, 8, 12, 4), crystal=(44, 0, 2, 5, 2), arm=(44, 8, 2, 11, 4),
+                leg=(44, 24, 3, 10, 4))
+# Hazeborn: haze-orange robe over dusk-brown insulation, frost-rimed seams, an amber breather.
+HAZE = dict(skin=(138, 116, 104), skin_d=(108, 88, 80), skin_l=(166, 144, 130),
+            robe=(198, 120, 54), robe_d=(160, 90, 40), robe_l=(224, 152, 84),
+            dusk=(98, 60, 38), dusk_d=(70, 42, 28), dusk_l=(126, 82, 52),
+            rime=(214, 228, 234), rime_d=(160, 184, 198), gear=(52, 46, 48), gear_l=(88, 80, 82),
+            amber=(244, 170, 60), amber_l=(255, 222, 140), amber_d=(176, 104, 34))
+
+
+def hazeborn():
+    """Titan's villager culture. Padded dusk-brown hood with a frost-rimed face opening, amber eyes, a dark breather
+    mask with an amber canister, haze-orange quilted robe under an insulated yoke, rimed cuffs, hem and boots, and
+    an amber methane lamp on the shoulder. Glow sheet: eyes, breather canister, belt clasp, lamp."""
+    sh = Sheet("alien_villager_hazeborn")
+    P = HAZE
+    quilt = [P["dusk"], P["dusk_d"], P["dusk_l"]]
+    robe = [P["robe"], P["robe_d"], P["robe_l"]]
+    # head: the hood covers everything but the face
+    head = sh.cube(*VILLAGER["head"], quilt, grain=0.35, light=P["dusk_l"], dark=P["dusk_d"])
+    for name in ("top", "left", "right", "back"):
+        r = head[name]
+        for dy in range(2, r[3], 3):          # quilting seams
+            sh.hline(r, dy, P["dusk_d"])
+        for _ in range(3):                     # frost flecks
+            sh.dot(r, sh.rng.randrange(r[2]), sh.rng.randrange(r[3]), P["rime_d"])
+    sh.hline(head["top"], -1, P["rime"])       # rime along the hood's front edge
+    f = head["front"]
+    sh.rect((f[0] + 1, f[1] + 1, 6, 7), P["skin"])
+    sh.noise((f[0] + 1, f[1] + 1, 6, 4), [P["skin"], P["skin_d"], P["skin_l"]], 0.35)
+    sh.hline(f, 0, P["rime"])
+    sh.vline(f, 0, P["rime_d"], y0=1)
+    sh.vline(f, -1, P["rime_d"], y0=1)
+    sh.dot(f, 0, 1, P["rime"])
+    sh.dot(f, 7, 1, P["rime"])
+    sh.hline(f, 2, P["skin_d"], x0=1, x1=7)   # brow shadow
+    for ex in (1, 5):                          # amber eyes, two wide, in dark sockets
+        sh.dot(f, ex, 3, P["amber"], glow=True)
+        sh.dot(f, ex + 1, 3, P["amber_l"], glow=True)
+    sh.rect((f[0] + 1, f[1] + 5, 6, 3), P["gear"])   # breather mask
+    sh.hline(f, 5, P["gear_l"], x0=1, x1=7)
+    sh.dot(f, 3, 6, P["amber_l"], glow=True)          # canister
+    sh.dot(f, 4, 6, P["amber"], glow=True)
+    sh.dot(f, 3, 7, P["amber"], glow=True)
+    sh.dot(f, 4, 7, P["amber_d"], glow=True)
+    sh.dot(f, 1, 6, P["gear_l"])
+    sh.dot(f, 6, 6, P["gear_l"])
+    for name in ("left", "right"):             # mask strap round the hood
+        sh.hline(head[name], 6, P["gear"])
+    sh.hline(head["back"], 6, P["gear"])
+    # body: quilted robe, insulated yoke, belt, rimed hem
+    body = sh.cube(*VILLAGER["body"], robe, grain=0.4, light=P["robe_l"], dark=P["robe_d"])
+    for name in SIDES:
+        r = body[name]
+        sh.rect((r[0], r[1], r[2], 3), P["dusk"])
+        sh.noise((r[0], r[1], r[2], 3), quilt, 0.4)
+        sh.hline(r, 3, P["rime"])
+        for dx in range(0, r[2], 2):
+            sh.dot(r, dx, 3, P["rime_d"])
+        for dx in range(1, r[2], 3):           # robe quilting: short vertical stitches
+            sh.vline(r, dx, P["robe_d"], y0=4, y1=7)
+            sh.vline(r, dx, P["robe_d"], y0=9, y1=10)
+        sh.hline(r, 7, P["gear"])
+        sh.hline(r, 8, P["dusk_d"])
+        sh.hline(r, -2, P["rime_d"])
+        sh.hline(r, -1, P["rime"])
+    r = body["front"]
+    sh.dot(r, 3, 7, P["amber_l"], glow=True)   # belt clasp
+    sh.dot(r, 4, 7, P["amber"], glow=True)
+    sh.vline(r, 2, P["gear_l"], y0=0, y1=3)    # breather hose down to the yoke
+    sh.rect(body["top"], P["dusk_l"])
+    sh.noise(body["top"], [P["dusk_l"], P["dusk"], P["rime_d"]], 0.3)
+    # arms: insulated sleeves, an orange band, rimed cuffs, dark mitts
+    arm = sh.cube(*VILLAGER["arm"], quilt, grain=0.35, light=P["dusk_l"], dark=P["dusk_d"])
+    for name in SIDES:
+        r = arm[name]
+        sh.hline(r, 3, P["robe"])
+        sh.hline(r, 4, P["robe_d"])
+        sh.hline(r, 8, P["rime"])
+        sh.rect((r[0], r[1] + 9, r[2], 2), P["gear"])
+        sh.hline(r, 9, P["gear_l"])
+    sh.rect(arm["bottom"], P["gear"])
+    # legs: dusk-brown wraps, dark boots with a rime line
+    leg = sh.cube(*VILLAGER["leg"], [P["dusk_d"], P["dusk"], P["dusk_d"]], grain=0.3, light=P["dusk"],
+                  dark=shade(P["dusk_d"], 0.7))
+    for name in SIDES:
+        r = leg[name]
+        sh.hline(r, 0, P["robe_d"])
+        sh.rect((r[0], r[1] + r[3] - 3, r[2], 3), P["gear"])
+        sh.hline(r, -3, P["rime"])
+        sh.hline(r, -1, shade(P["gear"], 0.7))
+    sh.rect(leg["bottom"], shade(P["gear"], 0.7))
+    # shoulder lamp: a dark cage round an amber methane flame
+    lamp = sh.cube(*VILLAGER["crystal"], [P["gear"], P["gear_l"]], grain=0.3)
+    for name in SIDES:
+        r = lamp[name]
+        sh.dot(r, 0, 1, P["amber_l"], glow=True)
+        sh.dot(r, 1, 1, P["amber"], glow=True)
+        sh.dot(r, 0, 2, P["amber"], glow=True)
+        sh.dot(r, 1, 2, P["amber_d"], glow=True)
+        sh.hline(r, 4, P["rime_d"])
+    sh.rect(lamp["top"], P["amber_l"], glow=True)
+    return sh
+
+
+# Titan creatures. Islands as the models declare them (world/planet/titan/client/*Model.java), both sheets 64x64.
+SKIMMER = dict(body=(0, 0, 10, 2, 14), head=(0, 16, 6, 2, 4), vane=(24, 16, 8, 4, 1), leg=(0, 24, 1, 12, 1),
+               pad=(8, 24, 3, 1, 3))
+DRIFTER = dict(puff=(0, 0, 10, 10, 10), kite=(0, 20, 14, 1, 14), tendril=(0, 36, 1, 8, 1))
+SHELL = dict(base=(78, 48, 24), dark=(54, 32, 18), light=(104, 66, 30), ridge=(150, 98, 40), spot=(214, 150, 60),
+             eye=(250, 226, 160), vane=(226, 140, 62), vane_l=(246, 184, 104), rib=(140, 78, 32))
+PUFF = dict(base=(190, 118, 58), dark=(160, 92, 42), light=(212, 142, 80), tuft=(236, 176, 112), deep=(124, 70, 32),
+            kite=(238, 196, 138), band=(214, 152, 90), spar=(112, 64, 30), limb=(58, 36, 22), eye=(34, 22, 16))
+
+
+def methane_skimmer():
+    """Methane Skimmer: a flat dark amber-brown carapace (head end at the top of the island) with a pale centre
+    ridge, cross seams and two amber spots, a small head with wide-set pale eyes, an orange ribbed dorsal vane,
+    thin dark legs that frost over towards the foot, and pale frosted pads."""
+    sh = Sheet("methane_skimmer")
+    P = SHELL
+    shell = [P["base"], P["dark"], P["light"]]
+    body = sh.cube(*SKIMMER["body"], shell, grain=0.35, light=P["light"], dark=P["dark"])
+    top = body["top"]
+    for dy in range(top[3]):
+        for dx in range(top[2]):
+            ex, ey = (dx - 4.5) / 5.6, (dy - 6.5) / 7.8
+            if ex * ex + ey * ey > 1.0:             # shade the corners so the slab reads as an oval
+                sh.dot(top, dx, dy, P["dark"])
+    for dy in (3, 6, 9, 12):                         # cross seams
+        sh.hline(top, dy, P["dark"], x0=1, x1=9)
+    sh.vline(top, 4, P["ridge"], y0=1, y1=13)        # centre ridge, two wide
+    sh.vline(top, 5, shade(P["ridge"], 0.82), y0=1, y1=13)
+    for dx, dy in ((2, 4), (7, 4), (2, 10), (7, 10)):
+        sh.dot(top, dx, dy, P["spot"])
+    sh.rect(body["bottom"], P["dark"])
+    for name in SIDES:                               # a rime line where the shell meets the liquid
+        sh.hline(body[name], -1, FROST[0])
+        for dx in range(0, body[name][2], 3):
+            sh.dot(body[name], dx, 1, FROST_EDGE)
+    head = sh.cube(*SKIMMER["head"], shell, grain=0.3, light=P["light"], dark=P["dark"])
+    sh.hline(head["top"], 0, P["light"])
+    sh.vline(head["top"], 2, P["ridge"], y0=1)
+    sh.vline(head["top"], 3, shade(P["ridge"], 0.82), y0=1)
+    f = head["front"]
+    sh.rect(f, P["dark"])
+    sh.dot(f, 0, 0, P["eye"])
+    sh.dot(f, 5, 0, P["eye"])
+    sh.dot(f, 0, 1, P["spot"])
+    sh.dot(f, 5, 1, P["spot"])
+    sh.hline(f, 1, P["base"], x0=2, x1=4)
+    for name in ("left", "right"):
+        sh.dot(head[name], 0 if name == "right" else head[name][2] - 1, 0, P["eye"])
+    vane = faces(*SKIMMER["vane"])
+    for name in ("front", "back"):
+        r = vane[name]
+        for dy in range(r[3]):
+            for dx in range(r[2]):
+                sh.dot(r, dx, dy, mix(P["vane_l"], P["vane"], dy / 3.0))
+        for dx in (0, 2, 5, 7):                      # ribs
+            sh.vline(r, dx, P["rib"])
+        sh.hline(r, 0, P["vane_l"], x0=1, x1=7)
+        sh.hline(r, 3, P["rib"])
+    for name in ("left", "right", "top", "bottom"):
+        sh.rect(vane[name], P["rib"])
+    leg = sh.cube(*SKIMMER["leg"], [P["dark"], P["base"]], grain=0.3)
+    for name in SIDES:
+        r = leg[name]
+        sh.dot(r, 0, 0, P["light"])
+        sh.dot(r, 0, 6, P["ridge"])                  # knee
+        sh.dot(r, 0, 9, FROST_EDGE)
+        sh.dot(r, 0, 10, FROST[0])
+        sh.dot(r, 0, 11, FROST[1])
+    sh.rect(leg["top"], P["light"])
+    sh.rect(leg["bottom"], FROST[1])
+    pad = sh.cube(*SKIMMER["pad"], [FROST[1], FROST[0], FROST[2]], grain=0.45, light=FROST[2], dark=FROST_EDGE)
+    sh.dot(pad["top"], 1, 1, P["base"])              # where the leg meets the pad
+    sh.rect(pad["bottom"], FROST_EDGE)
+    sh.dot(pad["bottom"], 1, 1, AMBER[1])
+    for name in SIDES:
+        sh.rect(pad[name], FROST[0])
+    return sh
+
+
+def dune_drifter():
+    """Dune Drifter: a tholin-orange puffball, shaded at the corners so the cube reads round, with pale tufts and
+    two small dark eyes; a paler kite membrane banded in diamonds with dark spars; dark tendrils with amber tips."""
+    sh = Sheet("dune_drifter")
+    P = PUFF
+    puff = sh.cube(*DRIFTER["puff"], [P["base"], P["dark"], P["light"]], grain=0.5, light=P["light"], dark=P["dark"])
+    for name, r in puff.items():
+        for dy in range(r[3]):
+            for dx in range(r[2]):
+                ex, ey = (dx - 4.5) / 5.0, (dy - 4.5) / 5.0
+                d = ex * ex + ey * ey
+                if d > 1.45:
+                    sh.dot(r, dx, dy, P["deep"])
+                elif d > 1.05 and sh.rng.random() < 0.7:
+                    sh.dot(r, dx, dy, P["dark"])
+        for _ in range(6):                           # tufts
+            dx, dy = sh.rng.randrange(1, 9), sh.rng.randrange(1, 9)
+            sh.dot(r, dx, dy, P["tuft"])
+            sh.dot(r, dx, dy + 1, P["light"])
+    f = puff["front"]
+    for ex in (2, 6):                                # eyes: two wide, a glint on the inner pixel
+        sh.dot(f, ex, 4, P["eye"])
+        sh.dot(f, ex + 1, 4, P["eye"])
+        sh.dot(f, ex, 5, P["eye"])
+        sh.dot(f, ex + 1, 5, P["eye"])
+        sh.dot(f, ex, 4, GOLD)
+    top = puff["top"]
+    sh.rect((top[0] + 4, top[1] + 4, 2, 2), P["spar"])   # the stalk up to the kite
+    bot = puff["bottom"]
+    for dy in range(bot[3]):
+        for dx in range(bot[2]):
+            if sh.px[bot[0] + dx, bot[1] + dy][:3] not in (P["deep"],):
+                sh.dot(bot, dx, dy, mix(sh.px[bot[0] + dx, bot[1] + dy][:3], P["deep"], 0.35))
+    kite = faces(*DRIFTER["kite"])
+    for name in ("top", "bottom"):
+        r = kite[name]
+        for dy in range(14):
+            for dx in range(14):
+                ring = int(abs(dx - 6.5) + abs(dy - 6.5))
+                c = P["band"] if ring % 4 >= 2 else P["kite"]
+                if name == "bottom":
+                    c = shade(c, 0.86)
+                if sh.rng.random() < 0.12:
+                    c = shade(c, 0.94)
+                sh.dot(r, dx, dy, c)
+        for i in range(14):                          # spars: the cross and the rim
+            for dx, dy in ((6, i), (7, i), (i, 6), (i, 7)):
+                sh.dot(r, dx, dy, P["spar"] if (dx in (6, 7) and dy in (6, 7)) or i % 2 == 0 else shade(P["spar"], 1.25))
+        for i in range(14):
+            for dx, dy in ((i, 0), (i, 13), (0, i), (13, i)):
+                sh.dot(r, dx, dy, shade(P["band"], 0.8))
+    for name in SIDES:
+        sh.rect(kite[name], shade(P["band"], 0.8))
+        for dx in range(0, kite[name][2], 3):
+            sh.dot(kite[name], dx, 0, P["spar"])
+    ten = sh.cube(*DRIFTER["tendril"], [P["limb"], shade(P["limb"], 1.35)], grain=0.3)
+    for name in SIDES:
+        r = ten[name]
+        sh.dot(r, 0, 0, P["deep"])
+        sh.dot(r, 0, 3, shade(P["limb"], 1.6))
+        sh.dot(r, 0, 6, AMBER[1])
+        sh.dot(r, 0, 7, AMBER[2])
+    sh.rect(ten["top"], P["deep"])
+    sh.rect(ten["bottom"], AMBER[2])
+    return sh
+
+
+# name -> (painter, sub-folder under textures/entity, glow sheet?)
+ENTITIES = {
+    "alien_villager_hazeborn": (hazeborn, "", True),
+    "methane_skimmer": (methane_skimmer, "titan", False),
+    "dune_drifter": (dune_drifter, "titan", False),
+}
 
 
 # --- output -------------------------------------------------------------------------------------------------
@@ -819,7 +1176,7 @@ def save_json(doc, path, force):
     return True
 
 
-SECTIONS = ("block", "fluid", "item", "sky", "entity")
+SECTIONS = ("block", "fluid", "item", "sky", "entity", "core")
 
 
 def main(argv=None):
@@ -863,14 +1220,17 @@ def main(argv=None):
             for name, make in SKY.items():
                 save(make, os.path.join(tex, "sky", *name.split("/")), force, optimize=True)
     core = os.path.join(args.out, "core") if args.out else args.core_out
-    if core:
+    if core and (not args.only or "core" in only):
         print("gen_titan_art: Neroland Core textures")
         for name, make in CORE.items():
             save(make, os.path.join(core, *name.split("/")), force)
     if "entity" in only:
         print("gen_titan_art: creature skins")
-        for name, make in ENTITIES.items():
-            save(make, os.path.join(tex, "entity", "titan", name + ".png"), force)
+        for name, (paint, folder, has_glow) in ENTITIES.items():
+            base = os.path.join(tex, "entity", folder, name) if folder else os.path.join(tex, "entity", name)
+            save(lambda: paint().img, base + ".png", force)
+            if has_glow:
+                save(lambda: paint().glow, base + "_glow.png", force)
     return 0
 
 

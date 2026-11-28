@@ -20,6 +20,7 @@ adjustable with the [`gravityMultiplier`](Configuration) config option.
 | **Mars** | `~0.38×` | Low — a little lighter than Glacira. |
 | **Nyxara** | `~0.9×` | Nearly normal. |
 | **[Europa](Europa)** | `~0.13×` | The lowest of any planet — huge, drifting leaps over the ice and slow falls down fractures. |
+| **[Titan](Titan)** | `~0.14×` | Nearly as low as Europa, and the thick air caps every fall at 0.3 blocks a tick: a long drop deals at most 3 damage. |
 
 Lower gravity means a **higher jump** and a **slower fall**, so you also take **less fall damage** —
 a long drop on Glacira that would hurt on the Overworld is survivable.

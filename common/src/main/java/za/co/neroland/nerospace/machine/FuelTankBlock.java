@@ -109,16 +109,25 @@ public class FuelTankBlock extends BaseEntityBlock {
             }
             return InteractionResult.SUCCESS;
         }
+        if (stack.is(za.co.neroland.nerospace.world.planet.titan.TitanContent.METHANE_BUCKET.get())) {
+            // 2.7.0: the tank stores Titan's methane too (it never pumps it into a rocket).
+            if (!level.isClientSide() && tank.tryFillMethane()) {
+                if (!player.getAbilities().instabuild) {
+                    player.setItemInHand(hand, new ItemStack(Items.BUCKET));
+                }
+                playGlug(level, pos);
+            }
+            return InteractionResult.SUCCESS;
+        }
         if (stack.is(Items.BUCKET)) {
+            ItemStack filled = tank.filledBucket();
             if (!level.isClientSide() && tank.tryDrainBucket()) {
                 if (!player.getAbilities().instabuild) {
                     stack.shrink(1);
                     //? if >=26.3 {
-                    /*player.getInventory().placeItemBackInInventory(
-                            new ItemStack(ModItems.ROCKET_FUEL_BUCKET.get()), net.minecraft.util.Prediction.SERVER_ONLY);
+                    /*player.getInventory().placeItemBackInInventory(filled, net.minecraft.util.Prediction.SERVER_ONLY);
                     *///?} else {
-                    player.getInventory().placeItemBackInInventory(
-                            new ItemStack(ModItems.ROCKET_FUEL_BUCKET.get()));
+                    player.getInventory().placeItemBackInInventory(filled);
                     //?}
                 }
                 playGlug(level, pos);

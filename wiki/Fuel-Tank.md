@@ -34,6 +34,10 @@ N G N
 
 - **Draining:** right-click with an **empty bucket** to take out a **Rocket Fuel Bucket**.
 
+- **Methane:** the tank also stores [Titan](Titan)'s liquid methane, from a **Methane Bucket** or a pipe, and an
+  empty bucket takes it back out as a Methane Bucket. A tank holds one fluid at a time, and it **only ever pumps
+  rocket fuel into a rocket**: a tank of methane (or of anything else a pipe brought) leaves the rocket alone.
+
 - **Canister auto-feed:** hoppers and [Universal Pipes](Universal-Pipe) can insert **Rocket Fuel
 
   Canisters** through the tank's item capability — each is converted to **1,000 mB** of fuel on tick.

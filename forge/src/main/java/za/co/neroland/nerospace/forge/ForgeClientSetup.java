@@ -92,6 +92,7 @@ public final class ForgeClientSetup {
             ClientOxygenVisuals.tick();
             GalleryCaptureHarness.tick();
             za.co.neroland.nerospace.client.WeatherAmbience.tick();
+            za.co.neroland.nerospace.client.ThickAtmosphereClient.tick();
             za.co.neroland.nerospace.client.SuitClient.tick();
         });
         // World fog follows the planet sky profile (phase, position, weather, eclipse) on every Forge line; the
@@ -125,6 +126,15 @@ public final class ForgeClientSetup {
 
     private static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(ForgeClientSetup::registerScreens);
+        //? if <1.21.6 {
+        /*// Methane's sprites are part-transparent: before 1.21.6 a fluid draws on the solid layer unless told.
+        event.enqueueWork(() -> {
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModFluids.METHANE.get(),
+                    net.minecraft.client.renderer.RenderType.translucent());
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModFluids.METHANE_FLOWING.get(),
+                    net.minecraft.client.renderer.RenderType.translucent());
+        });
+        *///?}
     }
 
     //? if >=1.20.5 {
@@ -200,6 +210,13 @@ public final class ForgeClientSetup {
                 .bake(event.materials(), () -> NerospaceCommon.MOD_ID + ":rocket_fuel");
         event.register(ModFluids.ROCKET_FUEL.get(), model);
         event.register(ModFluids.ROCKET_FUEL_FLOWING.get(), model);
+        // 2.7.0: Titan's methane, its own still/flow sprites, untinted.
+        Material methaneStill = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_still"));
+        Material methaneFlow = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_flow"));
+        FluidModel methane = new FluidModel.Unbaked(methaneStill, methaneFlow, methaneStill, BlockTintSources.constant(0xFFFFFFFF))
+                .bake(event.materials(), () -> NerospaceCommon.MOD_ID + ":methane");
+        event.register(ModFluids.METHANE.get(), methane);
+        event.register(ModFluids.METHANE_FLOWING.get(), methane);
     }
     //?}
 }

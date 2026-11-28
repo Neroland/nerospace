@@ -7,6 +7,11 @@
     "nerospace:martian_sandstone_strata_2",
     "nerospace:martian_sandstone_strata_3",
     "nerospace:martian_sandstone_strata_4",
-    "nerospace:dry_ice"
+    "nerospace:dry_ice",
+    "nerospace:titan_ice",
+    "nerospace:tholin_sand",
+    "nerospace:tholin_sandstone",
+    "nerospace:methane_frost",
+    "nerospace:cryolava_rock"
   ]
 }

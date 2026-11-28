@@ -392,7 +392,7 @@ class SkyAssetsTest {
         try (Stream<Path> s = Files.list(base)) {
             s.filter(p -> p.toString().endsWith(".json")).sorted().forEach(types::add);
         }
-        assertEquals(8, types.size());
+        assertEquals(9, types.size()); // 2.7.0: Titan
         for (Path t : types) {
             for (Path f : new Path[] {t, shared263.resolve(t.getFileName())}) {
                 if (!Files.isRegularFile(f)) {

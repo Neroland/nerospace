@@ -32,6 +32,8 @@ public final class AlienTrades {
     public static final String DUSKBORN = "nerospace:duskborn";
     /** Europa's under-ice people (2.4.0). */
     public static final String BRINEKIN = "nerospace:brinekin";
+    /** Titan's haze dwellers (2.7.0). */
+    public static final String HAZEBORN = "nerospace:hazeborn";
     /** The Mars salvage drone's stock (not a culture). */
     public static final String SALVAGE = "nerospace:salvage_drone";
 
@@ -147,6 +149,30 @@ public final class AlienTrades {
             .buy2("nerospace:alien_core", 1, EMERALD, 20, "nerospace:rad_lining", 1, 2, 20)
             .build();
 
+    /**
+     * Titan: methane, tholin resin, clathrate and Titan building blocks, and the cold helmet (Cryo Weave preinstalled,
+     * as Frostbound and Brinekin sell it); buys tholin resin.
+     */
+    public static final TradeTable HAZEBORN_TABLE = new TradeTable.Builder()
+            .tier(1)
+            .buy("nerospace:tholin_resin", 10, EMERALD, 1, 16, 1)
+            .buy(EMERALD, 1, "nerospace:tholin_bricks", 4, 16, 1)
+            .buy(EMERALD, 2, "nerospace:methane_bucket", 1, 8, 1)
+            .tier(2)
+            .buy(EMERALD, 3, "nerolandcore:methane_clathrate", 4, 12, 5)
+            .buy(EMERALD, 2, "nerospace:titan_ice_bricks", 4, 12, 5)
+            .buy("nerospace:alien_fragment", 4, EMERALD, 1, 12, 2)
+            .tier(3)
+            .buy(EMERALD, 10, "nerospace:suit_helmet", 1, 4, 10)
+            .buy(EMERALD, 3, "nerospace:tholin_resin", 6, 8, 8)
+            .tier(4)
+            .buy(EMERALD, 4, "nerospace:cryolava_rock", 8, 6, 12)
+            .buy(EMERALD, 5, "nerospace:cut_titan_ice", 8, 6, 12)
+            .tier(5)
+            .buy(EMERALD, 12, "nerospace:methane_bucket", 4, 4, 20)
+            .buy2("nerospace:alien_core", 1, EMERALD, 20, "nerospace:rad_lining", 1, 2, 20)
+            .build();
+
     /** The Mars salvage drone: rover parts for raw hematite. One tier, no reputation. */
     public static final TradeTable SALVAGE_TABLE = new TradeTable.Builder()
             .tier(1)
@@ -166,7 +192,8 @@ public final class AlienTrades {
             FROSTBOUND, FROSTBOUND_TABLE,
             DUSKBORN, DUSKBORN_TABLE,
             SALVAGE, SALVAGE_TABLE,
-            BRINEKIN, BRINEKIN_TABLE);
+            BRINEKIN, BRINEKIN_TABLE,
+            HAZEBORN, HAZEBORN_TABLE);
 
     private AlienTrades() {
     }
@@ -211,7 +238,7 @@ public final class AlienTrades {
                 }
             }
             ItemStack result = new ItemStack(r.get(), row.resultCount());
-            za.co.neroland.nerospace.suit.SuitTrades.decorate(cultureId, result);
+            za.co.neroland.nerospace.suit.SuitTrades.decorate(suitCulture(cultureId), result);
             //? if >=1.20.5 {
             offers.add(new MerchantOffer(new ItemCost(a.get(), row.countA()),
                     b.map(item -> new ItemCost(item, row.countB())),
@@ -223,6 +250,14 @@ public final class AlienTrades {
             *///?}
         }
         return offers;
+    }
+
+    /**
+     * The culture whose suit fit-out a piece sold by {@code cultureId} gets. Titan's cold is frigid, like Glacira's, so
+     * the Hazeborn sell their helmet with the Frostbound fit-out (Cryo Weave). Every other culture is its own.
+     */
+    static String suitCulture(String cultureId) {
+        return HAZEBORN.equals(cultureId) ? FROSTBOUND : cultureId;
     }
 
     private static Optional<Item> item(String id) {

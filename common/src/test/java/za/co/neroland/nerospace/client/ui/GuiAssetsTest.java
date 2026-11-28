@@ -94,7 +94,10 @@ class GuiAssetsTest {
     /** Every key the reworked screens and the HUD use. */
     /** Keys added in 2.4.0 (Europa), English only by the translation workflow. */
     static final java.util.Set<String> ENGLISH_ONLY = java.util.Set.of(
-            "gui.nerospace.star_guide.chapter.worlds_europa", "gui.nerospace.star_guide.rail.worlds_europa");
+            "gui.nerospace.star_guide.chapter.worlds_europa", "gui.nerospace.star_guide.rail.worlds_europa",
+            // 2.7.0 Titan, English only as well.
+            "gui.nerospace.star_guide.chapter.worlds_titan", "gui.nerospace.star_guide.rail.worlds_titan",
+            "hud.nerospace.weather.methane_rain");
 
     static List<String> usedKeys() {
         List<String> keys = new ArrayList<>(List.of(

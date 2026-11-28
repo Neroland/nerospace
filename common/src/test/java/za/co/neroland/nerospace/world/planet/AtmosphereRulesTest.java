@@ -11,10 +11,10 @@ import org.junit.jupiter.api.Test;
 class AtmosphereRulesTest {
 
     @Test
-    @DisplayName("every table but Europa's keeps the old rule: terraformed means breathable")
+    @DisplayName("every table but Europa's and Titan's keeps the old rule: terraformed means breathable")
     void existingTablesUnchanged() {
         for (TerraformTable t : TerraformTables.ORDER) {
-            if (t.langId().equals("europa")) {
+            if (t.langId().equals("europa") || t.langId().equals("titan")) {
                 continue;
             }
             boolean no = t.has(TerraformTable.Rule.NO_ATMOSPHERE);

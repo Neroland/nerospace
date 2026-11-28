@@ -61,3 +61,12 @@ Branch `feat/new-space-suit`, built on `main` (2.6.0) with the work from three e
 - Read the diff and commit when you are happy with it. Do not tag or publish until `docs/SMOKE-2.7.0.md` is done.
 - Sibling notes, if you want them filed in those repos later: `docs/HANDOVER-NEROTECH-SUIT.md`, `docs/HANDOVER-NERORUINS-SUIT.md`, `docs/HANDOVER-NEROCOMPANION-SUIT.md`. This repo does not edit those repos.
 - Release order: Neroland Core 1.26.0 (Titan clathrate ore), then Nerospace 2.7.0.
+
+## Status 2026-11-28
+
+- **Full gate green with everything in** (suit, Titan, Core 1.26.0 pin): all 54 cells `build`, NeoForge tests 1006/1006 on 1.20.6, 1.21.1 and 26.3 and 761/761 on 1.20.2, `:fabric:26.3:compileGametestJava`, `ecjCheck` 0 errors on 26.3 (all loaders). The full build needs more than the configured 3 GB Gradle heap now; it passed with `-Dorg.gradle.jvmargs=-Xmx10g` (consider raising `org.gradle.jvmargs` in `gradle.properties`).
+- **Neroland Core 1.26.0** green on all 54 Core cells and in Maven Local; Nerospace compiles against it.
+- **Gallery capture ran (Fabric 26.3, a real game launch).** It first caught a broken 26.3 slab loot table (`tholin_brick_slab` used a condition 26.3 does not have) — fixed to vanilla's `match_block` format. All 11 shots captured; shot 10 (suit) is good; shot 11 (Titan) shows the haze, Saturn and the methane, but its methane pool is a hand-built square and the pose wants tuning.
+- **Pre-existing, surfaced by PR #47's audit:** on Fabric 26.3 the log says the storage-alias remap did not apply (old `nerospace:` storage blocks would not load as `nerolandcore:` blocks). Either the mixin misses on that line or the audit's check is wrong — investigate before release.
+- **Still unverified in game:** everything else in the smoke list (`docs/SMOKE-2.7.0.md`), including methane translucency on 1.21.6–1.21.11, the movement mixin on a dedicated server, and the 1.20.2–1.20.4 upgrade-recipe codec branch.
+- **Owner:** relaunch the 26.3 dev client (startup fix), review the diff, commit Core and Nerospace, release Core 1.26.0 before Nerospace 2.7.0. Scratch files the session could not delete: `build/titanFog.init.gradle`, `build/titanJavap.init.gradle`, `build/review/`, `build/titan_art_review/` (all gitignored).

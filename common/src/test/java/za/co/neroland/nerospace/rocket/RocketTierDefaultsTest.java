@@ -39,7 +39,9 @@ class RocketTierDefaultsTest {
         assertEquals(6, Destinations.MARS);
         assertEquals(7, Destinations.NYXARA);
         assertEquals(8, Destinations.EUROPA);
-        assertEquals(9, Destinations.all().size());
+        assertEquals(9, Destinations.TITAN);
+        assertEquals(10, Destinations.all().size());
+        assertEquals(ModDimensions.TITAN_LEVEL, Destinations.byIndex(Destinations.TITAN));
         assertEquals(ModDimensions.EUROPA_LEVEL, Destinations.byIndex(Destinations.EUROPA));
         assertEquals(ModDimensions.OVERWORLD, Destinations.byIndex(Destinations.HOME));
         assertEquals(ModDimensions.LUNA_LEVEL, Destinations.byIndex(Destinations.LUNA));
@@ -102,9 +104,11 @@ class RocketTierDefaultsTest {
         assertTrue(RocketTier.TIER_3.destinations().contains(ModDimensions.LUNA_LEVEL));
         assertTrue(RocketTier.TIER_3.destinations().contains(ModDimensions.MARS_LEVEL));
         assertFalse(RocketTier.TIER_3.destinations().contains(ModDimensions.GLACIRA_LEVEL));
-        assertEquals(8, RocketTier.TIER_4.destinations().size()); // every off-world destination
+        assertEquals(9, RocketTier.TIER_4.destinations().size()); // every off-world destination
         assertFalse(RocketTier.TIER_3.destinations().contains(ModDimensions.EUROPA_LEVEL));
-        assertEquals(ModDimensions.EUROPA_LEVEL, RocketTier.TIER_4.destinations().get(7), "Europa is appended last");
+        assertEquals(ModDimensions.EUROPA_LEVEL, RocketTier.TIER_4.destinations().get(7), "Europa keeps its place");
+        assertFalse(RocketTier.TIER_3.destinations().contains(ModDimensions.TITAN_LEVEL));
+        assertEquals(ModDimensions.TITAN_LEVEL, RocketTier.TIER_4.destinations().get(8), "Titan is appended last");
     }
 
     @Test

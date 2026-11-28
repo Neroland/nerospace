@@ -31,3 +31,34 @@ Runtime checks for a scratch dedicated server and the owner's render client. Non
 - [ ] A Spore Filter helmet alone keeps the Greenxertz bloom nausea off inside a breathable base.
 - [ ] Nero Mods Demo: the suit row builds between the machine line and the travel pads, the four stands show four different frames, and nothing can knock the stands over.
 - [ ] `./gradlew :fabric:26.3:captureGallery` produces `nerospace_gallery_10_pathfinder_suit.png` with all four stands in frame; retune its pose if not.
+
+## Titan
+
+None of these rows were run in the agent session. The unit tests that cover the same rules are named next to each row. Run the server rows on at least one 1.20.x cell, one 1.21.x cell (1.21.11 for the fog attributes) and 26.3.
+
+### Server
+
+- [ ] A 2.6.0 world loads unchanged, and a Tier 4 rocket lists Titan after Europa (the destination index is 9). Launch there and land near the centre. `TitanWorldTest`, `RocketTierDefaultsTest`.
+- [ ] The world generates on each Minecraft line with no worldgen error in the log: dunes, ice plains, cryovolcanic fields and methane seas below Y 58 with Methane Frost shores, small methane lakes, Clathrate Ore veins in Titan Ice, caves. Watch for aquifer lava below Y -54, which is accepted.
+- [ ] Frigid cold on the natural ground: a full Cryo or Adaptive Weave suit keeps it out, and a Mk II suit without a weave does not. On terraformed ground a Tier 2 class suit is enough. `HazardParityTest` (shared rules).
+- [ ] Jumping off a 40-block cliff in the open air deals at most 3 damage unarmoured. A mob and a dropped item fall slowly. In methane, on a ladder and with an elytra the fall is normal. `ThickAtmosphereRulesTest`.
+- [ ] Jump-Jet hover and Flight Harness flight on Titan behave as on Europa. The descent is not slowed while the suit reports a flight mode. Glide Fins still open.
+- [ ] Swimming in methane without Cryo/Adaptive Weave fills the freeze meter and then deals freeze damage; with the weave nothing happens. A Methane Skimmer and a Dune Drifter in methane are never chilled. Methane puts out a burning player. `MethaneRulesTest`.
+- [ ] Methane Bucket places a source that flows fast and does not spread new sources. A Universal Pipe moves methane into a Fuel Tank; a bucket takes it back out as a Methane Bucket. A Fuel Tank holding methane never fuels a rocket on its pad.
+- [ ] `/nerospace weather titan start` starts methane rain (ash-grey drops, darker sky); `weather.titan.enabled=false` stops it. Two minutes in the open through it open the `worlds/titan/weather` gate and the Star Guide step.
+- [ ] Grinder: Tholin Sand gives Tholin Resin; Clathrate Ore gives Methane Clathrate. Crafting: Tholin Sandstone, Tholin Bricks (both recipes), stairs, slab (a double slab drops two on 26.3 as well), wall, Cut Titan Ice, Titan Ice Bricks, 4 clathrate + bucket = Methane Bucket. Every stonecutter row. `TitanWorldTest`.
+- [ ] Methane Skimmers spawn on the sea shores and float on methane; Dune Drifters spawn on the dunes and drift down slowly. Both breed (resin / clathrate) and drop their loot.
+- [ ] Hazeborn hamlets appear on the dunes and ice plains in new chunks, built in Tholin Bricks, sandstone, cryolava and cut ice. Their tier-3 helmet carries Cryo Weave. `HazebornTradesTest`.
+- [ ] Terraforming: Rooted turns dunes, frost, cryolava and ice into coarse dirt and dirt; Hydrated opens methane springs; Living stocks Dune Drifters. The ground is never breathable. `TitanWorldTest`, `AtmosphereRulesTest`.
+- [ ] Star Guide chapter 17 *Worlds: Titan* (five steps); advancements; NeroQuests *Worlds Apart* row 7; gates `worlds/titan/terraform` and `weather`. `StarGuideLayoutFreezeTest`.
+- [ ] Companion link: each planet row carries `thick_atmosphere`, true only for Titan.
+
+### Render client (owner)
+
+- [ ] Sky on the 26.x cells: orange haze, no stars, Saturn with rings in the south-south-west (yaw 20, pitch 38), a small hazy sun, the haze cloud deck, and a darker sky in methane rain. 1.21.x shows the colours only.
+- [ ] Fog: short and warm orange on 1.21.11 and 26.x (biome `fog_start/end_distance` 6/72). Older lines keep vanilla fog distance with the orange colour.
+- [ ] Methane renders translucent and amber with its own still and flow sprites on Fabric, Forge and NeoForge. 1.20–1.21.5 use an explicit translucent layer; **1.21.6–1.21.11 have no explicit layer and may draw it opaque**; 26.x takes the layer from the sprites.
+- [ ] Every Titan block, the stairs, slab and wall models, the bucket, resin and compass icons. Spawn egg icons (`item/methane_skimmer_spawn_egg.png`, `item/dune_drifter_spawn_egg.png`) were missing when the code pass finished.
+- [ ] Methane Skimmer and Dune Drifter models and skins (64x64 sheets); the Hazeborn skin and glow.
+- [ ] Nero Mods Demo: a ninth travel pad, the first of a second row three blocks south of the others, leads to the Titan `methane_sea` outpost.
+- [ ] `./gradlew :fabric:26.3:captureGallery` produces `nerospace_gallery_11_titan_methane_sea.png`: a frost shore and a methane pool with Saturn above; retune its pose if not.

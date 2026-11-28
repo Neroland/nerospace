@@ -99,6 +99,24 @@ A low six-legged ice strider with blade feet and a rust saddle. It glides across
 keeps off Penitente Blades. It lives on the surface and in the dark ice shell. **Breeds with Brine Salt; drops up
 to one Brine Salt.** 8 HP.
 
+## Titan
+
+Both are passive and native to [Titan](Titan): nothing there (vacuum, frigid cold, liquid methane, weather) harms
+them.
+
+### Methane Skimmer (methane seas)
+
+A flat, dark amber carapace on four long splayed legs ending in wide frosted pads, with a thin orange vane on its
+back. It rests on the liquid methane and never sinks, and wanders the Methane Frost shores. **Breeds with Tholin
+Resin; drops up to one Tholin Resin.** 8 HP.
+
+### Dune Drifter (tholin dunes)
+
+A tholin-orange puffball under a banded kite of membrane, trailing three dark tendrils. It rides Titan's thick air
+low over the dunes, never falls faster than a slow drift (so it never takes fall damage) and takes off again now
+and then. It also settles on terraformed Titan once the ground is Living. **Breeds with Methane Clathrate; drops up
+to one Methane Clathrate.** 6 HP.
+
 ## Bosses
 
 ### Ruin Warden
@@ -171,7 +189,7 @@ entry from an `event` alias to a `sound` file. No code changes are needed.
 
 **Spawn eggs:** the five natives (Xertz Stalker, Quartz Crawler, Greenling, Cinder Stalker, Frost
 Strider), the three livestock (Meadow Loper, Ember Strutter, Woolly Drift), the Moon Hopper, Dust Strider and
-Dusk Moth, and Europa's Lantern Drifter, Vent Ray and Shell Skater all have creative spawn eggs in the Nerospace tab, each icon coloured to match its creature. For a quick
+Dusk Moth, Europa's Lantern Drifter, Vent Ray and Shell Skater, and Titan's Methane Skimmer and Dune Drifter all have creative spawn eggs in the Nerospace tab, each icon coloured to match its creature. For a quick
 look at every creature, use the creative gallery command **`/nerospace gallery`**, which spawns each
 one frozen in place (no AI) under its name, sets the Mars natives beside the rover, and shows every
 block and item alongside.

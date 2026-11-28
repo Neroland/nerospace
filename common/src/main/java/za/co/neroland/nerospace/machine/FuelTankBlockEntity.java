@@ -176,9 +176,28 @@ public class FuelTankBlockEntity extends BlockEntity implements WorldlyContainer
         return this.tank.fill(rocketFuel(), CONTAINER_MB, false) == CONTAINER_MB;
     }
 
-    /** Tries to draw one bucket of fuel out of the tank (for refilling an empty bucket). */
+    /**
+     * Tries to draw one bucket out of the tank (for refilling an empty bucket). Only rocket fuel and (2.7.0) methane
+     * come out by the bucket; anything else a pipe brought stays in the tank.
+     */
     public boolean tryDrainBucket() {
+        Fluid fluid = this.tank.getFluid();
+        if (fluid != rocketFuel() && !ModFluids.isMethane(fluid)) {
+            return false;
+        }
         return this.tank.drain(CONTAINER_MB, false) == CONTAINER_MB;
+    }
+
+    /** The full bucket one {@link #tryDrainBucket} gives for what the tank holds now (read it before draining). */
+    public ItemStack filledBucket() {
+        return ModFluids.isMethane(this.tank.getFluid())
+                ? new ItemStack(za.co.neroland.nerospace.world.planet.titan.TitanContent.METHANE_BUCKET.get())
+                : new ItemStack(ModItems.ROCKET_FUEL_BUCKET.get());
+    }
+
+    /** 2.7.0: tries to add one bucket of Titan's methane; {@code true} if the whole bucket fit. */
+    public boolean tryFillMethane() {
+        return this.tank.fill(ModFluids.METHANE.get(), CONTAINER_MB, false) == CONTAINER_MB;
     }
 
     /** Comparator output: 0 (empty) .. 15 (full), scaled by fill fraction. */
@@ -202,6 +221,10 @@ public class FuelTankBlockEntity extends BlockEntity implements WorldlyContainer
         drawFromCanister();
 
         if (this.tank.getAmount() <= 0) {
+            return;
+        }
+        // 2.7.0: the tank also stores other fluids pipes bring (Titan's methane); only rocket fuel feeds a rocket.
+        if (this.tank.getFluid() != rocketFuel()) {
             return;
         }
 

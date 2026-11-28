@@ -20,7 +20,9 @@ class AlienVillagerPlanetOrdinalTest {
         assertEquals("NYXARA", v[3].name());
         // 2.4.0 appended Europa's Brinekin.
         assertEquals("EUROPA", v[4].name());
-        assertEquals(5, v.length);
+        // 2.7.0 appended Titan's Hazeborn.
+        assertEquals("TITAN", v[5].name());
+        assertEquals(6, v.length);
     }
 
     @Test
@@ -34,7 +36,8 @@ class AlienVillagerPlanetOrdinalTest {
         assertSame(AlienVillager.Planet.CINDARA, AlienVillager.Planet.byOrdinal(1));
         // Out of range: always the read default, however many species are appended later.
         assertSame(AlienVillager.Planet.GREENXERTZ, AlienVillager.Planet.byOrdinal(-1));
-        assertSame(AlienVillager.Planet.GREENXERTZ, AlienVillager.Planet.byOrdinal(5));
+        assertSame(AlienVillager.Planet.TITAN, AlienVillager.Planet.byOrdinal(5));
+        assertSame(AlienVillager.Planet.GREENXERTZ, AlienVillager.Planet.byOrdinal(6));
         assertSame(AlienVillager.Planet.GREENXERTZ, AlienVillager.Planet.byOrdinal(99));
         assertSame(AlienVillager.Planet.GREENXERTZ, AlienVillager.Planet.byOrdinal(Integer.MIN_VALUE));
     }

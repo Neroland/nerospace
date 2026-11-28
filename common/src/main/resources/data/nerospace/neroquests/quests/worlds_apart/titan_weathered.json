@@ -1,0 +1,25 @@
+{
+  "title": "quest.nerospace.worlds_apart.titan_weathered.title",
+  "description": "quest.nerospace.worlds_apart.titan_weathered.desc",
+  "icon": "nerospace:methane_bucket",
+  "prerequisites": [
+    "nerospace:worlds_apart/titan_landfall"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "nerospace:worlds/titan/weather"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 250
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 100
+    }
+  ],
+  "scope": "player"
+}

@@ -52,7 +52,7 @@ class BrinekinTradesTest {
         assertEquals("nerolandcore:brine_salt", c.giftItem());
         assertSame(c, VillagerCultures.byId("nerospace:brinekin").orElseThrow());
         assertSame(c, VillagerCultures.byLegacy(AlienVillager.Planet.EUROPA));
-        assertEquals(VillagerCultures.ALL.size() - 1, VillagerCultures.ALL.indexOf(c), "appended last");
+        assertEquals(4, VillagerCultures.ALL.indexOf(c), "appended after the 1.x cultures (Titan's Hazeborn follow)");
         assertSame(AlienVillager.Planet.EUROPA, AlienVillager.Planet.byCulture(AlienVillager.Planet.EUROPA.culture()));
     }
 

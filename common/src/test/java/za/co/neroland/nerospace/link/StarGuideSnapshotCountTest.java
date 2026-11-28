@@ -29,11 +29,14 @@ class StarGuideSnapshotCountTest {
         assertEquals(0, NerospaceLinkSnapshots.requiredStepsComplete(chapter, 0b010));
     }
 
-    /** 2.4.0: Europa adds one chapter with five required steps (its hidden step does not count). */
+    /**
+     * 2.4.0: Europa adds one chapter with five required steps (its hidden step does not count). 2.7.0: Titan adds
+     * one more with five required steps.
+     */
     @Test
     void totalsIncludeEuropa() {
-        assertEquals(17, StarGuide.CHAPTER_COUNT);
-        assertEquals(83, StarGuide.totalSteps());
+        assertEquals(18, StarGuide.CHAPTER_COUNT);
+        assertEquals(88, StarGuide.totalSteps());
     }
 
     /**
@@ -42,9 +45,11 @@ class StarGuideSnapshotCountTest {
      */
     @Test
     void planetsSectionPicksUpEuropa() {
-        assertEquals(8, za.co.neroland.nerospace.api.NerospacePlanets.all().size());
+        assertEquals(9, za.co.neroland.nerospace.api.NerospacePlanets.all().size());
         assertEquals(za.co.neroland.nerospace.api.NerospacePlanets.EUROPA,
                 za.co.neroland.nerospace.api.NerospacePlanets.all().get(7));
+        assertEquals(za.co.neroland.nerospace.api.NerospacePlanets.TITAN,
+                za.co.neroland.nerospace.api.NerospacePlanets.all().get(8));
         assertEquals(4, NerospaceLinkModule.SCHEMA_VERSION);
     }
 }

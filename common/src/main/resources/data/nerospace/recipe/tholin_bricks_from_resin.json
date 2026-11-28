@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "#": "nerospace:tholin_sand",
+    "R": "nerospace:tholin_resin"
+  },
+  "pattern": [
+    "#R#",
+    "R#R",
+    "#R#"
+  ],
+  "result": {
+    "count": 8,
+    "id": "nerospace:tholin_bricks"
+  }
+}

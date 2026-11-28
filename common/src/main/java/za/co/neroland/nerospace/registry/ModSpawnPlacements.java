@@ -49,6 +49,9 @@ public final class ModSpawnPlacements {
         water(sink, za.co.neroland.nerospace.world.planet.europa.EuropaContent.LANTERN_DRIFTER);
         deepWater(sink, za.co.neroland.nerospace.world.planet.europa.EuropaContent.VENT_RAY);
         ground(sink, za.co.neroland.nerospace.world.planet.europa.EuropaContent.SHELL_SKATER);
+        // Titan (2.7.0): both on open ground (the skimmer's spawn biome is the methane-sea shore).
+        ground(sink, za.co.neroland.nerospace.world.planet.titan.TitanContent.METHANE_SKIMMER);
+        ground(sink, za.co.neroland.nerospace.world.planet.titan.TitanContent.DUNE_DRIFTER);
     }
 
     /** In water with water above, any light. */

@@ -141,6 +141,26 @@
       "quest": "nerospace:worlds_apart/europa_rooted",
       "x": 3,
       "y": 6
+    },
+    {
+      "quest": "nerospace:worlds_apart/titan_landfall",
+      "x": 0,
+      "y": 7
+    },
+    {
+      "quest": "nerospace:worlds_apart/titan_prospector",
+      "x": 1,
+      "y": 7
+    },
+    {
+      "quest": "nerospace:worlds_apart/titan_weathered",
+      "x": 2,
+      "y": 7
+    },
+    {
+      "quest": "nerospace:worlds_apart/titan_rooted",
+      "x": 3,
+      "y": 7
     }
   ]
 }

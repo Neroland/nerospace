@@ -83,6 +83,18 @@ public final class AlienBuild {
             () -> Blocks.SEA_LANTERN.defaultBlockState(),
             () -> Blocks.TINTED_GLASS.defaultBlockState());
 
+    /**
+     * Hazeborn (Titan, 2.7.0): tholin bricks, tholin sandstone as the cracked role, cryolava trim, cut Titan ice
+     * pillars, warm ochre lamps and tinted windows against the haze.
+     */
+    public static final Palette HAZEBORN = new Palette(
+            () -> za.co.neroland.nerospace.world.planet.titan.TitanContent.THOLIN_BRICKS.get().defaultBlockState(),
+            () -> za.co.neroland.nerospace.world.planet.titan.TitanContent.THOLIN_SANDSTONE.get().defaultBlockState(),
+            () -> za.co.neroland.nerospace.world.planet.titan.TitanContent.CRYOLAVA_ROCK.get().defaultBlockState(),
+            () -> za.co.neroland.nerospace.world.planet.titan.TitanContent.CUT_TITAN_ICE.get().defaultBlockState(),
+            () -> Blocks.OCHRE_FROGLIGHT.defaultBlockState(),
+            () -> Blocks.TINTED_GLASS.defaultBlockState());
+
     private AlienBuild() {
     }
 
@@ -96,6 +108,7 @@ public final class AlienBuild {
             case AlienTrades.FROSTBOUND -> FROSTBOUND;
             case AlienTrades.DUSKBORN -> DUSKBORN;
             case AlienTrades.BRINEKIN -> BRINEKIN;
+            case AlienTrades.HAZEBORN -> HAZEBORN;
             default -> XERTZ;
         };
     }

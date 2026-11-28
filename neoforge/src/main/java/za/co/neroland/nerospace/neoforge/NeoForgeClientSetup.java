@@ -84,6 +84,15 @@ public final class NeoForgeClientSetup {
         /*modEventBus.addListener(NeoForgeClientSetup::onRegisterClientExtensions);
         *///?}
         modEventBus.addListener(NeoForgeClientSetup::onRegisterEntityRenderers);
+        //? if <1.21.6 {
+        /*// Methane's sprites are part-transparent: before 1.21.6 a fluid draws on the solid layer unless told.
+        modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) -> event.enqueueWork(() -> {
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModFluids.METHANE.get(),
+                    net.minecraft.client.renderer.RenderType.translucent());
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModFluids.METHANE_FLOWING.get(),
+                    net.minecraft.client.renderer.RenderType.translucent());
+        }));
+        *///?}
         modEventBus.addListener(NeoForgeClientSetup::onRegisterGuiLayers);
         // Pathfinder Suit keys (Suit Panel, Suit Brake), polled in the client tick below.
         modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterKeyMappingsEvent event) -> {
@@ -112,6 +121,7 @@ public final class NeoForgeClientSetup {
             ClientOxygenVisuals.tick();
             GalleryCaptureHarness.tick();
             za.co.neroland.nerospace.client.WeatherAmbience.tick();
+            za.co.neroland.nerospace.client.ThickAtmosphereClient.tick();
             za.co.neroland.nerospace.client.SuitClient.tick();
         });
         // World fog follows the planet sky profile (phase, position, weather, eclipse) on every NeoForge line; the
@@ -235,6 +245,12 @@ public final class NeoForgeClientSetup {
         event.register(
                 new FluidModel.Unbaked(still, flow, still, FluidTintSources.constant(0xFFFFFFFF)),
                 ModFluids.ROCKET_FUEL, ModFluids.ROCKET_FUEL_FLOWING);
+        // 2.7.0: Titan's methane, its own still/flow sprites, untinted.
+        Material methaneStill = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_still"));
+        Material methaneFlow = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_flow"));
+        event.register(
+                new FluidModel.Unbaked(methaneStill, methaneFlow, methaneStill, FluidTintSources.constant(0xFFFFFFFF)),
+                ModFluids.METHANE, ModFluids.METHANE_FLOWING);
     }
     //?} else if >=1.21 {
     /*// Before 26.1: the same still/flow sprites through the fluid type's client extension.
@@ -253,6 +269,19 @@ public final class NeoForgeClientSetup {
                 return flow;
             }
         }, za.co.neroland.nerospace.platform.NeoForgeFluidFactory.ROCKET_FUEL_TYPE.get());
+        Identifier methaneStill = Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_still");
+        Identifier methaneFlow = Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_flow");
+        event.registerFluidType(new net.neoforged.neoforge.client.extensions.common.IClientFluidTypeExtensions() {
+            @Override
+            public Identifier getStillTexture() {
+                return methaneStill;
+            }
+
+            @Override
+            public Identifier getFlowingTexture() {
+                return methaneFlow;
+            }
+        }, za.co.neroland.nerospace.platform.NeoForgeFluidFactory.METHANE_TYPE.get());
     }
     *///?}
 }

@@ -112,8 +112,16 @@ class StarGuideLayoutFreezeTest {
             "worlds_europa/worlds_europa_terraform=worlds/europa/terraform",
             "worlds_europa/rare_earth=europa/rare_earth!");
 
+    /** Chapter 17, Titan (2.7.0), appended after Europa. Frozen from its release like the chapters above. */
+    private static final List<String> FROZEN_TITAN = List.of(
+            "worlds_titan/worlds_titan_arrive=titan",
+            "worlds_titan/worlds_titan_ore=worlds/titan/ore",
+            "worlds_titan/worlds_titan_block=worlds/titan/block",
+            "worlds_titan/worlds_titan_weather=worlds/titan/weather",
+            "worlds_titan/worlds_titan_terraform=worlds/titan/terraform");
+
     private static final List<String> WORLDS_ORDER = List.of("worlds_luna", "worlds_mars", "worlds_cindara",
-            "worlds_glacira", "worlds_greenxertz", "worlds_nyxara", "worlds_europa");
+            "worlds_glacira", "worlds_greenxertz", "worlds_nyxara", "worlds_europa", "worlds_titan");
 
     @Test
     @DisplayName("chapters 0-9: ids, step positions and advancements are the 1.6.0 layout")
@@ -144,11 +152,22 @@ class StarGuideLayoutFreezeTest {
     }
 
     @Test
+    @DisplayName("chapter 17: Titan (2.7.0) is appended after Europa with five steps and no hidden one")
+    void titanChapter() {
+        StarGuide.Chapter titan = StarGuide.CHAPTERS.get(17);
+        List<String> actual = new ArrayList<>();
+        for (StarGuide.Step step : titan.steps()) {
+            actual.add(titan.id() + "/" + step.id() + "=" + step.advancement().getPath() + (step.hidden() ? "!" : ""));
+        }
+        assertEquals(FROZEN_TITAN, actual);
+    }
+
+    @Test
     @DisplayName("Worlds chapters are appended from index 10; each chapter's mask fits a data slot")
     void worldsAppended() {
-        // 2.4.0: Europa is chapter 16, so there are 17. The per-chapter mask (<= 16 steps) is what must fit a
+        // 2.4.0: Europa is chapter 16; 2.7.0: Titan is chapter 17, so there are 18. The per-chapter mask (<= 16 steps) is what must fit a
         // 16-bit data slot; the chapter count only sizes the data array and the varint button id (chapter * 16 + step).
-        assertEquals(17, StarGuide.CHAPTER_COUNT);
+        assertEquals(18, StarGuide.CHAPTER_COUNT);
         for (int i = 0; i < WORLDS_ORDER.size(); i++) {
             assertEquals(WORLDS_ORDER.get(i), StarGuide.CHAPTERS.get(10 + i).id());
         }

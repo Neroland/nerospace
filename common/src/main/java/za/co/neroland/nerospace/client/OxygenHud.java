@@ -264,6 +264,7 @@ public final class OxygenHud {
             case ASH_FALL -> 0xFFB0A8A0;
             case DIAMOND_DUST -> 0xFF9FE8FF;
             case FLARE -> 0xFFFF6B35;
+            case METHANE_RAIN -> 0xFFC98A4B;
             default -> LABEL;
         };
     }

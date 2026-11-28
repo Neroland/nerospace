@@ -111,6 +111,17 @@
     "nerospace:oxidant_ice",
     "nerospace:europium_lamp",
     "nerospace:suit_fabricator",
-    "nerospace:suit_dock"
+    "nerospace:suit_dock",
+    "nerospace:titan_ice",
+    "nerospace:tholin_sand",
+    "nerospace:tholin_sandstone",
+    "nerospace:methane_frost",
+    "nerospace:cryolava_rock",
+    "nerospace:tholin_bricks",
+    "nerospace:tholin_brick_stairs",
+    "nerospace:tholin_brick_slab",
+    "nerospace:tholin_brick_wall",
+    "nerospace:titan_ice_bricks",
+    "nerospace:cut_titan_ice"
   ]
 }

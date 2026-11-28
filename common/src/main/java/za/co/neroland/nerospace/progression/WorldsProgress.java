@@ -76,11 +76,11 @@ public final class WorldsProgress {
 
     /**
      * The planets with a Worlds chapter, in Star Guide order (the roster: luna, mars, cindara, glacira, greenxertz,
-     * nyxara, europa). Europa's weather trial is the generic rule: either of its two events (plume fall or radiation
+     * nyxara, europa, titan). Europa's weather trial is the generic rule: either of its two events (plume fall or radiation
      * storm) counts while the player stands under the open sky.
      */
     public static final List<String> WORLDS = List.of("luna", "mars", "cindara", "glacira", "greenxertz", "nyxara",
-            "europa");
+            "europa", "titan");
 
     private record Exposure(ResourceKey<Level> dimension, long since) {
     }

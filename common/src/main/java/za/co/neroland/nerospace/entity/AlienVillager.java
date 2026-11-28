@@ -68,7 +68,9 @@ public class AlienVillager extends PathfinderMob implements Merchant {
         // Persisted by ORDINAL ("Planet" NBT + synced data): append only, never reorder.
         GREENXERTZ("xertz"), CINDARA("ember_kin"), GLACIRA("frostbound"), NYXARA("duskborn"),
         // 2.4.0
-        EUROPA("brinekin");
+        EUROPA("brinekin"),
+        // 2.7.0
+        TITAN("hazeborn");
 
         private final String culture;
 

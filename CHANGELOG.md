@@ -15,7 +15,7 @@ Client and server must run the same version.
 - Frames: Mk I (Nerosteel, today's Tier 1 armour, 50,000 FE), Mk II (Cindrite, today's Tier 2, one weave and one lining, 100,000 FE), Mk III (titanium, +1 toughness, two linings, 250,000 FE), Mk IV (voidglass, +2 toughness, flight, 500,000 FE). The whole set uses the lowest frame you are wearing.
 - Weaves and linings shield only when all four pieces carry them. Thermal Weave keeps out heat, Cryo Weave keeps out cold including frigid cold, Adaptive Weave (Mk IV) keeps out both, and the existing Rad Lining keeps out radiation.
 - Modules include a life-support tank, an oxygen reclaimer, a power cell, a solar skin, a kinetic shield, a jump-jet, a flight harness, a night visor, a survey scanner, a spore filter, stride and leap servos, shock absorbers and glide fins. Breathing and hazard shielding never use energy.
-- The **Suit Fabricator** installs modules, applies frame plating, converts an old piece and charges the chest from a Core energy input (all faces set to input). The **Suit Dock** is a pad that charges the suit of a player standing on it.
+- The **Suit Fabricator** installs modules, applies frame plating, converts an old piece and charges the chest from a Core energy input (all faces set to input). The **Suit Dock** is a charging plinth: stand on it and it charges the suit you are wearing.
 - Flight: the Jump-Jet hovers in short bursts from Mk III. The Flight Harness (Mk IV, after you have reached deep space) flies. Cost scales with local gravity and never drops below a quarter of Earth. The last 3% of the battery is a controlled descent. A server can limit dimensions, and a station can refuse flight inside its box.
 - An old suit still protects exactly as it did. The first time you hold or wear it, it becomes the matching Pathfinder piece and keeps its enchantments, name, trim and remaining durability. It starts with an empty battery. Pieces breach instead of breaking.
 - The **Suit Panel** key (V by default) lists every module in the suit you are wearing so you can switch each one on or off and fire the Survey Scanner. **Suit Brake** (Z by default) stops flight. Both can be rebound in Controls. A module you install starts switched on.
@@ -23,6 +23,17 @@ Client and server must run the same version.
 - Module effects: Night Visor (night vision without flicker), Stride Servos (faster sprinting), Leap Servos (1.5 blocks higher jumps, less in low gravity), Shock Absorbers (half fall damage each, none with two), Glide Fins (slow fall), Kinetic Shield (absorbs up to 4 damage per hit from mobs, projectiles and explosions), Survey Scanner (a pulse that marks the nearest naturally generated ores with sparks for 10 seconds and names the nearest one), Spore Filter (keeps the Greenxertz spore bloom out with just the helmet on).
 - Each frame looks different when worn (Minecraft 1.21.4 and newer), and jets leave a plume while you hover or fly.
 - New server settings under `suit.*` (legacy conversion, battery and energy use, flight, scanner, solar skin, fabricator and dock charge rates, enchanting) and client settings `particles.jet.perPlayerPerTick`, `hud.suitEnergyBar`, `hud.suitModuleIcons`, `hud.suitScale`.
+- **Titan**, a Tier 4 world (Saturn's largest moon, after Europa): tholin dunes, ice plains, cryovolcanic fields and polar seas of liquid methane under a thick orange haze, with a dim ringed Saturn and a small hazy sun. Gravity 0.14, no breathable air, frigid cold everywhere (Cryo or Adaptive Weave), no radiation. A 192,000-tick day.
+- Titan's **thick air**: in the open air nothing falls faster than 0.3 blocks a tick and a fall builds up at most 6 blocks of fall distance, so a long drop deals at most 3 damage. It steps aside while the Pathfinder Suit hovers or flies, and on the ground, in fluids, with an elytra or creative flight and on ladders.
+- **Methane rain**, Titan's weather (server setting `weather.titan.enabled`).
+- **Liquid methane** (`nerospace:methane`) on every loader, with a Methane Bucket. Universal Pipes move it and Fuel Tanks store it. Swimming in it freezes you, anywhere, unless you wear a full Cryo or Adaptive Weave suit.
+- Titan blocks: Titan Ice, Tholin Sand (falls), Tholin Sandstone, Methane Frost (slippery), Cryolava Rock, Tholin Bricks with stairs, slab and wall, Titan Ice Bricks and Cut Titan Ice, with crafting and stonecutter recipes. Titan generates Neroland Core's Clathrate Ore in its ice.
+- Tholin Resin, ground from Tholin Sand in the Nerosium Grinder (which also grinds Clathrate Ore); with Tholin Sand it crafts Tholin Bricks. Four Methane Clathrate and a bucket craft a Methane Bucket.
+- Two Titan creatures with spawn eggs: the **Methane Skimmer**, which floats on the methane seas, and the **Dune Drifter**, which rides the thick air over the dunes.
+- The **Hazeborn**, Titan's villagers, in hamlets on the dunes and ice plains. They trade methane, resin, clathrate, Titan blocks and a cold helmet with Cryo Weave.
+- Titan terraforming: the dunes settle into soil, methane springs open and a cold steppe takes hold. The air never becomes breathable and the methane seas stay.
+- A **Worlds: Titan** Star Guide chapter, advancements, four Worlds Apart quests (with NeroQuests), the Titan Compass (creative), a Titan stop in the Nero Mods Demo world, the gallery sky states `saturn`, `methane_sea` and `methane_rain`, and a `titan_methane_sea` gallery shot.
+- Companion apps: each planet row in the link snapshot gains `thick_atmosphere` (additive, no schema change).
 
 ### Changed
 
@@ -30,6 +41,7 @@ Client and server must run the same version.
 - Mk II and later frames now give the armour the frame table promises (Mk II = the old Tier 2 suit), so a converted Tier 2, Thermal or Cryo suit keeps its armour. A breached piece gives no armour until repaired.
 - A flying suited player is no longer treated as flying illegally by the server. Vanilla's checks stay as they are for everyone else.
 - Requires Neroland Core 1.26.0 or newer.
+- A Fuel Tank only pumps rocket fuel into a rocket. A tank that a pipe filled with another fluid (now including methane) no longer feeds that fluid to a rocket as fuel, and an empty bucket only takes out rocket fuel or methane.
 
 ### Fixed
 

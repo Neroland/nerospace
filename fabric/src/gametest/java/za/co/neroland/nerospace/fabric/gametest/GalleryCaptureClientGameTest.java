@@ -117,7 +117,18 @@ public final class GalleryCaptureClientGameTest implements FabricClientGameTest 
                     suitStand("~6 ~ ~-1", 1, "nerospace:thermal_weave"),
                     suitStand("~6 ~ ~1", 2, "nerospace:cryo_weave"),
                     suitStand("~6 ~ ~3", 3, "nerospace:adaptive_weave")),
-                    new Vec3(0, 1.2, 0), -90.0F, 6.0F));
+                    new Vec3(0, 1.2, 0), -90.0F, 6.0F),
+            // 11. (2.7.0) Titan: a methane sea shore under the orange haze, Saturn through it in the south-south-west.
+            // The shore and a shallow methane pool are laid at the viewing spot so the frame does not depend on the
+            // seed putting a sea at the centre column. Pose not yet swept.
+            new Shot("titan_methane_sea", "titan", "methane_sea", List.of(
+                    "fill ~-14 ~-2 ~2 ~12 ~-1 ~26 nerospace:titan_ice",
+                    "fill ~-14 ~ ~2 ~12 ~8 ~26 minecraft:air",
+                    "fill ~-14 ~-1 ~2 ~12 ~-1 ~6 nerospace:methane_frost",
+                    "fill ~-12 ~-1 ~7 ~10 ~-1 ~26 nerospace:liquid_methane",
+                    "setblock ~-3 ~ ~4 nerospace:tholin_sand",
+                    "setblock ~2 ~ ~3 nerospace:cryolava_rock"),
+                    new Vec3(0, 1.6, 0), 20.0F, -10.0F));
 
     /** A display armour stand at {@code pos} wearing a full Pathfinder Suit of one frame, facing west. */
     static String suitStand(String pos, int frame, String weave) {

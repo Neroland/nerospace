@@ -14,6 +14,6 @@ Every face accepts Core energy (the input preset). The charge rate is `suit.fabr
 
 ## Suit Dock
 
-The Suit Dock (`nerospace:suit_dock`) is a floor pad. A player standing on it charges the suit chest they are wearing, from the pad's own energy buffer. Every face accepts Core energy. The rate is `suit.dockChargeRate` (default 500 FE per tick).
+The Suit Dock (`nerospace:suit_dock`) is a charging plinth. A player standing on it charges the suit chest they are wearing, from the dock's own energy buffer. Every face accepts Core energy. The rate is `suit.dockChargeRate` (default 500 FE per tick).
 
 Recipe: eight Nerosteel Ingots around one Redstone dust.

@@ -151,6 +151,14 @@ public final class WeatherAmbience {
                         ModParticles.NEBULA_MOTE.isPresent() ? ModParticles.NEBULA_MOTE.get() : null, moteAcc, budget,
                         0.0, 0.005, 0.0);
             }
+            case "titan" -> {
+                // Methane rain: slow, heavy drops. Cindara's ash particle (grey, falls at most 0.06 a tick) is the
+                // closest existing sprite; nothing falls in clear weather.
+                float rain = event == WeatherEvent.METHANE_RAIN ? intensity : 0.0F;
+                ashAcc += NerospaceConfig.particleRate("ash") * weatherScale(0.0F, rain);
+                ashAcc = spawn(level, centre, ModParticles.ASH.isPresent() ? ModParticles.ASH.get() : null, ashAcc,
+                        budget, 0.0, -0.06, 0.0);
+            }
             default -> {
                 // Luna and the stations: no ambient particles.
             }
@@ -217,7 +225,8 @@ public final class WeatherAmbience {
             case SPORE_BLOOM -> "greenxertz".equals(planet) ? ModSounds.AMBIENT_GREENXERTZ_BLOOM : null;
             case FLARE -> "nyxara".equals(planet) ? ModSounds.AMBIENT_NYXARA_FLARE
                     : "europa".equals(planet) ? ModSounds.AMBIENT_EUROPA_STORM : null;
-            case NONE -> null;
+            // Titan's methane rain has no loop of its own yet.
+            case METHANE_RAIN, NONE -> null;
         };
         if (event == WeatherEvent.FLARE && lastEvent != WeatherEvent.FLARE && "nyxara".equals(planet)
                 && ModSounds.AMBIENT_NYXARA_FLARE_ONSET.isPresent()) {

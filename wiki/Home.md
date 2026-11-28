@@ -59,6 +59,7 @@ In the order you usually reach them:
 - **[Greenxertz](Greenxertz)**: bioluminescent jungle under twin suns; Nerosteel, Xertz Quartz, spore blooms, the Xertz. Tier 2.
 - **[Nyxara](Nyxara)**: tidally locked; Dayside, Twilight Band and Nightside; Voidglass, Void Crystal, flares, the Duskborn. Tier 4 after Deep Space progress.
 - **[Europa](Europa)**: an ice shell over a hidden ocean under a fixed Jupiter; Deuterium, Brine, hydrothermal vents, plume falls and radiation storms, the Brinekin. Tier 4.
+- **[Titan](Titan)**: Saturn's moon under a thick orange haze; tholin dunes, ice plains, cryovolcanoes and seas of liquid methane, slow falls, methane rain, the Hazeborn. Tier 4.
 - **[Orbital Stations](Orbital-Stations)**: your own habitats in orbit, with classes, members and modules. Found one
   [where you stand](Orbital-Stations#placing-your-own-station), or land on a hand-placed
   [free dock](Orbital-Stations#free-docks).
@@ -127,6 +128,7 @@ land centred on a pad, or on an automatic Landing Pod: see **[Landing Pads](Land
 | **[Greenxertz](Greenxertz)** | Tier 2+ rocket | twin suns, real day/night | `~0.6×` | Green jungle world; Nerosteel + Xertz Quartz, the Xertz villagers. Spore blooms. |
 | **[Nyxara](Nyxara)** | Tier 4 rocket (Deep Space progress) | fixed sun in the west, galaxy in the east, flares | `~0.9×` | Tidally locked; Dayside, Twilight Band and Nightside by longitude; Voidglass, Void Crystal, Gravity Shards. **Radiation** everywhere ([Rad Lining](Oxygen-Suit#rad-lining-radiation)). |
 | **[Europa](Europa)** | Tier 4 rocket | black, a fixed Jupiter with drifting bands, a daily eclipse | `~0.13×` | Ice shell over a hidden ocean; Deuterium, Brine Salt, Oxidant Ice, hydrothermal vents. **Cold** (Cryo Suit on the surface, any Tier 2 suit under the ice) + **radiation** on the open surface (Rad Lining). |
+| **[Titan](Titan)** | Tier 4 rocket | thick orange haze, a dim ringed Saturn, methane rain | `~0.14×` | Tholin dunes, ice plains, cryovolcanic fields and polar methane seas; Clathrate Ore, Tholin Resin, liquid methane. Thick air: falls are slow. **Frigid cold** (Cryo or Adaptive Weave). |
 
 Full skies are drawn on Minecraft 26.1, 26.1.1, 26.1.2, 26.2 and 26.3 (NeoForge, Fabric and Forge); the 1.21 versions show each world's sky colours.
 

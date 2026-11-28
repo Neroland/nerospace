@@ -59,11 +59,12 @@ class EuropaTerraformTest {
         assertEquals(List.of(Rule.OPEN_WATER_SPRING, Rule.OPEN_OCEAN, Rule.NO_ATMOSPHERE), T.rules());
         assertTrue(T.has(Rule.OPEN_OCEAN));
         assertTrue(T.has(Rule.NO_ATMOSPHERE));
-        // No other table opens an ocean or keeps its world airless, so their conversion and breathing are unchanged.
+        // No other table opens an ocean, and only Titan (2.7.0) also keeps its world airless, so the others'
+        // conversion and breathing are unchanged.
         for (TerraformTable other : TerraformTables.ORDER) {
             if (other != T) {
                 assertFalse(other.has(Rule.OPEN_OCEAN), other.langId());
-                assertFalse(other.has(Rule.NO_ATMOSPHERE), other.langId());
+                assertEquals(other.langId().equals("titan"), other.has(Rule.NO_ATMOSPHERE), other.langId());
             }
         }
     }

@@ -579,7 +579,10 @@ public final class NerospaceCommands {
                 za.co.neroland.nerospace.world.planet.luna.LunaContent.MOON_HOPPER.get(),
                 za.co.neroland.nerospace.world.planet.nyxara.NyxaraContent.DUSK_MOTH.get(),
                 // 2.4.0 Europa: the land creature only (the drifter and ray are sea creatures and strand on a floor).
-                za.co.neroland.nerospace.world.planet.europa.EuropaContent.SHELL_SKATER.get());
+                za.co.neroland.nerospace.world.planet.europa.EuropaContent.SHELL_SKATER.get(),
+                // 2.7.0 Titan: both are land creatures (the skimmer only floats on methane).
+                za.co.neroland.nerospace.world.planet.titan.TitanContent.METHANE_SKIMMER.get(),
+                za.co.neroland.nerospace.world.planet.titan.TitanContent.DUNE_DRIFTER.get());
         for (int dx = -1; dx <= creatures.size() * 4; dx++) {
             for (int dz = -1; dz <= 3; dz++) {
                 level.setBlockAndUpdate(new BlockPos(mx + dx, fy, mz + dz), floor);
@@ -926,13 +929,15 @@ public final class NerospaceCommands {
                 ModItems.SILK_TOUCH_MODULE.get(), ModItems.EVAPORATOR_MODULE.get(), ModItems.STAR_GUIDE_BOOK.get(),
                 ModItems.STATION_CHARTER.get(), ModItems.METEOR_TRACKER.get(), ModItems.RAD_LINING.get(),
                 za.co.neroland.nerospace.world.planet.greenxertz.GreenxertzContent.SPORE_BOMB.get(),
-                za.co.neroland.nerospace.world.planet.europa.EuropaContent.BRINE_BUCKET.get());
+                za.co.neroland.nerospace.world.planet.europa.EuropaContent.BRINE_BUCKET.get(),
+                za.co.neroland.nerospace.world.planet.titan.TitanContent.METHANE_BUCKET.get());
         java.util.Set<Item> vehicles = java.util.Set.of(ModItems.ROCKET_TIER_1.get(), ModItems.ROCKET_TIER_2.get(),
                 ModItems.ROCKET_TIER_3.get(), ModItems.ROCKET_TIER_4.get(), ModItems.CARGO_ROCKET.get(),
                 ModItems.CARGO_CRATE.get(), za.co.neroland.nerospace.world.planet.mars.MarsContent.ROVER.get());
         java.util.Set<Item> creative = java.util.Set.of(ModItems.STATION_COMPASS.get(), ModItems.GREENXERTZ_COMPASS.get(),
                 ModItems.CINDARA_COMPASS.get(), ModItems.GLACIRA_COMPASS.get(), ModItems.LUNA_COMPASS.get(),
                 ModItems.MARS_COMPASS.get(), ModItems.NYXARA_COMPASS.get(), ModItems.EUROPA_COMPASS.get(),
+                za.co.neroland.nerospace.world.planet.titan.TitanContent.TITAN_COMPASS.get(),
                 ModItems.METEOR_CALLER.get());
 
         List<Item> materialsGroup = new ArrayList<>();

@@ -18,7 +18,7 @@ import za.co.neroland.nerospace.world.planet.PlanetDefinition;
 import za.co.neroland.nerospace.world.planet.Planets;
 
 /**
- * The five villager cultures. Luna, Mars and the station have none: silence on the Moon, wrecks and a
+ * The six villager cultures (Titan's Hazeborn appended in 2.7.0). Luna, Mars and the station have none: silence on the Moon, wrecks and a
  * salvage drone on Mars. A planet names its culture through {@code PlanetTraits.villagerCulture()}.
  */
 public final class VillagerCultures {
@@ -34,9 +34,13 @@ public final class VillagerCultures {
     /** Europa (2.4.0): under-ice habitats, no Mega City, no band rule. */
     public static final VillagerCulture BRINEKIN = new VillagerCulture(AlienTrades.BRINEKIN,
             AlienVillager.Planet.EUROPA, false, false, "nerolandcore:brine_salt");
+    /** Titan (2.7.0): hamlets on the dunes and ice plains, no Mega City, no band rule. Gift: tholin resin. */
+    public static final VillagerCulture HAZEBORN = new VillagerCulture(AlienTrades.HAZEBORN,
+            AlienVillager.Planet.TITAN, false, false, "nerospace:tholin_resin");
 
     /** In {@link AlienVillager.Planet} ordinal order. */
-    public static final List<VillagerCulture> ALL = List.of(XERTZ, EMBER_KIN, FROSTBOUND, DUSKBORN, BRINEKIN);
+    public static final List<VillagerCulture> ALL = List.of(XERTZ, EMBER_KIN, FROSTBOUND, DUSKBORN, BRINEKIN,
+            HAZEBORN);
 
     /** The Nyxara twilight band, where the Duskborn live. */
     public static final TagKey<Biome> NYXARA_BAND = TagKey.create(Registries.BIOME,

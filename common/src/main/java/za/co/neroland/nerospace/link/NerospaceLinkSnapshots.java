@@ -341,6 +341,9 @@ public final class NerospaceLinkSnapshots implements LinkSnapshotProvider {
             row.addProperty("default_gravity", traits.defaultGravity());
             row.addProperty("airless", traits.airless());
             row.addProperty("hazard", traits.hazard().name());
+            // 2.7.0, additive (no schema bump): Titan's dense air, where falls are slow.
+            row.addProperty("thick_atmosphere",
+                    za.co.neroland.nerospace.world.planet.titan.ThickAtmosphereRules.thickAir(planet.asString()));
             if (player != null) {
                 // The arrival advancement id is the planet id (see StarGuide's new_worlds chapter).
                 row.addProperty("reached", hasAdvancement(advancements, player, planet));

@@ -51,7 +51,9 @@ public final class GrinderRecipes {
                 recipes.add(new Grinding(input, output));
             }
         }
-        for (GrinderRows.Row row : GrinderRows.EUROPA) {
+        java.util.List<GrinderRows.Row> rows = new ArrayList<>(GrinderRows.EUROPA);
+        rows.addAll(GrinderRows.TITAN);
+        for (GrinderRows.Row row : rows) {
             ItemStack input = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(row.input())));
             ItemStack output = getResult(input);
             if (!input.isEmpty() && !output.isEmpty()) {

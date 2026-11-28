@@ -55,6 +55,47 @@ public final class ForgeFluidFactory implements FluidFactory {
             *///?}
             );
 
+    /** 2.7.0: Titan's liquid methane. Light, thin, cold (94 K), never makes new sources. */
+    public static final RegistryObject<FluidType> METHANE_TYPE = FLUID_TYPES.register(
+            "methane", () -> new FluidType(FluidType.Properties.create()
+                    .density(450)
+                    .viscosity(300)
+                    .temperature(94)
+                    .canExtinguish(true)
+                    .canConvertToSource(false))
+            //? if <26.1 {
+            /*{
+                @Override
+                public void initializeClient(java.util.function.Consumer<net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions> consumer) {
+                    consumer.accept(new net.minecraftforge.client.extensions.common.IClientFluidTypeExtensions() {
+                        private final net.minecraft.resources.Identifier still = net.minecraft.resources.Identifier
+                                .fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_still");
+                        private final net.minecraft.resources.Identifier flow = net.minecraft.resources.Identifier
+                                .fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_flow");
+
+                        @Override
+                        public net.minecraft.resources.Identifier getStillTexture() {
+                            return still;
+                        }
+
+                        @Override
+                        public net.minecraft.resources.Identifier getFlowingTexture() {
+                            return flow;
+                        }
+                    });
+                }
+            }
+            *///?}
+            );
+
+    private static final ForgeFlowingFluid.Properties METHANE_PROPERTIES = new ForgeFlowingFluid.Properties(
+            METHANE_TYPE, ModFluids.METHANE, ModFluids.METHANE_FLOWING)
+            .bucket(() -> za.co.neroland.nerospace.world.planet.titan.TitanContent.METHANE_BUCKET.get())
+            .block(() -> za.co.neroland.nerospace.world.planet.titan.TitanContent.LIQUID_METHANE.get())
+            .slopeFindDistance(4)
+            .levelDecreasePerBlock(1)
+            .tickRate(5);
+
     private static final ForgeFlowingFluid.Properties PROPERTIES = new ForgeFlowingFluid.Properties(
             ROCKET_FUEL_TYPE, ModFluids.ROCKET_FUEL, ModFluids.ROCKET_FUEL_FLOWING)
             .bucket(ModItems.ROCKET_FUEL_BUCKET)
@@ -74,5 +115,15 @@ public final class ForgeFluidFactory implements FluidFactory {
     @Override
     public Fluid createFlowing() {
         return new ForgeFlowingFluid.Flowing(PROPERTIES);
+    }
+
+    @Override
+    public Fluid createMethaneSource() {
+        return new ForgeFlowingFluid.Source(METHANE_PROPERTIES);
+    }
+
+    @Override
+    public Fluid createMethaneFlowing() {
+        return new ForgeFlowingFluid.Flowing(METHANE_PROPERTIES);
     }
 }

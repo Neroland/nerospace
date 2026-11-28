@@ -16,4 +16,14 @@ public final class FabricFluidFactory implements FluidFactory {
     public Fluid createFlowing() {
         return new RocketFuelFluid.Flowing();
     }
+
+    @Override
+    public Fluid createMethaneSource() {
+        return new za.co.neroland.nerospace.fluid.MethaneFluid.Source();
+    }
+
+    @Override
+    public Fluid createMethaneFlowing() {
+        return new za.co.neroland.nerospace.fluid.MethaneFluid.Flowing();
+    }
 }

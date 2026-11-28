@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:noise",
+  "noise": "nerospace:titan/temperature",
+  "shift_x": "nerospace:titan/shift_x",
+  "shift_z": "nerospace:titan/shift_z",
+  "xz_scale": 0.25,
+  "y_scale": 0.0
+}

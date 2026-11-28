@@ -190,6 +190,8 @@ public final class GravityManager {
             *///?}
             if (Planets.isPlanet(level.dimension())) {
                 correctNonLiving(level);
+                // 2.7.0: Titan's thick air caps fall speed and fall distance (after the gravity correction).
+                za.co.neroland.nerospace.world.planet.titan.ThickAtmosphere.tick(level);
             }
         }
     }

@@ -22,10 +22,11 @@ import za.co.neroland.nerospace.world.planet.luna.LunaPlanet;
 import za.co.neroland.nerospace.world.planet.mars.MarsPlanet;
 import za.co.neroland.nerospace.world.planet.nyxara.NyxaraPlanet;
 import za.co.neroland.nerospace.world.planet.station.StationPlanet;
+import za.co.neroland.nerospace.world.planet.titan.TitanPlanet;
 
 /**
  * The registry of Nerospace worlds. Order is the public 1.x order first (Greenxertz, Cindara, Glacira, Station)
- * with the 2.0 worlds appended (Luna, Mars, Nyxara) and then Europa (2.4) — sibling mods iterate it, so it is append-only.
+ * with the 2.0 worlds appended (Luna, Mars, Nyxara), then Europa (2.4) and Titan (2.7) — sibling mods iterate it, so it is append-only.
  *
  * <p>{@code nerospace:capture} (the gallery backdrop dimension) is deliberately <b>not</b> a planet.</p>
  */
@@ -39,10 +40,11 @@ public final class Planets {
     public static final PlanetDefinition MARS = MarsPlanet.INSTANCE;
     public static final PlanetDefinition NYXARA = NyxaraPlanet.INSTANCE;
     public static final PlanetDefinition EUROPA = EuropaPlanet.INSTANCE;
+    public static final PlanetDefinition TITAN = TitanPlanet.INSTANCE;
 
     /** Every planet, in the stable public order. */
     public static final List<PlanetDefinition> ALL = List.of(GREENXERTZ, CINDARA, GLACIRA, STATION, LUNA, MARS, NYXARA,
-            EUROPA);
+            EUROPA, TITAN);
 
     private static final Map<ResourceKey<Level>, PlanetDefinition> BY_DIMENSION = new HashMap<>();
     private static final Map<Identifier, PlanetDefinition> BY_ID = new HashMap<>();

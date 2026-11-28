@@ -27,6 +27,17 @@ public final class ModFluids {
     public static final RegistryEntry<Fluid> ROCKET_FUEL_FLOWING =
             FLUIDS.register("flowing_rocket_fuel", key -> FluidFactory.INSTANCE.createFlowing());
 
+    /** 2.7.0: Titan's liquid methane (lakes and seas; pipes and tanks move it). Appended after rocket fuel. */
+    public static final RegistryEntry<Fluid> METHANE =
+            FLUIDS.register("methane", key -> FluidFactory.INSTANCE.createMethaneSource());
+    public static final RegistryEntry<Fluid> METHANE_FLOWING =
+            FLUIDS.register("flowing_methane", key -> FluidFactory.INSTANCE.createMethaneFlowing());
+
+    /** Whether {@code fluid} is liquid methane, still or flowing. */
+    public static boolean isMethane(Fluid fluid) {
+        return fluid == METHANE.get() || fluid == METHANE_FLOWING.get();
+    }
+
     private ModFluids() {
     }
 

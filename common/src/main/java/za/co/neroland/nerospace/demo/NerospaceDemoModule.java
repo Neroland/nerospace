@@ -102,8 +102,15 @@ public final class NerospaceDemoModule implements DemoModule {
             new Outpost("glacira", "aurora", 0, 0, Float.NaN),
             new Outpost("greenxertz", "twin_noon", 0, 0, Float.NaN),
             new Outpost("nyxara", "band", 0, 0, Float.NaN),
-            // 2.4.0: Europa under the eclipse (the sun behind Jupiter), appended last.
-            new Outpost("europa", "eclipse", 0, 0, Float.NaN));
+            // 2.4.0: Europa under the eclipse (the sun behind Jupiter).
+            new Outpost("europa", "eclipse", 0, 0, Float.NaN),
+            // 2.7.0: Titan, a methane sea shore under the haze with Saturn, appended last (first pad of row two).
+            new Outpost("titan", "methane_sea", 0, 0, Float.NaN));
+
+    /** Travel pads per row (the plot is 36 wide, pads stand 4 apart from x = 4); later pads start a new row. */
+    static final int PADS_PER_ROW = 8;
+    /** Distance between pad rows. */
+    static final int PAD_ROW_STEP = 3;
 
     /** Registers the module with Core; additive, never fails Nerospace's init. */
     public static void register() {
@@ -334,8 +341,11 @@ public final class NerospaceDemoModule implements DemoModule {
     // --- travel pads and outposts ----------------------------------------------------------------------------
 
     private static void buildTravelPads(DemoBuildContext ctx) {
-        int x = 4;
+        int index = -1;
         for (Outpost outpost : OUTPOSTS) {
+            index++;
+            int x = 4 + (index % PADS_PER_ROW) * 4;
+            int z = TRAVEL_Z + (index / PADS_PER_ROW) * PAD_ROW_STEP;
             PlanetDefinition planet = planet(outpost.world());
             if (planet == null) {
                 continue;
@@ -346,10 +356,10 @@ public final class NerospaceDemoModule implements DemoModule {
             }
             try {
                 Arrival arrival = buildOutpost(ctx, world, planet, outpost);
-                BlockPos plate = ctx.at(x, 1, TRAVEL_Z);
+                BlockPos plate = ctx.at(x, 1, z);
                 ctx.travelPad(plate, planet.dimension(), arrival.at(), arrival.yaw(), arrival.pitch());
                 // Labels float well above the plate: an armor stand touching a pressure plate would hold it down.
-                ctx.guide(ctx.at(x, 5, TRAVEL_Z), List.of(
+                ctx.guide(ctx.at(x, 5, z), List.of(
                         Component.translatable("demo.nerospace.label.travel",
                                 Destinations.displayName(planet.dimension()))
                                 .withStyle(ChatFormatting.AQUA),
@@ -357,7 +367,6 @@ public final class NerospaceDemoModule implements DemoModule {
             } catch (RuntimeException e) {
                 NerospaceCommon.LOGGER.warn("[Nerospace] demo outpost on {} not built", outpost.world(), e);
             }
-            x += 4;
         }
     }
 

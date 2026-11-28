@@ -6,6 +6,9 @@
     "nerospace:europa_vent_fields",
     "nerospace:terraformed_europa_rooted",
     "nerospace:terraformed_europa_hydrated",
-    "nerospace:terraformed_europa_living"
+    "nerospace:terraformed_europa_living",
+    "nerospace:terraformed_titan_rooted",
+    "nerospace:terraformed_titan_hydrated",
+    "nerospace:terraformed_titan_living"
   ]
 }

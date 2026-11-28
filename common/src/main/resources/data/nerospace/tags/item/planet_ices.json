@@ -7,6 +7,8 @@
     "nerospace:deuterium_ice",
     "nerospace:oxidant_ice",
     "nerospace:europa_ice",
-    "nerospace:shell_ice"
+    "nerospace:shell_ice",
+    "nerospace:titan_ice",
+    "nerospace:methane_frost"
   ]
 }

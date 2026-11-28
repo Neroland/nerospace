@@ -148,6 +148,7 @@ public final class NerospaceFabricClient implements ClientModInitializer {
             ClientOxygenVisuals.tick();
             GalleryCaptureHarness.tick();
             za.co.neroland.nerospace.client.WeatherAmbience.tick();
+            za.co.neroland.nerospace.client.ThickAtmosphereClient.tick();
             za.co.neroland.nerospace.client.SuitClient.tick();
         });
         // Client-side /nsgallery capture command tree (drives the local camera; separate dispatcher
@@ -196,6 +197,11 @@ public final class NerospaceFabricClient implements ClientModInitializer {
         Material flow = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/rocket_fuel_flow"));
         FluidModel.Unbaked model = new FluidModel.Unbaked(still, flow, still, BlockTintSources.constant(0xFFFFFFFF));
         FluidRenderingRegistry.register(ModFluids.ROCKET_FUEL.get(), ModFluids.ROCKET_FUEL_FLOWING.get(), model);
+        // 2.7.0: Titan's methane, its own still/flow sprites, untinted.
+        Material methaneStill = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_still"));
+        Material methaneFlow = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_flow"));
+        FluidRenderingRegistry.register(ModFluids.METHANE.get(), ModFluids.METHANE_FLOWING.get(),
+                new FluidModel.Unbaked(methaneStill, methaneFlow, methaneStill, BlockTintSources.constant(0xFFFFFFFF)));
         //?} else {
         /*// Before 26.1: Fabric API's FluidRenderHandlerRegistry with the same still/flow sprites, untinted.
         net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry.INSTANCE.register(
@@ -203,6 +209,17 @@ public final class NerospaceFabricClient implements ClientModInitializer {
                 new net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler(
                         Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/rocket_fuel_still"),
                         Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/rocket_fuel_flow")));
+        net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry.INSTANCE.register(
+                ModFluids.METHANE.get(), ModFluids.METHANE_FLOWING.get(),
+                new net.fabricmc.fabric.api.client.render.fluid.v1.SimpleFluidRenderHandler(
+                        Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_still"),
+                        Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_flow")));
+        *///?}
+        //? if <1.21.6 {
+        /*// Methane's sprites are part-transparent: before 1.21.6 a fluid draws on the solid layer unless told.
+        net.fabricmc.fabric.api.blockrenderlayer.v1.BlockRenderLayerMap.INSTANCE.putFluids(
+                net.minecraft.client.renderer.RenderType.translucent(),
+                ModFluids.METHANE.get(), ModFluids.METHANE_FLOWING.get());
         *///?}
     }
 }

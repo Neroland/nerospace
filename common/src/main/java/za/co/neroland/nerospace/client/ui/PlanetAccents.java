@@ -57,6 +57,9 @@ public final class PlanetAccents {
         if (d.equals(ModDimensions.EUROPA_LEVEL)) {
             return new int[] { 0xFFE4EEF2, 0xFFA8583A };
         }
+        if (d.equals(ModDimensions.TITAN_LEVEL)) {
+            return new int[] { 0xFFD9964F, 0xFF6E4A2C };
+        }
         return new int[] { HOME, HOME_DARK };
     }
 }
