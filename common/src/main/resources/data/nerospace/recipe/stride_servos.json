@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "#c:gems/cindrite",
+    "N": "#c:ingots/nerosteel",
+    "R": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "C C",
+    "NRN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:stride_servos"
+  }
+}

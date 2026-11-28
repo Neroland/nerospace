@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "#c:gems/cindrite",
+    "G": "#c:glass_blocks/colorless",
+    "N": "#c:ingots/nerosteel",
+    "R": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "CGC",
+    "NRN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:survey_scanner"
+  }
+}
