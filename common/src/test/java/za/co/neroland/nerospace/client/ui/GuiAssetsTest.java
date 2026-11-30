@@ -46,6 +46,7 @@ class GuiAssetsTest {
             { "passive_generator.png", 256, 256, 176, 166 },
             { "combustion_generator.png", 256, 256, 176, 166 },
             { "nerosium_grinder.png", 256, 256, 176, 166 },
+            { "suit_fabricator.png", 256, 256, 176, 166 },
             { "rocket.png", 256, 256, 0, 0 },
             { "hud_glyphs.png", Glyphs.SHEET_W, Glyphs.SHEET_H, 0, 0 },
             { "widgets.png", 256, 64, 0, 0 },
@@ -86,6 +87,22 @@ class GuiAssetsTest {
         }
     }
 
+
+    @Test
+    @DisplayName("Suit Fabricator sockets frame the menu's slots and the work well clears the Inventory label")
+    void suitFabricatorSockets() throws IOException {
+        BufferedImage sheet = png("suit_fabricator.png");
+        int ink = 0xFF05080D;
+        int hi = 0xFF2C384A;
+        for (int x : new int[] { za.co.neroland.nerospace.suit.SuitFabricatorMenu.PIECE_X,
+                za.co.neroland.nerospace.suit.SuitFabricatorMenu.MODULE_X }) {
+            int y = za.co.neroland.nerospace.suit.SuitFabricatorMenu.SLOT_Y;
+            assertEquals(ink, sheet.getRGB(x - 1, y - 1), "socket top-left at " + x + "," + y);
+            assertEquals(hi, sheet.getRGB(x + 16, y + 16), "socket bottom-right at " + x + "," + y);
+        }
+        // The inventory label row (y 72..80) is hull, not well: the well ends at y 70.
+        assertEquals(hi, sheet.getRGB(88, 69), "well bottom edge");
+    }
 
     private static int luma(int argb) {
         return (((argb >> 16) & 0xFF) * 3 + ((argb >> 8) & 0xFF) * 6 + (argb & 0xFF)) / 10;

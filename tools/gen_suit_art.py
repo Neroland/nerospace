@@ -1013,38 +1013,42 @@ PIECE_GLYPHS = (
 CHIP_GLYPH = (".#.#.#..", "######..", "#....#..", "#.##.#..", "#.##.#..", "#....#..", "######..", ".#.#.#..")
 BOLT_GLYPH = ("...#....", "..##....", ".##.....", "#####...", "..##....", ".##.....", ".#......", "#.......")
 
-# Fabricator layout, panel-relative (the screen and the menu use the same numbers).
+# Fabricator layout, panel-relative. The screen (client/SuitFabricatorScreen) and the menu (suit/SuitFabricatorMenu)
+# use the same numbers: a standard 176x166 panel, one work well above the player inventory, and inside it the energy
+# gauge on the left, the piece and module sockets in the middle and the three-button column on the right (the
+# screen draws the buttons; the sheet only rules off their column).
 FAB_W, FAB_H = 176, 166
-FAB_SLOTS = ((26, 35), (62, 35))        # piece, then module / weave / plating
-FAB_GAUGE = (80, 20, 52, 6)             # x, y, w, h of the energy bar the screen fills
-FAB_COLUMNS = tuple((88 + 20 * i, 30, 16, 20) for i in range(4))   # helmet, chest, legs, boots
+FAB_WELL = (6, 16, 170, 70)             # x0, y0, x1, y1; the "Inventory" label sits under it at y 72
+FAB_SLOTS = ((32, 38), (62, 38))        # piece, then module / weave / lining / plating (item origin)
+FAB_GAUGE = (12, 30, 8, 36)             # x, y, w, h of the vertical energy trough the screen fills from the bottom
+FAB_BUTTONS = (84, 18, 168, 68)         # the button column the screen fills (x 86, w 80, rows at y 20/36/52)
 
 
 def gen_gui_fabricator():
     img = hull.gen_gui_hull("suit_fabricator", FAB_W, FAB_H, GUI_ACCENT, GUI_ACCENT_D, header=0,
-                            wells=((6, 16, 170, 80),), sockets=FAB_SLOTS)
+                            wells=(FAB_WELL,), sockets=FAB_SLOTS)
     px = img.load()
     gx, gy, gw, gh = FAB_GAUGE
     rect(px, gx - 1, gy - 1, gx + gw + 1, gy + gh + 1, hull.GUI_INK)        # gauge trough
     rect(px, gx, gy, gx + gw, gy + gh, hull.GUI_TROUGH)
-    _hline(px, gx - 1, gx + gw + 1, gy + gh + 1, hull.GUI_SOCKET_HI)
-    for i in range(0, gw + 1, 13):                                          # quarter ticks under it
-        px[min(gx + gw - 1, gx + i), gy + gh + 2] = GUI_ACCENT_D
-    hull.stamp(px, gx + gw + 3, gy - 1, BOLT_GLYPH, GUI_ACCENT)
-    # what goes where: a helmet above the piece slot, a chip above the module slot, a plus between them
-    hull.stamp(px, FAB_SLOTS[0][0] + 5, 24, PIECE_GLYPHS[0], hull.GUI_RIVET)
-    hull.stamp(px, FAB_SLOTS[1][0] + 5, 24, CHIP_GLYPH, hull.GUI_RIVET)
-    _hline(px, 50, 55, 43, GUI_ACCENT_D)
-    _vline(px, 52, 41, 46, GUI_ACCENT_D)
-    # the four piece columns: corner brackets and the piece each one stands for
-    for i, (cx, cy, cw, ch) in enumerate(FAB_COLUMNS):
-        rect(px, cx, cy, cx + cw, cy + ch, hull.GUI_TROUGH)
-        for (x, y) in ((cx, cy), (cx + 1, cy), (cx, cy + 1), (cx + cw - 1, cy), (cx + cw - 2, cy),
-                       (cx + cw - 1, cy + 1), (cx, cy + ch - 1), (cx + 1, cy + ch - 1), (cx, cy + ch - 2),
-                       (cx + cw - 1, cy + ch - 1), (cx + cw - 2, cy + ch - 1), (cx + cw - 1, cy + ch - 2)):
-            px[x, y] = GUI_ACCENT_D
-        hull.stamp(px, cx + 5, cy + 6, PIECE_GLYPHS[i], hull.GUI_RIVET)
-        _hline(px, cx + 4, cx + cw - 4, cy + ch - 4, GUI_ACCENT_D)
+    _vline(px, gx + gw + 1, gy - 1, gy + gh + 1, hull.GUI_SOCKET_HI)
+    for i in range(0, gh + 1, gh // 4):                                      # quarter ticks beside it
+        px[gx + gw + 2, min(gy + gh - 1, gy + i)] = GUI_ACCENT_D
+    hull.stamp(px, gx, gy - 10, BOLT_GLYPH, GUI_ACCENT)                      # the bolt above the gauge
+    # what goes where: a helmet above the piece socket, a chip above the module socket, a plus between them
+    (ax, ay), (bx, by) = FAB_SLOTS
+    hull.stamp(px, ax + 4, ay - 11, PIECE_GLYPHS[0], hull.GUI_RIVET)
+    hull.stamp(px, bx + 4, ay - 11, CHIP_GLYPH, hull.GUI_RIVET)
+    mx, my = (ax + 16 + bx) // 2, ay + 8
+    _hline(px, mx - 3, mx + 4, my, GUI_ACCENT_D)
+    _vline(px, mx, my - 3, my + 4, GUI_ACCENT_D)
+    # the button column: a recessed rail with an accent rule down its left edge
+    cx0, cy0, cx1, cy1 = FAB_BUTTONS
+    rect(px, cx0, cy0, cx1, cy1, hull.GUI_TROUGH)
+    _hline(px, cx0, cx1, cy0, hull.GUI_INK)
+    _vline(px, cx0, cy0, cy1, GUI_ACCENT_D)
+    _hline(px, cx0, cx1, cy1 - 1, hull.GUI_SOCKET_HI)
+    _vline(px, cx1 - 1, cy0, cy1, hull.GUI_SOCKET_HI)
     return img
 
 

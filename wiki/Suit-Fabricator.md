@@ -2,7 +2,7 @@
 
 The Suit Fabricator (`nerospace:suit_fabricator`) is where a Pathfinder Suit is fitted.
 
-Put a suit piece in the left slot and a module, weave, lining or frame plating in the right slot, then use the install control. Removing a module puts it back in your inventory. Nothing is created or destroyed except the one item you meant to move.
+Put a suit piece in the left slot and a module, weave, lining or frame plating in the right slot, then press **Fit**. **Remove Module** takes out the last installed module and puts it back in your inventory. **Clear Weave** strips the piece's weave; the weave is not returned. The gauge on the left is the Fabricator's energy (hover it for the amount), and the **?** in the title row repeats these steps.
 
 It also:
 

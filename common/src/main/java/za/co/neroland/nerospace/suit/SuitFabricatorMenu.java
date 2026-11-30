@@ -17,6 +17,19 @@ import za.co.neroland.nerospace.registry.ModMenuTypes;
  */
 public class SuitFabricatorMenu extends AbstractContainerMenu {
 
+    /** Button ids sent through {@code handleInventoryButtonClick}. */
+    public static final int BUTTON_FIT = 0;
+    public static final int BUTTON_REMOVE_MODULE = 1;
+    public static final int BUTTON_CLEAR_WEAVE = 2;
+
+    /** Panel-relative slot positions; the screen and {@code tools/gen_suit_art.py} use the same numbers. */
+    public static final int PIECE_X = 32;
+    public static final int MODULE_X = 62;
+    public static final int SLOT_Y = 38;
+
+    /** The Fabricator's buffer, for the screen's gauge (the menu syncs the charge as per-mille). */
+    public static final int ENERGY_CAPACITY = 100_000;
+
     private final SuitFabricatorBlockEntity fabricator;
     private final SimpleContainer craft = new SimpleContainer(2);
     private final ContainerData data;
@@ -33,7 +46,7 @@ public class SuitFabricatorMenu extends AbstractContainerMenu {
             // Write the worn suit's live battery first, so a chest moved into the Fabricator carries it.
             SuitFlight.flush(server, true);
         }
-        this.addSlot(new Slot(this.craft, 0, 26, 35) {
+        this.addSlot(new Slot(this.craft, 0, PIECE_X, SLOT_Y) {
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return SuitView.isSuitStack(stack) || LegacySuitConversion.isLegacyId(
@@ -45,7 +58,7 @@ public class SuitFabricatorMenu extends AbstractContainerMenu {
                 super.set(SuitTicker.convert(stack));
             }
         });
-        this.addSlot(new Slot(this.craft, 1, 62, 35));
+        this.addSlot(new Slot(this.craft, 1, MODULE_X, SLOT_Y));
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
@@ -61,7 +74,7 @@ public class SuitFabricatorMenu extends AbstractContainerMenu {
         if (this.fabricator == null) {
             return this.data.get(0);
         }
-        int cap = Math.max(1, this.fabricator.energy().getRaw() == 0 ? 1 : 100_000);
+        int cap = Math.max(1, this.fabricator.energy().getRaw() == 0 ? 1 : ENERGY_CAPACITY);
         return (int) Math.min(1000, this.fabricator.energy().getAmount() * 1000 / cap);
     }
 
@@ -72,7 +85,7 @@ public class SuitFabricatorMenu extends AbstractContainerMenu {
             if (piece.getItem() instanceof SuitPieceItem suit && suit.piece() == SuitPiece.CHEST) {
                 this.fabricator.charge(piece);
             }
-            this.data.set(0, (int) Math.min(1000, this.fabricator.energy().getAmount() * 1000 / 100_000));
+            this.data.set(0, (int) Math.min(1000, this.fabricator.energy().getAmount() * 1000 / ENERGY_CAPACITY));
         }
         super.broadcastChanges();
     }
@@ -87,10 +100,10 @@ public class SuitFabricatorMenu extends AbstractContainerMenu {
             return false;
         }
         SuitLoadout loadout = SuitStacks.loadout(piece);
-        if (id == 0) {
+        if (id == BUTTON_FIT) {
             return install(suit.piece(), piece, loadout);
         }
-        if (id == 1) {
+        if (id == BUTTON_REMOVE_MODULE) {
             var removed = SuitTransfers.remove(loadout, SuitSlotKind.MODULE, loadout.modules().size() - 1);
             if (removed.applied()) {
                 give(player, removed, SuitSlotKind.MODULE, loadout);
@@ -98,7 +111,7 @@ public class SuitFabricatorMenu extends AbstractContainerMenu {
             }
             return removed.applied();
         }
-        if (id == 2) {
+        if (id == BUTTON_CLEAR_WEAVE) {
             var removed = SuitTransfers.remove(loadout, SuitSlotKind.WEAVE, 0);
             if (removed.applied()) {
                 SuitStacks.setLoadout(piece, removed.loadout());

@@ -174,6 +174,7 @@ public final class SuitItems {
 
     private static RegistryEntry<Item> blockItem(String name,
             za.co.neroland.nerospace.registry.RegistrationProvider.RegistryEntry<? extends net.minecraft.world.level.block.Block> block) {
+        // As in ModItems.blockItem: on 26.x the item's name is item.nerospace.<id>, so en_us carries that key too.
         return ITEMS.register(name, key -> new net.minecraft.world.item.BlockItem(block.get(),
                 new Item.Properties().setId(key)));
     }
