@@ -5,6 +5,13 @@ All notable changes to **Nerospace** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Fixed
+
+- Build: a comment-only root `build.gradle.kts` is back so Dependabot's Gradle updates work again; Gradle never
+  evaluates it.
+
 ## [2.7.0] - 2026-11-27
 
 Client and server must run the same version.
