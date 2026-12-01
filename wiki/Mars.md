@@ -35,7 +35,7 @@ biomes. Mars has its own terrain shape: its hills and valleys do not line up wit
 | Perchlorate Crust | Standing on it without sealed oxygen-suit boots gives Poison. It drops Perchlorate Oxidiser. |
 | Perchlorate Oxidiser | A rocket-fuel booster for the [Fuel Refinery](Fuel-Refinery). |
 | Dry Ice | Freezes adjacent still water into ice, once, when you place it next to water (it never spreads). Next to a bright light source (block light above 11) it fumes and may vanish. Silk Touch is needed to collect it. |
-| Basalt Column | Place one and it grows upward into a pillar up to 4 blocks tall, as long as the space above is free. |
+| Basalt Column | Place one and it grows upward into a pillar up to 4 blocks tall, as long as the space above is free. Only the bottom block drops a Basalt Column when mined (Silk Touch too); the grown blocks above it drop nothing. |
 | Dust Devil Pit | Found only in the dunes. During a dust storm it can release a Dust Devil. Silk Touch is needed to collect it. |
 
 ## Hazards and protection
