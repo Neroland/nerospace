@@ -50,7 +50,12 @@ public final class StorageAliasMixinPlugin implements IMixinConfigPlugin {
             return;
         }
         boolean holderByKey = StorageAliasAudit.landed(targetClass, "nerospace$aliasHolderByKey");
+        //? if >=1.20.5 {
         boolean holderById = StorageAliasAudit.landed(targetClass, "nerospace$aliasHolderById");
+        //?} else {
+        /*// Before 1.20.5 MappedRegistry has no holder lookup by id, so there is nothing to inject there.
+        boolean holderById = true;
+        *///?}
         boolean valueById = StorageAliasAudit.landed(targetClass, "nerospace$aliasValueById");
         String warning = StorageAliasAudit.warning(holderByKey, holderById, valueById);
         if (warning != null) {
