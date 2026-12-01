@@ -6,6 +6,7 @@ import java.util.List;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.StringWidget;
+import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.CommonComponents;
@@ -22,6 +23,7 @@ import za.co.neroland.nerospace.network.SuitPulsePayload;
 import za.co.neroland.nerospace.network.SuitTogglePayload;
 import za.co.neroland.nerospace.suit.SuitIds;
 import za.co.neroland.nerospace.suit.SuitLoadout;
+import za.co.neroland.nerospace.suit.SuitModuleInfo;
 import za.co.neroland.nerospace.suit.SuitPiece;
 import za.co.neroland.nerospace.suit.SuitPieceItem;
 import za.co.neroland.nerospace.suit.SuitStacks;
@@ -100,11 +102,17 @@ public class SuitPanelScreen extends Screen {
                 y += ROW;
                 List<String> modules = loadout.modules();
                 for (int i = 0; i < modules.size(); i++) {
-                    addRenderableWidget(label(left + 8, y + 2, W - BUTTON_W - 12, 12,
+                    StringWidget name = addRenderableWidget(label(left + 8, y + 2, W - BUTTON_W - 12, 12,
                             moduleName(modules.get(i)), LABEL));
                     final int index = i;
                     SpaceButton button = new SpaceButton(left + W - BUTTON_W, y, BUTTON_W, 16,
                             stateLabel(loadout.toggleOn(i)), ACCENT, b -> toggle(piece, index));
+                    // Hovering the module's name or its switch explains it, with the same text as the item.
+                    if (SuitModuleInfo.described(modules.get(i))) {
+                        Component help = SuitModuleInfo.joined(modules.get(i));
+                        name.setTooltip(Tooltip.create(help));
+                        button.setTooltip(Tooltip.create(help));
+                    }
                     addRenderableWidget(button);
                     this.toggles.add(new Toggle(button, piece, index));
                     y += ROW;

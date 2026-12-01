@@ -174,6 +174,9 @@ public final class NerospaceConfig {
             "draw the active suit module names");
     private static final ConfigValue<Double> HUD_SUIT_SCALE = SCHEMA.doubleRange("hud.suitScale",
             1.0D, 0.5D, 2.0D, false, "scale of the suit HUD block");
+    private static final ConfigValue<Boolean> SUIT_SCANNER_OUTLINE = SCHEMA.bool("suit.scanner.outline", true, false,
+            "outline the ores a Survey Scanner pulse marks, visible through terrain. false = glowing sparks "
+            + "instead. Client-side only");
     private static final ConfigValue<Boolean> WEATHER_ENABLED = SCHEMA.bool("weather.enabled", true, true,
             "planet weather (dust storms, ash fall, diamond dust, spore blooms, flares). false = clear skies everywhere");
     private static final ConfigValue<Double> WEATHER_FREQUENCY = SCHEMA.doubleRange("weather.frequencyMultiplier",
@@ -591,6 +594,11 @@ public final class NerospaceConfig {
 
     public static double hudSuitScale() {
         return HUD_SUIT_SCALE.get();
+    }
+
+    /** Client-side: outline the Survey Scanner's marked ores (true) or show sparks at them (false). */
+    public static boolean suitScannerOutline() {
+        return SUIT_SCANNER_OUTLINE.get();
     }
 
     /** Client-side: whether the HUD weather line shows. */

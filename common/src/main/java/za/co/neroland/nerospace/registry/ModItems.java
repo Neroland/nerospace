@@ -453,7 +453,9 @@ public final class ModItems {
     public static final RegistryEntry<Item> OXYGEN_SUIT_COLD_LEGGINGS = armor("oxygen_suit_cold_leggings", OXYGEN_SUIT_COLD_MATERIAL, ArmorType.LEGGINGS);
     public static final RegistryEntry<Item> OXYGEN_SUIT_COLD_BOOTS = armor("oxygen_suit_cold_boots", OXYGEN_SUIT_COLD_MATERIAL, ArmorType.BOOTS);
     /** Smithing upgrade: lines a T2 / heat / cryo suit piece against radiation (adds {@code nerospace:rad_lining}). */
-    public static final RegistryEntry<Item> RAD_LINING = item("rad_lining");
+    public static final RegistryEntry<Item> RAD_LINING = ITEMS.register("rad_lining",
+            key -> new za.co.neroland.nerospace.suit.SuitModuleItem(new Item.Properties().setId(key),
+                    za.co.neroland.nerospace.suit.SuitIds.RAD_LINING));
     /** 2.4.0: Europa's creative compass, appended after the last ModItems registration. No recipe. */
     public static final RegistryEntry<Item> EUROPA_COMPASS = ITEMS.register("europa_compass",
             key -> new DestinationCompassItem(new Item.Properties().stacksTo(1).setId(key), ModDimensions.EUROPA_LEVEL));

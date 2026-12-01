@@ -46,10 +46,6 @@ public final class SuitModules {
         boolean glide;
         int jumps = -1;
         long scanReadyAt;
-        /** Survey Scanner marks: packed positions, the tick they were placed and the level they belong to. */
-        java.util.List<Long> marks = java.util.List.of();
-        long marksAt = Long.MIN_VALUE;
-        ServerLevel marksLevel;
     }
 
     private static final Map<ServerPlayer, State> STATE = new WeakHashMap<>();
@@ -95,27 +91,35 @@ public final class SuitModules {
         SuitStacks.setLoadout(stack, loadout.withToggle(index, on));
     }
 
-    /** Fire the helmet's Survey Scanner if it is fitted, switched on, charged and off cooldown. */
+    /**
+     * Fire the helmet's Survey Scanner if it is fitted, switched on, charged and off cooldown (Suit Panel button or
+     * the Survey Scanner key). When it cannot fire, the action bar says why ({@link SuitScannerRules#refusal}).
+     */
     public static void pulse(ServerPlayer player) {
         if (player == null || player.isSpectator()) {
             return;
         }
-        SuitLoadout helmet = active(player, SuitPiece.HELMET);
-        if (SuitModuleMath.activeCount(helmet, SuitIds.SURVEY_SCANNER) == 0) {
-            return;
-        }
-        State state = STATE.computeIfAbsent(player, key -> new State());
+        ItemStack helmetStack = player.getItemBySlot(EquipmentSlot.HEAD);
+        SuitLoadout helmet = helmetStack.getItem() instanceof SuitPieceItem item && item.piece() == SuitPiece.HELMET
+                ? SuitStacks.loadout(helmetStack) : null;
+        boolean fitted = helmet != null && helmet.hasModule(SuitIds.SURVEY_SCANNER);
+        State state = STATE.get(player);
         long now = player.level().getGameTime();
-        if (now < state.scanReadyAt) {
-            long seconds = (state.scanReadyAt - now + 19) / 20;
-            player.sendOverlayMessage(Component.translatable("message.nerospace.suit.scan_cooldown", seconds));
-            return;
-        }
+        long ticksLeft = state == null ? 0 : state.scanReadyAt - now;
         SuitFlight.Live live = SuitFlight.live(player);
         int cost = SuitEnergyMath.cost(SuitEnergyMath.SCANNER_PER_PULSE, NerospaceConfig.suitEnergyUseMultiplier());
-        if (live == null || !live.seeded || !SuitModuleMath.canDraw(live.energy, cost, floor(player))) {
-            player.sendOverlayMessage(Component.translatable("message.nerospace.suit.scan_power"));
+        boolean canPay = live != null && live.seeded && SuitModuleMath.canDraw(live.energy, cost, floor(player));
+        SuitScannerRules.Refusal refusal = SuitScannerRules.refusal(fitted, fitted && SuitView.fullSuit(player),
+                fitted && SuitView.slot(helmetStack).breached(),
+                SuitModuleMath.activeCount(helmet, SuitIds.SURVEY_SCANNER) > 0, ticksLeft, canPay);
+        if (refusal != SuitScannerRules.Refusal.NONE) {
+            player.sendOverlayMessage(refusal == SuitScannerRules.Refusal.COOLING_DOWN
+                    ? Component.translatable(refusal.messageKey(), SuitScannerRules.secondsLeft(ticksLeft))
+                    : Component.translatable(refusal.messageKey()));
             return;
+        }
+        if (state == null) {
+            state = STATE.computeIfAbsent(player, key -> new State());
         }
         live.energy -= cost;
         state.scanReadyAt = now + SuitScannerRules.cooldown(NerospaceConfig.suitScannerCooldownTicks());
@@ -126,10 +130,7 @@ public final class SuitModules {
             player.sendOverlayMessage(Component.translatable("message.nerospace.suit.scan_none", radius));
             return;
         }
-        state.marks = scan.marks.nearestFirst();
-        state.marksAt = now;
-        state.marksLevel = level;
-        drawMarks(player, state, now);
+        sendMarks(player, level, scan.marks.nearestFirst());
         BlockPos at = player.blockPosition();
         int dx = scan.nearestPos.getX() - at.getX();
         int dy = scan.nearestPos.getY() - at.getY();
@@ -171,7 +172,6 @@ public final class SuitModules {
         if (state == null) {
             state = STATE.computeIfAbsent(player, key -> new State());
         }
-        drawMarks(player, state, player.level().getGameTime());
         SuitLoadout helmet = full ? active(player, SuitPiece.HELMET) : null;
         SuitLoadout legs = full ? active(player, SuitPiece.LEGS) : null;
         SuitLoadout boots = full ? active(player, SuitPiece.BOOTS) : null;
@@ -474,32 +474,20 @@ public final class SuitModules {
     }
 
     /**
-     * Re-draws the wearer's scan marks: a small glow burst at each marked ore, sent to that player only. Stops
-     * when the window ends or the player changes level. No block is changed and nothing is saved.
+     * Sends the marked ores to the wearer only, in one payload: positions (nearest first, at most
+     * {@link SuitScanMarks#MAX_MARKS}) and a colour per ore. The client outlines them for the marking window;
+     * the server keeps nothing and logs nothing.
      */
-    private static void drawMarks(ServerPlayer player, State state, long now) {
-        if (state.marks.isEmpty()) {
-            return;
-        }
-        ServerLevel level = player.level();
-        if (level != state.marksLevel || !SuitScanMarks.live(state.marksAt, now)) {
-            state.marks = java.util.List.of();
-            state.marksLevel = null;
-            return;
-        }
-        if (!SuitScanMarks.redraw(state.marksAt, now)) {
-            return;
-        }
-        for (long packed : state.marks) {
+    private static void sendMarks(ServerPlayer player, ServerLevel level, java.util.List<Long> marks) {
+        java.util.List<Integer> colours = new java.util.ArrayList<>(marks.size());
+        for (long packed : marks) {
             BlockPos pos = BlockPos.of(packed);
-            //? if >=1.21.4 {
-            level.sendParticles(player, net.minecraft.core.particles.ParticleTypes.GLOW, true, true,
-                    pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, 4, 0.3D, 0.3D, 0.3D, 0.0D);
-            //?} else {
-            /*level.sendParticles(player, net.minecraft.core.particles.ParticleTypes.GLOW, true,
-                    pos.getX() + 0.5D, pos.getY() + 0.5D, pos.getZ() + 0.5D, 4, 0.3D, 0.3D, 0.3D, 0.0D);
-            *///?}
+            BlockState state = level.getBlockState(pos);
+            colours.add(SuitScanColours.of(net.minecraft.core.registries.BuiltInRegistries.BLOCK.getKey(
+                    state.getBlock()).getPath(), state.getMapColor(level, pos).col));
         }
+        za.co.neroland.nerospace.network.ModNetwork.sendToPlayer(player,
+                za.co.neroland.nerospace.network.SuitScanPayload.of(marks, colours));
     }
 
     private static boolean oreState(BlockState state) {

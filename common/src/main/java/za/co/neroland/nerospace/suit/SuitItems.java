@@ -70,28 +70,28 @@ public final class SuitItems {
     public static final RegistryEntry<Item> LEGGINGS = piece("suit_leggings", SuitPiece.LEGS);
     public static final RegistryEntry<Item> BOOTS = piece("suit_boots", SuitPiece.BOOTS);
 
-    public static final RegistryEntry<Item> PLATING_MK2 = item("frame_plating_mk2");
-    public static final RegistryEntry<Item> PLATING_MK3 = item("frame_plating_mk3");
-    public static final RegistryEntry<Item> PLATING_MK4 = item("frame_plating_mk4");
-    public static final RegistryEntry<Item> THERMAL_WEAVE = item("thermal_weave");
-    public static final RegistryEntry<Item> CRYO_WEAVE = item("cryo_weave");
-    public static final RegistryEntry<Item> ADAPTIVE_WEAVE = item("adaptive_weave");
-    public static final RegistryEntry<Item> LIFE_SUPPORT_TANK = item("life_support_tank");
-    public static final RegistryEntry<Item> O2_RECLAIMER = item("o2_reclaimer");
-    public static final RegistryEntry<Item> POWER_CELL = item("power_cell");
-    public static final RegistryEntry<Item> SOLAR_SKIN = item("solar_skin");
-    public static final RegistryEntry<Item> KINETIC_SHIELD = item("kinetic_shield");
-    public static final RegistryEntry<Item> JUMP_JET = item("jump_jet");
-    public static final RegistryEntry<Item> FLIGHT_HARNESS = item("flight_harness");
-    public static final RegistryEntry<Item> NIGHT_VISOR = item("night_visor");
-    public static final RegistryEntry<Item> SURVEY_SCANNER = item("survey_scanner");
-    public static final RegistryEntry<Item> SPORE_FILTER = item("spore_filter");
-    public static final RegistryEntry<Item> STRIDE_SERVOS = item("stride_servos");
-    public static final RegistryEntry<Item> LEAP_SERVOS = item("leap_servos");
-    public static final RegistryEntry<Item> SHOCK_ABSORBERS = item("shock_absorbers");
-    public static final RegistryEntry<Item> GLIDE_FINS = item("glide_fins");
+    public static final RegistryEntry<Item> PLATING_MK2 = module("frame_plating_mk2");
+    public static final RegistryEntry<Item> PLATING_MK3 = module("frame_plating_mk3");
+    public static final RegistryEntry<Item> PLATING_MK4 = module("frame_plating_mk4");
+    public static final RegistryEntry<Item> THERMAL_WEAVE = module("thermal_weave");
+    public static final RegistryEntry<Item> CRYO_WEAVE = module("cryo_weave");
+    public static final RegistryEntry<Item> ADAPTIVE_WEAVE = module("adaptive_weave");
+    public static final RegistryEntry<Item> LIFE_SUPPORT_TANK = module("life_support_tank");
+    public static final RegistryEntry<Item> O2_RECLAIMER = module("o2_reclaimer");
+    public static final RegistryEntry<Item> POWER_CELL = module("power_cell");
+    public static final RegistryEntry<Item> SOLAR_SKIN = module("solar_skin");
+    public static final RegistryEntry<Item> KINETIC_SHIELD = module("kinetic_shield");
+    public static final RegistryEntry<Item> JUMP_JET = module("jump_jet");
+    public static final RegistryEntry<Item> FLIGHT_HARNESS = module("flight_harness");
+    public static final RegistryEntry<Item> NIGHT_VISOR = module("night_visor");
+    public static final RegistryEntry<Item> SURVEY_SCANNER = module("survey_scanner");
+    public static final RegistryEntry<Item> SPORE_FILTER = module("spore_filter");
+    public static final RegistryEntry<Item> STRIDE_SERVOS = module("stride_servos");
+    public static final RegistryEntry<Item> LEAP_SERVOS = module("leap_servos");
+    public static final RegistryEntry<Item> SHOCK_ABSORBERS = module("shock_absorbers");
+    public static final RegistryEntry<Item> GLIDE_FINS = module("glide_fins");
     /** Inert. Not in the creative tab and not craftable. */
-    public static final RegistryEntry<Item> HARDPOINT = item("hardpoint");
+    public static final RegistryEntry<Item> HARDPOINT = module("hardpoint");
     public static final RegistryEntry<Item> FABRICATOR = blockItem("suit_fabricator",
             za.co.neroland.nerospace.registry.ModBlocks.SUIT_FABRICATOR);
     public static final RegistryEntry<Item> DOCK = blockItem("suit_dock",
@@ -168,8 +168,10 @@ public final class SuitItems {
         *///?}
     }
 
-    private static RegistryEntry<Item> item(String name) {
-        return ITEMS.register(name, key -> new Item(new Item.Properties().setId(key)));
+    /** A module, weave or plating item: its hover text explains it (see {@link SuitModuleInfo}). */
+    private static RegistryEntry<Item> module(String name) {
+        return ITEMS.register(name, key -> new SuitModuleItem(new Item.Properties().setId(key),
+                NerospaceCommon.MOD_ID + ":" + name));
     }
 
     private static RegistryEntry<Item> blockItem(String name,

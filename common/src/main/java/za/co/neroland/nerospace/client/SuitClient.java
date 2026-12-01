@@ -7,6 +7,7 @@ import net.minecraft.world.item.ItemStack;
 
 import za.co.neroland.nerospace.network.ModNetwork;
 import za.co.neroland.nerospace.network.SuitInputPayload;
+import za.co.neroland.nerospace.network.SuitPulsePayload;
 import za.co.neroland.nerospace.suit.SuitIds;
 import za.co.neroland.nerospace.suit.SuitLoadout;
 import za.co.neroland.nerospace.suit.SuitPiece;
@@ -15,8 +16,8 @@ import za.co.neroland.nerospace.suit.SuitStacks;
 
 /**
  * Client tick for the Pathfinder Suit, called from each loader's end-of-client-tick hook: opens the Suit Panel on
- * its key and sends the held flight inputs while a Jump-Jet or Flight Harness is worn. The client only reports
- * keys; the server decides flight and energy.
+ * its key, fires the Survey Scanner on its key, shows the scanner's marks and sends the held flight inputs while
+ * a Jump-Jet or Flight Harness is worn. The client only reports keys; the server decides flight, scans and energy.
  */
 public final class SuitClient {
 
@@ -34,6 +35,10 @@ public final class SuitClient {
             while (SuitKeys.PANEL.consumeClick()) {
                 // drain
             }
+            while (SuitKeys.SCANNER.consumeClick()) {
+                // drain
+            }
+            SuitScanHighlights.clear();
             return;
         }
         while (SuitKeys.PANEL.consumeClick()) {
@@ -45,6 +50,16 @@ public final class SuitClient {
                 *///?}
             }
         }
+        // Survey Scanner key: one pulse per press, outside screens. The server checks the module, suit, cooldown and
+        // power and says on the action bar why a pulse did not fire.
+        boolean pulse = false;
+        while (SuitKeys.SCANNER.consumeClick()) {
+            pulse = true;
+        }
+        if (pulse && screen(mc) == null) {
+            ModNetwork.sendToServer(SuitPulsePayload.INSTANCE);
+        }
+        SuitScanHighlights.tick(mc);
         int send = INPUT.sample(flightFitted(player), mc.options.keyJump.isDown(), mc.options.keyShift.isDown(),
                 mc.options.keySprint.isDown(), SuitKeys.BRAKE.isDown());
         if (send != SuitInputState.NO_SEND) {

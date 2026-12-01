@@ -10,7 +10,10 @@
     "LightEngineNyxMixin",
     "MinecraftServerNyxaraBandMixin",
     "ServerGamePacketListenerSuitMixin",
-    "MappedRegistryStorageAliasMixin"
+    "MappedRegistryStorageAliasMixin",
+    "DisplayScanAccess",
+    "BlockDisplayScanAccess",
+    "EntityScanAccess"
   ],
   "client": [],
   "injectors": {

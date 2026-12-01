@@ -150,6 +150,7 @@ class ConfigSchemaCompatTest {
         m.put("hud.suitEnergyBar", "true");
         m.put("hud.suitModuleIcons", "true");
         m.put("hud.suitScale", "1.0");
+        m.put("suit.scanner.outline", "true");
         for (Map.Entry<String, String> e : m.entrySet()) {
             ConfigValue<?> v = NerospaceConfig.schema().value(e.getKey());
             assertNotNull(v, "missing key " + e.getKey());
