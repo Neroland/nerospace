@@ -5,6 +5,12 @@ All notable changes to **Nerospace** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.7.1] - 2026-12-01
+
+### Fixed
+
+- **A grown Basalt Column no longer multiplies with Silk Touch** ([#45](https://github.com/Neroland/nerospace/issues/45)). Only the bottom block drops the item; the three grown blocks above it drop nothing, whatever the tool.
+
 ## [2.7.0] - 2026-11-27
 
 Client and server must run the same version.
@@ -53,7 +59,6 @@ Client and server must run the same version.
 - **Missing world-clock markers no longer crash the sky or the solar panels.** On 26.x, Greenxertz and the other vanilla-time worlds fall back to the game clock after the first failure, and stay there.
 - **Planets do less work each tick, with the same result.** Gravity corrections cover only entities that are actually ticking. Oxygen-field updates are sent when that player's view changes. Checking whether you can breathe no longer loads chunks.
 - **Hovering a gauge shows its amount.** The oxygen bar and the weather cells now name themselves and their fill.
-- **A grown Basalt Column no longer multiplies with Silk Touch** ([#45](https://github.com/Neroland/nerospace/issues/45)). Only the bottom block drops the item; the three grown blocks above it drop nothing, whatever the tool.
 - A missing cargo pad, an unreadable saved value and a storage-block alias that did not apply are now logged once instead of failing silently. The config file text lists every fuel and energy scale.
 
 ## [2.6.0] - 2026-11-27
