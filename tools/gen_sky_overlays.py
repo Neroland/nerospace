@@ -5,7 +5,7 @@ On NeoForge 26.3 a dimension type picks a custom sky renderer through the ``neof
 attribute. Only NeoForge registers that attribute, so it cannot go in the shared resources (Fabric and Forge would
 reject the whole dimension type). This writes
 ``neoforge/src/main/resources-26.3/data/nerospace/dimension_type/<name>.json`` (a NeoForge-only overlay for 26.3 and
-later, staged after the shared overlays by ``stonecutter.gradle``) as the effective 26.3 dimension type (the shared
+later, staged after the shared overlays by ``stonecutter.gradle.kts``) as the effective 26.3 dimension type (the shared
 ``common/src/main/resources-26.3`` copy when there is one, else the base file) plus
 ``attributes["neoforge:custom_skybox"] = "nerospace:planet"``. Nothing else changes.
 

@@ -2,7 +2,7 @@ package za.co.neroland.nerospace.client.compat;
 
 // Minecraft 1.21.1 only (empty on every other line). Before 1.21.2 an entity model was posed from the entity
 // (setupAnim(entity, limbSwing, ..)) and owned no root part. This look-alike (same simple name, swapped in by an import
-// rewrite in stonecutter.gradle) keeps the 26.x shape - a root part and setupAnim(state) that starts from the baked
+// rewrite in stonecutter.gradle.kts) keeps the 26.x shape - a root part and setupAnim(state) that starts from the baked
 // pose - and still is a vanilla EntityModel, so vanilla's MobRenderer can draw it: the client.compat renderers hand it
 // the frame's render state before vanilla asks it to pose itself.
 

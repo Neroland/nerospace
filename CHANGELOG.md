@@ -46,6 +46,7 @@ Client and server must run the same version.
 - A flying suited player is no longer treated as flying illegally by the server. Vanilla's checks stay as they are for everyone else.
 - Requires Neroland Core 1.26.0 or newer.
 - A Fuel Tank only pumps rocket fuel into a rocket. A tank that a pipe filled with another fluid (now including methane) no longer feeds that fluid to a rocket as fuel, and an empty bucket only takes out rocket fuel or methane.
+- Build: every Gradle script is now Kotlin DSL (`settings.gradle.kts`, `stonecutter.gradle.kts` and each loader's `build.gradle.kts`). The conversion is one to one: the jars, their contents and the build tasks are unchanged. The unused root `build.gradle` is gone.
 
 ### Fixed
 

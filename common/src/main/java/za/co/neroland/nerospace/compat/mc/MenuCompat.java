@@ -8,7 +8,7 @@ import net.minecraft.world.inventory.Slot;
 /**
  * Version seam for menus. 1.21.2 gave {@code AbstractContainerMenu} {@code addStandardInventorySlots(..)}; on
  * Minecraft 1.21.1 the build rewrites {@code this.addStandardInventorySlots(inv, x, y)} to this helper (fed the menu's
- * own {@code addSlot}; see legacyRenames in stonecutter.gradle). Same layout as vanilla: the 3x9 main inventory at
+ * own {@code addSlot}; see legacyRenames in stonecutter.gradle.kts). Same layout as vanilla: the 3x9 main inventory at
  * (x, y) and the hotbar 58 pixels below it.
  */
 public final class MenuCompat {

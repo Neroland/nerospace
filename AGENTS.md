@@ -33,13 +33,14 @@
 ## Repo layout — FLATTENED cross-loader build (post_port.md Phase 2)
 
 - **The build IS the repo root.** `common/` (shared, raw-vanilla source spliced into every node),
-  `neoforge/` (ModDevGradle), `forge/` (ForgeGradle), `fabric/` (Fabric Loom). Root build files: `settings.gradle`,
-  `stonecutter.gradle` (the REAL root build script — Stonecutter repoints `buildFileName` here; the root
-  `build.gradle` is inert), `gradle.properties`, `gradlew`, `gradle/`.
+  `neoforge/` (ModDevGradle), `forge/` (ForgeGradle), `fabric/` (Fabric Loom). Root build files: `settings.gradle.kts`,
+  `stonecutter.gradle.kts` (the REAL root build script — Stonecutter repoints `buildFileName` here; there is
+  no root `build.gradle.kts`), `gradle.properties`, `gradlew`, `gradle/`. Every build script is **Kotlin DSL**
+  (`.gradle.kts`); each loader's `build.gradle.kts` is the central script for all of its nodes.
 - **Version/loader axis = Stonecutter.** Each loader×MC is a real node `:<loader>:<mc>`
   (`:fabric:26.1.2 :fabric:26.2 :fabric:26.3 :neoforge:26.1.2 :neoforge:26.2 :neoforge:26.3 :forge:26.1.2 :forge:26.2 :forge:26.3`). `common` is NOT a node — its source is
   spliced via `rootProject.ext.commonJava` / `commonResources`. Dep pins live in `gradle.properties` as
-  `*_version_<mc>` keys; `mc_versions` lists every Minecraft line (the per-loader filters are in `settings.gradle`).
+  `*_version_<mc>` keys; `mc_versions` lists every Minecraft line (the per-loader filters are in `settings.gradle.kts`).
 - **Version-specific code in `common/`.** Non-active nodes run `common/` through Stonecutter (`stonecutterProcessCommon`), so shared code uses the same `//? if >=26.3 {` blocks as the loader `src/` trees. Keep the files in the vcsVersion state, and never put a `*/` inside a disabled block. Datapack files whose format differs by version go in `common/src/main/resources-<mc>/`, which is merged over `common/src/main/resources` for every node at or above `<mc>` (`mergeCommonResources`).
 - `legacy/` = the retired **standalone single-loader** project (kept until the port is 120% confirmed;
   NOT built or shipped). The cutover runbook is `post_port.md`.
@@ -177,7 +178,7 @@
   `refactor/post-port-cleanup`.
 - **CI / scripts / docs cleanup: DONE (staged, 2026-06-23).** `.github/scripts/update_deps.py` +
   `.github/workflows/auto-deps.yml` now target the flattened repo-root `gradle.properties` /
-  `settings.gradle` (the retired `legacy/` build is no longer auto-bumped); the dead
+  `settings.gradle.kts` (the retired `legacy/` build is no longer auto-bumped); the dead
   `.github/workflows/build.yml` is deleted; the stale `multiloader/` path prose in the root
   `gradle.properties` header + `docs/MULTILOADER*.md` is fixed (README had none).
 - **Bespoke O2/hazard HUD: PORTED cross-loader (staged, 2026-06-23).** New cross-loader graphical-HUD
@@ -198,7 +199,7 @@
   **`nerolandcore`** (sibling repo `../neroland-core`) as a REQUIRED dep loading BEFORE Nerospace. Resolution
   = **Maven Local**: `../neroland-core` gained a `maven-publish` block per loader node (artifacts
   `za.co.neroland.nerolandcore:nerolandcore-<loader>-<mc>:1.0.0`); run `./gradlew publishToMavenLocal` in
-  Core, then Nerospace resolves them via `mavenLocal()` (added to the shared `stonecutter.gradle`
+  Core, then Nerospace resolves them via `mavenLocal()` (added to the shared `stonecutter.gradle.kts`
   repositories) + per-loader dep + `nerolandcore_version` pin + manifest entries (fabric.mod.json depends,
   neoforge/forge mods.toml required `ordering="AFTER"`). On Fabric this Loom has no `modImplementation`
   (no mappings) → plain `implementation`. Integrations: (1) **Energy** — `NerospaceEnergyStorage extends

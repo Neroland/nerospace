@@ -36,9 +36,9 @@ Forge is **not blocked** anymore. The supported Forge pins are:
 - MC 26.2: `forge_version_26.2=26.2-65.0.0`
 
 Forge jars: players get the jarJar `-all` jar (Sentry nested in `META-INF/jarjar/`). The plain jar is the Maven
-artifact for sibling mods and carries no JarJar metadata; `forge/build.gradle` strips it from `jar` and adds it to
+artifact for sibling mods and carries no JarJar metadata; `forge/build.gradle.kts` strips it from `jar` and adds it to
 `jarJar` directly. In the dev run Sentry comes only from the `implementation 'io.sentry:sentry'` library, so Core
-must resolve to a plain jar without JarJar metadata too (Core 1.17.0+, or a 1.16.0 rebuilt locally with the same `forge/build.gradle` change). A plain jar that
+must resolve to a plain jar without JarJar metadata too (Core 1.17.0+, or a 1.16.0 rebuilt locally with the same `forge/build.gradle.kts` change). A plain jar that
 names a nested jar it does not contain stops every Forge dev run with "io.sentry ... no jar was provided".
 
 ## Architecture
@@ -174,7 +174,7 @@ records are at 16 fields, so a new field must go into a nested record (`Fold`, `
 ### Loader-only resource overlays (NeoForge 26.3 skybox)
 
 `neoforge:custom_skybox` exists only on NeoForge, and Fabric and Forge reject a dimension type that names an unknown
-attribute, so the selection cannot live in the shared resources. `stonecutter.gradle` therefore also stages
+attribute, so the selection cannot live in the shared resources. `stonecutter.gradle.kts` therefore also stages
 `<loader>/src/main/resources-<mc>` overlays (after the shared `common/src/main/resources-<mc>` ones of the same
 version, so the loader copy wins). The NeoForge 26.3 dimension types live in
 `neoforge/src/main/resources-26.3/data/nerospace/dimension_type/` and are generated: **after editing a dimension
