@@ -128,7 +128,13 @@ class StorageAliasAuditTest {
                 }
             }
         }
-        assertEquals(HANDLERS.length, targets.size(), "expected one @Inject target per alias handler: " + targets);
+        // Before 1.20.5 MappedRegistry has no holder lookup by id, so the mixin declares no injector for it.
+        //? if >=1.20.5 {
+        int expected = HANDLERS.length;
+        //?} else {
+        /*int expected = HANDLERS.length - 1;
+        *///?}
+        assertEquals(expected, targets.size(), "expected one @Inject target per alias handler: " + targets);
         for (String target : targets) {
             assertTrue(declared.contains(target), "MappedRegistry has no " + target);
         }
