@@ -25,12 +25,12 @@ class PlanetLootTest {
 
     @ParameterizedTest
     @ValueSource(strings = {"resources", "resources-26.3"})
-    @DisplayName("a grown Basalt Column never multiplies items: only segment 0 drops it (Silk Touch for 1-3)")
+    @DisplayName("a grown Basalt Column never multiplies items: only segment 0 drops it, Silk Touch included (#45)")
     void basaltColumnSegments(String tree) throws IOException {
         String s = loot(tree, "basalt_column");
         assertTrue(s.contains("\"segment\":\"0\""), s);
-        assertTrue(s.contains("silk_touch"), s);
-        assertTrue(s.contains("any_of"), s);
+        assertFalse(s.contains("silk_touch"), s);
+        assertFalse(s.contains("any_of"), s);
     }
 
     @ParameterizedTest
