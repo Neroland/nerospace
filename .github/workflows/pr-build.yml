@@ -10,6 +10,11 @@ permissions:
   contents: read
   packages: read
 
+# A new push to the same pull request cancels the run that is still going for the old commit.
+concurrency:
+  group: pr-build-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
 jobs:
   build:
     name: Compile one cell per loader
@@ -26,14 +31,21 @@ jobs:
           java-version: "25"
           distribution: "temurin"
 
+      # No dependency cache, same as publish.yml: pull requests could only read it, and once the
+      # entry was evicted every run started cold anyway.
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@ed408507eac070d1f99cc633dbcf757c94c7933a # v4
+        with:
+          cache-disabled: true
 
       - name: Make Gradle wrapper executable
         run: chmod +x ./gradlew
 
       # 26.2 is the committed source state (stonecutter vcsVersion). NeoForge owns the
       # plain-JVM tests. Fabric and Forge are compile-only here. Nothing is published.
+      # --configure-on-demand sets up only the three 26.2 nodes. Without it Gradle configures all
+      # ~55 Stonecutter nodes, and each Loom, ModDevGradle and ForgeGradle node prepares its own
+      # Minecraft jar (decompiling on NeoForge and Forge), which took about an hour per run.
       - name: Compile Fabric and Forge, test NeoForge
         env:
           GITHUB_ACTOR: ${{ github.actor }}
@@ -43,4 +55,5 @@ jobs:
           :fabric:26.2:compileJava
           :forge:26.2:compileJava
           :neoforge:26.2:test
+          --configure-on-demand
           --stacktrace
