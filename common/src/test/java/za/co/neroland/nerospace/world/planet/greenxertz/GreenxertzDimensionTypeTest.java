@@ -26,7 +26,7 @@ import za.co.neroland.nerospace.world.planet.ClockSource;
  * planet's colour attributes (sky, fog, cloud, sunrise colour and star brightness: the green sky). On 1.21.6–1.21.10
  * the cloud height is absent to disable clouds. Clock, bed,
  * raid-darkness and spawn-relevant fields are also asserted one by one. Before 26.1 the build rewrites the type into
- * that line's format (stonecutter.gradle, legacyWorldgen), so the file under test here is the rewritten one.
+ * that line's format (stonecutter.gradle.kts, legacyWorldgen), so the file under test here is the rewritten one.
  */
 class GreenxertzDimensionTypeTest {
 

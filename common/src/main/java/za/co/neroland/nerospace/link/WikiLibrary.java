@@ -19,7 +19,7 @@ import za.co.neroland.nerospace.NerospaceCommon;
 /**
  * Reads Nerospace's wiki pages from the runtime classpath so the NeroLink {@code wiki} section can
  * serve them in-app (wiki contract v1). The in-repo {@code wiki/*.md} pages are bundled under
- * {@code assets/nerospace/wiki/} by a Gradle copy step (see each loader's {@code build.gradle}), which
+ * {@code assets/nerospace/wiki/} by a Gradle copy step (see each loader's {@code build.gradle.kts}), which
  * also writes a generated {@code index.json} of {@code {slug,title}} entries, since classpath directory
  * listing is unreliable across loaders, so the index is the authoritative page list.
  *

@@ -5,7 +5,7 @@ package za.co.neroland.nerospace.compat.mc;
  * {@link net.minecraft.world.InteractionResult} (with the new {@code TRY_WITH_EMPTY_HAND}). On Minecraft 1.21.1 the
  * blocks keep their 26.x body in a private helper that returns an {@code InteractionResult}, and the real override
  * converts it here. {@code null} stands for {@code TRY_WITH_EMPTY_HAND} on 1.21.1 (the build rewrites the constant
- * and {@code super.useItemOn(..)} calls to this class there; see legacyRenames in stonecutter.gradle).
+ * and {@code super.useItemOn(..)} calls to this class there; see legacyRenames in stonecutter.gradle.kts).
  * On 1.21.2 and later this class is empty.
  */
 public final class UseCompat {

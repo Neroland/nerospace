@@ -43,9 +43,8 @@ Shared game logic lives **once** in `common`; its source is pulled into `fabric`
 ```text
 <repo root>/
 ├── gradlew(.bat) + gradle/        the wrapper, Gradle 9.6.0 (Loom 1.17 needs >= 9.4)
-├── settings.gradle                plugin versions + Stonecutter version tree (fabric/neoforge/forge × 26.1.2/26.2)
-├── stonecutter.gradle             the REAL root build script (splices common source into each node)
-├── build.gradle                   inert (Stonecutter repoints buildFileName to stonecutter.gradle)
+├── settings.gradle.kts            plugin versions + Stonecutter version tree (fabric/neoforge/forge × 26.1.2/26.2)
+├── stonecutter.gradle.kts          the REAL root build script (splices common source into each node)
 ├── gradle.properties              per-version pins (neo_form / neo_version / forge_version / fabric_api / jei)
 ├── common/                        net.neoforged.moddev (NeoForm) — shared source (NOT a node; spliced in)
 │   └── src/main/java/.../NerospaceCommon, platform/{Services,IPlatformHelper}, registry/
@@ -68,7 +67,7 @@ Run from the **repo root** with its Gradle 9.6.0 wrapper (Loom 1.17 needs ≥ 9.
 # ...or all six cells at once:
 ./gradlew :fabric:26.1.2:build :fabric:26.2:build :neoforge:26.1.2:build :neoforge:26.2:build :forge:26.1.2:build :forge:26.2:build
 
-# The IDE-active version is set in stonecutter.gradle (`stonecutter.active '26.2'`);
+# The IDE-active version is set in stonecutter.gradle.kts (`stonecutter active "26.2"`);
 # switch it with the generated `stonecutterSwitchTo26_1_2` / `stonecutterSwitchTo26_2` tasks.
 # Per-version pins still come from gradle.properties (neo_version_<mc>, forge_version_<mc>, fabric_api_version_<mc>, ...).
 ```

@@ -1,7 +1,7 @@
 package za.co.neroland.nerospace.client.compat;
 
 // Minecraft 1.21.1 - 1.21.3 only (empty on every other line): the Minecraft.getItemModelResolver() look-alike that fills a
-// client.compat ItemStackRenderState (the build rewrites the getter to INSTANCE on that line; see stonecutter.gradle).
+// client.compat ItemStackRenderState (the build rewrites the getter to INSTANCE on that line; see stonecutter.gradle.kts).
 
 //? if <1.21.4 {
 /*import net.minecraft.world.entity.LivingEntity;

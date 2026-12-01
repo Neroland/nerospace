@@ -1,7 +1,7 @@
 package za.co.neroland.nerospace.client.compat;
 
 // Minecraft 1.21.1 only (empty on every other line). The 1.21.2+ MobRenderer<T, S, M> extracts a render state and
-// draws the model from it. This look-alike (same simple name, swapped in by an import rewrite in stonecutter.gradle)
+// draws the model from it. This look-alike (same simple name, swapped in by an import rewrite in stonecutter.gradle.kts)
 // keeps that shape on 1.21.1: each frame it extracts the state, hands it to the client.compat EntityModel and lets
 // vanilla's 1.21.1 MobRenderer draw as usual (shadow, hurt tint, death roll, leash, name tag), routing scale(..),
 // the texture and the model tint through the state-based overrides and drawing the state layers on top.

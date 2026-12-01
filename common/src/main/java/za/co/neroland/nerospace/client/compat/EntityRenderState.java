@@ -2,7 +2,7 @@ package za.co.neroland.nerospace.client.compat;
 
 // Minecraft 1.21.1 only (empty on every other line). 1.21.2 split entity rendering into an extract step that fills a
 // render state and a draw step that reads it. Before it there is no render state at all; this look-alike (same simple
-// name, swapped in by an import rewrite in stonecutter.gradle) carries the fields Nerospace's renderers and models
+// name, swapped in by an import rewrite in stonecutter.gradle.kts) carries the fields Nerospace's renderers and models
 // read, filled from the entity by the client.compat EntityRenderer / MobRenderer look-alikes.
 
 //? if <1.21.2 {
