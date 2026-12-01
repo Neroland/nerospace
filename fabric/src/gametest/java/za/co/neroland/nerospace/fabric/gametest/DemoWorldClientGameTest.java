@@ -45,7 +45,7 @@ public final class DemoWorldClientGameTest implements FabricClientGameTest {
 
     /** Outposts in travel-pad order (Nerospace's NerospaceDemoModule.OUTPOSTS). */
     private static final String[] WORLDS = {"station", "luna", "mars", "cindara", "glacira", "greenxertz", "nyxara",
-        "europa"};
+        "europa", "titan"};
 
     @Override
     public void runTest(ClientGameTestContext context) {
@@ -98,8 +98,9 @@ public final class DemoWorldClientGameTest implements FabricClientGameTest {
         // 5. Every outpost through its real travel pad, and back through the return pad.
         for (int i = 0; i < WORLDS.length; i++) {
             String world = WORLDS[i];
-            int padX = NEROSPACE_MIN_X + 4 + i * 4;
-            int padZ = NEROSPACE_MIN_Z + 25;
+            // Eight pads a row, 4 apart; the ninth (Titan, 2.7.0) starts a second row 3 blocks further south.
+            int padX = NEROSPACE_MIN_X + 4 + (i % 8) * 4;
+            int padZ = NEROSPACE_MIN_Z + 25 + (i / 8) * 3;
             context.runOnClient(mc -> {
                 mc.player.getAbilities().flying = false;
                 mc.player.onUpdateAbilities();

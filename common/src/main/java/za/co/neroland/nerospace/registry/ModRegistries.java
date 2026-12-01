@@ -36,7 +36,11 @@ public final class ModRegistries {
         za.co.neroland.nerospace.rocket.DockingContent.init();
         // 2.4.0: appended after every 2.3.1 provider so the earlier runtime raw ids keep their order.
         za.co.neroland.nerospace.world.planet.europa.EuropaContent.init();
+        // 2.7.0: Titan, appended after Europa.
+        za.co.neroland.nerospace.world.planet.titan.TitanContent.init();
         ModCreativeTab.init();
         za.co.neroland.nerospace.network.ModNetwork.init();
+        za.co.neroland.nerospace.suit.SuitItems.init();
+        za.co.neroland.nerospace.suit.SuitRecipes.init();
     }
 }

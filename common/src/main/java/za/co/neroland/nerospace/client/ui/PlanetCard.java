@@ -164,8 +164,10 @@ public final class PlanetCard {
         lines.add(Component.literal(String.format(Locale.ROOT, "%.2f g  ", d.gravity()))
                 .append(Component.translatable(PlanetCardData.suitKey(true, d.hazard(), d.needsRadLining(),
                         d.requiredSuit()))));
-        lines.add(d.weatherNow() == WeatherEvent.NONE ? Component.translatable("weather.nerospace.none")
-                : weatherName(d.weatherNow()));
+        lines.add(Component.translatable("gui.nerospace.card.weather",
+                d.weatherNow() == WeatherEvent.NONE ? Component.translatable("weather.nerospace.none")
+                        : weatherName(d.weatherNow()),
+                HudHover.weatherPercent(d.weatherIntensity())));
         lines.add(d.chosenPad().orElse(Component.translatable("gui.nerospace.card.no_pad")));
         return lines;
     }
@@ -267,6 +269,7 @@ public final class PlanetCard {
             case ASH_FALL -> 0xFFB0A8A0;
             case DIAMOND_DUST -> 0xFF9FE8FF;
             case FLARE -> 0xFFFF6B35;
+            case METHANE_RAIN -> 0xFFC98A4B;
             default -> SUBTLE;
         };
     }

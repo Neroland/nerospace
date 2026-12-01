@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "#c:gems/cindrite",
+    "S": "minecraft:slime_ball",
+    "N": "#c:ingots/nerosteel"
+  },
+  "pattern": [
+    "CSC",
+    "N N"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:leap_servos"
+  }
+}

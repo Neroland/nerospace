@@ -5,7 +5,55 @@ All notable changes to **Nerospace** are documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [Unreleased]
+## [2.7.0] - 2026-11-27
+
+Client and server must run the same version.
+
+### Added
+
+- **One Pathfinder Suit** replaces the Tier 1, Tier 2, Thermal and Cryo suits. Four pieces (`suit_helmet`, `suit_chestplate`, `suit_leggings`, `suit_boots`) upgrade by frame (Mk I to Mk IV) and take weaves, linings and modules.
+- Frames: Mk I (Nerosteel, today's Tier 1 armour, 50,000 FE), Mk II (Cindrite, today's Tier 2, one weave and one lining, 100,000 FE), Mk III (titanium, +1 toughness, two linings, 250,000 FE), Mk IV (voidglass, +2 toughness, flight, 500,000 FE). The whole set uses the lowest frame you are wearing.
+- Weaves and linings shield only when all four pieces carry them. Thermal Weave keeps out heat, Cryo Weave keeps out cold including frigid cold, Adaptive Weave (Mk IV) keeps out both, and the existing Rad Lining keeps out radiation.
+- Modules include a life-support tank, an oxygen reclaimer, a power cell, a solar skin, a kinetic shield, a jump-jet, a flight harness, a night visor, a survey scanner, a spore filter, stride and leap servos, shock absorbers and glide fins. Breathing and hazard shielding never use energy.
+- The **Suit Fabricator** installs modules, applies frame plating, converts an old piece and charges the chest from a Core energy input (all faces set to input). The **Suit Dock** is a charging plinth: stand on it and it charges the suit you are wearing.
+- Flight: the Jump-Jet hovers in short bursts from Mk III. The Flight Harness (Mk IV, after you have reached deep space) flies. Cost scales with local gravity and never drops below a quarter of Earth. The last 3% of the battery is a controlled descent. A server can limit dimensions, and a station can refuse flight inside its box.
+- An old suit still protects exactly as it did. The first time you hold or wear it, it becomes the matching Pathfinder piece and keeps its enchantments, name, trim and remaining durability. It starts with an empty battery. Pieces breach instead of breaking.
+- The **Suit Panel** key (V by default) lists every module in the suit you are wearing so you can switch each one on or off and fire the Survey Scanner. **Suit Brake** (Z by default) stops flight. Both can be rebound in Controls. A module you install starts switched on.
+- **Survey Scanner key** (B by default, rebindable in Controls) fires the scanner without opening the Suit Panel. Its marks are now coloured outlines around each ore that show through walls for 10 seconds (client setting `suit.scanner.outline`, `false` for sparks), and a pulse that cannot fire says why on the action bar.
+- The HUD shows the suit's energy under the oxygen bar, its frame (`MK II`), a square per module (bright when on), and while flying the jet heat, your height above ground and the local gravity.
+- Module effects: Night Visor (night vision without flicker), Stride Servos (faster sprinting), Leap Servos (1.5 blocks higher jumps, less in low gravity), Shock Absorbers (half fall damage each, none with two), Glide Fins (slow fall), Kinetic Shield (absorbs up to 4 damage per hit from mobs, projectiles and explosions), Survey Scanner (a pulse that outlines the nearest naturally generated ores for 10 seconds and names the nearest one), Spore Filter (keeps the Greenxertz spore bloom out with just the helmet on).
+- Each frame looks different when worn (Minecraft 1.21.4 and newer), and jets leave a plume while you hover or fly.
+- New server settings under `suit.*` (legacy conversion, battery and energy use, flight, scanner, solar skin, fabricator and dock charge rates, enchanting) and client settings `particles.jet.perPlayerPerTick`, `hud.suitEnergyBar`, `hud.suitModuleIcons`, `hud.suitScale`.
+- **Titan**, a Tier 4 world (Saturn's largest moon, after Europa): tholin dunes, ice plains, cryovolcanic fields and polar seas of liquid methane under a thick orange haze, with a dim ringed Saturn and a small hazy sun. Gravity 0.14, no breathable air, frigid cold everywhere (Cryo or Adaptive Weave), no radiation. A 192,000-tick day.
+- Titan's **thick air**: in the open air nothing falls faster than 0.3 blocks a tick and a fall builds up at most 6 blocks of fall distance, so a long drop deals at most 3 damage. It steps aside while the Pathfinder Suit hovers or flies, and on the ground, in fluids, with an elytra or creative flight and on ladders.
+- **Methane rain**, Titan's weather (server setting `weather.titan.enabled`).
+- **Liquid methane** (`nerospace:methane`) on every loader, with a Methane Bucket. Universal Pipes move it and Fuel Tanks store it. Swimming in it freezes you, anywhere, unless you wear a full Cryo or Adaptive Weave suit.
+- Titan blocks: Titan Ice, Tholin Sand (falls), Tholin Sandstone, Methane Frost (slippery), Cryolava Rock, Tholin Bricks with stairs, slab and wall, Titan Ice Bricks and Cut Titan Ice, with crafting and stonecutter recipes. Titan generates Neroland Core's Clathrate Ore in its ice.
+- Tholin Resin, ground from Tholin Sand in the Nerosium Grinder (which also grinds Clathrate Ore); with Tholin Sand it crafts Tholin Bricks. Four Methane Clathrate and a bucket craft a Methane Bucket.
+- Two Titan creatures with spawn eggs: the **Methane Skimmer**, which floats on the methane seas, and the **Dune Drifter**, which rides the thick air over the dunes.
+- The **Hazeborn**, Titan's villagers, in hamlets on the dunes and ice plains. They trade methane, resin, clathrate, Titan blocks and a cold helmet with Cryo Weave.
+- Titan terraforming: the dunes settle into soil, methane springs open and a cold steppe takes hold. The air never becomes breathable and the methane seas stay.
+- A **Worlds: Titan** Star Guide chapter, advancements, four Worlds Apart quests (with NeroQuests), the Titan Compass (creative), a Titan stop in the Nero Mods Demo world, the gallery sky states `saturn`, `methane_sea` and `methane_rain`, and a `titan_methane_sea` gallery shot.
+- Companion apps: each planet row in the link snapshot gains `thick_atmosphere` (additive, no schema change).
+- `/nerospace gallery` now shows the Pathfinder Suit: a row of Mk I to Mk IV on stands, each fitted for its world, beside a powered Suit Fabricator and a Suit Dock, one row south of the old suits. The suit pieces leave the item wall. The Titan Compass joins the other compasses in the item wall's creative group and in the tools highlight tag.
+- Crafting recipes, each unlocked when you pick up its key material, for every suit part that had none: Mk III Frame Plating (titanium), Mk IV Frame Plating (voidglass), Adaptive Weave (Thermal and Cryo Weave with voidglass), O₂ Reclaimer, Power Cell, Solar Skin, Survey Scanner, Stride Servos, Leap Servos and Glide Fins (Mk II, Cindrite), Kinetic Shield and Jump-Jet (Mk III, titanium), and Flight Harness (Mk IV, a Jump-Jet with voidglass). The other 2.7.0 suit and Titan recipes now unlock the same way. The Hardpoint and the Titan Compass still have no recipe.
+- Hover text explains each suit module, weave, lining and frame plating: what it does, which piece it fits, the lowest frame, how many fit, its energy cost and whether the Suit Panel switches it. The Suit Panel shows the same text when you hover a module's row.
+
+### Changed
+
+- The sixteen old `oxygen_suit_*` items stay in the game so old worlds load. They leave the creative tab. Their recipes now make or upgrade the Pathfinder Suit at a crafting table, and an upgraded piece keeps its enchantments, name and modules. Guide steps keep their ids.
+- Mk II and later frames now give the armour the frame table promises (Mk II = the old Tier 2 suit), so a converted Tier 2, Thermal or Cryo suit keeps its armour. A breached piece gives no armour until repaired.
+- A flying suited player is no longer treated as flying illegally by the server. Vanilla's checks stay as they are for everyone else.
+- Requires Neroland Core 1.26.0 or newer.
+- A Fuel Tank only pumps rocket fuel into a rocket. A tank that a pipe filled with another fluid (now including methane) no longer feeds that fluid to a rocket as fuel, and an empty bucket only takes out rocket fuel or methane.
+
+### Fixed
+
+- **A launch whose destination is not loaded no longer destroys the rocket.** The climb stops, the hull returns to the pad with its fuel, the crew stays seated, and chat says the destination is not available.
+- **Missing world-clock markers no longer crash the sky or the solar panels.** On 26.x, Greenxertz and the other vanilla-time worlds fall back to the game clock after the first failure, and stay there.
+- **Planets do less work each tick, with the same result.** Gravity corrections cover only entities that are actually ticking. Oxygen-field updates are sent when that player's view changes. Checking whether you can breathe no longer loads chunks.
+- **Hovering a gauge shows its amount.** The oxygen bar and the weather cells now name themselves and their fill.
+- A missing cargo pad, an unreadable saved value and a storage-block alias that did not apply are now logged once instead of failing silently. The config file text lists every fuel and energy scale.
 
 ## [2.6.0] - 2026-11-27
 
@@ -965,7 +1013,7 @@ Cargo rockets and Cargo Pads, with a public route API for NeroLogistics.
   `ScheduleMode`, `RouteQuote`, `FlightRequest`/`FlightRequestResult`, and the `RouteEvents` bus
   (`PadRegistered`, `PadUnregistered`, `FlightDeparted`, `FlightArrived`, `FlightHeld`, `FlightDropped`).
   Shaped for NeroLogistics' `RouteProvider`/`ShipmentManager` seams — see
-  `docs/NEROLOGISTICS-HANDOVER.md`.
+  `docs/CARGO-ROCKETS.md`.
 - **Star Guide chapter "Freight"** (Cargo Pad → Cargo Rocket → first unattended delivery, code-granted).
 - NeroLink module section **`route`**: the requester's own Cargo Pads and cargo flights, by owner UUID only.
 - Config (Core-managed, server-authoritative): `cargoPadSlots`, `cargoFuelCapacity`,

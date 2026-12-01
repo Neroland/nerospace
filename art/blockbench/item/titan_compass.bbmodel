@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "titan_compass",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "titan_compass",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        0,
+        0,
+        7.5
+      ],
+      "to": [
+        16,
+        16,
+        8.5
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "uv_offset": [
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            16,
+            0,
+            0,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "texture": null
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            0,
+            16
+          ],
+          "texture": null
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            0
+          ],
+          "texture": null
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            0
+          ],
+          "texture": null
+        }
+      },
+      "type": "cube",
+      "uuid": "cd755b81-ef33-47ab-9342-40d7b9c3a5de"
+    }
+  ],
+  "outliner": [
+    "cd755b81-ef33-47ab-9342-40d7b9c3a5de"
+  ],
+  "textures": [
+    {
+      "path": "/sessions/rcw-01jhxmekgwlujua5cmlrtov6/mnt/nerospace/common/src/main/resources/assets/nerospace/textures/item/titan_compass.png",
+      "name": "titan_compass.png",
+      "folder": "item",
+      "namespace": "nerospace",
+      "id": "0",
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "mode": "bitmap",
+      "saved": true,
+      "uuid": "2e0e20f3-6aa8-4b8e-9d29-5581c520a3ad",
+      "relative_path": "../../../common/src/main/resources/assets/nerospace/textures/item/titan_compass.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABLUlEQVR4nGNgoBAwYhOUUdD5j038yYMrGOoxBGCaWyYsQxGvKYjCaggKR0ZB5z9Mo9OzCgYGBgYGCZ8whhdbVjHsk+qAG4RsCCO6ZphGmGYYeLFlFQMDAwPDPqkOFEOY0P385cMXOL6zZB4DAwMDw50l8+Bi6F5lggm0TFjGYHYtBz1IUIBmVh+D2bUclPBhQVbw4cM3FA1aYR4M317dYdDM6mNgYGBgON6WgWEoC4YIGrhy6gYD0ypMjVgNePPuBwMDAwODb88CBgYGBobNJQmEzIfEAnLcxzv8QtE448gLhgwbCTj/nc8ylDTBAmPADJmbEoVhy6sPvzCcDItGnAnpz5IQBgYGBoZ1V94xBOkIMbDErGFgYMCTkJANgXkHGRCVlNENQQfYMhPFAAB0AoY82dLcxwAAAABJRU5ErkJggg=="
+    }
+  ]
+}

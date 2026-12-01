@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "#c:gems/cindrite",
+    "L": "nerospace:life_support_tank",
+    "N": "#c:ingots/nerosteel"
+  },
+  "pattern": [
+    " C ",
+    "NLN",
+    " C "
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:o2_reclaimer"
+  }
+}

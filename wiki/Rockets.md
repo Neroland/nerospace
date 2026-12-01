@@ -16,7 +16,7 @@ rocket still flies to [Luna](Luna) and [Mars](Mars). Every rocket can fly home.
 | **Tier 1** | Orbital Station, Luna | one pad block | Red livery, single bell, four raked fins, four landing legs, porthole cockpit |
 | **Tier 2** | Orbital Station, Luna, Greenxertz, Mars | 3×3 | Nerosium-purple livery, twin strap-on boosters, spinning radar dish, two fins |
 | **Tier 3** | Orbital Station, Luna, Greenxertz, Mars, Cindara | ringed 3×3 | Gold / green livery, main bell ringed by four verniers, fold-out solar wings, scanning dish boom, panoramic canopy, long nose |
-| **Tier 4** | Orbital Station, Luna, Greenxertz, Mars, Cindara, Glacira, Nyxara (after Deep Space progress), [Europa](Europa) | Heavy Launch Complex | Ice-blue livery, wide five-engine core, four boosters, grid fins, heavy legs, the tallest nose |
+| **Tier 4** | Orbital Station, Luna, Greenxertz, Mars, Cindara, Glacira, Nyxara (after Deep Space progress), [Europa](Europa), [Titan](Titan) | Heavy Launch Complex | Ice-blue livery, wide five-engine core, four boosters, grid fins, heavy legs, the tallest nose |
 
 Each tier is bigger than the last, both in geometry and in scale, so the progression reads from across
 the base.
@@ -94,6 +94,9 @@ blocks: Minecraft worlds are only a few hundred blocks tall, so the climb is the
 Fuel, launch cooldown, crew rules and the landing are the same at every height. A crewed launch reserves
 oxygen for the whole climb, so a taller climb needs a little more onboard oxygen per seat. Keep the sky above
 the pad clear for the whole climb, since the hull still collides with blocks on the way up.
+
+If the destination dimension is not loaded on the server, the climb aborts instead of spending the rocket.
+The hull goes back to the pad with its fuel, the crew stays seated, and chat says the destination isn't available.
 
 The burst at lift-off follows your **Particles** video setting like any other particle.
 

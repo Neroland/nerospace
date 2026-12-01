@@ -486,6 +486,10 @@ public final class NerospaceCommands {
             guide.installBook(new ItemStack(ModItems.STAR_GUIDE_BOOK.get()));
         }
 
+        // PATHFINDER SUIT ROW (2.7.0), one row south of the legacy suits: a Suit Fabricator on an endless Core
+        // battery and a Suit Dock, then Mk I to Mk IV on stands, each fitted for its world (as in the demo exhibit).
+        buildPathfinderRow(level, floor, ax, az + 4, fy);
+
         // ROCKET ROW: every tier on the distinct pad footprint it now requires (the Phase-1 pad-tier
         // progression): T1 a SINGLE pad, T2 a full 3x3, T3 a 3x3 ringed with Station Wall, T4 the Heavy
         // Launch Complex (full 5x5 + a Launch Gantry on the ring — which renders as the animated service
@@ -579,7 +583,10 @@ public final class NerospaceCommands {
                 za.co.neroland.nerospace.world.planet.luna.LunaContent.MOON_HOPPER.get(),
                 za.co.neroland.nerospace.world.planet.nyxara.NyxaraContent.DUSK_MOTH.get(),
                 // 2.4.0 Europa: the land creature only (the drifter and ray are sea creatures and strand on a floor).
-                za.co.neroland.nerospace.world.planet.europa.EuropaContent.SHELL_SKATER.get());
+                za.co.neroland.nerospace.world.planet.europa.EuropaContent.SHELL_SKATER.get(),
+                // 2.7.0 Titan: both are land creatures (the skimmer only floats on methane).
+                za.co.neroland.nerospace.world.planet.titan.TitanContent.METHANE_SKIMMER.get(),
+                za.co.neroland.nerospace.world.planet.titan.TitanContent.DUNE_DRIFTER.get());
         for (int dx = -1; dx <= creatures.size() * 4; dx++) {
             for (int dz = -1; dz <= 3; dz++) {
                 level.setBlockAndUpdate(new BlockPos(mx + dx, fy, mz + dz), floor);
@@ -918,7 +925,11 @@ public final class NerospaceCommands {
                 ModItems.OXYGEN_SUIT_HEAT_HELMET.get(), ModItems.OXYGEN_SUIT_HEAT_CHESTPLATE.get(),
                 ModItems.OXYGEN_SUIT_HEAT_LEGGINGS.get(), ModItems.OXYGEN_SUIT_HEAT_BOOTS.get(),
                 ModItems.OXYGEN_SUIT_COLD_HELMET.get(), ModItems.OXYGEN_SUIT_COLD_CHESTPLATE.get(),
-                ModItems.OXYGEN_SUIT_COLD_LEGGINGS.get(), ModItems.OXYGEN_SUIT_COLD_BOOTS.get());
+                ModItems.OXYGEN_SUIT_COLD_LEGGINGS.get(), ModItems.OXYGEN_SUIT_COLD_BOOTS.get(),
+                za.co.neroland.nerospace.suit.SuitItems.HELMET.get(),
+                za.co.neroland.nerospace.suit.SuitItems.CHESTPLATE.get(),
+                za.co.neroland.nerospace.suit.SuitItems.LEGGINGS.get(),
+                za.co.neroland.nerospace.suit.SuitItems.BOOTS.get());
         java.util.Set<Item> tools = java.util.Set.of(ModItems.NEROSIUM_PICKAXE.get(), ModItems.ROCKET_FUEL_BUCKET.get(),
                 ModItems.XERTZ_RESONATOR.get(), ModItems.CONFIGURATOR.get(), ModItems.PIPE_FILTER.get(),
                 ModItems.ADVANCED_PIPE_FILTER.get(), ModItems.SPEED_UPGRADE.get(), ModItems.CAPACITY_UPGRADE.get(),
@@ -926,13 +937,15 @@ public final class NerospaceCommands {
                 ModItems.SILK_TOUCH_MODULE.get(), ModItems.EVAPORATOR_MODULE.get(), ModItems.STAR_GUIDE_BOOK.get(),
                 ModItems.STATION_CHARTER.get(), ModItems.METEOR_TRACKER.get(), ModItems.RAD_LINING.get(),
                 za.co.neroland.nerospace.world.planet.greenxertz.GreenxertzContent.SPORE_BOMB.get(),
-                za.co.neroland.nerospace.world.planet.europa.EuropaContent.BRINE_BUCKET.get());
+                za.co.neroland.nerospace.world.planet.europa.EuropaContent.BRINE_BUCKET.get(),
+                za.co.neroland.nerospace.world.planet.titan.TitanContent.METHANE_BUCKET.get());
         java.util.Set<Item> vehicles = java.util.Set.of(ModItems.ROCKET_TIER_1.get(), ModItems.ROCKET_TIER_2.get(),
                 ModItems.ROCKET_TIER_3.get(), ModItems.ROCKET_TIER_4.get(), ModItems.CARGO_ROCKET.get(),
                 ModItems.CARGO_CRATE.get(), za.co.neroland.nerospace.world.planet.mars.MarsContent.ROVER.get());
         java.util.Set<Item> creative = java.util.Set.of(ModItems.STATION_COMPASS.get(), ModItems.GREENXERTZ_COMPASS.get(),
                 ModItems.CINDARA_COMPASS.get(), ModItems.GLACIRA_COMPASS.get(), ModItems.LUNA_COMPASS.get(),
                 ModItems.MARS_COMPASS.get(), ModItems.NYXARA_COMPASS.get(), ModItems.EUROPA_COMPASS.get(),
+                za.co.neroland.nerospace.world.planet.titan.TitanContent.TITAN_COMPASS.get(),
                 ModItems.METEOR_CALLER.get());
 
         List<Item> materialsGroup = new ArrayList<>();
@@ -1241,6 +1254,39 @@ public final class NerospaceCommands {
             rocket.addOxygen(oxygen);
         }
         level.addFreshEntity(rocket);
+    }
+
+    /**
+     * The Pathfinder Suit row centred on {@code z}, starting at {@code x}: an endless Core battery powering a Suit
+     * Fabricator, a Suit Dock, a label over the pair, then one stand per frame (Mk I to Mk IV) wearing a fitted suit
+     * and named for its frame. The stands face the same way as the legacy suit stands.
+     */
+    private static void buildPathfinderRow(ServerLevel level, BlockState floor, int x, int z, int fy) {
+        int stand0 = 6;
+        int last = stand0 + SUIT_SPACING * (za.co.neroland.nerospace.suit.SuitFrame.values().length - 1);
+        for (int dx = -1; dx <= last + 1; dx++) {
+            for (int dz = -2; dz <= 1; dz++) { // dz -2 joins the legacy suit row's floor
+                level.setBlockAndUpdate(new BlockPos(x + dx, fy, z + dz), floor);
+            }
+        }
+        level.setBlockAndUpdate(new BlockPos(x, fy + 1, z),
+                za.co.neroland.nerolandcore.registry.ModBlocks.CREATIVE_BATTERY.get().defaultBlockState());
+        level.setBlockAndUpdate(new BlockPos(x + 1, fy + 1, z), ModBlocks.SUIT_FABRICATOR.get().defaultBlockState());
+        level.setBlockAndUpdate(new BlockPos(x + 3, fy + 1, z), ModBlocks.SUIT_DOCK.get().defaultBlockState());
+        spawnLabelStand(level, new BlockPos(x + 2, fy + 3, z), Component.translatable("demo.nerospace.label.suit_workshop"));
+        int i = 0;
+        for (za.co.neroland.nerospace.suit.SuitFrame frame : za.co.neroland.nerospace.suit.SuitFrame.values()) {
+            BlockPos pos = new BlockPos(x + stand0 + SUIT_SPACING * i++, fy + 1, z);
+            ArmorStand stand = new ArmorStand(level, pos.getX() + 0.5, pos.getY(), pos.getZ() + 0.5);
+            za.co.neroland.nerospace.suit.SuitDisplay.dress(stand, frame);
+            stand.setCustomName(Component.translatable("demo.nerospace.label.suit_frame." + (frame.ordinal() + 1)));
+            stand.setCustomNameVisible(true);
+            makeInvulnerable(stand);
+            stand.setYRot(SUIT_YAW);
+            stand.setYBodyRot(SUIT_YAW);
+            stand.setYHeadRot(SUIT_YAW);
+            level.addFreshEntity(stand);
+        }
     }
 
     /** An invulnerable, named armor stand wearing the given four-piece suit. */

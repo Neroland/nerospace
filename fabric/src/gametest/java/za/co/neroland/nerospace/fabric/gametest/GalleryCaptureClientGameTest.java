@@ -104,7 +104,111 @@ public final class GalleryCaptureClientGameTest implements FabricClientGameTest 
                     "fill ~-3 ~ ~7 ~4 ~ ~7 nerospace:solar_panel"),
                     new Vec3(0.5, 0.8, 1.5), 0.0F, 12.0F),
             // 9. Europa (2.4.0) at the eclipse phase: the ice plains under Jupiter, looking east. Pose not yet swept.
-            new Shot("europa_eclipse", "europa", "eclipse", List.of(), new Vec3(0, 2.0, 0), -90.0F, 4.0F));
+            new Shot("europa_eclipse", "europa", "eclipse", List.of(), new Vec3(0, 2.0, 0), -90.0F, 4.0F),
+            // 10. (2.7.0) The Pathfinder Suit: Mk I to Mk IV on armour stands on a Luna deck, facing the camera, with
+            // the Suit Fabricator and Suit Dock, Earthrise behind them in the east. Pose not yet swept.
+            new Shot("pathfinder_suit", "luna", "earthrise", List.of(
+                    "fill ~2 ~-1 ~-5 ~10 ~-1 ~5 nerospace:station_floor",
+                    "fill ~2 ~ ~-5 ~10 ~5 ~5 minecraft:air",
+                    "kill @e[type=minecraft:armor_stand,distance=..32]",
+                    "setblock ~5 ~ ~-5 nerospace:suit_fabricator",
+                    "setblock ~5 ~ ~5 nerospace:suit_dock",
+                    suitStand("~6 ~ ~-3", 0, ""),
+                    suitStand("~6 ~ ~-1", 1, "nerospace:thermal_weave"),
+                    suitStand("~6 ~ ~1", 2, "nerospace:cryo_weave"),
+                    suitStand("~6 ~ ~3", 3, "nerospace:adaptive_weave")),
+                    new Vec3(0, 1.2, 0), -90.0F, 6.0F),
+            // 11. (2.7.0) Titan: a methane lake under the orange haze, Saturn through it in the south-south-west. The
+            // lake is laid at the viewing spot (see titanLake) so the frame does not depend on the seed putting a sea at
+            // the centre column. Pose not yet swept.
+            new Shot("titan_methane_sea", "titan", "methane_sea", titanLake(), new Vec3(0, 1.6, 0), 20.0F, -6.0F));
+
+    /** Lake extent along the view (z, south) and the west and east edges of the staged ground (x). */
+    private static final int LAKE_NEAR = 3;
+    private static final int LAKE_FAR = 44;
+    private static final int GROUND_WEST = -46;
+    private static final int GROUND_EAST = 16;
+
+    /**
+     * A natural-looking methane lake on Titan, staged at the viewing spot (feet at {@code ~}, ground top at
+     * {@code ~-1}) in Titan's own worldgen palette, as the {@code titan_methane_lake} feature and the shore surface
+     * rules lay it: liquid methane edged with methane frost, tholin sand beaches beyond, Titan ice crust, a few
+     * cryolava boulders. The shoreline is a deterministic wobble (sums of sines), so every run builds the same lake.
+     * The lake bends south-south-west along the camera's yaw and is closed at both ends, so no methane can flow out.
+     */
+    static List<String> titanLake() {
+        List<String> cmds = new java.util.ArrayList<>();
+        // Flat Titan ice crust under the whole stage, then clear the air above it (two fills, each under the limit).
+        cmds.add(fill(GROUND_WEST, -4, 0, GROUND_EAST, -1, LAKE_FAR + 2, "nerospace:titan_ice"));
+        int mid = (GROUND_WEST + GROUND_EAST) / 2;
+        cmds.add(fill(GROUND_WEST, 0, 0, mid, 12, LAKE_FAR + 2, "minecraft:air"));
+        cmds.add(fill(mid + 1, 0, 0, GROUND_EAST, 12, LAKE_FAR + 2, "minecraft:air"));
+        for (int z = LAKE_NEAR; z <= LAKE_FAR; z++) {
+            double centre = -0.36 * z + 1.8 * Math.sin(z * 0.29);
+            double width = 6.0 + 0.3 * z + 2.4 * Math.sin(z * 0.53) + 1.3 * Math.sin(z * 1.37 + 1.0);
+            width = Math.min(width, Math.min(3.0 * (z - LAKE_NEAR + 1), 3.0 * (LAKE_FAR - z + 1)));
+            int west = (int) Math.floor(centre - width + 0.9 * Math.sin(z * 2.1));
+            int east = (int) Math.floor(centre + width + 0.9 * Math.sin(z * 1.7 + 2.0));
+            west = Math.max(west, GROUND_WEST + 6);
+            east = Math.min(east, GROUND_EAST - 6);
+            if (east - west < 1) {
+                continue;
+            }
+            // Frost rim one or two blocks wide (wider on alternating stretches), then a tholin beach of 0-4 blocks.
+            int frostWest = 1 + (int) Math.round(0.5 + 0.5 * Math.sin(z * 0.8));
+            int frostEast = 1 + (int) Math.round(0.5 + 0.5 * Math.sin(z * 0.6 + 1.5));
+            int sandWest = (int) Math.round(2.0 + 2.0 * Math.sin(z * 0.41 + 0.7));
+            int sandEast = (int) Math.round(2.0 + 2.0 * Math.sin(z * 0.37 + 2.4));
+            if (sandWest > 0) {
+                cmds.add(fill(west - frostWest - sandWest, -1, z, west - frostWest - 1, -1, z, "nerospace:tholin_sand"));
+            }
+            if (sandEast > 0) {
+                cmds.add(fill(east + frostEast + 1, -1, z, east + frostEast + sandEast, -1, z, "nerospace:tholin_sand"));
+            }
+            cmds.add(fill(west - frostWest, -1, z, west - 1, -1, z, "nerospace:methane_frost"));
+            cmds.add(fill(east + 1, -1, z, east + frostEast, -1, z, "nerospace:methane_frost"));
+            cmds.add(fill(west, -2, z, east, -1, z, "nerospace:liquid_methane"));
+            if (east - west >= 6) {
+                cmds.add(fill(west + 2, -3, z, east - 2, -3, z, "nerospace:liquid_methane")); // deeper middle
+            }
+        }
+        // The near shore the camera stands on: frost and sand, a low tholin dune and a few cryolava boulders.
+        cmds.add(fill(-3, -1, 0, 3, -1, LAKE_NEAR - 1, "nerospace:methane_frost"));
+        cmds.add(fill(-9, -1, 0, -4, -1, 2, "nerospace:tholin_sand"));
+        cmds.add(fill(-8, 0, 1, -5, 0, 1, "nerospace:tholin_sand"));
+        cmds.add("setblock ~4 ~ ~2 nerospace:cryolava_rock");
+        cmds.add("setblock ~5 ~ ~3 nerospace:cryolava_rock");
+        cmds.add("setblock ~5 ~1 ~3 nerospace:cryolava_rock");
+        cmds.add("setblock ~-21 ~ ~24 nerospace:cryolava_rock");
+        cmds.add("setblock ~-22 ~ ~25 nerospace:cryolava_rock");
+        cmds.add("setblock ~6 ~ ~30 nerospace:tholin_sandstone");
+        cmds.add("setblock ~7 ~ ~31 nerospace:cryolava_rock");
+        return List.copyOf(cmds);
+    }
+
+    private static String fill(int x0, int y0, int z0, int x1, int y1, int z1, String block) {
+        return "fill ~" + x0 + " ~" + y0 + " ~" + z0 + " ~" + x1 + " ~" + y1 + " ~" + z1 + " " + block;
+    }
+
+    /** A display armour stand at {@code pos} wearing a full Pathfinder Suit of one frame, facing west. */
+    static String suitStand(String pos, int frame, String weave) {
+        String asset = "nerospace:suit_mk" + (frame + 1);
+        String loadout = "\"nerospace:suit_loadout\":{frame:" + frame
+                + (weave.isEmpty() ? "" : ",weave:\"" + weave + "\"") + "}";
+        StringBuilder equipment = new StringBuilder();
+        String[][] pieces = {{"head", "suit_helmet"}, {"chest", "suit_chestplate"}, {"legs", "suit_leggings"},
+                {"feet", "suit_boots"}};
+        for (String[] piece : pieces) {
+            if (equipment.length() > 0) {
+                equipment.append(',');
+            }
+            equipment.append(piece[0]).append(":{id:\"nerospace:").append(piece[1]).append("\",count:1,components:{")
+                    .append(loadout).append(",\"minecraft:equippable\":{slot:\"").append(piece[0])
+                    .append("\",asset_id:\"").append(asset).append("\"}}}");
+        }
+        return "summon minecraft:armor_stand " + pos + " {Invulnerable:1b,NoGravity:1b,Rotation:[90f,0f],equipment:{"
+                + equipment + "}}";
+    }
 
     @Override
     public void runTest(ClientGameTestContext context) {

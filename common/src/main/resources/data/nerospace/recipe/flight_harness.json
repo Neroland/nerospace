@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "V": "nerolandcore:voidglass",
+    "J": "nerospace:jump_jet",
+    "N": "#c:ingots/nerosteel"
+  },
+  "pattern": [
+    "VJV",
+    "VNV"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:flight_harness"
+  }
+}

@@ -17,4 +17,10 @@ public interface FluidFactory {
     Fluid createSource();
 
     Fluid createFlowing();
+
+    /** 2.7.0: Titan's liquid methane, still. */
+    Fluid createMethaneSource();
+
+    /** 2.7.0: Titan's liquid methane, flowing. */
+    Fluid createMethaneFlowing();
 }

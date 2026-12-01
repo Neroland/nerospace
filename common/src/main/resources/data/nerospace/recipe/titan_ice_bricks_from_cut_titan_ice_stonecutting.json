@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:stonecutting",
+  "ingredient": "nerospace:cut_titan_ice",
+  "result": {
+    "count": 1,
+    "id": "nerospace:titan_ice_bricks"
+  }
+}

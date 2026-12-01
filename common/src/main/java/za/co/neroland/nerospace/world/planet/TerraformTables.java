@@ -34,7 +34,8 @@ public final class TerraformTables {
     /** Synced index order (Monitor data slot). Append only. */
     public static final List<TerraformTable> ORDER = List.of(LEGACY, GreenxertzTerraform.TABLE,
             CindaraTerraform.TABLE, GlaciraTerraform.TABLE, LunaTerraform.TABLE, MarsTerraform.TABLE,
-            NyxaraTerraform.TABLE, EuropaTerraform.TABLE);
+            NyxaraTerraform.TABLE, EuropaTerraform.TABLE,
+            za.co.neroland.nerospace.world.planet.titan.TitanTerraform.TABLE);
 
     private TerraformTables() {
     }

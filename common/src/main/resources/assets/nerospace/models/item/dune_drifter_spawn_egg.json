@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "nerospace:item/dune_drifter_spawn_egg"
+  }
+}

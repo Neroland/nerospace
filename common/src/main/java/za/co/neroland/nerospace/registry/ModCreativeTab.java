@@ -31,6 +31,7 @@ public final class ModCreativeTab {
                     .icon(() -> new ItemStack(ModItems.NEROSIUM_INGOT.get()))
                     .displayItems((params, output) -> {
                         ModItems.creativeContents().forEach(output::accept);
+                        za.co.neroland.nerospace.suit.SuitItems.creative().forEach(output::accept);
                         output.accept(za.co.neroland.nerospace.rocket.DockingContent.DOCKING_RING_ITEM.get());
                     })
                     .build());
@@ -59,6 +60,8 @@ public final class ModCreativeTab {
                         za.co.neroland.nerospace.world.station.StationContent.creativeContents()
                                 .forEach(s -> output.accept(s.get()));
                         za.co.neroland.nerospace.world.planet.europa.EuropaContent.creativeContents()
+                                .forEach(s -> output.accept(s.get()));
+                        za.co.neroland.nerospace.world.planet.titan.TitanContent.creativeContents()
                                 .forEach(s -> output.accept(s.get()));
                     })
                     .build());

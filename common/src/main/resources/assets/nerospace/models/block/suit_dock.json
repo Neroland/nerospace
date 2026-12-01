@@ -1,0 +1,334 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "nerospace:block/suit_dock",
+    "side": "nerospace:block/suit_dock",
+    "top": "nerospace:block/suit_dock_top"
+  },
+  "elements": [
+    {
+      "name": "plinth",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        14,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "rim_north",
+      "from": [
+        0,
+        14,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        2
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "rim_south",
+      "from": [
+        0,
+        14,
+        14
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "rim_west",
+      "from": [
+        0,
+        14,
+        2
+      ],
+      "to": [
+        2,
+        16,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "rim_east",
+      "from": [
+        14,
+        14,
+        2
+      ],
+      "to": [
+        16,
+        16,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "deck",
+      "from": [
+        2,
+        14,
+        2
+      ],
+      "to": [
+        14,
+        15,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side"
+        },
+        "south": {
+          "texture": "#side"
+        },
+        "west": {
+          "texture": "#side"
+        },
+        "east": {
+          "texture": "#side"
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#side"
+        }
+      }
+    },
+    {
+      "name": "contact_left",
+      "from": [
+        4,
+        15,
+        5
+      ],
+      "to": [
+        7,
+        15.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#top",
+          "uv": [
+            4,
+            5,
+            7,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#top",
+          "uv": [
+            4,
+            5,
+            7,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#top",
+          "uv": [
+            4,
+            5,
+            7,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#top",
+          "uv": [
+            4,
+            5,
+            7,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#top",
+          "uv": [
+            4,
+            5,
+            7,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "name": "contact_right",
+      "from": [
+        9,
+        15,
+        5
+      ],
+      "to": [
+        12,
+        15.5,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#top",
+          "uv": [
+            4,
+            5,
+            7,
+            6
+          ]
+        },
+        "south": {
+          "texture": "#top",
+          "uv": [
+            4,
+            5,
+            7,
+            6
+          ]
+        },
+        "west": {
+          "texture": "#top",
+          "uv": [
+            4,
+            5,
+            7,
+            6
+          ]
+        },
+        "east": {
+          "texture": "#top",
+          "uv": [
+            4,
+            5,
+            7,
+            6
+          ]
+        },
+        "up": {
+          "texture": "#top"
+        },
+        "down": {
+          "texture": "#top",
+          "uv": [
+            4,
+            5,
+            7,
+            6
+          ]
+        }
+      }
+    }
+  ]
+}

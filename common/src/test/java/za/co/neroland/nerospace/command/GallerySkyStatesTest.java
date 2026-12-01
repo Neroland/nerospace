@@ -36,7 +36,8 @@ class GallerySkyStatesTest {
             "greenxertz", List.of("spore_bloom", "twin_noon"),
             "nyxara", List.of("flare", "galaxy_side", "band", "dayside", "nightside"),
             "station", List.of("planet_night", "sunrise"),
-            "europa", List.of("eclipse", "plume_fall", "radiation_storm"));
+            "europa", List.of("eclipse", "plume_fall", "radiation_storm"),
+            "titan", List.of("saturn", "methane_sea", "methane_rain"));
 
     @Test
     @DisplayName("every world has a row, with dawn, noon, dusk, night and its own states, no duplicates")

@@ -58,6 +58,12 @@ public final class ForgeClientSetup {
     public static void init(BusGroup modBusGroup) {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
         EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::onRegisterEntityRenderers);
+        // Pathfinder Suit keys (Suit Panel, Suit Brake), polled in the client tick below.
+        //? if >=1.21.9 {
+        net.minecraftforge.client.event.RegisterKeyMappingsEvent.BUS.addListener(ForgeClientSetup::onRegisterKeys);
+        //?} else {
+        /*net.minecraftforge.client.event.RegisterKeyMappingsEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onRegisterKeys);
+        *///?}
         //? if >=26.1 {
         ModelEvent.BakeFluidModels.BUS.addListener(ForgeClientSetup::onBakeFluidModels);
         //?}
@@ -86,6 +92,8 @@ public final class ForgeClientSetup {
             ClientOxygenVisuals.tick();
             GalleryCaptureHarness.tick();
             za.co.neroland.nerospace.client.WeatherAmbience.tick();
+            za.co.neroland.nerospace.client.ThickAtmosphereClient.tick();
+            za.co.neroland.nerospace.client.SuitClient.tick();
         });
         // World fog follows the planet sky profile (phase, position, weather, eclipse) on every Forge line; the
         // dimension's fog attribute stays the floor when the hook returns no colour.
@@ -110,8 +118,23 @@ public final class ForgeClientSetup {
                 GalleryCaptureHarness.registerClientCommands(event.getDispatcher()));
     }
 
+    private static void onRegisterKeys(net.minecraftforge.client.event.RegisterKeyMappingsEvent event) {
+        for (net.minecraft.client.KeyMapping key : za.co.neroland.nerospace.client.SuitKeys.all()) {
+            event.register(key);
+        }
+    }
+
     private static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(ForgeClientSetup::registerScreens);
+        //? if <1.21.6 {
+        /*// Methane's sprites are part-transparent: before 1.21.6 a fluid draws on the solid layer unless told.
+        event.enqueueWork(() -> {
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModFluids.METHANE.get(),
+                    net.minecraft.client.renderer.RenderType.translucent());
+            net.minecraft.client.renderer.ItemBlockRenderTypes.setRenderLayer(ModFluids.METHANE_FLOWING.get(),
+                    net.minecraft.client.renderer.RenderType.translucent());
+        });
+        *///?}
     }
 
     //? if >=1.20.5 {
@@ -176,6 +199,7 @@ public final class ForgeClientSetup {
         MenuScreens.register(ModMenuTypes.STATION_CHARTER.get(), za.co.neroland.nerospace.client.StationCharterScreen::new);
         MenuScreens.register(ModMenuTypes.STATION_CONSOLE.get(), za.co.neroland.nerospace.client.StationConsoleScreen::new);
         MenuScreens.register(ModMenuTypes.CARGO_PAD.get(), za.co.neroland.nerospace.client.CargoPadScreen::new);
+        MenuScreens.register(ModMenuTypes.SUIT_FABRICATOR.get(), za.co.neroland.nerospace.client.SuitFabricatorScreen::new);
     }
 
     //? if >=26.1 {
@@ -186,6 +210,13 @@ public final class ForgeClientSetup {
                 .bake(event.materials(), () -> NerospaceCommon.MOD_ID + ":rocket_fuel");
         event.register(ModFluids.ROCKET_FUEL.get(), model);
         event.register(ModFluids.ROCKET_FUEL_FLOWING.get(), model);
+        // 2.7.0: Titan's methane, its own still/flow sprites, untinted.
+        Material methaneStill = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_still"));
+        Material methaneFlow = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_flow"));
+        FluidModel methane = new FluidModel.Unbaked(methaneStill, methaneFlow, methaneStill, BlockTintSources.constant(0xFFFFFFFF))
+                .bake(event.materials(), () -> NerospaceCommon.MOD_ID + ":methane");
+        event.register(ModFluids.METHANE.get(), methane);
+        event.register(ModFluids.METHANE_FLOWING.get(), methane);
     }
     //?}
 }

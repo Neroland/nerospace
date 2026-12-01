@@ -32,6 +32,8 @@ public final class AlienTrades {
     public static final String DUSKBORN = "nerospace:duskborn";
     /** Europa's under-ice people (2.4.0). */
     public static final String BRINEKIN = "nerospace:brinekin";
+    /** Titan's haze dwellers (2.7.0). */
+    public static final String HAZEBORN = "nerospace:hazeborn";
     /** The Mars salvage drone's stock (not a culture). */
     public static final String SALVAGE = "nerospace:salvage_drone";
 
@@ -71,13 +73,13 @@ public final class AlienTrades {
             .buy(EMERALD, 3, "nerospace:magma_glass", 4, 12, 5)
             .buy("nerospace:alien_fragment", 4, EMERALD, 1, 12, 2)
             .tier(3)
-            .buy(EMERALD, 10, "nerospace:oxygen_suit_heat_helmet", 1, 4, 10)
+            .buy(EMERALD, 10, "nerospace:suit_helmet", 1, 4, 10)
             .tier(4)
             .buy(EMERALD, 18, DIAMOND, 3, 4, 20)
             .tier(5)
-            .buy(EMERALD, 9, "nerospace:oxygen_suit_heat_boots", 1, 4, 10)
-            .buy(EMERALD, 16, "nerospace:oxygen_suit_heat_chestplate", 1, 2, 15)
-            .buy(EMERALD, 14, "nerospace:oxygen_suit_heat_leggings", 1, 2, 15)
+            .buy(EMERALD, 9, "nerospace:suit_boots", 1, 4, 10)
+            .buy(EMERALD, 16, "nerospace:suit_chestplate", 1, 2, 15)
+            .buy(EMERALD, 14, "nerospace:suit_leggings", 1, 2, 15)
             .buy2("nerospace:alien_core", 1, EMERALD, 20, "nerospace:alien_tech_scrap", 4, 2, 20)
             .build();
 
@@ -92,13 +94,13 @@ public final class AlienTrades {
             .buy(EMERALD, 3, "nerospace:packed_cryo_ice", 4, 12, 5)
             .buy("nerospace:alien_fragment", 4, EMERALD, 1, 12, 2)
             .tier(3)
-            .buy(EMERALD, 10, "nerospace:oxygen_suit_cold_helmet", 1, 4, 10)
+            .buy(EMERALD, 10, "nerospace:suit_helmet", 1, 4, 10)
             .tier(4)
             .buy(EMERALD, 18, DIAMOND, 3, 4, 20)
             .tier(5)
-            .buy(EMERALD, 9, "nerospace:oxygen_suit_cold_boots", 1, 4, 10)
-            .buy(EMERALD, 16, "nerospace:oxygen_suit_cold_chestplate", 1, 2, 15)
-            .buy(EMERALD, 14, "nerospace:oxygen_suit_cold_leggings", 1, 2, 15)
+            .buy(EMERALD, 9, "nerospace:suit_boots", 1, 4, 10)
+            .buy(EMERALD, 16, "nerospace:suit_chestplate", 1, 2, 15)
+            .buy(EMERALD, 14, "nerospace:suit_leggings", 1, 2, 15)
             .buy2("nerospace:alien_core", 1, EMERALD, 20, "nerospace:helium3_canister", 4, 2, 20)
             .build();
 
@@ -113,13 +115,13 @@ public final class AlienTrades {
             .buy(EMERALD, 6, "nerospace:voidglass_lens", 1, 12, 5)
             .buy("nerospace:alien_fragment", 4, EMERALD, 1, 12, 2)
             .tier(3)
-            .buy(EMERALD, 12, "nerospace:oxygen_suit_t2_helmet", 1, 4, 10)
+            .buy(EMERALD, 12, "nerospace:suit_helmet", 1, 4, 10)
             .tier(4)
             .buy(EMERALD, 20, "nerospace:gravity_shard", 4, 4, 20)
             .tier(5)
-            .buy(EMERALD, 11, "nerospace:oxygen_suit_t2_boots", 1, 4, 10)
-            .buy(EMERALD, 18, "nerospace:oxygen_suit_t2_chestplate", 1, 2, 15)
-            .buy(EMERALD, 16, "nerospace:oxygen_suit_t2_leggings", 1, 2, 15)
+            .buy(EMERALD, 11, "nerospace:suit_boots", 1, 4, 10)
+            .buy(EMERALD, 18, "nerospace:suit_chestplate", 1, 2, 15)
+            .buy(EMERALD, 16, "nerospace:suit_leggings", 1, 2, 15)
             .buy2("nerospace:alien_core", 1, EMERALD, 24, "nerospace:void_shard", 2, 2, 20)
             .build();
 
@@ -137,13 +139,37 @@ public final class AlienTrades {
             .buy(EMERALD, 3, "nerospace:polished_vent_basalt", 4, 12, 5)
             .buy("nerospace:alien_fragment", 4, EMERALD, 1, 12, 2)
             .tier(3)
-            .buy(EMERALD, 10, "nerospace:oxygen_suit_cold_helmet", 1, 4, 10)
+            .buy(EMERALD, 10, "nerospace:suit_helmet", 1, 4, 10)
             .buy(EMERALD, 4, "nerospace:oxidant_crystal", 4, 8, 8)
             .tier(4)
             .buy(EMERALD, 6, "nerospace:tube_mat", 4, 6, 12)
             .buy(EMERALD, 14, "nerospace:hydrothermal_vent", 1, 2, 15)
             .tier(5)
             .buy(EMERALD, 18, "nerospace:deuterium_cell", 2, 4, 20)
+            .buy2("nerospace:alien_core", 1, EMERALD, 20, "nerospace:rad_lining", 1, 2, 20)
+            .build();
+
+    /**
+     * Titan: methane, tholin resin, clathrate and Titan building blocks, and the cold helmet (Cryo Weave preinstalled,
+     * as Frostbound and Brinekin sell it); buys tholin resin.
+     */
+    public static final TradeTable HAZEBORN_TABLE = new TradeTable.Builder()
+            .tier(1)
+            .buy("nerospace:tholin_resin", 10, EMERALD, 1, 16, 1)
+            .buy(EMERALD, 1, "nerospace:tholin_bricks", 4, 16, 1)
+            .buy(EMERALD, 2, "nerospace:methane_bucket", 1, 8, 1)
+            .tier(2)
+            .buy(EMERALD, 3, "nerolandcore:methane_clathrate", 4, 12, 5)
+            .buy(EMERALD, 2, "nerospace:titan_ice_bricks", 4, 12, 5)
+            .buy("nerospace:alien_fragment", 4, EMERALD, 1, 12, 2)
+            .tier(3)
+            .buy(EMERALD, 10, "nerospace:suit_helmet", 1, 4, 10)
+            .buy(EMERALD, 3, "nerospace:tholin_resin", 6, 8, 8)
+            .tier(4)
+            .buy(EMERALD, 4, "nerospace:cryolava_rock", 8, 6, 12)
+            .buy(EMERALD, 5, "nerospace:cut_titan_ice", 8, 6, 12)
+            .tier(5)
+            .buy(EMERALD, 12, "nerospace:methane_bucket", 4, 4, 20)
             .buy2("nerospace:alien_core", 1, EMERALD, 20, "nerospace:rad_lining", 1, 2, 20)
             .build();
 
@@ -166,7 +192,8 @@ public final class AlienTrades {
             FROSTBOUND, FROSTBOUND_TABLE,
             DUSKBORN, DUSKBORN_TABLE,
             SALVAGE, SALVAGE_TABLE,
-            BRINEKIN, BRINEKIN_TABLE);
+            BRINEKIN, BRINEKIN_TABLE,
+            HAZEBORN, HAZEBORN_TABLE);
 
     private AlienTrades() {
     }
@@ -187,11 +214,15 @@ public final class AlienTrades {
     }
 
     public static MerchantOffers forCulture(String cultureId, int tier) {
-        return resolve(table(cultureId), tier);
+        return resolve(table(cultureId), tier, cultureId);
     }
 
     /** Resolves a table into offers. A row naming an item that is not registered is skipped, never a crash. */
     public static MerchantOffers resolve(TradeTable table, int tier) {
+        return resolve(table, tier, null);
+    }
+
+    public static MerchantOffers resolve(TradeTable table, int tier, String cultureId) {
         MerchantOffers offers = new MerchantOffers();
         for (TradeTable.Row row : table.rowsUpTo(tier)) {
             Optional<Item> a = item(row.costA());
@@ -206,17 +237,27 @@ public final class AlienTrades {
                     continue;
                 }
             }
+            ItemStack result = new ItemStack(r.get(), row.resultCount());
+            za.co.neroland.nerospace.suit.SuitTrades.decorate(suitCulture(cultureId), result);
             //? if >=1.20.5 {
             offers.add(new MerchantOffer(new ItemCost(a.get(), row.countA()),
                     b.map(item -> new ItemCost(item, row.countB())),
-                    new ItemStack(r.get(), row.resultCount()), row.maxUses(), row.xp(), PRICE_MULT));
+                    result, row.maxUses(), row.xp(), PRICE_MULT));
             //?} else {
             /*offers.add(new MerchantOffer(new ItemStack(a.get(), row.countA()),
                     b.map(item -> new ItemStack(item, row.countB())).orElse(ItemStack.EMPTY),
-                    new ItemStack(r.get(), row.resultCount()), row.maxUses(), row.xp(), PRICE_MULT));
+                    result, row.maxUses(), row.xp(), PRICE_MULT));
             *///?}
         }
         return offers;
+    }
+
+    /**
+     * The culture whose suit fit-out a piece sold by {@code cultureId} gets. Titan's cold is frigid, like Glacira's, so
+     * the Hazeborn sell their helmet with the Frostbound fit-out (Cryo Weave). Every other culture is its own.
+     */
+    static String suitCulture(String cultureId) {
+        return HAZEBORN.equals(cultureId) ? FROSTBOUND : cultureId;
     }
 
     private static Optional<Item> item(String id) {

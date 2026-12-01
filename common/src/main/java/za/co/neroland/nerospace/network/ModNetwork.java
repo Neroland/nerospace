@@ -48,8 +48,9 @@ public final class ModNetwork {
      * decode a packet mid-game. MC-NEROSPACE-13: a 2.1 client on a 2.0 server joined (both announced "1")
      * and died decoding {@code nerospace:station_sync}, whose rows gained a relation byte in 2.1.
      * 1 = up to 2.1.0-beta.1, 2 = from the release after it.
+     * 3 = the Pathfinder Suit payloads (suit_status, suit_toggle, suit_input, suit_pulse, suit_scan).
      */
-    public static final int PROTOCOL_VERSION = 2;
+    public static final int PROTOCOL_VERSION = 3;
 
     private static final List<Clientbound<?>> CLIENTBOUND = new ArrayList<>();
     private static final List<Serverbound<?>> SERVERBOUND = new ArrayList<>();
@@ -127,5 +128,17 @@ public final class ModNetwork {
         serverbound(StationMemberPayload.TYPE, StationMemberPayload.STREAM_CODEC,
                 (payload, player) -> za.co.neroland.nerospace.menu.StationConsoleMenu.addMember(
                         player, payload.slot(), payload.uuid()));
+        // Pathfinder Suit: server -> the wearer, live chest readings for the HUD (render-only, pure data holder).
+        clientbound(SuitStatusPayload.TYPE, SuitStatusPayload.STREAM_CODEC,
+                za.co.neroland.nerospace.client.ClientSuit::accept);
+        // Pathfinder Suit: server -> the wearer only, the ores one Survey Scanner pulse marked (positions + colours,
+        // at most 24). ClientScanMarks is a pure hand-off; the client outlines them for the marking window.
+        clientbound(SuitScanPayload.TYPE, SuitScanPayload.STREAM_CODEC,
+                za.co.neroland.nerospace.client.ClientScanMarks::accept);
+        // Pathfinder Suit: client -> server held flight inputs, module toggles and the scanner pulse. Rate limited,
+        // then forwarded to suit.SuitControl, which owns every rule.
+        serverbound(SuitInputPayload.TYPE, SuitInputPayload.STREAM_CODEC, SuitPayloadGate::input);
+        serverbound(SuitTogglePayload.TYPE, SuitTogglePayload.STREAM_CODEC, SuitPayloadGate::toggle);
+        serverbound(SuitPulsePayload.TYPE, SuitPulsePayload.STREAM_CODEC, SuitPayloadGate::pulse);
     }
 }

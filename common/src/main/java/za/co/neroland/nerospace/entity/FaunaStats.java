@@ -34,6 +34,14 @@ public final class FaunaStats {
     public static final double SKATER_HEALTH = 8.0D;
     public static final double SKATER_SPEED = 0.3D;
 
+    /** Methane Skimmer (Titan seas, 2.7.0): a flat, long-legged glider that skates on the methane surface. */
+    public static final double SKIMMER_HEALTH = 8.0D;
+    public static final double SKIMMER_SPEED = 0.32D;
+
+    /** Dune Drifter (Titan dunes, 2.7.0): a slow wind-borne puffball. */
+    public static final double DUNE_DRIFTER_HEALTH = 6.0D;
+    public static final double DUNE_DRIFTER_SPEED = 0.18D;
+
     private FaunaStats() {
     }
 

@@ -103,15 +103,20 @@ class TerraformTablesTest {
         assertEquals(List.of(TerraformTable.Rule.OPEN_WATER_SPRING), table("mars").rules());
         assertEquals(List.of(TerraformTable.Rule.OPEN_WATER_SPRING, TerraformTable.Rule.OPEN_OCEAN,
                 TerraformTable.Rule.NO_ATMOSPHERE), table("europa").rules());
+        assertEquals(List.of(TerraformTable.Rule.OPEN_WATER_SPRING, TerraformTable.Rule.NO_ATMOSPHERE),
+                table("titan").rules());
         // The rule enum is append-only (tables are data, but the order documents when each rule arrived).
         assertEquals(List.of(TerraformTable.Rule.BAND_ONLY, TerraformTable.Rule.SHIMMER_DOME,
                 TerraformTable.Rule.OPEN_WATER_SPRING, TerraformTable.Rule.OPEN_OCEAN,
                 TerraformTable.Rule.NO_ATMOSPHERE), List.of(TerraformTable.Rule.values()));
         assertEquals(7, TerraformTables.ORDER.indexOf(table("europa")), "Europa is appended at index 7");
+        assertEquals(8, TerraformTables.ORDER.indexOf(table("titan")), "Titan is appended at index 8");
         assertEquals("nerospace:xertz_soil", table("greenxertz").livingTop().orElseThrow().toString());
         assertEquals(0.0, table("mars").treeChance(), "the red steppe is treeless");
         for (TerraformTable t : TerraformTables.ORDER) {
-            assertEquals("minecraft:water", t.liquid().toString(), t.langId());
+            // Titan's springs are methane (its seas stay methane too); every other world hydrates with water.
+            assertEquals(t.langId().equals("titan") ? "nerospace:liquid_methane" : "minecraft:water",
+                    t.liquid().toString(), t.langId());
             assertFalse(t.ores().isEmpty(), t.langId());
             // Nothing green grows on an ice shell that opens into a sea: the open-ocean table has no ground cover.
             assertEquals(t.has(TerraformTable.Rule.OPEN_OCEAN), t.flora().isEmpty(), t.langId());

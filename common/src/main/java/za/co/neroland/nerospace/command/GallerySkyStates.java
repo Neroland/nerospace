@@ -116,6 +116,12 @@ public final class GallerySkyStates {
                 face("eclipse", 0.25, Weather.CLEAR, 0.0F, -65.0F, "eclipse"),
                 face("plume_fall", NIGHT, Weather.START, 180.0F, -20.0F, "plume_fall"),
                 face("radiation_storm", 0.25, Weather.START_SECONDARY, 0.0F, -65.0F, "radiation_storm")));
+        // Titan (2.7.0): Saturn hangs in the south-south-west through the haze. "methane_sea" looks out over the
+        // methane at Saturn's height in the late morning; "methane_rain" starts the world's one event.
+        t.put("titan", with(day(),
+                face("saturn", 0.30, Weather.CLEAR, 20.0F, -38.0F, "saturn"),
+                face("methane_sea", 0.30, Weather.CLEAR, 20.0F, -12.0F, "methane_sea"),
+                face("methane_rain", 0.30, Weather.START, 20.0F, -12.0F, "methane_rain")));
         TABLE = Collections.unmodifiableMap(t);
     }
 

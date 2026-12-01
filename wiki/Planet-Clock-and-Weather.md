@@ -15,6 +15,7 @@ with nobody there, so unattended machines see the same day and storms as visitor
 | [Greenxertz](Greenxertz) | 24 000 ticks | 20 min | the Overworld's own day: beds, raids and `/time` work as usual |
 | [Nyxara](Nyxara) | fixed | — | the sun never moves; day and night are places, not times |
 | [Europa](Europa) | 85 200 ticks | 71 min (about 3.5 Overworld days) | the sun passes behind Jupiter at noon: a short *Eclipse* |
+| [Titan](Titan) | 192 000 ticks | 160 min (eight Overworld days) | the longest day: long dawns, a dim noon, Saturnshine at night |
 | [Orbital Station](Orbital-Stations) | fixed | — | permanent daylight |
 
 **What a clock drives:** the sky (sun, moons, stars, colours), the HUD clock dial, [solar panel](Solar-Panel) output,
@@ -84,6 +85,7 @@ holds at its peak for the time below, then fades. Each event rolls its own stren
 | [Nyxara](Nyxara) | **Solar flare** | about every 80 min (four Overworld days) | 1–2 min | Gold sky; Dawnband Stone lights up and keeps the cold away within four blocks; Shadow Lichen withers; radiation +1 outdoors on the Dayside and in the Twilight Band |
 | [Europa](Europa) | **Plume fall** | up to about three times a Europa day (about every 25 min) | 2.5–7.5 min | Slow glittering ice flakes and a pale veil in the sky; open water under the sky skins over. Harmless. The HUD weather line calls it *Diamond dust* |
 | [Europa](Europa) | **Radiation storm** | about one every two Europa days, and it can only begin around noon | 1.5–3 min | Violet motes, a crackle and aurora curtains; radiation +1 on the open surface (level 3). The HUD weather line calls it *Solar flare* |
+| [Titan](Titan) | **Methane rain** | about once a Titan day (about every 2 h) | 5–10 min | Slow, heavy drops fall from the haze and the sky darkens to brown. Harmless |
 | Orbital Station | — | — | — | No weather |
 
 "Outdoors" means at or above the surface of the ground below you and not inside a breathable zone (an oxygen field,
@@ -133,6 +135,7 @@ Tab completion only offers the states the chosen world has:
 | Mars | `dawn`, `noon`, `dusk`, `night`, `blue_sunset`, `dust_storm` |
 | Nyxara | `dayside`, `band`, `nightside`, `galaxy_side`, `flare`; `noon`, `dawn`/`dusk` and `night` mean the dayside, the band and the nightside |
 | Europa | `dawn`, `noon`, `dusk`, `night`, `eclipse`, `plume_fall`, `radiation_storm` |
+| Titan | `dawn`, `noon`, `dusk`, `night`, `saturn`, `methane_sea`, `methane_rain` |
 
 - Weather states (`spore_bloom`, `ash_fall`, `diamond_dust`, `dust_storm`, `flare`, `plume_fall`, `radiation_storm`) start the event at its peak; it
   then lasts its normal time and fades. Run the state again to restart it. If a world's weather is switched off in the
@@ -152,7 +155,7 @@ Server settings (in `config/nerospace.properties`, see [Configuration](Configura
 | `clock.enabled` | `true` | | `false` holds every planet clock at noon (Greenxertz keeps its real day) |
 | `solar.clockDriven` | `true` | | `false` = the 1.x flat double solar rate everywhere |
 | `weather.enabled` | `true` | | `false` = clear skies everywhere |
-| `weather.<planet>.enabled` | `true` | | per world: `mars`, `cindara`, `glacira`, `greenxertz`, `nyxara`, `europa` (one switch for both Europa events) |
+| `weather.<planet>.enabled` | `true` | | per world: `mars`, `cindara`, `glacira`, `greenxertz`, `nyxara`, `europa` (one switch for both Europa events), `titan` |
 | `weather.frequencyMultiplier` | `1.0` | 0.1–10 | higher = weather starts more often |
 | `weather.durationMultiplier` | `1.0` | 0.1–10 | higher = weather lasts longer |
 | `weather.emberStrikeIntervalTicks` | `100` | 40–12 000 | ticks between Cindara ember strikes near each player |
@@ -166,7 +169,7 @@ Client settings (each player's own, never forced by the server):
 | `particles.<type>.perPlayerPerTick` | dust 0.6, ash 0.5, spore 0.4, diamond_dust 0.8, ember 0.2, nebula_mote 0.3 | particles per tick around you at full weather (0–8) |
 | `hud.clockDial` | `true` | show the clock dial |
 | `hud.clockDialScale` | `1` | 1 = 16 px, 2 = 32 px |
-| `hud.weatherLine` | `true` | show the weather line |
+| `hud.weatherLine` | `true` | show the weather line. Hover its intensity cells for the weather name and a percent. The rocket screen's planet card tooltip includes the same percent |
 
 ## Skies
 

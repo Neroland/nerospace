@@ -24,6 +24,7 @@ Each world with villagers has its own **culture**, with its own look, trades and
 | **Glacira** | **Frostbound** | bulky fur wraps, frost-pale skin | glacite, packed ice, packed cryo-ice and blue ice | no |
 | **Nyxara** (Twilight Band only) | **Duskborn** | tall and slender | nyx stone, void crystal and tinted glass | yes |
 | **[Europa](Europa)** (under-ice habitats at sea level) | **Brinekin** | pale blue-grey, rust-salt markings, a glowing cyan throat | Europa ice bricks, chaos ice, polished vent basalt and cut ice, with sea lanterns and tinted glass | no |
+| **[Titan](Titan)** (hamlets on the dunes and ice plains) | **Hazeborn** | padded dusk-brown hoods, haze-orange robes, amber eyes and a methane lamp | tholin bricks, tholin sandstone, cryolava rock and cut Titan ice, with ochre lamps and tinted glass | no |
 
 The **Moon** has no villagers at all, and **Mars** has none either: it has wrecked rovers, a salvage drone and
 abandoned habitats instead (see **[Mars](Mars)**). A villager's culture is fixed when it first appears and
@@ -107,6 +108,7 @@ the same tiers and reputation:
 | **Frostbound** | Frost Shards, Alien Fragments | Glacite, Methane Ice, Block of Glacite, Packed Cryo Ice, the cold-protection suit helmet, diamonds, the rest of the cold-protection suit, Helium-3 Canisters |
 | **Duskborn** | Shadow Lichen, Alien Fragments | Voidglass, Night Fibre, Void Crystal, Voidglass Lens, the Tier 2 suit helmet, Gravity Shards, the rest of the Tier 2 suit, Void Shards |
 | **Brinekin** | Brine Salt, Alien Fragments | Europa Ice Bricks, Brine Buckets, Deuterium Shards, Polished Vent Basalt, the cold-protection suit helmet, Oxidant Crystals, Tube Mats, a Hydrothermal Vent (the only way to get one without Silk Touch), Deuterium Cells, Rad Lining |
+| **Hazeborn** | Tholin Resin, Alien Fragments | Tholin Bricks, Methane Buckets, Methane Clathrate, Titan Ice Bricks, the cold-protection suit helmet (Cryo Weave), Tholin Resin, Cryolava Rock, Cut Titan Ice, Rad Lining |
 
 A village sells only the helmet of its world's protective suit until you reach its highest trust tier; the full
 suit is for its most trusted friends. The Brinekin are the exception: they only ever sell the helmet, and offer

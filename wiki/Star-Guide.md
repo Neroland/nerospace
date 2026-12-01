@@ -56,15 +56,19 @@ S S S
 
 ## Worlds chapters (2.0)
 
-Each world has its own chapter after Freight: **Worlds: Luna, Mars, Cindara, Glacira, Greenxertz, Nyxara and
-Europa**.
+Each world has its own chapter after Freight: **Worlds: Luna, Mars, Cindara, Glacira, Greenxertz, Nyxara,
+Europa and Titan**.
 Every one has five steps: land there, mine its ore, build with a block only that world gives you, weather its
 storm (on the Moon, its night) for two minutes under open sky, and root your first terraformed ground. Your
 progress in the older chapters is untouched.
 
-**Worlds: Europa** (2.4.0) is the last chapter: land on Europa, mine Deuterium Ice for a shard, place Cut Europa
+**Worlds: Europa** (2.4.0): land on Europa, mine Deuterium Ice for a shard, place Cut Europa
 Ice, last two minutes under the open sky through a **plume fall or a radiation storm** (either one counts; under
 the ice shell there is no weather), and stand on ice your Terraformer has softened. See [Europa](Europa).
+
+**Worlds: Titan** (2.7.0) is the last chapter: land on Titan, mine Clathrate Ore for a Methane Clathrate, place
+Tholin Bricks, last two minutes under the open sky through methane rain, and stand on ground your Terraformer has
+settled. See [Titan](Titan).
 
 With NeroQuests installed, the **Worlds Apart** quest chapter follows the same journey with a four-quest line
 for each world.

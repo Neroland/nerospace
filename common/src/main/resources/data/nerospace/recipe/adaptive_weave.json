@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "V": "nerolandcore:voidglass",
+    "T": "nerospace:thermal_weave",
+    "C": "nerospace:cryo_weave",
+    "N": "#c:ingots/nerosteel"
+  },
+  "pattern": [
+    " V ",
+    "TNC",
+    " V "
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:adaptive_weave"
+  }
+}

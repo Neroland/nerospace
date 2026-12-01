@@ -55,6 +55,11 @@ public final class ModEntityAttributes {
                 za.co.neroland.nerospace.world.planet.europa.entity.VentRay.createAttributes());
         sink.accept(za.co.neroland.nerospace.world.planet.europa.EuropaContent.SHELL_SKATER.get(),
                 za.co.neroland.nerospace.world.planet.europa.entity.ShellSkater.createAttributes());
+        // Titan (2.7.0).
+        sink.accept(za.co.neroland.nerospace.world.planet.titan.TitanContent.METHANE_SKIMMER.get(),
+                za.co.neroland.nerospace.world.planet.titan.entity.MethaneSkimmer.createAttributes());
+        sink.accept(za.co.neroland.nerospace.world.planet.titan.TitanContent.DUNE_DRIFTER.get(),
+                za.co.neroland.nerospace.world.planet.titan.entity.DuneDrifter.createAttributes());
     }
 
     private ModEntityAttributes() {

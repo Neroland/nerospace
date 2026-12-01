@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "T": "#c:ingots/titanium",
+    "R": "#c:dusts/redstone",
+    "G": "#c:glass_blocks/colorless"
+  },
+  "pattern": [
+    "TRT",
+    "TGT",
+    " T "
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:kinetic_shield"
+  }
+}

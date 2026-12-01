@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "nerolandcore:methane_clathrate",
+    "nerolandcore:methane_clathrate",
+    "nerolandcore:methane_clathrate",
+    "nerolandcore:methane_clathrate",
+    "minecraft:bucket"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:methane_bucket"
+  }
+}

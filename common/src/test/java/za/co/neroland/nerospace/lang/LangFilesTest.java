@@ -2,22 +2,30 @@ package za.co.neroland.nerospace.lang;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
+import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.io.IOException;
 import java.io.InputStream;
 import java.io.InputStreamReader;
+import java.net.URISyntaxException;
+import java.net.URL;
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 import java.util.Map;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
+import java.util.stream.Stream;
 
 import com.google.gson.JsonElement;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 
+import org.junit.jupiter.api.Assumptions;
+import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 
@@ -71,5 +79,28 @@ class LangFilesTest {
             assertEquals(tokens(e.getValue().getAsString()), tokens(translated),
                     locale + " placeholder mismatch for " + e.getKey());
         }
+    }
+
+    /**
+     * Every item definition ({@code assets/nerospace/items/<id>.json}) has an {@code item.nerospace.<id>} name in
+     * en_us. On 26.x a BlockItem's description id is {@code item.<ns>.<id>}, not the block's key, so a block item
+     * without its own item key shows the raw key in tooltips and the creative tab.
+     */
+    @Test
+    void everyItemHasAnEnglishName() throws IOException, URISyntaxException {
+        URL items = LangFilesTest.class.getResource("/assets/nerospace/items");
+        Assumptions.assumeTrue(items != null && "file".equals(items.getProtocol()),
+                "item definitions are not on this cell's test classpath as a directory");
+        JsonObject en = load("en_us");
+        List<String> missing = new ArrayList<>();
+        try (Stream<Path> files = Files.list(Path.of(items.toURI()))) {
+            files.map(f -> f.getFileName().toString())
+                    .filter(n -> n.endsWith(".json"))
+                    .map(n -> n.substring(0, n.length() - 5))
+                    .sorted()
+                    .filter(id -> !en.has("item.nerospace." + id))
+                    .forEach(missing::add);
+        }
+        assertTrue(missing.isEmpty(), "en_us has no item.nerospace.<id> for " + missing);
     }
 }

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "N": "#c:ingots/nerosteel",
+    "R": "#c:dusts/redstone",
+    "C": "#c:gems/cindrite"
+  },
+  "pattern": [
+    "NRN",
+    "RCR",
+    "NRN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:power_cell"
+  }
+}

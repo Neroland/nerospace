@@ -59,7 +59,9 @@ class HeightmapTagCoverageTest {
             // Europa
             "brine", "fluid-like block (no collision, replaceable) - vanilla excludes water/lava",
             "tube_mat", "carpet-height microbial mat - vanilla excludes carpets",
-            "penitente_blade", "thin ice blade (cross model, breaks underfoot) - like a plant, not a solid"));
+            "penitente_blade", "thin ice blade (cross model, breaks underfoot) - like a plant, not a solid",
+            // Titan (2.7.0)
+            "liquid_methane", "fluid block (no collision) - vanilla excludes water/lava"));
 
     private static Map<String, String> merged(Map<String, String> a, Map<String, String> b) {
         Map<String, String> out = new java.util.TreeMap<>(a);

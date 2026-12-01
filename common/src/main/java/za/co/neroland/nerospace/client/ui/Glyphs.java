@@ -99,6 +99,8 @@ public final class Glyphs {
             case DIAMOND_DUST -> Glyph.DIAMOND_DUST;
             case SPORE_BLOOM -> Glyph.SPORE_BLOOM;
             case FLARE -> Glyph.FLARE;
+            // Titan's methane rain shares the falling-particles glyph.
+            case METHANE_RAIN -> Glyph.ASH_FALL;
             default -> Glyph.W_NONE;
         };
     }

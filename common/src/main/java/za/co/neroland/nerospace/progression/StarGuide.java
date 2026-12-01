@@ -90,6 +90,12 @@ public final class StarGuide {
     }
 
     /** An item icon by Nerospace id, looked up lazily (the table is built before registries are populated). */
+    /** An item of Neroland Core's by id (2.7.0: Titan's clathrate), resolved at display time. */
+    private static Supplier<ItemLike> coreItem(String path) {
+        net.minecraft.resources.Identifier id = net.minecraft.resources.Identifier.fromNamespaceAndPath("nerolandcore", path);
+        return () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(id);
+    }
+
     private static Supplier<ItemLike> item(String path) {
         // Ores and their raw materials live in Neroland Core since its 1.25.0.
         net.minecraft.resources.Identifier id = za.co.neroland.nerolandcore.registry.LegacyIds.blockOrItem(NerospaceCommon.MOD_ID, path) != null
@@ -157,10 +163,13 @@ public final class StarGuide {
             new Chapter("vacuum", List.of(
                     step("oxygen_generator", () -> ModBlocks.OXYGEN_GENERATOR.get(), "guide/oxygen_generator"),
                     step("gas_tank", () -> za.co.neroland.nerolandcore.registry.ModBlocks.GAS_TANK.get(), "guide/gas_tank"),
-                    step("oxygen_suit", () -> ModItems.OXYGEN_SUIT_HELMET.get(), "guide/oxygen_suit"),
-                    step("oxygen_suit_t2", () -> ModItems.OXYGEN_SUIT_T2_HELMET.get(), "guide/oxygen_suit_t2"),
-                    step("thermal_suit", () -> ModItems.OXYGEN_SUIT_HEAT_HELMET.get(), "guide/thermal_suit"),
-                    step("cryo_suit", () -> ModItems.OXYGEN_SUIT_COLD_HELMET.get(), "guide/cryo_suit"))),
+                    step("oxygen_suit", () -> za.co.neroland.nerospace.suit.SuitItems.HELMET.get(), "guide/oxygen_suit"),
+                    step("oxygen_suit_t2", () -> za.co.neroland.nerospace.suit.SuitItems.HELMET.get(), "guide/oxygen_suit_t2"),
+                    step("thermal_suit", () -> za.co.neroland.nerospace.suit.SuitItems.THERMAL_WEAVE.get(), "guide/thermal_suit"),
+                    step("cryo_suit", () -> za.co.neroland.nerospace.suit.SuitItems.CRYO_WEAVE.get(), "guide/cryo_suit"),
+                    step("suit_fabricator", () -> za.co.neroland.nerospace.suit.SuitItems.FABRICATOR.get(), "guide/suit_fabricator"),
+                    step("rad_lining_module", () -> ModItems.RAD_LINING.get(), "guide/rad_lining"),
+                    step("first_flight", () -> za.co.neroland.nerospace.suit.SuitItems.FLIGHT_HARNESS.get(), "guide/first_flight"))),
             new Chapter("terraforming", List.of(
                     step("terraformer", () -> ModBlocks.TERRAFORMER.get(), "guide/terraformer"),
                     step("terraformed_ground", () -> ModBlocks.TERRAFORMER.get(), "guide/terraformed_ground"),
@@ -206,7 +215,14 @@ public final class StarGuide {
                     step("worlds_europa_terraform", () -> ModBlocks.TERRAFORMER.get(), "worlds/europa/terraform"),
                     hiddenStep("rare_earth",
                             () -> za.co.neroland.nerospace.world.planet.europa.EuropaContent.RAW_EUROPIUM.get(),
-                            "europa/rare_earth"))));
+                            "europa/rare_earth"))),
+            // ---- 2.7 Titan (chapter 17), appended. The ore is Neroland Core's methane clathrate, looked up by id.
+            new Chapter("worlds_titan", List.of(
+                    step("worlds_titan_arrive", item("tholin_sand"), "titan"),
+                    step("worlds_titan_ore", coreItem("methane_clathrate"), "worlds/titan/ore"),
+                    step("worlds_titan_block", item("tholin_bricks"), "worlds/titan/block"),
+                    step("worlds_titan_weather", item("methane_bucket"), "worlds/titan/weather"),
+                    step("worlds_titan_terraform", () -> ModBlocks.TERRAFORMER.get(), "worlds/titan/terraform"))));
 
     public static final int CHAPTER_COUNT = CHAPTERS.size();
 

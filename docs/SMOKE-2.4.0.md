@@ -21,7 +21,7 @@ they are on the checklist. What stands in for them is unit tests on the pure mat
 | Config keys and defaults | `ConfigSchemaCompatTest` | pass |
 | Log scrub | `ShaderLogScrubTest` | pass |
 
-Gate results are in `docs/HANDOVER-2.4.0.md`.
+Gate results: all 27 cells built with 884 tests green, `ecjCheck` clean on the checked nodes, recorded at the 2.4.0 release.
 
 ## Dedicated-server load test (2026-11-21)
 

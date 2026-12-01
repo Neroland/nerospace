@@ -1,0 +1,22 @@
+{
+  "title": "quest.nerospace.worlds_apart.titan_prospector.title",
+  "description": "quest.nerospace.worlds_apart.titan_prospector.desc",
+  "icon": "nerolandcore:methane_clathrate",
+  "prerequisites": [
+    "nerospace:worlds_apart/titan_landfall"
+  ],
+  "objectives": [
+    {
+      "type": "neroquests:collect_item",
+      "item": "nerolandcore:methane_clathrate",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 250
+    }
+  ],
+  "scope": "player"
+}

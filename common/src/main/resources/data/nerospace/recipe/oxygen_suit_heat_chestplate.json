@@ -1,9 +1,12 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "nerospace:suit_upgrade",
   "category": "equipment",
   "key": {
     "G": "nerolandcore:cindrite",
-    "H": "nerospace:oxygen_suit_t2_chestplate"
+    "H": [
+      "nerospace:oxygen_suit_t2_chestplate",
+      "nerospace:suit_chestplate"
+    ]
   },
   "pattern": [
     " G ",
@@ -11,6 +14,13 @@
     " G "
   ],
   "result": {
-    "id": "nerospace:oxygen_suit_heat_chestplate"
-  }
+    "id": "nerospace:suit_chestplate",
+    "components": {
+      "nerospace:suit_loadout": {
+        "frame": 1,
+        "weave": "nerospace:thermal_weave"
+      }
+    }
+  },
+  "weave": "nerospace:thermal_weave"
 }

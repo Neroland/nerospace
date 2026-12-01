@@ -127,7 +127,9 @@ public final class PlanetWeather {
             if (player.isSpectator() || player.getAbilities().instabuild) {
                 continue;
             }
-            if (OxygenManager.isSealedFromAtmosphere(level, player)) {
+            // A full suit seals out the bloom; so does a helmet carrying a switched-on Spore Filter on its own.
+            if (OxygenManager.isSealedFromAtmosphere(level, player)
+                    || za.co.neroland.nerospace.suit.SuitModules.sporeFiltered(player)) {
                 continue;
             }
             player.addEffect(new MobEffectInstance(MobEffects.NAUSEA, SPORE_NAUSEA_TICKS, 0, true, false));

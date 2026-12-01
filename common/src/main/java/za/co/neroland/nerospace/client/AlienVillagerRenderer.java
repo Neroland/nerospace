@@ -37,6 +37,9 @@ public class AlienVillagerRenderer
     /** Brinekin (Europa): pale blue-grey skin with rust-salt markings and a glowing cyan throat. */
     private static final Identifier BRINEKIN = tex("alien_villager_brinekin");
     private static final Identifier BRINEKIN_GLOW = tex("alien_villager_brinekin_glow");
+    /** Hazeborn (Titan): padded dusk-brown hood and haze-orange robe, amber eyes and methane lamp. */
+    private static final Identifier HAZEBORN = tex("alien_villager_hazeborn");
+    private static final Identifier HAZEBORN_GLOW = tex("alien_villager_hazeborn_glow");
 
     @SuppressWarnings("this-escape")
     public AlienVillagerRenderer(EntityRendererProvider.Context context) {
@@ -51,6 +54,7 @@ public class AlienVillagerRenderer
             case GLACIRA -> GLACIRA_GLOW;
             case NYXARA -> DUSKBORN_GLOW;
             case EUROPA -> BRINEKIN_GLOW;
+            case TITAN -> HAZEBORN_GLOW;
             case GREENXERTZ -> GLOW;
         };
     }
@@ -76,6 +80,7 @@ public class AlienVillagerRenderer
             case GLACIRA -> GLACIRA;
             case NYXARA -> DUSKBORN;
             case EUROPA -> BRINEKIN;
+            case TITAN -> HAZEBORN;
             case GREENXERTZ -> (state.biomeId != null && state.biomeId.contains("meadow")) ? MEADOW : BASE;
         };
     }
@@ -97,6 +102,7 @@ public class AlienVillagerRenderer
             case GLACIRA -> new float[] {1.08F, 1.04F};
             case NYXARA -> new float[] {0.9F, 1.14F};
             case EUROPA -> new float[] {0.96F, 1.06F};
+            case TITAN -> new float[] {1.06F, 1.0F};
             case GREENXERTZ -> new float[] {1.0F, 1.0F};
         };
     }

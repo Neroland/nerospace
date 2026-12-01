@@ -1,0 +1,135 @@
+{
+  "shaderDimension": "overworld",
+  "background": {
+    "zenith": "#8A5A2E",
+    "horizon": "#C98A4B",
+    "nightZenith": "#1A0F08",
+    "nightHorizon": "#3A2410",
+    "blend": "daylight",
+    "rampTopDeg": 80.0,
+    "rampTexture": "nerospace:textures/sky/horizon_ramp_soft.png"
+  },
+  "fog": {
+    "color": "#C27A3A",
+    "nightColor": "#2A1A0E",
+    "start": 0.1,
+    "end": 0.5
+  },
+  "stars": {
+    "count": 0,
+    "brightness": 0.0,
+    "alwaysVisible": false,
+    "tint": "#FFFFFF",
+    "palette": "natural",
+    "twinkle": 0.0,
+    "sizeScale": 0.75
+  },
+  "sun": [
+    {
+      "id": "sol",
+      "texture": "nerospace:textures/sky/titan_sun.png",
+      "size": 4.0,
+      "color": "#FFD9A0",
+      "glow": 0.6,
+      "orbitPeriodDays": 1.0,
+      "phaseOffset": 0.0,
+      "inclination": 20.0
+    }
+  ],
+  "moons": [],
+  "bodies": [
+    {
+      "id": "saturn",
+      "texture": "nerospace:textures/sky/titan_saturn.png",
+      "size": 30.0,
+      "color": "#E8C890",
+      "glow": 0.0,
+      "fixedAngle": {
+        "yaw": 20.0,
+        "pitch": 38.0
+      },
+      "phases": false,
+      "earthshine": 0.0
+    }
+  ],
+  "clouds": "none",
+  "cloudLayer": {
+    "texture": "nerospace:textures/sky/titan_haze.png",
+    "color": "#D09050",
+    "nightColor": "#3A2614",
+    "altitudeDeg": 22.0,
+    "opacity": 0.55,
+    "driftDegPerSecond": 0.05,
+    "tilesAround": 6,
+    "weatherOpacity": {
+      "METHANE_RAIN": 0.85
+    }
+  },
+  "horizonHaze": {
+    "color": "#D9964F",
+    "strength": 0.6,
+    "nightColor": "#3A2410",
+    "nightStrength": 0.45
+  },
+  "weatherTints": {
+    "METHANE_RAIN": {
+      "sky": "#6E4A2C",
+      "fog": "#7A5232",
+      "strengthAtPeak": 0.6,
+      "bodyFade": 0.6,
+      "starFade": 1.0,
+      "hazeBoost": 0.5,
+      "hazeColor": "#8A6A4A"
+    }
+  },
+  "gradient": [
+    {
+      "phase": 0.0,
+      "zenith": "#5A3A22",
+      "horizon": "#9A6A3A",
+      "fog": "#8A5A30"
+    },
+    {
+      "phase": 0.06,
+      "zenith": "#8A5A2E",
+      "horizon": "#C98A4B",
+      "fog": "#C27A3A"
+    },
+    {
+      "phase": 0.25,
+      "zenith": "#9A6634",
+      "horizon": "#D49A58",
+      "fog": "#C88442"
+    },
+    {
+      "phase": 0.44,
+      "zenith": "#8A5A2E",
+      "horizon": "#C98A4B",
+      "fog": "#C27A3A"
+    },
+    {
+      "phase": 0.5,
+      "zenith": "#5A3A22",
+      "horizon": "#9A6A3A",
+      "fog": "#7A4E2A"
+    },
+    {
+      "phase": 0.56,
+      "zenith": "#241608",
+      "horizon": "#3A2410",
+      "fog": "#2A1A0E"
+    },
+    {
+      "phase": 0.75,
+      "zenith": "#1A0F08",
+      "horizon": "#3A2410",
+      "fog": "#2A1A0E"
+    },
+    {
+      "phase": 0.94,
+      "zenith": "#241608",
+      "horizon": "#3A2410",
+      "fog": "#2A1A0E"
+    }
+  ]
+}

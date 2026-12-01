@@ -8,7 +8,6 @@ import za.co.neroland.nerolandcore.meteor.MeteorPlanets;
 import za.co.neroland.nerospace.data.NerospaceErasure;
 import za.co.neroland.nerospace.link.NerospaceLinkModule;
 import za.co.neroland.nerospace.platform.Services;
-import za.co.neroland.nerospace.registry.ModItems;
 import za.co.neroland.nerospace.registry.ModRegistries;
 
 /**

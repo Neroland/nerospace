@@ -42,6 +42,8 @@ import za.co.neroland.nerospace.world.planet.ClockSource;
 import za.co.neroland.nerospace.world.planet.PlanetClock;
 import za.co.neroland.nerospace.world.planet.PlanetDefinition;
 import za.co.neroland.nerospace.world.planet.PlanetWeather;
+import za.co.neroland.nerospace.suit.SuitDisplay;
+import za.co.neroland.nerospace.suit.SuitFrame;
 import za.co.neroland.nerospace.world.planet.Planets;
 import za.co.neroland.nerospace.world.planet.WeatherEvent;
 import za.co.neroland.nerospace.world.planet.nyxara.worldgen.NyxaraBand;
@@ -63,6 +65,8 @@ public final class NerospaceDemoModule implements DemoModule {
     private static final int LAUNCH_Z = 7;
     private static final int MACHINE_Z = 17;
     private static final int TRAVEL_Z = 25;
+    /** 2.7.0: the Pathfinder Suit row, between the machine line and the travel pads. */
+    private static final int SUIT_Z = 21;
 
     /** How far an outpost deck stands above the ground it is built over, and the longest leg under it. */
     private static final int DECK_RISE = 3;
@@ -93,8 +97,15 @@ public final class NerospaceDemoModule implements DemoModule {
             new Outpost("glacira", "aurora", 0, 0, Float.NaN),
             new Outpost("greenxertz", "twin_noon", 0, 0, Float.NaN),
             new Outpost("nyxara", "band", 0, 0, Float.NaN),
-            // 2.4.0: Europa under the eclipse (the sun behind Jupiter), appended last.
-            new Outpost("europa", "eclipse", 0, 0, Float.NaN));
+            // 2.4.0: Europa under the eclipse (the sun behind Jupiter).
+            new Outpost("europa", "eclipse", 0, 0, Float.NaN),
+            // 2.7.0: Titan, a methane sea shore under the haze with Saturn, appended last (first pad of row two).
+            new Outpost("titan", "methane_sea", 0, 0, Float.NaN));
+
+    /** Travel pads per row (the plot is 36 wide, pads stand 4 apart from x = 4); later pads start a new row. */
+    static final int PADS_PER_ROW = 8;
+    /** Distance between pad rows. */
+    static final int PAD_ROW_STEP = 3;
 
     /** Registers the module with Core; additive, never fails Nerospace's init. */
     public static void register() {
@@ -141,6 +152,7 @@ public final class NerospaceDemoModule implements DemoModule {
     public void build(DemoBuildContext ctx) {
         buildLaunchRow(ctx);
         buildMachineLine(ctx);
+        buildSuitRow(ctx);
         buildTravelPads(ctx);
     }
 
@@ -195,6 +207,41 @@ public final class NerospaceDemoModule implements DemoModule {
         rocket.addFuel(tier.fuelCapacity());
         rocket.addOxygen(tier.oxygenCapacity());
         level.addFreshEntity(rocket);
+    }
+
+    // --- Pathfinder Suit row -----------------------------------------------------------------------------------
+
+    /**
+     * A powered Suit Fabricator and Suit Dock, then the four frames on armour stands, each fitted the way a player
+     * would fit it on the world that frame is made for. The stands are invulnerable display pieces.
+     */
+    private static void buildSuitRow(DemoBuildContext ctx) {
+        int z = SUIT_Z;
+        ctx.set(ctx.at(4, 1, z),
+                za.co.neroland.nerolandcore.registry.ModBlocks.CREATIVE_BATTERY.get().defaultBlockState());
+        ctx.set(ctx.at(5, 1, z), ModBlocks.SUIT_FABRICATOR.get().defaultBlockState());
+        ctx.set(ctx.at(7, 1, z), ModBlocks.SUIT_DOCK.get().defaultBlockState());
+        ctx.label(ctx.at(6, 4, z), Component.translatable("demo.nerospace.label.suit_workshop"));
+
+        suitStand(ctx, ctx.at(11, 1, z), SuitFrame.MK1);
+        suitStand(ctx, ctx.at(16, 1, z), SuitFrame.MK2);
+        suitStand(ctx, ctx.at(21, 1, z), SuitFrame.MK3);
+        suitStand(ctx, ctx.at(26, 1, z), SuitFrame.MK4);
+    }
+
+    private static void suitStand(DemoBuildContext ctx, BlockPos at, SuitFrame frame) {
+        ServerLevel level = ctx.level();
+        net.minecraft.world.entity.decoration.ArmorStand stand = new net.minecraft.world.entity.decoration.ArmorStand(
+                level, at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D);
+        //? if >=26.3 {
+        /*stand.setPermanentlyInvulnerable(true);
+        *///?} else {
+        stand.setInvulnerable(true);
+        //?}
+        stand.setYRot(180.0F); // face north, across the row towards the machine line
+        SuitDisplay.dress(stand, frame);
+        level.addFreshEntity(stand);
+        ctx.label(at.above(3), Component.translatable("demo.nerospace.label.suit_frame." + (frame.ordinal() + 1)));
     }
 
     // --- machine line ----------------------------------------------------------------------------------------
@@ -258,8 +305,11 @@ public final class NerospaceDemoModule implements DemoModule {
     // --- travel pads and outposts ----------------------------------------------------------------------------
 
     private static void buildTravelPads(DemoBuildContext ctx) {
-        int x = 4;
+        int index = -1;
         for (Outpost outpost : OUTPOSTS) {
+            index++;
+            int x = 4 + (index % PADS_PER_ROW) * 4;
+            int z = TRAVEL_Z + (index / PADS_PER_ROW) * PAD_ROW_STEP;
             PlanetDefinition planet = planet(outpost.world());
             if (planet == null) {
                 continue;
@@ -270,10 +320,10 @@ public final class NerospaceDemoModule implements DemoModule {
             }
             try {
                 Arrival arrival = buildOutpost(ctx, world, planet, outpost);
-                BlockPos plate = ctx.at(x, 1, TRAVEL_Z);
+                BlockPos plate = ctx.at(x, 1, z);
                 ctx.travelPad(plate, planet.dimension(), arrival.at(), arrival.yaw(), arrival.pitch());
                 // Labels float well above the plate: an armor stand touching a pressure plate would hold it down.
-                ctx.guide(ctx.at(x, 5, TRAVEL_Z), List.of(
+                ctx.guide(ctx.at(x, 5, z), List.of(
                         Component.translatable("demo.nerospace.label.travel",
                                 Destinations.displayName(planet.dimension()))
                                 .withStyle(ChatFormatting.AQUA),
@@ -281,7 +331,6 @@ public final class NerospaceDemoModule implements DemoModule {
             } catch (RuntimeException e) {
                 NerospaceCommon.LOGGER.warn("[Nerospace] demo outpost on {} not built", outpost.world(), e);
             }
-            x += 4;
         }
     }
 

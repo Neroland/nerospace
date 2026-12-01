@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "T": "#c:ingots/titanium",
+    "F": "nerospace:rocket_fuel_canister",
+    "R": "#c:dusts/redstone"
+  },
+  "pattern": [
+    "T T",
+    "FRF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:jump_jet"
+  }
+}

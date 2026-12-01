@@ -45,10 +45,12 @@ public final class NerospacePlanets {
     public static final PlanetId NYXARA = of("nyxara");
     /** Europa ({@code nerospace:europa}) — added in 2.4. Its dimension may not exist on every server yet. */
     public static final PlanetId EUROPA = of("europa");
+    /** Titan ({@code nerospace:titan}) — added in 2.7. Its dimension may not exist on every server yet. */
+    public static final PlanetId TITAN = of("titan");
 
     /** 1.x order first, 2.0 planets appended. */
     private static final List<PlanetId> ALL = List.of(GREENXERTZ, CINDARA, GLACIRA, STATION, LUNA, MARS, NYXARA,
-            EUROPA);
+            EUROPA, TITAN);
 
     private NerospacePlanets() {
     }

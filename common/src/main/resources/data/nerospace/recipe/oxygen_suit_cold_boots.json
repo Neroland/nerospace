@@ -1,9 +1,12 @@
 {
-  "type": "minecraft:crafting_shaped",
+  "type": "nerospace:suit_upgrade",
   "category": "equipment",
   "key": {
     "G": "nerolandcore:glacite",
-    "H": "nerospace:oxygen_suit_t2_boots"
+    "H": [
+      "nerospace:oxygen_suit_t2_boots",
+      "nerospace:suit_boots"
+    ]
   },
   "pattern": [
     " G ",
@@ -11,6 +14,13 @@
     " G "
   ],
   "result": {
-    "id": "nerospace:oxygen_suit_cold_boots"
-  }
+    "id": "nerospace:suit_boots",
+    "components": {
+      "nerospace:suit_loadout": {
+        "frame": 1,
+        "weave": "nerospace:cryo_weave"
+      }
+    }
+  },
+  "weave": "nerospace:cryo_weave"
 }

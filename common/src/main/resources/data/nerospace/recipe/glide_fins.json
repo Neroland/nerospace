@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "P": "minecraft:phantom_membrane",
+    "C": "#c:gems/cindrite",
+    "N": "#c:ingots/nerosteel"
+  },
+  "pattern": [
+    "P P",
+    "CNC"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:glide_fins"
+  }
+}

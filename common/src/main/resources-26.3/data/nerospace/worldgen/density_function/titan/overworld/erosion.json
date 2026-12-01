@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:noise",
+    "noise": "nerospace:titan/erosion",
+    "shift_x": "nerospace:titan/shift_x",
+    "shift_z": "nerospace:titan/shift_z",
+    "xz_scale": 0.25,
+    "y_scale": 0.0
+  }
+}
