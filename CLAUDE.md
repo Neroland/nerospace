@@ -37,10 +37,17 @@
   `stonecutter.gradle.kts` (the REAL root build script — Stonecutter repoints `buildFileName` here; the
   root `build.gradle.kts` is a comment-only file kept for Dependabot), `gradle.properties`, `gradlew`, `gradle/`. Every build script is **Kotlin DSL**
   (`.gradle.kts`); each loader's `build.gradle.kts` is the central script for all of its nodes.
+- **Shared build conventions.** The scripts apply the `za.co.neroland.*` convention plugins from
+  [neroland-gradle](https://github.com/Neroland/neroland-gradle) (`settings`, `controller`, `neoforge`, `forge`,
+  `fabric`) and hold only what Nerospace does differently, through the `neroland { }` extension: the renames, the
+  legacy recipe/advancement/worldgen rewrites, armour and equipment assets, loader overlays
+  (`<loader>/src/main/resources-<mc>`, `mergeLoaderResources`), the NeroEconomy compat dependency, test
+  properties, the 1.20.x mixin additions and the 26.3 gallery capture. Change shared build behaviour in
+  neroland-gradle, not here; plugin and loader-tool versions are pinned there.
 - **Version/loader axis = Stonecutter.** Each loader×MC is a real node `:<loader>:<mc>`
   (`:fabric:26.1.2 :fabric:26.2 :fabric:26.3 :neoforge:26.1.2 :neoforge:26.2 :neoforge:26.3 :forge:26.1.2 :forge:26.2 :forge:26.3`). `common` is NOT a node — its source is
   spliced via `rootProject.ext.commonJava` / `commonResources`. Dep pins live in `gradle.properties` as
-  `*_version_<mc>` keys; `mc_versions` lists every Minecraft line (the per-loader filters are in `settings.gradle.kts`).
+  `*_version_<mc>` keys; `mc_versions` lists every Minecraft line (the per-loader filters come from the `za.co.neroland.settings` plugin).
 - **Version-specific code in `common/`.** Non-active nodes run `common/` through Stonecutter (`stonecutterProcessCommon`), so shared code uses the same `//? if >=26.3 {` blocks as the loader `src/` trees. Keep the files in the vcsVersion state, and never put a `*/` inside a disabled block. Datapack files whose format differs by version go in `common/src/main/resources-<mc>/`, which is merged over `common/src/main/resources` for every node at or above `<mc>` (`mergeCommonResources`).
 - `legacy/` = the retired **standalone single-loader** project (kept until the port is 120% confirmed;
   NOT built or shipped). The cutover runbook is `post_port.md`.
