@@ -7,8 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.7.1] - 2026-12-02
+
+### Changed
+
+- Build: the Gradle scripts now apply the shared Neroland convention plugins (`za.co.neroland.*`, neroland-gradle
+  0.1.0) and keep only what Nerospace does differently. The jars' contents are unchanged apart from the fixes below.
+
 ### Fixed
 
+- Fabric: the 26.x jars now require Java 25, the version they are compiled for (they declared Java 21).
 - Build: a comment-only root `build.gradle.kts` is back so Dependabot's Gradle updates work again; Gradle never
   evaluates it.
 

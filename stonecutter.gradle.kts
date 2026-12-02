@@ -1,337 +1,289 @@
 import dev.kikugie.stonecutter.build.StonecutterBuildExtension
 import groovy.json.JsonOutput
 import groovy.json.JsonSlurper
-import org.gradle.plugins.ide.eclipse.model.Classpath
-import org.gradle.plugins.ide.eclipse.model.EclipseModel
-import org.gradle.plugins.ide.eclipse.model.SourceFolder
+import za.co.neroland.gradle.argList
+import za.co.neroland.gradle.findPython
+import za.co.neroland.gradle.pythonCandidates
+import za.co.neroland.gradle.pyenvRoot
+import za.co.neroland.gradle.runPythonTool
 import java.io.File
-import java.util.Properties
-import java.util.regex.Pattern
 
-// =====================================================================
-// Stonecutter controller — this IS the root project's build script.
-// (Stonecutter repoints rootProject.buildFileName here, so the root
-// build config lives in this file.)
-//
-// Holds: (a) the active version checked out in the IDE, (b) the shared
-// config applied to every loader node, (c) the shared-common source roots.
-// =====================================================================
+// Stonecutter controller: the root project's build script (Stonecutter repoints rootProject.buildFileName here).
+// The shared node configuration (Java release per line, repositories, common/ processing and renames, resource
+// overlays, 1.20.x resource shapes, Eclipse projects, syncModels/genAssets) is za.co.neroland.controller; this file
+// holds what Nerospace does differently: its own recipe/advancement/worldgen rewrites for older lines, armour and
+// equipment assets, loader-specific resource overlays, the 1.20.x mixin additions and compressScreenshots.
 plugins {
-    id("dev.kikugie.stonecutter")
+    id("za.co.neroland.controller")
 }
 
-// The version checked out in the IDE / used by a plain `build`. This is the committed
-// source state: it matches vcsVersion in settings.gradle.kts and minecraft_version in
-// gradle.properties. The full matrix is listed in settings.gradle.kts; switching the
-// IDE does not change that. A string LITERAL — Stonecutter rewrites it in place on switch.
+// The version checked out in the IDE / used by a plain `build`. This is the committed source state: it matches
+// vcsVersion in settings.gradle.kts and minecraft_version in gradle.properties. A string LITERAL: Stonecutter
+// rewrites it in place on switch.
 stonecutter active "26.2"
 
-allprojects {
-    group = rootProject.property("mod_group_id")!!
-    version = rootProject.property("mod_version")!!
-}
+neroland {
+    dependsOnCore = true
+    // NeroEconomy (optional, compileOnly) from GitHub Packages, like Core.
+    sibling("neroeconomy")
+    wikiResources = true
+    // Wiki chrome (_Sidebar and other _* pages) stays out of the bundled wiki.
+    wikiExcludes = listOf("_*.md")
+    // Recipes and advancements use this file's own rewrites below (lore, stonecutting counts, icons).
+    legacyRecipes { enabled = false }
+    // Obfuscated Fabric lines: 1.20.x shares one access widener.
+    fabricLegacyAccessWidener = { if (it.startsWith("1.20.")) "1.20.accesswidener" else "$it.accesswidener" }
+    genAssetsScripts = listOf("tools/gen_textures.py", "tools/gen_bbmodels.py", "tools/rocket_models.py")
 
-// Mechanical renames for Minecraft lines older than the source state (the source is written for 26.x).
-// Applied, in order, to the shared common/ Java source of every node whose version is below `below`,
-// AFTER Stonecutter's own //? processing. Only for pure renames Mojang made with no behaviour change;
-// anything else uses //? if blocks in the source. `from` is a Java regex and `to` a Java replacement
-// string (`$1` = group 1), exactly as String.replaceAll reads them.
-data class LegacyRename(val below: String, val from: String, val to: String)
-
-val legacyRenames = listOf(
-    // 1.21.11 renamed ResourceLocation -> Identifier and ResourceKey.location() -> identifier().
-    LegacyRename("1.21.11", """\bIdentifier\b""", "ResourceLocation"),
-    LegacyRename("1.21.11", """\.identifier\(\)""", ".location()"),
-    LegacyRename("1.21", """\b((?:net\.minecraft\.resources\.)?ResourceLocation)\s*\.(?:fromNamespaceAndPath|parse|withDefaultNamespace)\(""", "new \$1("),
-    LegacyRename("1.20.5", """\bSpawnPlacementType\b""", "SpawnPlacements.Type"),
-    LegacyRename("1.20.5", """import net\.minecraft\.world\.entity\.SpawnPlacements\.Type;""", ""),
-    LegacyRename("1.20.5", """import net\.minecraft\.world\.entity\.SpawnPlacementTypes;""", ""),
-    LegacyRename("1.20.5", """\bSpawnPlacementTypes\.""", "SpawnPlacements.Type."),
-    LegacyRename("1.20.2", """\bAdvancementHolder\b""", "Advancement"),
-    LegacyRename("1.20.2", """\b(Advancement holder = (?:manager|advancements))\.get\(""", "\$1.getAdvancement("),
-    LegacyRename("1.20.5", """\.saturationModifier\(""", ".saturationMod("),
-    LegacyRename("1.20.5", """import net\.minecraft\.network\.RegistryFriendlyByteBuf;""", "import net.minecraft.network.FriendlyByteBuf;"),
-    LegacyRename("1.20.5", """\bRegistryFriendlyByteBuf\b""", "FriendlyByteBuf"),
-    LegacyRename("1.20.5", """import net\.minecraft\.network\.codec\.StreamCodec;""", "import za.co.neroland.nerolandcore.network.legacy.LegacyStreamCodec;"),
-    LegacyRename("1.20.5", """\bStreamCodec\b""", "LegacyStreamCodec"),
-    LegacyRename("1.20.5", """import net\.minecraft\.network\.protocol\.common\.custom\.CustomPacketPayload;""", "import za.co.neroland.nerolandcore.network.legacy.LegacyPayload;"),
-    LegacyRename("1.20.5", """(?<![.\w])CustomPacketPayload\b""", "LegacyPayload"),
-    LegacyRename("1.20.5", """!(\w+)\.isComponentsPatchEmpty\(\)""", "\$1.hasTag()"),
-    LegacyRename("1.20.5", """FluidStack\.isSameFluidSameComponents\((\w+), (\w+)\)""", "\$1.isFluidEqual(\$2)"),
-    LegacyRename("1.20.5", """\bResourceLocation\.STREAM_CODEC\.encode\(buf, ([^;]+)\);""", "buf.writeResourceLocation(\$1);"),
-    LegacyRename("1.20.5", """\bResourceLocation\.STREAM_CODEC\.decode\(buf\)""", "buf.readResourceLocation()"),
-    LegacyRename("1.20.5", """\bTransparentBlock\b""", "HalfTransparentBlock"),
-    LegacyRename("1.20.5", """\bMath\.clamp\(""", "net.minecraft.util.Mth.clamp("),
-    LegacyRename("1.20.5", """\bMath\.ceilDiv\(""", "net.minecraft.util.Mth.positiveCeilDiv("),
-    LegacyRename("1.20.5", """\bItemStack\.OPTIONAL_CODEC\b""", "ItemStack.CODEC"),
-    LegacyRename("1.20.5", """\bItemStack\.isSameItemSameComponents\(""", "ItemStack.isSameItemSameTags("),
-    LegacyRename("1.20.5", """\b(\w+)\.(getOrDefault|set)\(((?:za\.co\.neroland\.nerospace\.registry\.)?ModDataComponents\.[A-Z_]+)\.get\(\),""", "\$3.\$2(\$1,"),
-    LegacyRename("1.20.5", """\b(\w+)\.(has|remove)\(((?:za\.co\.neroland\.nerospace\.registry\.)?ModDataComponents\.[A-Z_]+)\.get\(\)\)""", "\$3.\$2(\$1)"),
-    LegacyRename("1.20.5", """import net\.minecraft\.core\.component\.DataComponents;""", ""),
-    LegacyRename("1.20.5", """\b(\w+)\.get\((?:net\.minecraft\.core\.component\.)?DataComponents\.CUSTOM_NAME\)""", "(\$1.hasCustomHoverName() ? \$1.getHoverName() : null)"),
-    LegacyRename("1.20.5", """\b(\w+)\.set\(DataComponents\.CUSTOM_NAME, """, "\$1.setHoverName("),
-    LegacyRename("1.20.5", """\bitem\.components\(\)\.has\(net\.minecraft\.core\.component\.DataComponents\.FOOD\)""", "item.isEdible()"),
-    LegacyRename("1.20.5", """\bthis\.registryAccess\(\)""", "this.level().registryAccess()"),
-    LegacyRename("1.20.5", """\bprotected ((?:[\w.<>]+) (?:getRenderShape|getShape|getCollisionShape|canSurvive|randomTick|tick|entityInside|onPlace|onRemove|updateShape|neighborChanged|useShapeForLightOcclusion|spawnAfterBreak|getDestroyProgress|isRandomlyTicking|attack|renderWidget|getDrops|getFluidState|onProjectileHit|getAnalogOutputSignal|hasAnalogOutputSignal|canBeReplaced|rotate)\()""", "public \$1"),
-    // 26.1 renamed GuiGraphics -> GuiGraphicsExtractor and its drawString(..) -> text(..). The text()
-    // rename is keyed on the receiver names this codebase uses for the graphics object (g / graphics).
-    LegacyRename("26.1", """\bGuiGraphicsExtractor\b""", "GuiGraphics"),
-    // 1.21.1-1.21.4 have no SavedDataType and an abstract NBT SavedData.save(..). Core ships look-alikes
-    // in data.compat; stores are declared through data.SavedDataCompat, so only these two lines differ.
-    LegacyRename("1.21.5", """import net\.minecraft\.world\.level\.saveddata\.SavedDataType;""", "import za.co.neroland.nerolandcore.data.compat.SavedDataType;"),
-    LegacyRename("1.21.5", """(\bclass\s+\w+\s+)extends\s+SavedData\b""", "\$1extends za.co.neroland.nerolandcore.data.compat.CodecSavedData"),
-    LegacyRename("26.1", """\b(g|graphics|guiGraphics)\.text\(""", "\$1.drawString("),
-    // 1.21.2 renamed Registry.get(ResourceLocation|ResourceKey) -> getValue(..) (same arguments, same result).
-    // Keyed on BuiltInRegistries receivers so Map.Entry/BlockState getValue(..) calls are left alone.
-    LegacyRename("1.21.2", """\b(BuiltInRegistries\.[A-Z_]+)\.getValue\(""", "\$1.get("),
-    // 1.21.1-1.21.5 have no ValueInput/ValueOutput (block entities load/save a CompoundTag + registry
-    // lookup). Core ships look-alikes in data.compat; the save/load overrides themselves are //? blocks.
-    LegacyRename("1.21.6", """import net\.minecraft\.world\.level\.storage\.ValueInput;""", "import za.co.neroland.nerolandcore.data.compat.ValueInput;"),
-    LegacyRename("1.21.6", """import net\.minecraft\.world\.level\.storage\.ValueOutput;""", "import za.co.neroland.nerolandcore.data.compat.ValueOutput;"),
-    // Loader APIs renamed for 26.1: Fabric Transfer's ContainerStorage was InventoryStorage, the payload
-    // registries were playS2C/playC2S; Forge's ModList was an instance (ModList.get()).
-    LegacyRename("26.1", """\bContainerStorage\b""", "InventoryStorage"),
-    LegacyRename("26.1", """PayloadTypeRegistry\.clientboundPlay\(\)""", "PayloadTypeRegistry.playS2C()"),
-    LegacyRename("26.1", """PayloadTypeRegistry\.serverboundPlay\(\)""", "PayloadTypeRegistry.playC2S()"),
-    LegacyRename("26.1", """\bModList\.(getMods|isLoaded|getModContainerById)\(""", "ModList.get().\$1("),
+    // Mechanical renames for older lines, applied after Neroland Core's baseline. Only pure renames Mojang made
+    // with no behaviour change; anything else uses //? if blocks in the source.
+    rename("1.20.5", """import net\.minecraft\.world\.entity\.SpawnPlacementTypes;""", "")
+    rename("1.20.5", """\bSpawnPlacementTypes\.""", "SpawnPlacements.Type.")
+    rename("1.20.2", """\bAdvancementHolder\b""", "Advancement")
+    rename("1.20.2", """\b(Advancement holder = (?:manager|advancements))\.get\(""", "\$1.getAdvancement(")
+    rename("1.20.5", """\.saturationModifier\(""", ".saturationMod(")
+    rename("1.20.5", """!(\w+)\.isComponentsPatchEmpty\(\)""", "\$1.hasTag()")
+    rename("1.20.5", """FluidStack\.isSameFluidSameComponents\((\w+), (\w+)\)""", "\$1.isFluidEqual(\$2)")
+    rename("1.20.5", """\bResourceLocation\.STREAM_CODEC\.encode\(buf, ([^;]+)\);""", "buf.writeResourceLocation(\$1);")
+    rename("1.20.5", """\bResourceLocation\.STREAM_CODEC\.decode\(buf\)""", "buf.readResourceLocation()")
+    rename("1.20.5", """\bTransparentBlock\b""", "HalfTransparentBlock")
+    rename("1.20.5", """\bMath\.clamp\(""", "net.minecraft.util.Mth.clamp(")
+    rename("1.20.5", """\bMath\.ceilDiv\(""", "net.minecraft.util.Mth.positiveCeilDiv(")
+    rename("1.20.5", """\bItemStack\.OPTIONAL_CODEC\b""", "ItemStack.CODEC")
+    rename("1.20.5", """\bItemStack\.isSameItemSameComponents\(""", "ItemStack.isSameItemSameTags(")
+    rename("1.20.5", """\b(\w+)\.(getOrDefault|set)\(((?:za\.co\.neroland\.nerospace\.registry\.)?ModDataComponents\.[A-Z_]+)\.get\(\),""", "\$3.\$2(\$1,")
+    rename("1.20.5", """\b(\w+)\.(has|remove)\(((?:za\.co\.neroland\.nerospace\.registry\.)?ModDataComponents\.[A-Z_]+)\.get\(\)\)""", "\$3.\$2(\$1)")
+    rename("1.20.5", """import net\.minecraft\.core\.component\.DataComponents;""", "")
+    rename("1.20.5", """\b(\w+)\.get\((?:net\.minecraft\.core\.component\.)?DataComponents\.CUSTOM_NAME\)""", "(\$1.hasCustomHoverName() ? \$1.getHoverName() : null)")
+    rename("1.20.5", """\b(\w+)\.set\(DataComponents\.CUSTOM_NAME, """, "\$1.setHoverName(")
+    rename("1.20.5", """\bitem\.components\(\)\.has\(net\.minecraft\.core\.component\.DataComponents\.FOOD\)""", "item.isEdible()")
+    rename("1.20.5", """\bthis\.registryAccess\(\)""", "this.level().registryAccess()")
+    rename("1.20.5", """\bprotected ((?:[\w.<>]+) (?:getRenderShape|getShape|getCollisionShape|canSurvive|randomTick|tick|entityInside|onPlace|onRemove|updateShape|neighborChanged|useShapeForLightOcclusion|spawnAfterBreak|getDestroyProgress|isRandomlyTicking|attack|renderWidget|getDrops|getFluidState|onProjectileHit|getAnalogOutputSignal|hasAnalogOutputSignal|canBeReplaced|rotate)\()""", "public \$1")
     // --- Nerospace additions (pure renames only; everything else is a //? block in the source) ---
     // 26.1 GuiGraphicsExtractor names, for this codebase's other receiver name (`extractor`) and the other methods.
-    LegacyRename("26.1", """\b(extractor)\.text\(""", "\$1.drawString("),
-    LegacyRename("26.1", """\b(g|graphics|guiGraphics|extractor)\.centeredText\(""", "\$1.drawCenteredString("),
-    LegacyRename("26.1", """\b(g|graphics|guiGraphics|extractor)\.textWithWordWrap\(""", "\$1.drawWordWrap("),
-    LegacyRename("26.1", """\b(g|graphics|guiGraphics|extractor)\.item\(""", "\$1.renderItem("),
-    LegacyRename("26.1", """\b(g|graphics|guiGraphics|extractor)\.outline\(""", "\$1.renderOutline("),
+    rename("26.1", """\b(extractor)\.text\(""", "\$1.drawString(")
+    rename("26.1", """\b(g|graphics|guiGraphics|extractor)\.centeredText\(""", "\$1.drawCenteredString(")
+    rename("26.1", """\b(g|graphics|guiGraphics|extractor)\.textWithWordWrap\(""", "\$1.drawWordWrap(")
+    rename("26.1", """\b(g|graphics|guiGraphics|extractor)\.item\(""", "\$1.renderItem(")
+    rename("26.1", """\b(g|graphics|guiGraphics|extractor)\.outline\(""", "\$1.renderOutline(")
     // 26.1 renamed ClickType -> ContainerInput and FarmBlock -> FarmlandBlock.
-    LegacyRename("26.1", """\bContainerInput\b""", "ClickType"),
-    LegacyRename("26.1", """\bFarmlandBlock\b""", "FarmBlock"),
+    rename("26.1", """\bContainerInput\b""", "ClickType")
+    rename("26.1", """\bFarmlandBlock\b""", "FarmBlock")
     // 26.1 made ChunkPos a record: static asLong(..) became pack(..), the BlockPos/long constructors became
     // containing(..)/unpack(..).
-    LegacyRename("26.1", """\bChunkPos\.pack\(""", "ChunkPos.asLong("),
-    LegacyRename("26.1", """\bChunkPos\.containing\(""", "new ChunkPos("),
-    LegacyRename("26.1", """\bChunkPos\.unpack\(""", "new ChunkPos("),
+    rename("26.1", """\bChunkPos\.pack\(""", "ChunkPos.asLong(")
+    rename("26.1", """\bChunkPos\.containing\(""", "new ChunkPos(")
+    rename("26.1", """\bChunkPos\.unpack\(""", "new ChunkPos(")
     // 26.1 Player.sendSystemMessage/sendOverlayMessage were displayClientMessage(.., false|true); routed through
     // compat.mc.ChatCompat so the receiver keeps its static type.
-    LegacyRename("26.1", """(?<![\w.])([a-z]\w*(?:\.[a-z]\w*)*)\.sendSystemMessage\(""", "za.co.neroland.nerospace.compat.mc.ChatCompat.system(\$1, "),
-    LegacyRename("26.1", """(?<![\w.])([a-z]\w*(?:\.[a-z]\w*)*)\.sendOverlayMessage\(""", "za.co.neroland.nerospace.compat.mc.ChatCompat.overlay(\$1, "),
+    rename("26.1", """(?<![\w.])([a-z]\w*(?:\.[a-z]\w*)*)\.sendSystemMessage\(""", "za.co.neroland.nerospace.compat.mc.ChatCompat.system(\$1, ")
+    rename("26.1", """(?<![\w.])([a-z]\w*(?:\.[a-z]\w*)*)\.sendOverlayMessage\(""", "za.co.neroland.nerospace.compat.mc.ChatCompat.overlay(\$1, ")
     // 26.1 screen render names: Screen.render -> extractRenderState (keyed on the GUI-graphics argument so entity
     // renderers' extractRenderState is left alone), AbstractContainerScreen.renderLabels -> extractLabels.
-    LegacyRename("26.1", """\bextractRenderState\((?=\s*(?:GuiGraphics(?:Extractor)?\b|(?:g|extractor|graphics|guiGraphics)\s*,))""", "render("),
-    LegacyRename("26.1", """\bextractLabels\(""", "renderLabels("),
+    rename("26.1", """\bextractRenderState\((?=\s*(?:GuiGraphics(?:Extractor)?\b|(?:g|extractor|graphics|guiGraphics)\s*,))""", "render(")
+    rename("26.1", """\bextractLabels\(""", "renderLabels(")
     // 26.1 moved CameraRenderState into renderer.state.level and replaced Level.getDayTime() with world clocks.
-    LegacyRename("26.1", """import net\.minecraft\.client\.renderer\.state\.level\.CameraRenderState;""", "import net.minecraft.client.renderer.state.CameraRenderState;"),
-    LegacyRename("26.1", """\.getDefaultClockTime\(\)""", ".getDayTime()"),
+    rename("26.1", """import net\.minecraft\.client\.renderer\.state\.level\.CameraRenderState;""", "import net.minecraft.client.renderer.state.CameraRenderState;")
+    rename("26.1", """\.getDefaultClockTime\(\)""", ".getDayTime()")
     // Other 26.1 renames: ItemStack.getItemHolder -> typeHolder, Particle.getLightColor -> getLightCoords,
     // Holder.Reference.isBound -> areComponentsBound, ItemContainerContents.nonEmptyStream (+copy) ->
     // nonEmptyItemCopyStream, Entity.interact gained the hit location (unused by these overrides).
-    LegacyRename("26.1", """\.typeHolder\(\)""", ".getItemHolder()"),
-    LegacyRename("26.1", """\bgetLightCoords\(""", "getLightColor("),
-    LegacyRename("26.1", """\.areComponentsBound\(\)""", ".isBound()"),
-    LegacyRename("26.1", """\.nonEmptyItemCopyStream\(\)""", ".nonEmptyStream().map(net.minecraft.world.item.ItemStack::copy)"),
-    LegacyRename("26.1", """\binteract\(Player (\w+), InteractionHand (\w+), Vec3 \w+\)""", "interact(Player \$1, InteractionHand \$2)"),
-    LegacyRename("26.1", """\bsuper\.interact\((\w+), (\w+), hitLocation\)""", "super.interact(\$1, \$2)"),
+    rename("26.1", """\.typeHolder\(\)""", ".getItemHolder()")
+    rename("26.1", """\bgetLightCoords\(""", "getLightColor(")
+    rename("26.1", """\.areComponentsBound\(\)""", ".isBound()")
+    rename("26.1", """\.nonEmptyItemCopyStream\(\)""", ".nonEmptyStream().map(net.minecraft.world.item.ItemStack::copy)")
+    rename("26.1", """\binteract\(Player (\w+), InteractionHand (\w+), Vec3 \w+\)""", "interact(Player \$1, InteractionHand \$2)")
+    rename("26.1", """\bsuper\.interact\((\w+), (\w+), hitLocation\)""", "super.interact(\$1, \$2)")
     // 1.21.11 moved RenderType into renderer.rendertype and split its factories into RenderTypes.
-    LegacyRename("1.21.11", """import net\.minecraft\.client\.renderer\.rendertype\.RenderTypes?;""", "import net.minecraft.client.renderer.RenderType;"),
-    LegacyRename("1.21.11", """\bRenderTypes(\.|::)""", "RenderType\$1"),
+    rename("1.21.11", """import net\.minecraft\.client\.renderer\.rendertype\.RenderTypes?;""", "import net.minecraft.client.renderer.RenderType;")
+    rename("1.21.11", """\bRenderTypes(\.|::)""", "RenderType\$1")
     // 1.21.9 input events: before it, screens got raw (key, scan, modifiers) / (x, y, button); compat.mc has
     // look-alike records and the overrides themselves are //? blocks.
-    LegacyRename("1.21.9", """import net\.minecraft\.client\.input\.(KeyEvent|MouseButtonEvent);""", "import za.co.neroland.nerospace.compat.mc.\$1;"),
-    LegacyRename("1.21.9", """\b(this\.\w+)\.keyPressed\(event\)""", "\$1.keyPressed(event.key(), event.scancode(), event.modifiers())"),
+    rename("1.21.9", """import net\.minecraft\.client\.input\.(KeyEvent|MouseButtonEvent);""", "import za.co.neroland.nerospace.compat.mc.\$1;")
+    rename("1.21.9", """\b(this\.\w+)\.keyPressed\(event\)""", "\$1.keyPressed(event.key(), event.scancode(), event.modifiers())")
     // 1.21.9 render states + SubmitNodeCollector: before it, client.compat has same-named look-alikes that run the
     // 26.x submit(..) code straight into the old immediate-mode buffers.
-    LegacyRename("1.21.9", """import net\.minecraft\.client\.renderer\.(SubmitNodeCollector|blockentity\.BlockEntityRenderer|blockentity\.state\.BlockEntityRenderState|feature\.ModelFeatureRenderer|state\.(?:level\.)?CameraRenderState|entity\.EntityRenderer);""", "import za.co.neroland.nerospace.client.compat.\$1;"),
-    LegacyRename("1.21.9", """import za\.co\.neroland\.nerospace\.client\.compat\.(?:\w+\.)*(\w+);""", "import za.co.neroland.nerospace.client.compat.\$1;"),
-    LegacyRename("1.21.9", """\.(renderState|filterIndicator)\.submit\(poseStack, collector, ([\w.]+), ([\w.]+), 0\)""", ".\$1.render(poseStack, collector.buffers(), \$2, \$3)"),
+    rename("1.21.9", """import net\.minecraft\.client\.renderer\.(SubmitNodeCollector|blockentity\.BlockEntityRenderer|blockentity\.state\.BlockEntityRenderState|feature\.ModelFeatureRenderer|state\.(?:level\.)?CameraRenderState|entity\.EntityRenderer);""", "import za.co.neroland.nerospace.client.compat.\$1;")
+    rename("1.21.9", """import za\.co\.neroland\.nerospace\.client\.compat\.(?:\w+\.)*(\w+);""", "import za.co.neroland.nerospace.client.compat.\$1;")
+    rename("1.21.9", """\.(renderState|filterIndicator)\.submit\(poseStack, collector, ([\w.]+), ([\w.]+), 0\)""", ".\$1.render(poseStack, collector.buffers(), \$2, \$3)")
     // 1.21.6 ValueInput/ValueOutput calls Core's 1.21.1-1.21.5 look-alikes don't carry: compat.mc.Values.
-    LegacyRename("1.21.6", """\b(input|output)\.(putDouble|putFloat|getDoubleOr|getFloatOr|storeNullable|child|childOrEmpty)\(""", "za.co.neroland.nerospace.compat.mc.Values.\$2(\$1, "),
-    LegacyRename("1.21.6", """\bContainerHelper\.(saveAllItems|loadAllItems)\((input|output), """, "za.co.neroland.nerospace.compat.mc.Values.\$1(\$2, "),
+    rename("1.21.6", """\b(input|output)\.(putDouble|putFloat|getDoubleOr|getFloatOr|storeNullable|child|childOrEmpty)\(""", "za.co.neroland.nerospace.compat.mc.Values.\$2(\$1, ")
+    rename("1.21.6", """\bContainerHelper\.(saveAllItems|loadAllItems)\((input|output), """, "za.co.neroland.nerospace.compat.mc.Values.\$1(\$2, ")
     // 1.21.6: Commands.hasPermission(level) predicates (compat.mc.PermissionCompat before it), and
     // ServerPlayer.level() narrowed to ServerLevel (it was serverLevel()).
-    LegacyRename("1.21.6", """\b(?:net\.minecraft\.commands\.)?Commands\.hasPermission\(""", "za.co.neroland.nerospace.compat.mc.PermissionCompat.level("),
-    LegacyRename("1.21.6", """\bServerLevel (\w+) = (player|serverPlayer|sp)\.level\(\);""", "ServerLevel \$1 = \$2.serverLevel();"),
-    LegacyRename("1.21.6", """\bsnapshot\((player|serverPlayer|sp)\.level\(\)\)""", "snapshot(\$1.serverLevel())"),
-    LegacyRename("1.21.6", """\.hurtAndBreak\((\w+), (\w+), hand\)""", ".hurtAndBreak(\$1, \$2, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand))"),
-    LegacyRename("1.21.6", """\b(g|extractor)\.setTooltipForNextFrame\(""", "\$1.renderTooltip(net.minecraft.client.Minecraft.getInstance().font, "),
-    LegacyRename("1.21.6", """\b(g|extractor)\.setComponentTooltipForNextFrame\(""", "\$1.renderComponentTooltip("),
-    LegacyRename("1.21.6", """\bScreenshot\.grab\(([^,]+), ([^,]+), target, 1,""", "Screenshot.grab(\$1, \$2, target,"),
+    rename("1.21.6", """\b(?:net\.minecraft\.commands\.)?Commands\.hasPermission\(""", "za.co.neroland.nerospace.compat.mc.PermissionCompat.level(")
+    rename("1.21.6", """\bServerLevel (\w+) = (player|serverPlayer|sp)\.level\(\);""", "ServerLevel \$1 = \$2.serverLevel();")
+    rename("1.21.6", """\bsnapshot\((player|serverPlayer|sp)\.level\(\)\)""", "snapshot(\$1.serverLevel())")
+    rename("1.21.6", """\.hurtAndBreak\((\w+), (\w+), hand\)""", ".hurtAndBreak(\$1, \$2, net.minecraft.world.entity.LivingEntity.getSlotForHand(hand))")
+    rename("1.21.6", """\b(g|extractor)\.setTooltipForNextFrame\(""", "\$1.renderTooltip(net.minecraft.client.Minecraft.getInstance().font, ")
+    rename("1.21.6", """\b(g|extractor)\.setComponentTooltipForNextFrame\(""", "\$1.renderComponentTooltip(")
+    rename("1.21.6", """\bScreenshot\.grab\(([^,]+), ([^,]+), target, 1,""", "Screenshot.grab(\$1, \$2, target,")
     // NeoForge 21.6 attachments serialize through a MapCodec; before it a plain Codec.
-    LegacyRename("1.21.6", """\.serialize\((Codec\.\w+(?:\.listOf\(\))?)\.fieldOf\("\w+"\)\)""", ".serialize(\$1)"),
+    rename("1.21.6", """\.serialize\((Codec\.\w+(?:\.listOf\(\))?)\.fieldOf\("\w+"\)\)""", ".serialize(\$1)")
     // 1.21.6 GUI pipelines: before it, blit took a RenderType factory.
-    LegacyRename("1.21.6", """\bRenderPipelines\.GUI_TEXTURED\b""", "net.minecraft.client.renderer.RenderType::guiTextured"),
+    rename("1.21.6", """\bRenderPipelines\.GUI_TEXTURED\b""", "net.minecraft.client.renderer.RenderType::guiTextured")
     // NeoForge 21.9 transfer API: before it, items/fluids used the IItemHandler/IFluidHandler capabilities
     // (Nerospace's NeoForge adapters carry //? variants for those).
-    LegacyRename("1.21.9", """import net\.neoforged\.neoforge\.transfer\.[\w.]+;""", ""),
-    LegacyRename("1.21.9", """\bCapabilities\.Item\.BLOCK\b""", "Capabilities.ItemHandler.BLOCK"),
-    LegacyRename("1.21.9", """\bCapabilities\.Fluid\.BLOCK\b""", "Capabilities.FluidHandler.BLOCK"),
-    LegacyRename("1.21.9", """\bnew WorldlyContainerWrapper\(""", "new net.neoforged.neoforge.items.wrapper.SidedInvWrapper("),
-    LegacyRename("1.21.9", """\bVanillaContainerWrapper\.of\(""", "new net.neoforged.neoforge.items.wrapper.InvWrapper("),
-    LegacyRename("1.21.9", """\bResourceHandler<FluidResource>""", "net.neoforged.neoforge.fluids.capability.IFluidHandler"),
+    rename("1.21.9", """import net\.neoforged\.neoforge\.transfer\.[\w.]+;""", "")
+    rename("1.21.9", """\bCapabilities\.Item\.BLOCK\b""", "Capabilities.ItemHandler.BLOCK")
+    rename("1.21.9", """\bCapabilities\.Fluid\.BLOCK\b""", "Capabilities.FluidHandler.BLOCK")
+    rename("1.21.9", """\bnew WorldlyContainerWrapper\(""", "new net.neoforged.neoforge.items.wrapper.SidedInvWrapper(")
+    rename("1.21.9", """\bVanillaContainerWrapper\.of\(""", "new net.neoforged.neoforge.items.wrapper.InvWrapper(")
+    rename("1.21.9", """\bResourceHandler<FluidResource>""", "net.neoforged.neoforge.fluids.capability.IFluidHandler")
     // Loader changes at 1.21.9: NeoForge FMLEnvironment fields became methods; Forge tick events became records and
     // its mod-bus events gained a static BUS (1.21.6-1.21.8 reach them through the mod's bus group).
-    LegacyRename("1.21.9", """\bFMLEnvironment\.getDist\(\)""", "FMLEnvironment.dist"),
-    LegacyRename("1.21.9", """\bFMLEnvironment\.isProduction\(\)""", "FMLEnvironment.production"),
-    LegacyRename("1.21.9", """\bevent\.player\(\)""", "event.player"),
-    LegacyRename("1.21.9", """\bevent\.server\(\)""", "event.getServer()"),
-    LegacyRename("1.21.9", """\b((?:net\.minecraftforge\.client\.event\.)?(?:EntityRenderersEvent\.RegisterRenderers|AddGuiOverlayLayersEvent|RegisterParticleProvidersEvent|RegisterClientReloadListenersEvent))\.BUS\.""", "\$1.getBus(modBusGroup)."),
+    rename("1.21.9", """\bFMLEnvironment\.getDist\(\)""", "FMLEnvironment.dist")
+    rename("1.21.9", """\bFMLEnvironment\.isProduction\(\)""", "FMLEnvironment.production")
+    rename("1.21.9", """\bevent\.player\(\)""", "event.player")
+    rename("1.21.9", """\bevent\.server\(\)""", "event.getServer()")
+    rename("1.21.9", """\b((?:net\.minecraftforge\.client\.event\.)?(?:EntityRenderersEvent\.RegisterRenderers|AddGuiOverlayLayersEvent|RegisterParticleProvidersEvent|RegisterClientReloadListenersEvent))\.BUS\.""", "\$1.getBus(modBusGroup).")
     // 1.21.9 changes: Properties.noCollission typo fixed, comparator output gained the read direction (unused
     // here), entityInside gained isPrecise, authlib 7 made GameProfile a record.
-    LegacyRename("1.21.9", """\.noCollision\(\)""", ".noCollission()"),
-    LegacyRename("1.21.9", """\bgetAnalogOutputSignal\(BlockState (\w+), Level (\w+), BlockPos (\w+), Direction \w+\)""", "getAnalogOutputSignal(BlockState \$1, Level \$2, BlockPos \$3)"),
-    LegacyRename("1.21.9", """,\s*boolean isPrecise\)""", ")"),
-    LegacyRename("1.21.9", """\bsuper\.entityInside\((\w+), (\w+), (\w+), (\w+), (\w+), isPrecise\)""", "super.entityInside(\$1, \$2, \$3, \$4, \$5)"),
-    LegacyRename("1.21.9", """\b(getProfile|getGameProfile)\(\)\.id\(\)""", "\$1().getId()"),
-    LegacyRename("1.21.9", """\b(getProfile|getGameProfile)\(\)\.name\(\)""", "\$1().getName()"),
+    rename("1.21.9", """\.noCollision\(\)""", ".noCollission()")
+    rename("1.21.9", """\bgetAnalogOutputSignal\(BlockState (\w+), Level (\w+), BlockPos (\w+), Direction \w+\)""", "getAnalogOutputSignal(BlockState \$1, Level \$2, BlockPos \$3)")
+    rename("1.21.9", """,\s*boolean isPrecise\)""", ")")
+    rename("1.21.9", """\bsuper\.entityInside\((\w+), (\w+), (\w+), (\w+), (\w+), isPrecise\)""", "super.entityInside(\$1, \$2, \$3, \$4, \$5)")
+    rename("1.21.9", """\b(getProfile|getGameProfile)\(\)\.id\(\)""", "\$1().getId()")
+    rename("1.21.9", """\b(getProfile|getGameProfile)\(\)\.name\(\)""", "\$1().getName()")
     // 1.21.5 added InsideBlockEffectApplier to entityInside.
-    LegacyRename("1.21.5", """import net\.minecraft\.world\.entity\.InsideBlockEffectApplier;""", ""),
-    LegacyRename("1.21.5", """,\s*InsideBlockEffectApplier \w+\)""", ")"),
-    LegacyRename("1.21.5", """\bsuper\.entityInside\((\w+), (\w+), (\w+), (\w+), effects\)""", "super.entityInside(\$1, \$2, \$3, \$4)"),
+    rename("1.21.5", """import net\.minecraft\.world\.entity\.InsideBlockEffectApplier;""", "")
+    rename("1.21.5", """,\s*InsideBlockEffectApplier \w+\)""", ")")
+    rename("1.21.5", """\bsuper\.entityInside\((\w+), (\w+), (\w+), (\w+), effects\)""", "super.entityInside(\$1, \$2, \$3, \$4)")
     // ChunkPos.x()/z() were public fields before 26.1 (keyed on this codebase's ChunkPos variable names).
-    LegacyRename("26.1", """\b(chunkPos|centre)\.([xz])\(\)""", "\$1.\$2"),
+    rename("26.1", """\b(chunkPos|centre)\.([xz])\(\)""", "\$1.\$2")
     // 1.21.5 renames: MobEffects.CONFUSION -> NAUSEA, Entity.moveTo -> snapTo, Inventory.items -> getNonEquipmentItems(),
     // ClickEvent factories -> records, Unit gained a STREAM_CODEC, RenderPipelines arrived (blit uses RenderType before).
-    LegacyRename("1.21.5", """\bMobEffects\.NAUSEA\b""", "MobEffects.CONFUSION"),
-    LegacyRename("1.21.5", """\.snapTo\(""", ".moveTo("),
-    LegacyRename("1.21.5", """\.getNonEquipmentItems\(\)""", ".items"),
-    LegacyRename("1.21.5", """\bnew ClickEvent\.OpenUrl\(URI\.create\((\w+)\)\)""", "new ClickEvent(ClickEvent.Action.OPEN_URL, \$1)"),
-    LegacyRename("1.21.5", """\bnew net\.minecraft\.network\.chat\.ClickEvent\.CopyToClipboard\((\w+)\)""", "new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.COPY_TO_CLIPBOARD, \$1)"),
-    LegacyRename("1.21.5", """\bUnit\.STREAM_CODEC\b""", "net.minecraft.network.codec.StreamCodec.unit(Unit.INSTANCE)"),
-    LegacyRename("1.21.5", """import net\.minecraft\.client\.renderer\.RenderPipelines;""", ""),
+    rename("1.21.5", """\bMobEffects\.NAUSEA\b""", "MobEffects.CONFUSION")
+    rename("1.21.5", """\.snapTo\(""", ".moveTo(")
+    rename("1.21.5", """\.getNonEquipmentItems\(\)""", ".items")
+    rename("1.21.5", """\bnew ClickEvent\.OpenUrl\(URI\.create\((\w+)\)\)""", "new ClickEvent(ClickEvent.Action.OPEN_URL, \$1)")
+    rename("1.21.5", """\bnew net\.minecraft\.network\.chat\.ClickEvent\.CopyToClipboard\((\w+)\)""", "new net.minecraft.network.chat.ClickEvent(net.minecraft.network.chat.ClickEvent.Action.COPY_TO_CLIPBOARD, \$1)")
+    rename("1.21.5", """\bUnit\.STREAM_CODEC\b""", "net.minecraft.network.codec.StreamCodec.unit(Unit.INSTANCE)")
+    rename("1.21.5", """import net\.minecraft\.client\.renderer\.RenderPipelines;""", "")
     // 1.21.5: Entity.getInterpolation() (compat.mc.InterpolationHandler before it, fed from lerpTo), the TooltipDisplay
     // tooltip signature, ItemModelResolver's left-hand flag.
-    LegacyRename("1.21.5", """\bnet\.minecraft\.world\.entity\.InterpolationHandler\b""", "za.co.neroland.nerospace.compat.mc.InterpolationHandler"),
-    LegacyRename("1.21.5", """@Override(\s+)public ((?:[\w.]+\.)?InterpolationHandler) getInterpolation\(\)""", "public \$2 getInterpolation()"),
-    LegacyRename("1.21.5", """import net\.minecraft\.world\.item\.component\.TooltipDisplay;""", ""),
-    LegacyRename("1.21.5", """TooltipDisplay display,(\s*)Consumer<Component> tooltip, TooltipFlag flag\) \{""", "java.util.List<Component> tooltipLines,\$1TooltipFlag flag) { Consumer<Component> tooltip = tooltipLines::add;"),
-    LegacyRename("1.21.5", """super\.appendHoverText\(stack, context, display, tooltip, flag\)""", "super.appendHoverText(stack, context, tooltipLines, flag)"),
-    LegacyRename("1.20.5", """Item\.TooltipContext context""", "net.minecraft.world.level.Level context"),
-    LegacyRename("1.20.5", """\.eyeHeight\([\d.]+F\)""", ""),
-    LegacyRename("1.20.5", """\.alwaysEdible\(""", ".alwaysEat("),
-    LegacyRename("1.20.5", """\bheld\.consume\(1, player\);""", "if (!player.getAbilities().instabuild) { held.shrink(1); }"),
-    LegacyRename("1.20.5", """stack\.hurtAndBreak\(1, player, net\.minecraft\.world\.entity\.LivingEntity\.getSlotForHand\(hand\)\)""", "stack.hurtAndBreak(1, player, damaged -> damaged.broadcastBreakEvent(hand))"),
-    LegacyRename("1.20.5", """\bEnchantments\.FORTUNE\b""", "Enchantments.BLOCK_FORTUNE"),
-    LegacyRename("1.20.5", """\bstack\.limitSize\(getMaxStackSize\(\)\)""", "stack.setCount(Math.min(stack.getCount(), getMaxStackSize()))"),
-    LegacyRename("1.20.3", """\bBlocks\.SHORT_GRASS\b""", "Blocks.GRASS"),
-    LegacyRename("1.20.5", """\bSoundType\.COPPER_GRATE\b""", "SoundType.METAL"),
-    LegacyRename("1.20.3", """\.copy\(\)\.withColor\(BAD\)""", ".copy().withStyle(style -> style.withColor(BAD))"),
-    LegacyRename("1.20.3", """getCloneItemStack\(LevelReader level, BlockPos pos, BlockState state, boolean includeData\)""", "getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state)"),
-    LegacyRename("1.20.2", """(isValidBonemealTarget\(LevelReader level, BlockPos pos, BlockState state)\)""", "\$1, boolean isClient)"),
-    LegacyRename("1.20.3", """BlockState (playerWillDestroy\()""", "void \$1"),
-    LegacyRename("1.20.3", """return (super\.playerWillDestroy\()""", "\$1"),
-    LegacyRename("1.20.2", """, double scrollX, double scrollY\)""", ", double scrollY)"),
-    LegacyRename("1.20.2", """, scrollX, scrollY\)""", ", scrollY)"),
-    LegacyRename("1.20.2", """(lerpTo\(double x, double y, double z, float yRot, float xRot, int steps)\)""", "\$1, boolean teleport)"),
-    LegacyRename("1.21", """\b\w+\.registryAccess\(\)\.lookupOrThrow\(Registries\.ENCHANTMENT\)\.getOrThrow\((Enchantments\.\w+)\)""", "\$1"),
-    LegacyRename("1.21", """params\.getLevel\(\)\s*\.registryAccess\(\)\.lookupOrThrow\(Registries\.ENCHANTMENT\)\.getOrThrow\((Enchantments\.\w+)\)""", "\$1"),
-    LegacyRename("1.21", """enchantments\.getOrThrow\((Enchantments\.\w+)\)""", "\$1"),
-    LegacyRename("1.21", """\.addVertex\(pose,""", ".vertex(pose.pose(),"),
-    LegacyRename("1.21", """(\.vertex\(pose\.pose\(\),[^;]+)\.setColor\(""", "\$1.color("),
-    LegacyRename("1.21", """\.setUv\(""", ".uv("),
-    LegacyRename("1.21", """\.setOverlay\(""", ".overlayCoords("),
-    LegacyRename("1.21", """\.setLight\(""", ".uv2("),
-    LegacyRename("1.21", """\.setNormal\(pose,([^;]+)\);""", ".normal(pose,\$1).endVertex();"),
-    LegacyRename("1.20.5", """\.normal\(pose,""", ".normal(pose.normal(),"),
-    LegacyRename("1.21", """(\.vertex\(pose\.pose\(\),[^;]+\.color\(r, g, b, a\));""", "\$1.endVertex();"),
-    LegacyRename("1.21.5", """\.updateForTopItem\((\s*[\w.]+,\s*[\w.()]+,\s*ItemDisplayContext\.\w+,)""", ".updateForTopItem(\$1 false,"),
-    LegacyRename("1.21.5", """(fallOn\(Level \w+, BlockState \w+, BlockPos \w+, Entity \w+, )double (\w+)\)""", "\$1float \$2)"),
+    rename("1.21.5", """\bnet\.minecraft\.world\.entity\.InterpolationHandler\b""", "za.co.neroland.nerospace.compat.mc.InterpolationHandler")
+    rename("1.21.5", """@Override(\s+)public ((?:[\w.]+\.)?InterpolationHandler) getInterpolation\(\)""", "public \$2 getInterpolation()")
+    rename("1.21.5", """import net\.minecraft\.world\.item\.component\.TooltipDisplay;""", "")
+    rename("1.21.5", """TooltipDisplay display,(\s*)Consumer<Component> tooltip, TooltipFlag flag\) \{""", "java.util.List<Component> tooltipLines,\$1TooltipFlag flag) { Consumer<Component> tooltip = tooltipLines::add;")
+    rename("1.21.5", """super\.appendHoverText\(stack, context, display, tooltip, flag\)""", "super.appendHoverText(stack, context, tooltipLines, flag)")
+    rename("1.20.5", """Item\.TooltipContext context""", "net.minecraft.world.level.Level context")
+    rename("1.20.5", """\.eyeHeight\([\d.]+F\)""", "")
+    rename("1.20.5", """\.alwaysEdible\(""", ".alwaysEat(")
+    rename("1.20.5", """\bheld\.consume\(1, player\);""", "if (!player.getAbilities().instabuild) { held.shrink(1); }")
+    rename("1.20.5", """stack\.hurtAndBreak\(1, player, net\.minecraft\.world\.entity\.LivingEntity\.getSlotForHand\(hand\)\)""", "stack.hurtAndBreak(1, player, damaged -> damaged.broadcastBreakEvent(hand))")
+    rename("1.20.5", """\bEnchantments\.FORTUNE\b""", "Enchantments.BLOCK_FORTUNE")
+    rename("1.20.5", """\bstack\.limitSize\(getMaxStackSize\(\)\)""", "stack.setCount(Math.min(stack.getCount(), getMaxStackSize()))")
+    rename("1.20.3", """\bBlocks\.SHORT_GRASS\b""", "Blocks.GRASS")
+    rename("1.20.5", """\bSoundType\.COPPER_GRATE\b""", "SoundType.METAL")
+    rename("1.20.3", """\.copy\(\)\.withColor\(BAD\)""", ".copy().withStyle(style -> style.withColor(BAD))")
+    rename("1.20.3", """getCloneItemStack\(LevelReader level, BlockPos pos, BlockState state, boolean includeData\)""", "getCloneItemStack(net.minecraft.world.level.BlockGetter level, BlockPos pos, BlockState state)")
+    rename("1.20.2", """(isValidBonemealTarget\(LevelReader level, BlockPos pos, BlockState state)\)""", "\$1, boolean isClient)")
+    rename("1.20.3", """BlockState (playerWillDestroy\()""", "void \$1")
+    rename("1.20.3", """return (super\.playerWillDestroy\()""", "\$1")
+    rename("1.20.2", """, double scrollX, double scrollY\)""", ", double scrollY)")
+    rename("1.20.2", """, scrollX, scrollY\)""", ", scrollY)")
+    rename("1.20.2", """(lerpTo\(double x, double y, double z, float yRot, float xRot, int steps)\)""", "\$1, boolean teleport)")
+    rename("1.21", """\b\w+\.registryAccess\(\)\.lookupOrThrow\(Registries\.ENCHANTMENT\)\.getOrThrow\((Enchantments\.\w+)\)""", "\$1")
+    rename("1.21", """params\.getLevel\(\)\s*\.registryAccess\(\)\.lookupOrThrow\(Registries\.ENCHANTMENT\)\.getOrThrow\((Enchantments\.\w+)\)""", "\$1")
+    rename("1.21", """enchantments\.getOrThrow\((Enchantments\.\w+)\)""", "\$1")
+    rename("1.21", """\.addVertex\(pose,""", ".vertex(pose.pose(),")
+    rename("1.21", """(\.vertex\(pose\.pose\(\),[^;]+)\.setColor\(""", "\$1.color(")
+    rename("1.21", """\.setUv\(""", ".uv(")
+    rename("1.21", """\.setOverlay\(""", ".overlayCoords(")
+    rename("1.21", """\.setLight\(""", ".uv2(")
+    rename("1.21", """\.setNormal\(pose,([^;]+)\);""", ".normal(pose,\$1).endVertex();")
+    rename("1.20.5", """\.normal\(pose,""", ".normal(pose.normal(),")
+    rename("1.21", """(\.vertex\(pose\.pose\(\),[^;]+\.color\(r, g, b, a\));""", "\$1.endVertex();")
+    rename("1.21.5", """\.updateForTopItem\((\s*[\w.]+,\s*[\w.()]+,\s*ItemDisplayContext\.\w+,)""", ".updateForTopItem(\$1 false,")
+    rename("1.21.5", """(fallOn\(Level \w+, BlockState \w+, BlockPos \w+, Entity \w+, )double (\w+)\)""", "\$1float \$2)")
     // 1.21.5 split block removal into BlockEntity.preRemoveSideEffects + Block.affectNeighborsAfterRemoval; before it
     // the blocks' onRemove (//? blocks) calls the same code.
-    LegacyRename("1.21.5", """@Override(\s+)public void preRemoveSideEffects\(""", "public void preRemoveSideEffects("),
-    LegacyRename("1.21.5", """\bsuper\.preRemoveSideEffects\(\w+, \w+\);""", ""),
-    LegacyRename("1.21.5", """\bsuper\.affectNeighborsAfterRemoval\(\w+, \w+, \w+, \w+\);""", ""),
+    rename("1.21.5", """@Override(\s+)public void preRemoveSideEffects\(""", "public void preRemoveSideEffects(")
+    rename("1.21.5", """\bsuper\.preRemoveSideEffects\(\w+, \w+\);""", "")
+    rename("1.21.5", """\bsuper\.affectNeighborsAfterRemoval\(\w+, \w+, \w+, \w+\);""", "")
     // 1.21.2 renames: item/block Properties carry their registry id (setId), entity types are built from their key,
     // level heights became getMinY/getMaxY (max is inclusive now), MobSpawnType -> EntitySpawnReason,
     // spawnAtLocation/hurtServer take the server level, chunks markUnsaved().
-    LegacyRename("1.21.2", """\.setId\((key|k)\)""", ""),
-    LegacyRename("1.21.2", """\.build\(key\)\)""", ".build(key.location().toString()))"),
-    LegacyRename("1.21.2", """(\w+(?:\(\))?)\.getMaxY\(\)""", "(\$1.getMaxBuildHeight() - 1)"),
-    LegacyRename("1.21.2", """\.getMinY\(\)""", ".getMinBuildHeight()"),
-    LegacyRename("1.21.2", """(\w+(?:\(\))?)\.getMaxSectionY\(\)""", "(\$1.getMaxSection() - 1)"),
-    LegacyRename("1.21.2", """\.getMinSectionY\(\)""", ".getMinSection()"),
-    LegacyRename("1.21.2", """\bEntitySpawnReason\b""", "MobSpawnType"),
-    LegacyRename("1.21.2", """\.spawnAtLocation\(\w+, """, ".spawnAtLocation("),
-    LegacyRename("1.21.2", """\.hurtServer\(\w+, """, ".hurt("),
-    LegacyRename("1.21.2", """\.markUnsaved\(\)""", ".setUnsaved(true)"),
+    rename("1.21.2", """\.setId\((key|k)\)""", "")
+    rename("1.21.2", """\.build\(key\)\)""", ".build(key.location().toString()))")
+    rename("1.21.2", """(\w+(?:\(\))?)\.getMaxY\(\)""", "(\$1.getMaxBuildHeight() - 1)")
+    rename("1.21.2", """\.getMinY\(\)""", ".getMinBuildHeight()")
+    rename("1.21.2", """(\w+(?:\(\))?)\.getMaxSectionY\(\)""", "(\$1.getMaxSection() - 1)")
+    rename("1.21.2", """\.getMinSectionY\(\)""", ".getMinSection()")
+    rename("1.21.2", """\bEntitySpawnReason\b""", "MobSpawnType")
+    rename("1.21.2", """\.spawnAtLocation\(\w+, """, ".spawnAtLocation(")
+    rename("1.21.2", """\.hurtServer\(\w+, """, ".hurt(")
+    rename("1.21.2", """\.markUnsaved\(\)""", ".setUnsaved(true)")
     // Forge before 1.21.6 runs EventBus 6: one IEventBus per mod (no BusGroup), game events on
     // MinecraftForge.EVENT_BUS with the event type taken from the (typed) listener, generic capability events.
-    LegacyRename("1.21.6", """import net\.minecraftforge\.eventbus\.api\.bus\.BusGroup;""", "import net.minecraftforge.eventbus.api.IEventBus;"),
-    LegacyRename("1.21.6", """\bBusGroup\b""", "IEventBus"),
-    LegacyRename("1.21.6", """\.getModBusGroup\(\)""", ".getModEventBus()"),
-    LegacyRename("1.21.6", """\bAttachCapabilitiesEvent\.BlockEntities\.BUS\.addListener\(""", "net.minecraftforge.common.MinecraftForge.EVENT_BUS.addGenericListener(net.minecraft.world.level.block.entity.BlockEntity.class, "),
-    LegacyRename("1.21.6", """\bAttachCapabilitiesEvent\.Entities\.BUS\.addListener\(""", "net.minecraftforge.common.MinecraftForge.EVENT_BUS.addGenericListener(net.minecraft.world.entity.Entity.class, "),
-    LegacyRename("1.21.6", """\bAttachCapabilitiesEvent\.LevelChunks\.BUS\.addListener\(""", "net.minecraftforge.common.MinecraftForge.EVENT_BUS.addGenericListener(net.minecraft.world.level.chunk.LevelChunk.class, "),
-    LegacyRename("1.21.6", """\bAttachCapabilitiesEvent\.BlockEntities\b""", "AttachCapabilitiesEvent<net.minecraft.world.level.block.entity.BlockEntity>"),
-    LegacyRename("1.21.6", """\bAttachCapabilitiesEvent\.Entities\b""", "AttachCapabilitiesEvent<net.minecraft.world.entity.Entity>"),
-    LegacyRename("1.21.6", """\bAttachCapabilitiesEvent\.LevelChunks\b""", "AttachCapabilitiesEvent<net.minecraft.world.level.chunk.LevelChunk>"),
-    LegacyRename("1.21.6", """\b((?:[a-z]\w*\.)*[A-Z][\w.]*)\.getBus\((\w+)\)\.addListener\((\w+) ->""", "\$2.addListener((\$1 \$3) ->"),
-    LegacyRename("1.21.6", """\b(?:[a-z]\w*\.)*[A-Z][\w.]*\.getBus\((\w+)\)\.addListener\(""", "\$1.addListener("),
-    LegacyRename("1.21.6", """\b((?:[a-z]\w*\.)*[A-Z][\w.]*)\.BUS\.addListener\((\w+) ->""", "net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((\$1 \$2) ->"),
-    LegacyRename("1.21.6", """\b(?:[a-z]\w*\.)*[A-Z][\w.]*\.BUS\.addListener\(""", "net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener("),
+    rename("1.21.6", """import net\.minecraftforge\.eventbus\.api\.bus\.BusGroup;""", "import net.minecraftforge.eventbus.api.IEventBus;")
+    rename("1.21.6", """\bBusGroup\b""", "IEventBus")
+    rename("1.21.6", """\.getModBusGroup\(\)""", ".getModEventBus()")
+    rename("1.21.6", """\bAttachCapabilitiesEvent\.BlockEntities\.BUS\.addListener\(""", "net.minecraftforge.common.MinecraftForge.EVENT_BUS.addGenericListener(net.minecraft.world.level.block.entity.BlockEntity.class, ")
+    rename("1.21.6", """\bAttachCapabilitiesEvent\.Entities\.BUS\.addListener\(""", "net.minecraftforge.common.MinecraftForge.EVENT_BUS.addGenericListener(net.minecraft.world.entity.Entity.class, ")
+    rename("1.21.6", """\bAttachCapabilitiesEvent\.LevelChunks\.BUS\.addListener\(""", "net.minecraftforge.common.MinecraftForge.EVENT_BUS.addGenericListener(net.minecraft.world.level.chunk.LevelChunk.class, ")
+    rename("1.21.6", """\bAttachCapabilitiesEvent\.BlockEntities\b""", "AttachCapabilitiesEvent<net.minecraft.world.level.block.entity.BlockEntity>")
+    rename("1.21.6", """\bAttachCapabilitiesEvent\.Entities\b""", "AttachCapabilitiesEvent<net.minecraft.world.entity.Entity>")
+    rename("1.21.6", """\bAttachCapabilitiesEvent\.LevelChunks\b""", "AttachCapabilitiesEvent<net.minecraft.world.level.chunk.LevelChunk>")
+    rename("1.21.6", """\b((?:[a-z]\w*\.)*[A-Z][\w.]*)\.getBus\((\w+)\)\.addListener\((\w+) ->""", "\$2.addListener((\$1 \$3) ->")
+    rename("1.21.6", """\b(?:[a-z]\w*\.)*[A-Z][\w.]*\.getBus\((\w+)\)\.addListener\(""", "\$1.addListener(")
+    rename("1.21.6", """\b((?:[a-z]\w*\.)*[A-Z][\w.]*)\.BUS\.addListener\((\w+) ->""", "net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener((\$1 \$2) ->")
+    rename("1.21.6", """\b(?:[a-z]\w*\.)*[A-Z][\w.]*\.BUS\.addListener\(""", "net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(")
     // 1.21.2 folded ItemInteractionResult into InteractionResult: before it the blocks' useItemOn bodies run as helpers
     // (//? blocks) whose TRY_WITH_EMPTY_HAND / super.useItemOn(..) go through compat.mc.UseCompat.
-    LegacyRename("1.21.2", """\bInteractionResult\.TRY_WITH_EMPTY_HAND\b""", "za.co.neroland.nerospace.compat.mc.UseCompat.TRY_WITH_EMPTY_HAND"),
-    LegacyRename("1.20.5", """\breturn super\.useItemOn\((\w+), (\w+), (\w+), (\w+), (\w+), (\w+), (\w+)\);""", "return za.co.neroland.nerospace.compat.mc.UseCompat.TRY_WITH_EMPTY_HAND;"),
-    LegacyRename("1.21.2", """\breturn super\.useItemOn\((\w+), (\w+), (\w+), (\w+), (\w+), (\w+), (\w+)\);""", "return za.co.neroland.nerospace.compat.mc.UseCompat.fromItem(super.useItemOn(\$1, \$2, \$3, \$4, \$5, \$6, \$7));"),
+    rename("1.21.2", """\bInteractionResult\.TRY_WITH_EMPTY_HAND\b""", "za.co.neroland.nerospace.compat.mc.UseCompat.TRY_WITH_EMPTY_HAND")
+    rename("1.20.5", """\breturn super\.useItemOn\((\w+), (\w+), (\w+), (\w+), (\w+), (\w+), (\w+)\);""", "return za.co.neroland.nerospace.compat.mc.UseCompat.TRY_WITH_EMPTY_HAND;")
+    rename("1.21.2", """\breturn super\.useItemOn\((\w+), (\w+), (\w+), (\w+), (\w+), (\w+), (\w+)\);""", "return za.co.neroland.nerospace.compat.mc.UseCompat.fromItem(super.useItemOn(\$1, \$2, \$3, \$4, \$5, \$6, \$7));")
     // 1.21.2 reordered Block.updateShape's arguments and added the tick scheduler + random (the overrides are //? blocks).
-    LegacyRename("1.21.2", """import net\.minecraft\.world\.level\.ScheduledTickAccess;""", ""),
-    LegacyRename("1.21.2", """\bsuper\.updateShape\((\w+), (\w+), \w+, (\w+), (\w+), (\w+), (\w+), \w+\)""", "super.updateShape(\$1, \$4, \$6, \$2, \$3, \$5)"),
+    rename("1.21.2", """import net\.minecraft\.world\.level\.ScheduledTickAccess;""", "")
+    rename("1.21.2", """\bsuper\.updateShape\((\w+), (\w+), \w+, (\w+), (\w+), (\w+), (\w+), \w+\)""", "super.updateShape(\$1, \$4, \$6, \$2, \$3, \$5)")
     // 1.21.2 replaced neighborChanged's source position with the (nullable) redstone Orientation; unused by the overrides.
-    LegacyRename("1.21.2", """import net\.minecraft\.world\.level\.redstone\.Orientation;""", ""),
-    LegacyRename("1.21.2", """\bneighborChanged\(BlockState (\w+), Level (\w+), BlockPos (\w+), Block (\w+), Orientation (\w+),""", "neighborChanged(BlockState \$1, Level \$2, BlockPos \$3, Block \$4, BlockPos \$5,"),
+    rename("1.21.2", """import net\.minecraft\.world\.level\.redstone\.Orientation;""", "")
+    rename("1.21.2", """\bneighborChanged\(BlockState (\w+), Level (\w+), BlockPos (\w+), Block (\w+), Orientation (\w+),""", "neighborChanged(BlockState \$1, Level \$2, BlockPos \$3, Block \$4, BlockPos \$5,")
     // 1.21.2 added AbstractContainerMenu.addStandardInventorySlots; compat.mc.MenuCompat lays the same slots out before it.
-    LegacyRename("1.21.2", """\bthis\.addStandardInventorySlots\(""", "za.co.neroland.nerospace.compat.mc.MenuCompat.addStandardInventorySlots(this::addSlot, "),
+    rename("1.21.2", """\bthis\.addStandardInventorySlots\(""", "za.co.neroland.nerospace.compat.mc.MenuCompat.addStandardInventorySlots(this::addSlot, ")
     // 1.21.4 split the spreading half of MultifaceBlock into MultifaceSpreadeableBlock (MultifaceBlock was it before).
-    LegacyRename("1.21.4", """\bMultifaceSpreadeableBlock\b""", "MultifaceBlock"),
+    rename("1.21.4", """\bMultifaceSpreadeableBlock\b""", "MultifaceBlock")
     // Other 1.21.2 renames: EntityType.create(level, reason) was create(level), SPAWN_ITEM_USE was SPAWN_EGG,
     // Animal.createAnimalAttributes was Mob.createMobAttributes, LevelHeightAccessor had only isOutsideBuildHeight.
     // Before 1.21.4 Merchant.stillValid was not part of the interface and Block.getCloneItemStack had no includeData flag.
-    LegacyRename("1.21.2", """\.create\(([\w.]+(?:\(\))?), (?:EntitySpawnReason|MobSpawnType)\.\w+\)""", ".create(\$1)"),
-    LegacyRename("1.21.2", """\bMobSpawnType\.SPAWN_ITEM_USE\b""", "MobSpawnType.SPAWN_EGG"),
-    LegacyRename("1.21.2", """\bAnimal\.createAnimalAttributes\(\)""", "net.minecraft.world.entity.Mob.createMobAttributes()"),
-    LegacyRename("1.21.4", """@Override(\s+)public boolean stillValid\(Player """, "public boolean stillValid(Player "),
-    LegacyRename("1.21.4", """\bgetCloneItemStack\(LevelReader (\w+), BlockPos (\w+), BlockState (\w+), boolean \w+\)""", "getCloneItemStack(LevelReader \$1, BlockPos \$2, BlockState \$3)"),
-    LegacyRename("1.21.2", """!(\w+)\.isInsideBuildHeight\(""", "\$1.isOutsideBuildHeight("),
+    rename("1.21.2", """\.create\(([\w.]+(?:\(\))?), (?:EntitySpawnReason|MobSpawnType)\.\w+\)""", ".create(\$1)")
+    rename("1.21.2", """\bMobSpawnType\.SPAWN_ITEM_USE\b""", "MobSpawnType.SPAWN_EGG")
+    rename("1.21.2", """\bAnimal\.createAnimalAttributes\(\)""", "net.minecraft.world.entity.Mob.createMobAttributes()")
+    rename("1.21.4", """@Override(\s+)public boolean stillValid\(Player """, "public boolean stillValid(Player ")
+    rename("1.21.4", """\bgetCloneItemStack\(LevelReader (\w+), BlockPos (\w+), BlockState (\w+), boolean \w+\)""", "getCloneItemStack(LevelReader \$1, BlockPos \$2, BlockState \$3)")
+    rename("1.21.2", """!(\w+)\.isInsideBuildHeight\(""", "\$1.isOutsideBuildHeight(")
     // 1.21.2 added Entity.teleportTo's trailing setCamera flag (always true here; 1.21.1 always resets the camera).
-    LegacyRename("1.21.2", """\.teleportTo\(([^;]*?),(\s*)Set\.of\(\), ([^;]*?), true\);""", ".teleportTo(\$1,\$2Set.of(), \$3);"),
+    rename("1.21.2", """\.teleportTo\(([^;]*?),(\s*)Set\.of\(\), ([^;]*?), true\);""", ".teleportTo(\$1,\$2Set.of(), \$3);")
     // JEI 19 (Minecraft 1.21.1): RecipeType was a class in mezz.jei.api.recipe, and the slot builder's add(..) overloads
     // were addItemStack(..) / addFluidStack(..).
-    LegacyRename("1.21.2", """import mezz\.jei\.api\.recipe\.types\.IRecipeType;""", "import mezz.jei.api.recipe.RecipeType;"),
-    LegacyRename("1.21.2", """\bIRecipeType\b""", "RecipeType"),
-    LegacyRename("1.21.2", """(SlotBackground\(\)\s*)\.add\(""", "\$1.addItemStack("),
-    LegacyRename("1.21.2", """\bregistration\.addCraftingStation\(""", "registration.addRecipeCatalysts("),
-    LegacyRename("1.21.2", """\.add\((\w+), mb\)""", ".addFluidStack(\$1, mb)"),
+    rename("1.21.2", """import mezz\.jei\.api\.recipe\.types\.IRecipeType;""", "import mezz.jei.api.recipe.RecipeType;")
+    rename("1.21.2", """\bIRecipeType\b""", "RecipeType")
+    rename("1.21.2", """(SlotBackground\(\)\s*)\.add\(""", "\$1.addItemStack(")
+    rename("1.21.2", """\bregistration\.addCraftingStation\(""", "registration.addRecipeCatalysts(")
+    rename("1.21.2", """\.add\((\w+), mb\)""", ".addFluidStack(\$1, mb)")
     // 1.21.2 moved the armour slot type to equipment.ArmorType (ArmorItem.Type before; the materials are //? blocks).
-    LegacyRename("1.21.2", """\bArmorType\.""", "net.minecraft.world.item.ArmorItem.Type."),
+    rename("1.21.2", """\bArmorType\.""", "net.minecraft.world.item.ArmorItem.Type.")
     // 1.21.2 entity render states: before it, client.compat has same-named look-alikes (render states, a state-posed
     // EntityModel, MobRenderer, EyesLayer) that extract the state from the entity and draw through vanilla's 1.21.1 renderers.
-    LegacyRename("1.21.2", """import net\.minecraft\.client\.renderer\.entity\.state\.(EntityRenderState|LivingEntityRenderState);""", "import za.co.neroland.nerospace.client.compat.\$1;"),
-    LegacyRename("1.21.2", """import net\.minecraft\.client\.model\.EntityModel;""", "import za.co.neroland.nerospace.client.compat.EntityModel;"),
-    LegacyRename("1.21.2", """import net\.minecraft\.client\.renderer\.entity\.(MobRenderer|RenderLayerParent|layers\.EyesLayer);""", "import za.co.neroland.nerospace.client.compat.\$1;"),
-    LegacyRename("1.21.2", """import za\.co\.neroland\.nerospace\.client\.compat\.layers\.EyesLayer;""", "import za.co.neroland.nerospace.client.compat.EyesLayer;"),
+    rename("1.21.2", """import net\.minecraft\.client\.renderer\.entity\.state\.(EntityRenderState|LivingEntityRenderState);""", "import za.co.neroland.nerospace.client.compat.\$1;")
+    rename("1.21.2", """import net\.minecraft\.client\.model\.EntityModel;""", "import za.co.neroland.nerospace.client.compat.EntityModel;")
+    rename("1.21.2", """import net\.minecraft\.client\.renderer\.entity\.(MobRenderer|RenderLayerParent|layers\.EyesLayer);""", "import za.co.neroland.nerospace.client.compat.\$1;")
+    rename("1.21.2", """import za\.co\.neroland\.nerospace\.client\.compat\.layers\.EyesLayer;""", "import za.co.neroland.nerospace.client.compat.EyesLayer;")
     // 1.21.2 made PartPose a record (its fields were public finals before).
-    LegacyRename("1.21.2", """\.getInitialPose\(\)\.([xyz]Rot|[xyz])\(\)""", ".getInitialPose().\$1"),
+    rename("1.21.2", """\.getInitialPose\(\)\.([xyz]Rot|[xyz])\(\)""", ".getInitialPose().\$1")
     // 1.21.4 item render states (client.compat look-alikes before it), the GUI blit render-type argument and
     // AbstractWidget.playButtonClickSound(..) arrived after 1.21.1.
-    LegacyRename("1.21.4", """import net\.minecraft\.client\.renderer\.item\.ItemStackRenderState;""", "import za.co.neroland.nerospace.client.compat.ItemStackRenderState;"),
-    LegacyRename("1.21.4", """\bMinecraft\.getInstance\(\)\.getItemModelResolver\(\)""", "za.co.neroland.nerospace.client.compat.ItemModelResolver.INSTANCE"),
-    LegacyRename("1.21.2", """\.blit\(net\.minecraft\.client\.renderer\.RenderType::guiTextured,\s*((?:[^,;]+,){8}[^,;]+)\);""", ".blit(\$1);"),
-    LegacyRename("1.21.2", """(?:\bnet\.minecraft\.client\.gui\.components\.)?\bAbstractWidget\.playButtonClickSound\(([^;]*)\);""", "\$1.play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0F));"),
-)
-
-fun applyRenames(text: String, renames: List<LegacyRename>): String =
-    renames.fold(text) { t, r -> Pattern.compile(r.from).matcher(t).replaceAll(r.to) }
-
-fun renamesKey(renames: List<LegacyRename>): String = renames.joinToString("|") { "${it.from}->${it.to}" }
-
-// Shared common source — pulled into every loader node (single copy -> no drift).
-// Dynamic, machine-independent paths (resolved from rootProject.projectDir). The loader scripts read
-// them as rootProject.extra["commonJava"] / rootProject.extra["commonResources"].
-val commonJava = "${rootProject.projectDir}/common/src/main/java"
-val commonResources = "${rootProject.projectDir}/common/src/main/resources"
-extra["commonJava"] = commonJava
-extra["commonResources"] = commonResources
+    rename("1.21.4", """import net\.minecraft\.client\.renderer\.item\.ItemStackRenderState;""", "import za.co.neroland.nerospace.client.compat.ItemStackRenderState;")
+    rename("1.21.4", """\bMinecraft\.getInstance\(\)\.getItemModelResolver\(\)""", "za.co.neroland.nerospace.client.compat.ItemModelResolver.INSTANCE")
+    rename("1.21.2", """\.blit\(net\.minecraft\.client\.renderer\.RenderType::guiTextured,\s*((?:[^,;]+,){8}[^,;]+)\);""", ".blit(\$1);")
+    rename("1.21.2", """(?:\bnet\.minecraft\.client\.gui\.components\.)?\bAbstractWidget\.playButtonClickSound\(([^;]*)\);""", "\$1.play(net.minecraft.client.resources.sounds.SimpleSoundInstance.forUI(net.minecraft.sounds.SoundEvents.UI_BUTTON_CLICK, 1.0F));")
+}
 
 // ---------------------------------------------------------------------------
-// JSON helpers for the build-time datapack rewrites below. JsonSlurper/JsonOutput are Groovy's, which
-// Gradle always ships, so the generated files are byte-identical to the Groovy build's.
+// JSON helpers for the build-time datapack rewrites below. JsonSlurper/JsonOutput are Groovy's, which Gradle always
+// ships, so the generated files are byte-identical to the Groovy build's.
 // ---------------------------------------------------------------------------
 
 /** Groovy truth: null, false, 0, "" and empty collections/maps are false. Mirrors the old `?:` fallbacks. */
@@ -359,38 +311,6 @@ fun relPath(root: File, f: File): String = root.toPath().relativize(f.toPath()).
 fun writePrettyJson(dst: File, value: Any?) {
     dst.parentFile.mkdirs()
     dst.writeText(JsonOutput.prettyPrint(JsonOutput.toJson(value)), Charsets.UTF_8)
-}
-
-/** 1.20-1.20.4 loot tables: the pre-1.20.5 match_tool predicate shape. Rewrites in place. */
-fun convertLegacyLoot(value: Any?) {
-    if (value is Map<*, *>) {
-        val m = jsonMap(value)
-        if (m["condition"] == "minecraft:match_tool" && m["predicate"] is Map<*, *>) {
-            val tools = jsonMap(m["predicate"])
-            val ids = tools["items"]
-            if (ids is String) {
-                if (ids.startsWith("#")) {
-                    tools.remove("items")
-                    tools["tag"] = ids.substring(1)
-                } else {
-                    tools["items"] = listOf(ids)
-                }
-            }
-            val enchantments = jsonMapOrNull(tools.remove("predicates"))?.get("minecraft:enchantments")
-            if (enchantments != null) {
-                tools["enchantments"] = (enchantments as List<*>).map { predicate ->
-                    val p = jsonMap(predicate)
-                    if (p["enchantments"] is String) {
-                        p["enchantment"] = p.remove("enchantments")
-                    }
-                    p
-                }
-            }
-        }
-        m.values.toList().forEach { convertLegacyLoot(it) }
-    } else if (value is List<*>) {
-        value.forEach { convertLegacyLoot(it) }
-    }
 }
 
 /** Short-form recipe ingredients -> the pre-1.21.2 object form; pre-1.21.5 lore; pre-1.20.5 results. */
@@ -717,67 +637,9 @@ fun writeLegacyWorldgen(base: File, outDir: File, below: (String) -> Boolean) {
     out.forEach { (rel, j) -> writePrettyJson(File(outDir, rel), j) }
 }
 
-// ---------------------------------------------------------------------------
-// Python helpers for the on-demand asset tasks at the bottom (syncModels, genAssets, compressScreenshots).
-// Python is auto-detected (python/py/python3 + pyenv shims); override with -PpythonCmd=<path>.
-// ---------------------------------------------------------------------------
-val isWindows = System.getProperty("os.name").lowercase().contains("win")
-
-fun pyenvRoot(): String? {
-    var root = System.getenv("PYENV_ROOT") ?: System.getenv("PYENV")
-    if (root.isNullOrEmpty() && !System.getenv("USERPROFILE").isNullOrEmpty()) {
-        root = System.getenv("USERPROFILE") + "\\.pyenv\\pyenv-win"
-    }
-    if (root.isNullOrEmpty() && !System.getenv("HOME").isNullOrEmpty()) {
-        root = System.getenv("HOME") + "/.pyenv"
-    }
-    return root
-}
-
-data class ProcResult(val exit: Int, val out: String, val err: String)
-
-/** Runs a command in `dir`, draining stdout/stderr (so a chatty child never blocks), and waits for it. */
-fun runCommand(command: List<String>, dir: File): ProcResult {
-    val full = if (isWindows) listOf("cmd", "/c") + command else command
-    val proc = ProcessBuilder(full).directory(dir).start()
-    var err = ""
-    val errReader = Thread { err = proc.errorStream.bufferedReader().readText() }
-    errReader.start()
-    val out = proc.inputStream.bufferedReader().readText()
-    errReader.join()
-    return ProcResult(proc.waitFor(), out, err)
-}
-
-fun findPython(repoRoot: File, pythonOverride: String?, pyenv: String?): List<String>? {
-    val candidates = mutableListOf<List<String>>()
-    if (!pythonOverride.isNullOrEmpty()) {
-        candidates += listOf(pythonOverride)
-    }
-    candidates += listOf(listOf("python"), listOf("py"), listOf("python3"))
-    if (!pyenv.isNullOrEmpty()) {
-        val r = pyenv.replace(Regex("""[\\/]+$"""), "")
-        candidates += listOf(r + (if (isWindows) "\\shims\\python.bat" else "/shims/python"))
-        candidates += listOf(r + (if (isWindows) "\\bin\\python.exe" else "/bin/python"))
-    }
-    for (c in candidates) {
-        try {
-            if (runCommand(c + "--version", repoRoot).exit == 0) {
-                return c
-            }
-        } catch (ignored: Exception) {
-        }
-    }
-    return null
-}
 
 subprojects {
-    apply(plugin = "java")
     val sourceSets = the<SourceSetContainer>()
-
-    // Minecraft 1.21.x runs on Java 21, so its cells must emit Java 21 bytecode (and may not use
-    // Java 22+ language features). 26.x cells stay on Java 25. A node's project name IS its MC version.
-    val javaRelease = if (name == "1.20" || Regex("""1\.20\.[1-4]""").matches(name)) 17 else (if (name.startsWith("1.")) 21 else 25)
-    extra["javaRelease"] = javaRelease
     if (name == "1.20" || name.startsWith("1.20.")) {
         sourceSets["main"].java.exclude("**/compat/jei/**", "**/compat/emi/**")
     }
@@ -785,600 +647,161 @@ subprojects {
     if (name == "1.21.3") {
         sourceSets["main"].java.exclude("**/compat/jei/**")
     }
-
-    configure<JavaPluginExtension> {
-        toolchain.languageVersion = JavaLanguageVersion.of(javaRelease)
-    }
-
-    tasks.withType<JavaCompile>().configureEach {
-        options.encoding = "UTF-8"
-        options.release = javaRelease
-    }
-
-    repositories {
-        mavenLocal() // Neroland Core (nerolandcore-<loader>-<mc>) published locally; see USING-CORE.md
-        // Neroland Core from GitHub Packages — resolves in CI and on fresh clones, where mavenLocal is
-        // empty. mavenLocal() above still wins for local devs who run Core's publishToMavenLocal.
-        // Auth: gradle props gpr.user/gpr.key, else env GITHUB_ACTOR/GITHUB_TOKEN. The repo is only
-        // DECLARED when both are present: a maven repo with a null username fails the whole resolve
-        // ("Username must not be null!") the moment Gradle consults it — it does NOT fall through to
-        // the next repository — so tokenless local builds must not see this repo at all. Without a
-        // token, Core resolves from mavenLocal (run Core's publishToMavenLocal). See USING-CORE.md.
-        val gprUser = providers.gradleProperty("gpr.user").orElse(providers.environmentVariable("GITHUB_ACTOR")).orNull
-        val gprKey = providers.gradleProperty("gpr.key").orElse(providers.environmentVariable("GITHUB_TOKEN")).orNull
-        if (gprUser != null && gprKey != null) {
-            maven {
-                name = "NerolandCoreGitHubPackages"
-                url = uri("https://maven.pkg.github.com/Neroland/neroland-core")
-                credentials {
-                    username = gprUser
-                    password = gprKey
-                }
-                content { includeGroup("za.co.neroland.nerolandcore") }
-            }
-            // NeroEconomy (optional, compileOnly) — same credential rule as Core above.
-            maven {
-                name = "NeroEconomyGitHubPackages"
-                url = uri("https://maven.pkg.github.com/Neroland/neroeconomy")
-                credentials {
-                    username = gprUser
-                    password = gprKey
-                }
-                content { includeGroup("za.co.neroland.neroeconomy") }
-            }
-        }
-        mavenCentral()
-        maven("https://maven.fabricmc.net/")
-        maven("https://maven.neoforged.net/releases/")
-        maven("https://maven.minecraftforge.net/")
-        maven { name = "BlameJared"; url = uri("https://maven.blamejared.com/") } // JEI
-        // Official EMI (dev.emi) for Minecraft 1.21.1, where the unofficial 26.x port does not apply.
-        maven {
-            name = "TerraformersMC"
-            url = uri("https://maven.terraformersmc.com/releases/")
-            content { includeGroup("dev.emi") }
-        }
-        // CurseMaven — EMI Unofficial Port (compat/emi). Restricted to its group so nothing else resolves here.
-        maven {
-            name = "CurseMaven"
-            url = uri("https://cursemaven.com")
-            content { includeGroup("curse.maven") }
-        }
-    }
-
-    // Generate static Eclipse projects (.project/.classpath) ONLY for the version
-    // NODES (:fabric:26.1.2, :neoforge:26.2, :forge:26.2, ...), NOT the branch-parent containers
-    // (:fabric / :neoforge / :forge) or root. A node lives INSIDE its branch dir
-    // (fabric/versions/26.2); if the branch parent ALSO carried a .project, the redhat
-    // Java extension would reject the nested node ("not a valid java project"). Keeping
-    // branch parents as plain folders lets VS Code import each node as a standalone project.
+    // 1.20-1.20.4 (Java 17): the radiation-lining mixin that replaces the missing data component.
     val isNode = parent?.parent != null
-
-    // Stonecutter only preprocesses a node's own src/ tree; the shared common/ source above is spliced
-    // in raw, so it could never carry `//? if >=26.3 {` blocks. Route it through Stonecutter's public
-    // process() API for every NON-active node (output under build/generated/stonecutter-common/java).
-    // The active node keeps the raw folder, so the IDE still edits the real files. Keep common/ in the
-    // vcsVersion state, exactly like the loader src/ trees.
-    if (isNode) {
-        afterEvaluate {
-            val node = this
-            val sc = node.extensions.findByName("stonecutter") as StonecutterBuildExtension?
-            if (sc == null || sc.current.isActive) {
-                return@afterEvaluate
-            }
-            val raw = File(commonJava).canonicalFile
-            val outRel = "build/generated/stonecutter-common/java"
-            val outDir = node.file(outRel)
-            // Mechanical renames that apply to this node (see legacyRenames above), in order.
-            val renames = legacyRenames.filter { sc.eval(sc.current.version, "<" + it.below) }
-            // Preprocess one shared source tree (//? blocks + mechanical renames) into a node-local copy.
-            val processTree = { srcRoot: File, dstRel: String ->
-                val dstRoot = node.file(dstRel)
-                node.delete(dstRoot)
-                srcRoot.walkTopDown().filter { it.isFile }.forEach { f ->
-                    val rel = relPath(srcRoot, f)
-                    val dst = File(dstRoot, rel)
-                    if (f.name.endsWith(".java") && f.readText(Charsets.UTF_8).contains("//?")) {
-                        sc.process(f, "$dstRel/$rel")
-                    } else {
-                        dst.parentFile.mkdirs()
-                        dst.writeBytes(f.readBytes())
-                    }
-                    if (f.name.endsWith(".java") && renames.isNotEmpty()) {
-                        dst.writeText(applyRenames(dst.readText(Charsets.UTF_8), renames), Charsets.UTF_8)
-                    }
-                }
-            }
-            val processCommon = node.tasks.register("stonecutterProcessCommon") {
-                group = "stonecutter"
-                description = "Preprocesses the shared common/ Java source for this Minecraft version."
-                inputs.dir(raw)
-                inputs.property("mc", sc.current.version)
-                inputs.property("renames", renamesKey(renames))
-                outputs.dir(outDir)
-                doLast {
-                    processTree(raw, outRel)
-                }
-            }
-            // The loader src/ trees are preprocessed by Stonecutter's own stonecutterGenerate task; apply the same
-            // mechanical renames to its output so loader code follows the same rules as common/.
-            val scGen = node.tasks.findByName("stonecutterGenerate")
-            if (scGen != null && renames.isNotEmpty()) {
-                scGen.inputs.property("legacyRenames", renamesKey(renames))
-                scGen.doLast {
-                    scGen.outputs.files.forEach { root ->
-                        if (!root.exists()) {
-                            return@forEach
-                        }
-                        root.walkTopDown().filter { it.isFile && it.name.endsWith(".java") }.forEach { f ->
-                            val text = f.readText(Charsets.UTF_8)
-                            val out = applyRenames(text, renames)
-                            if (out != text) {
-                                f.writeText(out, Charsets.UTF_8)
-                            }
-                        }
-                    }
-                }
-            }
-            // Re-setting srcDirs resolves every entry to a plain File, which would drop Stonecutter's own
-            // task dependency on its generated sources, so re-attach it to the untouched entries.
-            val nodeSourceSets = node.the<SourceSetContainer>()
-            val scGenerate = node.tasks.findByName("stonecutterGenerate")
-            val javaSrc = nodeSourceSets["main"].java
-            javaSrc.setSrcDirs(javaSrc.srcDirs.map {
-                if (it.canonicalFile == raw) {
-                    node.files(outDir).builtBy(processCommon)
-                } else if (scGenerate != null) {
-                    node.files(it).builtBy(scGenerate)
-                } else {
-                    it
-                }
-            })
-            // The shared unit tests (common/src/test/java, wired into a node's test source set by its loader
-            // build script) are written against the same 26.x source state, so they get the same treatment.
-            val rawTest = File("${rootProject.projectDir}/common/src/test/java").canonicalFile
-            val testSet = nodeSourceSets.findByName("test")
-            if (testSet != null && rawTest.isDirectory && testSet.java.srcDirs.any { it.canonicalFile == rawTest }) {
-                val testOutRel = "build/generated/stonecutter-common/test-java"
-                val processCommonTest = node.tasks.register("stonecutterProcessCommonTest") {
-                    group = "stonecutter"
-                    description = "Preprocesses the shared common/ unit-test source for this Minecraft version."
-                    inputs.dir(rawTest)
-                    inputs.property("mc", sc.current.version)
-                    inputs.property("renames", renamesKey(renames))
-                    outputs.dir(node.file(testOutRel))
-                    doLast {
-                        processTree(rawTest, testOutRel)
-                    }
-                }
-                // As for main: keep Stonecutter's own generated test dir wired to the task that produces it.
-                val scGenerateTest = node.tasks.findByName("stonecutterGenerateTest")
-                testSet.java.setSrcDirs(testSet.java.srcDirs.map {
-                    if (it.canonicalFile == rawTest) {
-                        node.files(node.file(testOutRel)).builtBy(processCommonTest)
-                    } else if (scGenerateTest != null) {
-                        node.files(it).builtBy(scGenerateTest)
-                    } else {
-                        it
-                    }
-                })
-            }
-        }
-    }
-
-    if (isNode && (name == "1.20" || name.startsWith("1.20."))) {
-        val packFormats = mapOf(
-                "1.20" to listOf(15, 15), "1.20.1" to listOf(15, 15), "1.20.2" to listOf(18, 18),
-                "1.20.3" to listOf(22, 26), "1.20.4" to listOf(22, 26), "1.20.5" to listOf(32, 41), "1.20.6" to listOf(32, 41)
-        ).getValue(name)
-        val common = File(commonResources)
-        val legacyItemModels = tasks.register("legacyItemModels") {
-            val assets = File(common, "assets/nerospace")
-            val out = layout.buildDirectory.dir("generated/legacy-item-models")
-            inputs.dir(assets)
-            outputs.dir(out)
-            doLast {
-                val destination = out.get().asFile
-                project.delete(destination)
-                val models = File(destination, "assets/nerospace/models/item")
-                models.mkdirs()
-                (File(assets, "items").listFiles() ?: emptyArray()).filter { it.isFile && it.name.endsWith(".json") }.forEach { definition ->
-                    if (!File(assets, "models/item/${definition.name}").isFile) {
-                        val model = jsonMap(jsonMap(JsonSlurper().parse(definition))["model"])
-                        if (model["type"] != "minecraft:model" || !truthy(model["model"])) {
-                            throw GradleException("Unsupported 1.20 item model: ${definition.name}")
-                        }
-                        File(models, definition.name).writeText(JsonOutput.toJson(mapOf("parent" to model["model"])))
-                    }
-                }
-            }
-        }
-        sourceSets["main"].resources.srcDir(files(layout.buildDirectory.dir("generated/legacy-item-models"))
-                .builtBy(legacyItemModels))
-        if (javaRelease == 17) {
-            tasks.named<ProcessResources>("processResources") {
-                val pr = this
-                doLast {
-                    project.fileTree(pr.destinationDir).matching {
-                        include("data/*/loot_tables/**/*.json")
-                    }.forEach { file ->
-                        val loot = JsonSlurper().parse(file)
-                        convertLegacyLoot(loot)
-                        file.writeText(JsonOutput.toJson(loot), Charsets.UTF_8)
-                    }
-                }
-            }
-        }
-        val isForge = parent!!.name == "forge"
+    if (isNode && (name == "1.20" || name.startsWith("1.20.")) && extra["javaRelease"] == 17) {
         tasks.named<ProcessResources>("processResources") {
-            duplicatesStrategy = DuplicatesStrategy.INCLUDE
-            filesMatching("pack.mcmeta") {
-                filter { line: String ->
-                    line.replace("\"pack_format\": 84,", "\"pack_format\": ${packFormats[0]},")
-                            .replace("\"min_format\": 84,", "")
-                            .replace("\"max_format\": 121", "\"supported_formats\": [${packFormats[0]}, ${packFormats[1]}]")
-                }
+            filesMatching("nerospace-common.mixins.json") {
+                filter { line: String -> line.replace("\"MappedRegistryStorageAliasMixin\"", "\"MappedRegistryStorageAliasMixin\",\n    \"LegacyRadLiningMixin\"") }
             }
-            if (javaRelease == 17) {
-                filesMatching("**/*.mixins.json") {
-                    filter { line: String -> line.replace("JAVA_21", "JAVA_17") }
-                }
-                filesMatching("nerospace-common.mixins.json") {
-                    filter { line: String -> line.replace("\"MappedRegistryStorageAliasMixin\"", "\"MappedRegistryStorageAliasMixin\",\n    \"LegacyRadLiningMixin\"") }
-                }
-            }
-            if (isForge && javaRelease == 17) {
-                filesMatching("nerospace-common.mixins.json") {
-                    filter { line: String -> line.replace("\"minVersion\": \"0.8\",", "\"minVersion\": \"0.8\",\n  \"refmap\": \"nerospace.refmap.json\",") }
-                }
-            }
-            eachFile {
-                path = path.replaceFirst(Regex("""^(data/[^/]+/)(advancement|loot_table|recipe)/"""), "\$1\$2s/")
-                        .replaceFirst(Regex("""^(data/[^/]+/tags/)(block|entity_type|fluid|item)/"""), "\$1\$2s/")
-            }
-            includeEmptyDirs = false
         }
     }
-    // Version-specific resource overlays: common/src/main/resources-<mc> is merged OVER the shared
-    // common/src/main/resources for every node whose Minecraft version is >= <mc> (later overlays win).
-    // Needed where a datapack file's format differs between versions (e.g. 26.3's worldgen/feature).
-    if (isNode) {
+}
+
+// Registered after the controller's own node configuration, so these generated resource dirs come after its
+// overlays (later dirs win on a duplicate path).
+afterEvaluate {
+    val commonResources = rootProject.extra["commonResources"].toString()
+    subprojects {
+        if (parent?.parent == null) {
+            return@subprojects
+        }
         afterEvaluate {
             val node = this
             val sc = node.extensions.findByName("stonecutter") as StonecutterBuildExtension?
                     ?: return@afterEvaluate
             val base = File(commonResources).canonicalFile
-            val verOf = { d: File -> d.name.substring("resources-".length) }
-            // Loader-specific overlays (<loader>/src/main/resources-<mc>) follow the shared ones of the same version, so
-            // a file only one loader can read (e.g. NeoForge's custom_skybox dimension attribute) wins on that loader.
-            val loaderMain = File(node.parent!!.projectDir, "src/main")
-            val isLoader = { d: File -> d.parentFile.canonicalFile == loaderMain.canonicalFile }
-            // The common nodes' loaderMain IS common/src/main: list it once.
-            val sameRoot = loaderMain.canonicalFile == base.parentFile.canonicalFile
-            val candidates = (base.parentFile.listFiles() ?: emptyArray()).toList() +
-                    (if (sameRoot) emptyList() else (loaderMain.listFiles() ?: emptyArray()).toList())
-            val overlays = candidates.filter {
-                it.isDirectory && it.name.startsWith("resources-") && sc.eval(sc.current.version, ">=" + verOf(it))
+            fun before(v: String) = sc.eval(sc.current.version, "<$v")
+
+            // Loader-specific overlays: <loader>/src/main/resources-<mc> follows the shared overlays, so a file only one
+            // loader can read (e.g. NeoForge's custom_skybox dimension attribute) wins on that loader.
+            val loaderOverlays = (File(node.parent!!.projectDir, "src/main").listFiles() ?: emptyArray()).filter {
+                it.isDirectory && it.name.startsWith("resources-") && !before(it.name.substring("resources-".length))
             }.sortedWith { a, b ->
-                val x = verOf(a).split('.').filter { it.isNotEmpty() }.map { it.toInt() }
-                val y = verOf(b).split('.').filter { it.isNotEmpty() }.map { it.toInt() }
-                val n = maxOf(x.size, y.size)
-                var result = 0
-                for (i in 0 until n) {
-                    val c = (if (i < x.size) x[i] else 0).compareTo(if (i < y.size) y[i] else 0)
-                    if (c != 0) {
-                        result = c
-                        break
+                val x = a.name.substring("resources-".length).split('.').filter { it.isNotEmpty() }.map { it.toInt() }
+                val y = b.name.substring("resources-".length).split('.').filter { it.isNotEmpty() }.map { it.toInt() }
+                (0 until maxOf(x.size, y.size)).map { x.getOrElse(it) { 0 }.compareTo(y.getOrElse(it) { 0 }) }
+                        .firstOrNull { it != 0 } ?: 0
+            }
+            if (loaderOverlays.isNotEmpty()) {
+                val outDir = node.file("build/generated/stonecutter-loader/resources")
+                val mergeLoaderResources = node.tasks.register<Sync>("mergeLoaderResources") {
+                    group = "stonecutter"
+                    description = "Stages the loader-specific <loader>/src/main/resources-<mc> overlays."
+                    duplicatesStrategy = DuplicatesStrategy.INCLUDE // later overlays win over earlier ones
+                    loaderOverlays.forEach { from(it) }
+                    into(outDir)
+                }
+                node.the<SourceSetContainer>()["main"].resources.srcDir(node.files(outDir).builtBy(mergeLoaderResources))
+                node.tasks.named<ProcessResources>("processResources") {
+                    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+                }
+            }
+
+            // Armour textures: before 1.21.2 an armour material draws textures/models/armor/<name>_layer_1|2.png.
+            // Derive them from the 1.21.2+ equipment textures (humanoid / humanoid_leggings) instead of keeping a copy.
+            if (before("1.21.2")) {
+                val equipment = File(commonResources, "assets/nerospace/textures/entity/equipment")
+                node.tasks.named<ProcessResources>("processResources") {
+                    from(File(equipment, "humanoid")) {
+                        into("assets/nerospace/textures/models/armor")
+                        rename("(.+)\\.png", "\$1_layer_1.png")
                     }
-                }
-                if (result != 0) result else (if (isLoader(a)) 1 else 0).compareTo(if (isLoader(b)) 1 else 0)
-            }
-            if (overlays.isEmpty()) {
-                return@afterEvaluate
-            }
-            // Stage ONLY the overlays, and ADD that directory as an extra resource srcDir — never
-            // rebuild sourceSets.main.resources.srcDirs. Reading srcDirs resolves every entry to a
-            // plain File and discards the task that produces it; re-adding them with a blanket
-            // builtBy(stonecutterGenerate) silently replaced generateModMetadata as the producer of
-            // the generated manifest, so processResources stopped running it and the jar shipped
-            // with no fabric.mod.json / mods.toml. Incremental builds hid it (a manifest from an
-            // earlier run was still on disk); clean builds failed.
-            val outDir = node.file("build/generated/stonecutter-common/resources")
-            val mergeResources = node.tasks.register<Sync>("mergeCommonResources") {
-                group = "stonecutter"
-                description = "Stages the version-specific common/src/main/resources-<mc> overlays."
-                duplicatesStrategy = DuplicatesStrategy.INCLUDE // later overlays win over earlier ones
-                overlays.forEach { from(it) }
-                into(outDir)
-            }
-            // Appended last, so on a duplicate path the overlay wins over the shared common resources.
-            node.the<SourceSetContainer>()["main"].resources.srcDir(node.files(outDir).builtBy(mergeResources))
-            node.tasks.named<ProcessResources>("processResources") {
-                duplicatesStrategy = DuplicatesStrategy.INCLUDE
-            }
-        }
-    }
-    // Armour textures: before 1.21.2 an armour material draws textures/models/armor/<name>_layer_1|2.png. Derive them
-    // from the 1.21.2+ equipment textures (humanoid / humanoid_leggings) at build time instead of keeping a copy.
-    if (isNode) {
-        afterEvaluate {
-            val node = this
-            val sc = node.extensions.findByName("stonecutter") as StonecutterBuildExtension?
-            if (sc == null || !sc.eval(sc.current.version, "<1.21.2")) {
-                return@afterEvaluate
-            }
-            val equipment = File(commonResources, "assets/nerospace/textures/entity/equipment")
-            node.tasks.named<ProcessResources>("processResources") {
-                from(File(equipment, "humanoid")) {
-                    into("assets/nerospace/textures/models/armor")
-                    rename("(.+)\\.png", "\$1_layer_1.png")
-                }
-                from(File(equipment, "humanoid_leggings")) {
-                    into("assets/nerospace/textures/models/armor")
-                    rename("(.+)\\.png", "\$1_layer_2.png")
-                }
-            }
-        }
-    }
-    // Equipment models: 1.21.2 and 1.21.3 read an armour material's model from models/equipment/<id>.json; 1.21.4 moved
-    // the same file to equipment/<id>.json. Copy the 1.21.4+ files to the old path for those two lines.
-    if (isNode) {
-        afterEvaluate {
-            val node = this
-            val sc = node.extensions.findByName("stonecutter") as StonecutterBuildExtension?
-            if (sc == null || !(sc.eval(sc.current.version, ">=1.21.2") && sc.eval(sc.current.version, "<1.21.4"))) {
-                return@afterEvaluate
-            }
-            val equipmentModels = File(commonResources, "assets/nerospace/equipment")
-            node.tasks.named<ProcessResources>("processResources") {
-                from(equipmentModels) {
-                    into("assets/nerospace/models/equipment")
-                }
-            }
-        }
-    }
-    // Recipe ingredients: 1.21.2 made a bare item id / "#tag" string a valid ingredient, and the source
-    // recipes use that short form. For older nodes, rewrite every data/*/recipe/*.json to the
-    // {"item": ..} / {"tag": ..} object form at build time (same files, overlaid last so they win), instead
-    // of keeping a second hand-written copy of each recipe. Before 1.21.5 a result's item lore is also a list of
-    // JSON text strings rather than text component objects, so those are written as strings there.
-    if (isNode) {
-        afterEvaluate {
-            val node = this
-            val sc = node.extensions.findByName("stonecutter") as StonecutterBuildExtension?
-            if (sc == null || !sc.eval(sc.current.version, "<1.21.5")) {
-                return@afterEvaluate
-            }
-            val base = File(commonResources).canonicalFile
-            val outDir = node.file("build/generated/legacy-recipes")
-            val legacyIngredients = sc.eval(sc.current.version, "<1.21.2")
-            val legacyResult = sc.eval(sc.current.version, "<1.20.5")
-            val legacyRecipes = node.tasks.register("legacyRecipes") {
-                group = "stonecutter"
-                description = "Rewrites short-form recipe ingredients to the pre-1.21.2 object form."
-                inputs.dir(base)
-                inputs.property("legacyResult", legacyResult)
-                outputs.dir(outDir)
-                doLast {
-                    node.delete(outDir)
-                    writeLegacyRecipes(base, outDir, legacyIngredients, legacyResult)
-                }
-            }
-            node.the<SourceSetContainer>()["main"].resources.srcDir(node.files(outDir).builtBy(legacyRecipes))
-            node.tasks.named<ProcessResources>("processResources") {
-                duplicatesStrategy = DuplicatesStrategy.INCLUDE
-            }
-        }
-    }
-    // Advancement tab backgrounds: from 1.21.5 display.background is a texture asset id
-    // ("minecraft:gui/advancements/backgrounds/stone") that the client expands to textures/<path>.png. Before
-    // 1.21.5 it is the full texture path. The source is written for 26.x; rewrite it for the older nodes at
-    // build time (same files, overlaid last so they win). A full path on 1.21.5+ renders a missing-texture tab.
-    if (isNode) {
-        afterEvaluate {
-            val node = this
-            val sc = node.extensions.findByName("stonecutter") as StonecutterBuildExtension?
-            if (sc == null || !sc.eval(sc.current.version, "<1.21.5")) {
-                return@afterEvaluate
-            }
-            val base = File(commonResources).canonicalFile
-            val outDir = node.file("build/generated/legacy-advancements")
-            val legacyIcon = sc.eval(sc.current.version, "<1.20.5")
-            val legacyAdvancements = node.tasks.register("legacyAdvancements") {
-                group = "stonecutter"
-                description = "Rewrites advancement background asset ids to the pre-1.21.5 full texture path."
-                inputs.dir(base)
-                inputs.property("legacyIcon", legacyIcon)
-                outputs.dir(outDir)
-                doLast {
-                    node.delete(outDir)
-                    writeLegacyAdvancements(base, outDir, legacyIcon)
-                }
-            }
-            node.the<SourceSetContainer>()["main"].resources.srcDir(node.files(outDir).builtBy(legacyAdvancements))
-            node.tasks.named<ProcessResources>("processResources") {
-                duplicatesStrategy = DuplicatesStrategy.INCLUDE
-            }
-        }
-    }
-    // Datapack format: the dimension types and worldgen in common/src/main/resources are written for 26.x. For older
-    // nodes, rewrite them at build time into that line's format (same files, overlaid last so they win) instead of
-    // keeping per-version copies. 1.21.11 only drops the attributes and fields 26.1 added. Before 1.21.11 a dimension
-    // type goes back to the old field set (ultrawarm, natural, bed_works, effects, fixed_time, ...) derived from its
-    // attributes, and each biome takes its planet's sky, fog and water-fog colours and sounds into `effects` as ints.
-    // Old lines have no equivalent for the ambient light tint, star brightness, sunrise and cloud colours, or a moon
-    // that is not opposite the sun, so those are dropped there.
-    if (isNode) {
-        afterEvaluate {
-            val node = this
-            val sc = node.extensions.findByName("stonecutter") as StonecutterBuildExtension?
-            if (sc == null || !sc.eval(sc.current.version, "<26.1")) {
-                return@afterEvaluate
-            }
-            val base = File(commonResources).canonicalFile
-            val below = { v: String -> sc.eval(sc.current.version, "<$v") }
-            val outDir = node.file("build/generated/legacy-worldgen")
-            val legacyWorldgen = node.tasks.register("legacyWorldgen") {
-                group = "stonecutter"
-                description = "Rewrites the 26.x dimension types and worldgen into this Minecraft line's format."
-                inputs.dir(base)
-                inputs.property("mc", sc.current.version)
-                outputs.dir(outDir)
-                doLast {
-                    node.delete(outDir)
-                    writeLegacyWorldgen(base, outDir, below)
-                }
-            }
-            node.the<SourceSetContainer>()["main"].resources.srcDir(node.files(outDir).builtBy(legacyWorldgen))
-            node.tasks.named<ProcessResources>("processResources") {
-                duplicatesStrategy = DuplicatesStrategy.INCLUDE
-            }
-        }
-    }
-    if (isNode) {
-        // Compute the unique name HERE (project = the Gradle project); inside the eclipse model block
-        // `project` means the Eclipse model, which has no `parent`.
-        val nodeEclipseName = "nerospace-${parent!!.name}-$name"
-        apply(plugin = "eclipse")
-        configure<EclipseModel> {
-            project {
-                // Multiple nodes share the leaf name ('26.1.2' under fabric/neoforge/forge);
-                // give each a unique Eclipse project name.
-                name = nodeEclipseName
-                // Strip Loom's Buildship nature so VS Code imports the static .classpath
-                // instead of attempting a live (failing) Gradle import.
-                file {
-                    whenMerged(Action<org.gradle.plugins.ide.eclipse.model.Project> {
-                        natures.removeAll { it.startsWith("org.eclipse.buildship") }
-                        buildCommands.removeAll { it.name.startsWith("org.eclipse.buildship") }
-                    })
-                }
-            }
-            // SINGLE SOURCE OF TRUTH: merge tools/ecj.prefs into this node's generated
-            // .settings/org.eclipse.jdt.core.prefs so the VS Code Java language server applies the
-            // EXACT same compiler-problem severities (and disabled null analysis) as the `ecjCheck`
-            // Gradle task. Edit tools/ecj.prefs, re-run `./gradlew eclipse`, reload VS Code.
-            jdt {
-                file {
-                    withProperties {
-                        val props = this
-                        val prefsFile = rootProject.file("tools/ecj.prefs")
-                        if (prefsFile.exists()) {
-                            val loaded = Properties()
-                            prefsFile.inputStream().use { loaded.load(it) }
-                            loaded.stringPropertyNames().forEach { k ->
-                                props.setProperty(k, loaded.getProperty(k))
-                            }
-                        }
+                    from(File(equipment, "humanoid_leggings")) {
+                        into("assets/nerospace/textures/models/armor")
+                        rename("(.+)\\.png", "\$1_layer_2.png")
                     }
                 }
             }
-            // De-duplicate source-folder classpath entries. Loom/ModDevGradle + the `eclipse` plugin
-            // can emit the SAME generated source dir twice (e.g. build/generated/sources/modMetadata
-            // and build/generated/stonecutter/main/resources — once as a real entry, once with
-            // excluding="**"), which Eclipse/VS Code rejects as "Build path contains duplicate entry"
-            // and refuses to build. Keep one entry per path, preferring the non-excluded (real) one.
-            classpath {
-                file {
-                    whenMerged(Action<Classpath> {
-                        val byPath = LinkedHashMap<String, org.gradle.plugins.ide.eclipse.model.ClasspathEntry>()
-                        val excludesOf = { e: Any -> if (e is SourceFolder) e.excludes else emptySet<String>() }
-                        val pathOf = { e: Any -> (e as org.gradle.plugins.ide.eclipse.model.AbstractClasspathEntry).path }
-                        entries.forEach { e ->
-                            if (e.kind == "src") {
-                                val prev = byPath[pathOf(e)]
-                                if (prev == null) {
-                                    byPath[pathOf(e)] = e
-                                } else {
-                                    val prevAll = excludesOf(prev).contains("**")
-                                    val curAll = excludesOf(e).contains("**")
-                                    if (prevAll && !curAll) {
-                                        byPath[pathOf(e)] = e
-                                    }
-                                }
-                            }
-                        }
-                        val keep = byPath.values.toSet()
-                        entries.removeAll { it.kind == "src" && it !in keep }
-                    })
+
+            // Equipment models: 1.21.2 and 1.21.3 read an armour material's model from models/equipment/<id>.json;
+            // 1.21.4 moved the same file to equipment/<id>.json. Copy the 1.21.4+ files to the old path there.
+            if (!before("1.21.2") && before("1.21.4")) {
+                node.tasks.named<ProcessResources>("processResources") {
+                    from(File(commonResources, "assets/nerospace/equipment")) {
+                        into("assets/nerospace/models/equipment")
+                    }
+                }
+            }
+
+            // Recipes: before 1.21.2 ingredients use the {"item": ..} / {"tag": ..} object form, before 1.21.5 result
+            // lore is a list of JSON text strings, before 1.20.5 results are the old shape. Rewritten at build time
+            // (same files, overlaid last so they win) instead of keeping per-version copies.
+            if (before("1.21.5")) {
+                val outDir = node.file("build/generated/legacy-recipes")
+                val legacyIngredients = before("1.21.2")
+                val legacyResult = before("1.20.5")
+                val legacyRecipes = node.tasks.register("legacyRecipes") {
+                    group = "stonecutter"
+                    description = "Rewrites short-form recipe ingredients to the pre-1.21.2 object form."
+                    inputs.dir(base)
+                    inputs.property("legacyResult", legacyResult)
+                    outputs.dir(outDir)
+                    doLast {
+                        node.delete(outDir)
+                        writeLegacyRecipes(base, outDir, legacyIngredients, legacyResult)
+                    }
+                }
+                node.the<SourceSetContainer>()["main"].resources.srcDir(node.files(outDir).builtBy(legacyRecipes))
+                node.tasks.named<ProcessResources>("processResources") {
+                    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+                }
+            }
+
+            // Advancements: before 1.21.5 display.background is the full texture path (a full path on 1.21.5+ renders a
+            // missing-texture tab); before 1.20.5 icons and inventory_changed predicates use the old shapes.
+            if (before("1.21.5")) {
+                val outDir = node.file("build/generated/legacy-advancements")
+                val legacyIcon = before("1.20.5")
+                val legacyAdvancements = node.tasks.register("legacyAdvancements") {
+                    group = "stonecutter"
+                    description = "Rewrites advancement background asset ids to the pre-1.21.5 full texture path."
+                    inputs.dir(base)
+                    inputs.property("legacyIcon", legacyIcon)
+                    outputs.dir(outDir)
+                    doLast {
+                        node.delete(outDir)
+                        writeLegacyAdvancements(base, outDir, legacyIcon)
+                    }
+                }
+                node.the<SourceSetContainer>()["main"].resources.srcDir(node.files(outDir).builtBy(legacyAdvancements))
+                node.tasks.named<ProcessResources>("processResources") {
+                    duplicatesStrategy = DuplicatesStrategy.INCLUDE
+                }
+            }
+
+            // Datapack format: the dimension types and worldgen are written for 26.x. For older nodes, rewrite them into
+            // that line's format (same files, overlaid last so they win). 1.21.11 only drops the attributes and fields
+            // 26.1 added. Before 1.21.11 a dimension type goes back to the old field set derived from its attributes,
+            // and each biome takes its planet's sky, fog and water-fog colours and sounds into `effects` as ints.
+            if (before("26.1")) {
+                val outDir = node.file("build/generated/legacy-worldgen")
+                val legacyWorldgen = node.tasks.register("legacyWorldgen") {
+                    group = "stonecutter"
+                    description = "Rewrites the 26.x dimension types and worldgen into this Minecraft line's format."
+                    inputs.dir(base)
+                    inputs.property("mc", sc.current.version)
+                    outputs.dir(outDir)
+                    doLast {
+                        node.delete(outDir)
+                        writeLegacyWorldgen(base, outDir, ::before)
+                    }
+                }
+                node.the<SourceSetContainer>()["main"].resources.srcDir(node.files(outDir).builtBy(legacyWorldgen))
+                node.tasks.named<ProcessResources>("processResources") {
+                    duplicatesStrategy = DuplicatesStrategy.INCLUDE
                 }
             }
         }
     }
 }
 
-/** Runs one repo Python tool, echoing its stdout and failing the build (with its stderr) on a non-zero exit. */
-fun runPythonTool(python: List<String>, args: List<String>, repoRoot: File, label: String) {
-    val proc = runCommand(python + args, repoRoot)
-    if (proc.out.isNotEmpty()) {
-        println(proc.out.trim())
-    }
-    if (proc.exit != 0) {
-        throw GradleException("$label failed (exit ${proc.exit}):\n${proc.err}")
-    }
-}
-
-fun argList(raw: String): List<String> = raw.split(' ').filter { it.isNotEmpty() }
-
 // ---------------------------------------------------------------------------
-// Bidirectional Blockbench <-> Java entity-model sync for the MULTILOADER.
-// Runs the shared tools/model_sync.py with --multiloader, so it operates on
-// common/src/main/java (the entity model classes carry the
-// model_sync:begin/end markers) + the repo-root art/blockbench/entity/*.bbmodel.
-// Standalone (NOT auto-wired into compileJava — keeps the green build free of a
-// hard Python requirement); run it deliberately when you edit a .bbmodel or the
-// marked Java cube block:
-//   ./gradlew syncModels                          # auto direction (newest wins)
-//   ./gradlew syncModels -PmodelSyncArgs=--check  # report drift, write nothing
-//   ./gradlew syncModels -PmodelSyncArgs=--to-java # force .bbmodel -> Java
-// Python is auto-detected (python/py/python3 + pyenv shims); override -PpythonCmd=.
-// ---------------------------------------------------------------------------
-tasks.register("syncModels") {
-    group = "nerospace"
-    description = "Sync entity-model Blockbench <-> Java for common (tools/model_sync.py --multiloader)."
-    // <repo> = the project root (now flattened); run python from there so tools/model_sync.py resolves.
-    val repoRoot = rootProject.projectDir
-    val pythonOverride = providers.gradleProperty("pythonCmd").orNull
-    val pyenv = pyenvRoot()
-    val extraArgs = argList(providers.gradleProperty("modelSyncArgs").getOrElse(""))
-    doLast {
-        val python = findPython(repoRoot, pythonOverride, pyenv)
-                ?: throw GradleException("model_sync: no Python found; set -PpythonCmd=<path>. Detected pyenv root: $pyenv")
-        runPythonTool(python, listOf("tools/model_sync.py", "--multiloader") + extraArgs, repoRoot, "model_sync")
-    }
-}
-
-// ---------------------------------------------------------------------------
-// Regenerate procedural textures + Blockbench block/item models for the MULTILOADER
-// (tools/gen_textures.py + gen_bbmodels.py with --multiloader). Both are ADDITIVE — they
-// skip any asset that already exists, so reruns only fill gaps and never overwrite
-// committed/edited art. gen_textures needs Pillow (skips gracefully without it). Run on
-// demand: `./gradlew genAssets`. Python auto-detected; override -PpythonCmd=.
-// ---------------------------------------------------------------------------
-tasks.register("genAssets") {
-    group = "nerospace"
-    description = "Regenerate textures + Blockbench block/item models into common (additive) and the rocket entity models (spec-driven)."
-    val repoRoot = rootProject.projectDir
-    val pythonOverride = providers.gradleProperty("pythonCmd").orNull
-    val pyenv = pyenvRoot()
-    doLast {
-        val python = findPython(repoRoot, pythonOverride, pyenv)
-                ?: throw GradleException("genAssets: no Python found; set -PpythonCmd=<path>. pyenv root: $pyenv")
-        listOf("tools/gen_textures.py", "tools/gen_bbmodels.py", "tools/rocket_models.py").forEach { script ->
-            runPythonTool(python, listOf(script, "--multiloader"), repoRoot, script)
-        }
-    }
-}
-
-// ---------------------------------------------------------------------------
-// Cap the captured gallery screenshots to <=1920px wide and <4 MiB each, IN PLACE, so they're
-// gallery-ready (the CurseForge 1920x1080 target + under the 4 MB upload limit) and light in git.
-// The capture harness writes at the game window's native resolution, so on a big display the PNGs
-// come out 2.5k+ wide and 5-8 MB. Run this after a `/nsgallery capture` pass, before committing:
+// Cap the captured gallery screenshots to <=1920px wide and <4 MiB each, IN PLACE, so they're gallery-ready (the
+// CurseForge 1920x1080 target + under the 4 MB upload limit) and light in git. Run after a `/nsgallery capture` pass:
 //   ./gradlew compressScreenshots
 //   ./gradlew compressScreenshots -PscreenshotArgs="--max-mb 3 --max-width 1600"
-// Needs Pillow (pip install Pillow). Python auto-detected (python/py/python3 + pyenv); override
-// -PpythonCmd=. Only ever shrinks — images already within the caps are left as-is.
+// Needs Pillow. Python auto-detected (python/py/python3 + pyenv); override -PpythonCmd=. Only ever shrinks.
 // ---------------------------------------------------------------------------
 tasks.register("compressScreenshots") {
     group = "nerospace"
@@ -1388,7 +811,7 @@ tasks.register("compressScreenshots") {
     val pyenv = pyenvRoot()
     val extraArgs = argList(providers.gradleProperty("screenshotArgs").getOrElse(""))
     doLast {
-        val python = findPython(repoRoot, pythonOverride, pyenv)
+        val python = findPython(pythonCandidates(pythonOverride, pyenv), repoRoot)
                 ?: throw GradleException("compressScreenshots: no Python found; set -PpythonCmd=<path>. pyenv root: $pyenv")
         runPythonTool(python, listOf("tools/compress_screenshots.py") + extraArgs, repoRoot, "compress_screenshots.py")
     }
