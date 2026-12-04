@@ -1,0 +1,26 @@
+{
+  "phases": [
+    "nerospace:terraforming_spire_1",
+    "nerospace:terraforming_spire_2",
+    "nerospace:terraforming_spire_3",
+    "nerospace:terraforming_spire_4"
+  ],
+  "min_stage": "thriving",
+  "colony_types": [
+    "lunar_outpost",
+    "martian_settlement",
+    "cryo_station",
+    "ember_forge",
+    "canopy_commune",
+    "twilight_enclave"
+  ],
+  "effect": {
+    "type": "terraform",
+    "phases": [
+      { "radius": 16, "oxygen_relief": 0.25 },
+      { "radius": 32, "oxygen_relief": 0.5 },
+      { "radius": 64, "oxygen_relief": 0.75 },
+      { "radius": 96, "oxygen_relief": 1.0 }
+    ]
+  }
+}

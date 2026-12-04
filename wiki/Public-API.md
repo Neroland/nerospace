@@ -119,6 +119,12 @@ NerospaceTerraforming.setClaimPolicy((actor, level, request) -> yourClaimMod.may
 
 This is fail-closed on purpose — an unauthenticated regional environment override is a griefing tool.
 
+**Trusted overlays (2.9.0).** A server-side system that governs its own ground, with no player acting,
+uses `NerospaceTerraforming.applyTrusted(level, request)` and `rollbackTrusted(level, regionId)`. They skip
+the claim policy, so the caller decides where the region may reach: NeroColonies keeps a wonder's overlay
+inside the colony's claim and out of every other claim. `applyTrusted` does nothing while the region's
+centre chunk is unloaded, and never loads one. Use a region id in your own namespace.
+
 ## Privacy
 
 Two API surfaces touch player data, and both are covered by Neroland Core's shared data-erasure hook:

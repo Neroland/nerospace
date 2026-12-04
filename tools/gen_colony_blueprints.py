@@ -950,6 +950,77 @@ LANDMARKS = {
 }
 
 
+# --------------------------------------------------------------------------- the Terraforming Spire
+
+# NeroColonies 0.20+ wonder: one building raised in four phases on one 19 x 19 plot, every phase the upgrade of
+# the one before (data/nerospace/nerocolonies/wonders/terraforming_spire.json names them). Built from hull
+# metal and Neroland Core alloys, not one planet's stone, so every planetary colony type can raise it. Each
+# phase keeps everything the phase before it placed and adds to it, so the footprint never shrinks.
+SPIRE = dict(
+    ground=ns("hull_plating"), wall=ns("nerosteel_block"), rib=core("starsteel_block"),
+    core=core("plasma_glass_block"), frame=core("nero_alloy_block"), window=ns("hull_window"),
+    mast=ns("truss[axis=y]"), emitter=ns("void_crystal"), light=core("void_crystal_block"))
+SPIRE_N = 19
+SPIRE_CORE_TOP = {1: 6, 2: 15, 3: 24, 4: 33}
+SPIRE_TYPES = list(PLANETS)
+SPIRE_NAMES = {1: "Terraforming Spire, phase 1 of 4: Foundation Ring",
+               2: "Terraforming Spire, phase 2 of 4: Core Column",
+               3: "Terraforming Spire, phase 3 of 4: Emitter Gallery",
+               4: "Terraforming Spire, phase 4 of 4: Crown"}
+
+
+def spire_annulus(b, c, r_in, r_out, y, s):
+    for x in range(b.w):
+        for z in range(b.d):
+            d = math.hypot(x - c, z - c)
+            if r_in < d <= r_out:
+                b.set(x, y, z, s)
+
+
+def terraforming_spire(phase):
+    M = SPIRE
+    n = SPIRE_N
+    c = n // 2
+    b = B(n, M["ground"])
+    # phase 1: the foundation ring, a roofed walkway round an open court, and the base of the core
+    b.cylinder(c, c, 8.5, 1, 3, M["wall"], inner=None, rib=M["rib"], ribs=8)
+    for x in range(n):
+        for z in range(n):
+            if b.get(x, 2, z) == M["wall"] and (x + z) % 3 == 0:
+                b.set(x, 2, z, M["window"])
+    spire_annulus(b, c, 3.9, 8.9, 4, M["wall"])
+    top = SPIRE_CORE_TOP[phase]
+    b.cylinder(c, c, 2.5, 1, top, M["core"], rib=M["rib"], ribs=4)
+    b.disc(c, c, 2.5, top + 1, M["frame"])
+    b.opening(c - 1, c + 1, c + 7, n - 1, 1, 2)       # the south gate through the ring
+    b.opening(c, c, c + 2, c + 3, 1, 2)               # the door into the core
+    for (x, z) in ((c - 1, n - 1), (c + 1, n - 1)):
+        b.set(x, 3, z, M["rib"])                       # the gate's lintel
+    if phase >= 2:
+        # the core column: four buttresses from the ring roof up the core
+        for (dx, dz) in ((4, 0), (-4, 0), (0, -4), (0, 4)):
+            b.column(c + dx, c + dz, 5, min(top, 13), M["rib"])
+            b.column(c + (dx // 4) * 3, c + (dz // 4) * 3, 5, min(top, 13), M["frame"])
+    if phase >= 3:
+        # the emitter gallery: a ring platform round the core, its rail and four emitters
+        spire_annulus(b, c, 2.9, 5.9, 14, M["frame"])
+        spire_annulus(b, c, 4.9, 5.9, 15, M["window"])
+        for (dx, dz) in ((4, 4), (-4, 4), (4, -4), (-4, -4)):
+            b.set(c + dx, 15, c + dz, M["emitter"])
+        for (dx, dz) in ((3, 0), (-3, 0), (0, -3), (0, 3)):
+            b.column(c + dx, c + dz, 15, 21, M["rib"])
+    if phase >= 4:
+        # the crown: a second, narrower gallery and the mast with its emitter head
+        spire_annulus(b, c, 2.9, 4.4, 22, M["frame"])
+        for (dx, dz) in ((3, 3), (-3, 3), (3, -3), (-3, -3)):
+            b.set(c + dx, 23, c + dz, M["emitter"])
+        b.column(c, c, top + 2, top + 4, M["mast"])
+        b.set(c, top + 5, c, M["emitter"])
+        for (dx, dz) in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+            b.set(c + dx, top + 5, c + dz, M["core"])
+    return b
+
+
 # --------------------------------------------------------------------------- the catalogue
 
 # planet -> (housing tier I in NeroColonies, its name), (works tier I, its name), farm id/name
@@ -1000,6 +1071,11 @@ def catalogue():
         out.append((lid, lambda p=planet, f=fn: f(PLANETS[p]), dict(
             category="landmark", stage="thriving", priority=110, max=1, level=1, colony_types=types,
             research="nerocolonies:planetary/" + planet), lname))
+    for phase in (1, 2, 3, 4):
+        out.append(("terraforming_spire_%d" % phase, lambda ph=phase: terraforming_spire(ph), dict(
+            category="landmark", stage="thriving", priority=120, max=1, level=phase,
+            upgrade_to=("terraforming_spire_%d" % (phase + 1)) if phase < 4 else None,
+            colony_types=SPIRE_TYPES, light=SPIRE["light"]), SPIRE_NAMES[phase]))
     return out
 
 
@@ -1386,15 +1462,18 @@ def summary(docs):
                                             sum(m["count"] for m in d["materials"])))
 
 
+EXPECTED = 52                  # 48 planetary buildings and the Terraforming Spire's four phases
+
+
 def main(argv):
     check_only = "--check" in argv
     built = {}
     names = {}
     for bid, fn, meta, name in catalogue():
-        built[bid] = light_up(bid, fn(), meta, PLANETS[meta["colony_types"][0]]["light"])
+        built[bid] = light_up(bid, fn(), meta, meta.get("light") or PLANETS[meta["colony_types"][0]]["light"])
         names["blueprint.nerospace." + bid] = name
-    if len(built) != 48:
-        raise SystemExit("expected 48 blueprints, built %d" % len(built))
+    if len(built) != EXPECTED:
+        raise SystemExit("expected %d blueprints, built %d" % (EXPECTED, len(built)))
     drift = 0
     if check_only:
         for bid, doc in built.items():

@@ -81,6 +81,38 @@ public final class NerospaceTerraforming {
         return state.rollback(regionId);
     }
 
+    /**
+     * Creates or advances an overlay region on behalf of a trusted server-side system rather than a player
+     * (added in 2.9.0). There is no actor and the claim policy is not consulted: the caller is code that
+     * already governs the ground it writes, such as a colony mod pushing a wonder's overlay out across its
+     * own claim. Like {@link #apply}, nothing is written while the centre's chunk is not loaded, and no
+     * block or chunk flag changes.
+     *
+     * @return true when the stored region actually changed; false when the centre's chunk is not loaded or
+     *         the identical region was already stored
+     */
+    public static boolean applyTrusted(ServerLevel level, TerraformRequest request) {
+        if (level == null || request == null || !level.hasChunkAt(request.center())) {
+            return false;
+        }
+        int baseline = TerraformConversion.effectiveStage(level.getChunkAt(request.center()));
+        return TerraformOverlayState.get(level).apply(request, baseline);
+    }
+
+    /**
+     * Removes an overlay region on behalf of a trusted server-side system (added in 2.9.0): the counterpart
+     * of {@link #applyTrusted}, without an actor or the claim policy. Restores whatever the physical
+     * terraforming stage underneath it is.
+     *
+     * @return true when a region was removed
+     */
+    public static boolean rollbackTrusted(ServerLevel level, Identifier regionId) {
+        if (level == null || regionId == null) {
+            return false;
+        }
+        return TerraformOverlayState.get(level).rollback(regionId);
+    }
+
     /** The region with this id, if one exists. */
     public static Optional<TerraformRegion> region(ServerLevel level, Identifier id) {
         return level == null || id == null ? Optional.empty() : TerraformOverlayState.get(level).get(id);
