@@ -9,8 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [2.9.0] - 2026-12-04
 
-Written, not yet built or run in a game client.
-
 ### Added
 
 - **The Terraforming Spire, a NeroColonies wonder.** Four colony buildings, `terraforming_spire_1` to
