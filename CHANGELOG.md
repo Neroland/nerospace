@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.11.0] - 2026-12-04
+## [2.12.0] - 2026-12-04
 
 ### Added
 
@@ -26,6 +26,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Neroland Core 1.26.4 and NeroEconomy 0.9.2 (optional) are the compiled versions.
 - Loader patch updates: NeoForge 21.1.268 (1.21.1), 26.1.2.130, 26.2.0.95 and 26.3.0.119; Forge 66.1.9 (26.3); Fabric API 0.92.13 (1.20.1), 0.116.19 (1.21.1), 0.141.7 (1.21.11), 0.155.4 (26.1.2),
   0.161.1 (26.2) and 0.169.0 (26.3).
+
+## [2.11.0] - 2026-12-04
+
+### Added
+
+- **A Cargo Pad in the Spaceport's cargo bay.** Spaceport II and III now build a Cargo Pad at the centre of the
+  3 x 3 cargo bay, its eight neighbours plain launch-pad plates, so the bay is a Cargo Rocket endpoint as soon as it
+  stands. The pad is built without an owner; the colony's Owner, a Chief or an Ally claims it (sneak + empty hand)
+  and picks its route and schedule in its screen as with any Cargo Pad. The colony never chooses a route and places
+  no rockets. Like the Fuel Tanks and the gantry, the pad keeps its plot cell on every later level, so the upgrade to
+  level III keeps its contents, owner and route. A Spaceport II finished under 2.10.0 keeps its plain plate there
+  until the upgrade to level III lays the pad.
+- **The colony keeps the Spaceport's Fuel Tanks fuelled.** A NeroColonies tending file,
+  `data/nerospace/nerocolonies/tending/spaceport.json`, has the colony's Engineer (or the colony cycle, when no
+  Engineer is at work) keep every Fuel Tank the Spaceport built stocked with up to 8 Rocket Fuel Canisters from
+  colony storage. Nothing is taken out of the tanks, and the Cargo Pad is not tended. Data only; needs NeroColonies
+  1.0.0 or later. Nerospace still never depends on NeroColonies.
+- English text for the new claimed-land refusal.
+- `tools/gen_colony_blueprints.py` builds the Cargo Pad and the tending file and checks that there is exactly one
+  Cargo Pad, at the cargo bay's centre, from level II on, that it keeps its plot cell, and that the tending file
+  names exactly the levels with Fuel Tanks (`--check` covers both). The unit tests check the same.
+
+### Changed
+
+- **Cargo Pads respect land claims.** On ground a claims mod protects through Neroland Core's land-protection
+  checks (a NeroColonies colony claim, for one), an unowned Cargo Pad can be claimed or changed, and any Cargo Pad
+  opened (its hold and Launch button), only by its owner or a player the claim lets act there; others see "This
+  Cargo Pad stands on claimed land you may not use". A pad's owner is never locked out by a claim drawn round it
+  later. Off claimed land, or with no claims mod, nothing changes. The rule is the new pure `CargoPadAccess`, with
+  its own unit tests.
 
 ## [2.10.0] - 2026-12-04
 

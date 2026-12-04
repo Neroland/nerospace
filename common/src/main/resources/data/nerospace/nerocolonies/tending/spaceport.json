@@ -1,0 +1,12 @@
+{
+  "buildings": ["nerospace:spaceport_2", "nerospace:spaceport_3"],
+  "machines": [
+    {
+      "block": "nerospace:fuel_tank",
+      "fuel": [
+        {"item": "nerospace:rocket_fuel_canister", "keep": 8, "reserve": 0, "face": "side"}
+      ],
+      "budget": 16
+    }
+  ]
+}

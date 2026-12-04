@@ -33,7 +33,8 @@ import za.co.neroland.nerospace.registry.ModMenuTypes;
  *
  * <p>The destination list is <em>per viewer</em> — the pads this player may route to — so it is computed
  * here on the server, refreshed every second, and its labels pushed with {@link CargoPadSyncPayload}.
- * Every control is owner-gated on the server; the screen only greys buttons out.</p>
+ * Every control is owner-gated on the server, and on claimed ground claim-gated too ({@link CargoPadAccess}); the
+ * screen only greys buttons out.</p>
  */
 public class CargoPadMenu extends AbstractContainerMenu {
 
@@ -73,6 +74,8 @@ public class CargoPadMenu extends AbstractContainerMenu {
     @Nullable
     private RouteQuote quoteCache;
     private int quoteFor = Integer.MIN_VALUE;
+    /** Server-side: whether the viewer may change the pad, refreshed with the destination list (greys the buttons). */
+    private boolean viewerManages;
 
     /** Client constructor. */
     public CargoPadMenu(int containerId, Inventory playerInventory) {
@@ -138,7 +141,7 @@ public class CargoPadMenu extends AbstractContainerMenu {
                     case 11 -> route != null && route.returnEmpty() ? 1 : 0;
                     case 12 -> be.verdict();
                     case 13 -> be.activeSlots();
-                    case 14 -> be.managedBy(viewer) ? 1 : 0;
+                    case 14 -> viewerManages ? 1 : 0;
                     case 15 -> registry == null || be.padId() < 0 ? 0 : Math.min(999, registry.inboundCount(be.padId()));
                     case 16 -> be.padTier();
                     case 17 -> {
@@ -219,6 +222,7 @@ public class CargoPadMenu extends AbstractContainerMenu {
         if (be == null || this.viewer == null) {
             return;
         }
+        this.viewerManages = be.manageVerdict(player).allowed();
         List<PadHandle> all = RouteRegistry.get(server).padsVisibleTo(server, this.viewer);
         List<PadHandle> out = new ArrayList<>(all.size());
         for (PadHandle handle : all) {
@@ -262,12 +266,16 @@ public class CargoPadMenu extends AbstractContainerMenu {
         if (server == null) {
             return false;
         }
+        // Claims can change while the screen is open, so the claim rule is asked again on every press.
         if (id == BUTTON_LAUNCH) {
-            be.launchNow(serverPlayer);
+            if (be.openVerdict(serverPlayer).allowed()) {
+                be.launchNow(serverPlayer);
+            }
             return true;
         }
-        // Everything below reconfigures the pad: owner (or anyone, while unowned) only.
-        if (!be.managedBy(serverPlayer.getUUID()) || be.padId() < 0) {
+        // Everything below reconfigures the pad: owner (or anyone, while unowned) only, and on claimed ground
+        // only with the claim's leave (CargoPadAccess.manage).
+        if (!be.manageVerdict(serverPlayer).allowed() || be.padId() < 0) {
             return true;
         }
         RouteRegistry registry = RouteRegistry.get(server);

@@ -31,6 +31,7 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.protection.ClaimChecks;
 import za.co.neroland.nerolandcore.sideconfig.Channel;
 import za.co.neroland.nerolandcore.sideconfig.SideConfig;
 import za.co.neroland.nerolandcore.sideconfig.SideConfigComponent;
@@ -177,20 +178,72 @@ public class CargoPadBlockEntity extends BlockEntity implements WorldlyContainer
         }
     }
 
-    boolean rename(ServerLevel level, Player player, String name) {
+    /** Renames the pad when {@code player} may manage it (see {@link #manageVerdict}). */
+    boolean rename(ServerLevel level, ServerPlayer player, String name) {
         PadRecord record = record();
-        if (record == null || !record.managedBy(player.getUUID())) {
+        if (record == null || !manageVerdict(player).allowed()) {
             return false;
         }
         return RouteRegistry.get(level.getServer()).renamePad(record.id(), name);
     }
 
-    boolean claim(ServerLevel level, ServerPlayer player) {
+    /**
+     * Claims an unowned pad for {@code player}. On claimed ground only a player the claim lets act there may
+     * ({@link CargoPadAccess#claim}); an unregistered pad answers {@link CargoPadAccess.Verdict#NOT_OWNER}.
+     */
+    CargoPadAccess.Verdict claim(ServerLevel level, ServerPlayer player) {
         PadRecord record = record();
-        return record != null && RouteRegistry.get(level.getServer()).claimPad(record.id(), player.getUUID());
+        if (record == null) {
+            return CargoPadAccess.Verdict.NOT_OWNER;
+        }
+        boolean unowned = record.owner().isEmpty();
+        boolean protectedGround = unowned && onProtectedGround();
+        CargoPadAccess.Verdict verdict = CargoPadAccess.claim(unowned, protectedGround,
+                protectedGround && claimLetsAct(player));
+        if (verdict.allowed() && !RouteRegistry.get(level.getServer()).claimPad(record.id(), player.getUUID())) {
+            return CargoPadAccess.Verdict.NOT_OWNER;
+        }
+        return verdict;
     }
 
-    /** Whether {@code player} may operate this pad's GUI controls (owner, or anyone while unowned). */
+    /**
+     * Whether {@code player} may change this pad's name, route, schedule or visibility: the owner always; anyone
+     * else only while it is unowned, and on claimed ground only with the claim's leave ({@link CargoPadAccess#manage}).
+     */
+    public CargoPadAccess.Verdict manageVerdict(ServerPlayer player) {
+        PadRecord record = record();
+        if (record == null) {
+            return CargoPadAccess.Verdict.NOT_OWNER;
+        }
+        boolean owner = record.ownedBy(player.getUUID());
+        boolean unowned = record.owner().isEmpty();
+        boolean protectedGround = !owner && unowned && onProtectedGround();
+        return CargoPadAccess.manage(owner, unowned, protectedGround, protectedGround && claimLetsAct(player));
+    }
+
+    /** Whether {@code player} may open the pad's screen (the hold and Launch); see {@link CargoPadAccess#open}. */
+    public CargoPadAccess.Verdict openVerdict(ServerPlayer player) {
+        PadRecord record = record();
+        boolean owner = record != null && record.ownedBy(player.getUUID());
+        boolean protectedGround = !owner && onProtectedGround();
+        return CargoPadAccess.open(owner, protectedGround, protectedGround && claimLetsAct(player));
+    }
+
+    /** Whether Neroland Core's claim checks protect this pad's block (false with no claims mod installed). */
+    private boolean onProtectedGround() {
+        return this.level instanceof ServerLevel serverLevel && ClaimChecks.isProtected(serverLevel, this.worldPosition);
+    }
+
+    /** Whether Neroland Core's claim checks let {@code player} act at this pad's block. */
+    private boolean claimLetsAct(ServerPlayer player) {
+        return this.level instanceof ServerLevel serverLevel
+                && ClaimChecks.mayInteract(player, serverLevel, this.worldPosition);
+    }
+
+    /**
+     * Whether {@code player} may operate this pad's GUI controls, by ownership alone (owner, or anyone while
+     * unowned). The claim rule is applied on top by {@link #manageVerdict}.
+     */
     public boolean managedBy(@Nullable UUID player) {
         PadRecord record = record();
         return record != null && record.managedBy(player);
