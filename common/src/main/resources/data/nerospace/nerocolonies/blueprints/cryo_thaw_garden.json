@@ -1,0 +1,113 @@
+{
+  "name": "blueprint.nerospace.cryo_thaw_garden",
+  "category": "farm",
+  "stage": "settled",
+  "priority": 49,
+  "max": 1,
+  "level": 1,
+  "upgrade_to": "nerospace:cryo_thaw_garden_2",
+  "unlocks": ["nerocolonies:farmer"],
+  "capacity": {"housing": 0, "storage": 0, "jobs": 1},
+  "colony_types": ["cryo_station"],
+  "palette": {
+    "#": "nerocolonies:farm_station",
+    "A": "nerolandcore:void_crystal_block",
+    "B": "nerospace:aurora_stone",
+    "C": "nerospace:glacite_block",
+    "D": "nerospace:hull_window",
+    "E": "nerospace:hydroponics_tray",
+    "F": "nerospace:packed_cryo_ice",
+    "G": "nerospace:permafrost",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "GGGGGGGGG",
+      "GGGGGGGGG",
+      "GGEEGEEGG",
+      "GGEEGEEGG",
+      "GGGGGGGGG",
+      "GGGGGGGGG",
+      "GGGGGGGGG",
+      "GGGGGGGGG",
+      "GGGGGGGGG"
+    ],
+    [
+      "FGGCFCGGF",
+      "G_______G",
+      "G_______G",
+      "G_______G",
+      "F___F___F",
+      "G_______G",
+      "G_#_____G",
+      "G_______G",
+      "FGG___GGF"
+    ],
+    [
+      "F__CFC__F",
+      "_________",
+      "_________",
+      "_________",
+      "F___F___F",
+      "_________",
+      "_________",
+      "_________",
+      "F_______F"
+    ],
+    [
+      "F__CFC__F",
+      "_________",
+      "__AD_DA__",
+      "__DD_DD__",
+      "F___F___F",
+      "_________",
+      "_________",
+      "_________",
+      "F_______F"
+    ],
+    [
+      "A___F___A",
+      "_________",
+      "_________",
+      "_________",
+      "A___A___A",
+      "_________",
+      "_________",
+      "_________",
+      "A_______A"
+    ],
+    [
+      "____F____",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________"
+    ],
+    [
+      "....B....",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "........."
+    ]
+  ],
+  "materials": [
+    {"item": "nerospace:permafrost", "count": 42},
+    {"item": "nerospace:packed_cryo_ice", "count": 12},
+    {"item": "nerolandcore:void_crystal_block", "count": 9},
+    {"item": "nerospace:hydroponics_tray", "count": 8},
+    {"item": "nerospace:glacite_block", "count": 3},
+    {"item": "nerospace:hull_window", "count": 3},
+    {"item": "nerocolonies:farm_station", "count": 1},
+    {"item": "nerospace:aurora_stone", "count": 1}
+  ],
+  "rotate": true
+}

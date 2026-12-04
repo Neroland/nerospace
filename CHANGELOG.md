@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.8.0] - 2026-12-04
+
+### Added
+
+- **Planetary colony buildings for NeroColonies.** 48 colony buildings under
+  `data/nerospace/nerocolonies/blueprints/`, built from each planet's own blocks. For each of the six planetary
+  colony types (Luna, Mars, Glacira, Cindara, Greenxertz, Nyxara): levels II and III of a living-quarters chain
+  and a works chain, upgrading NeroColonies' own level-I planetary buildings; a hydroponic farm in three levels;
+  and a landmark. They are data only and need NeroColonies 1.0.0 or later; Nerospace still never depends on
+  NeroColonies. See the wiki page Colony Buildings.
+- English display names for the 48 buildings.
+- `tools/gen_colony_blueprints.py` generates and checks the buildings (`--check` reports drift), and a unit test
+  checks them against NeroColonies' mod-building rules. Every roofed floor cell a Neran can stand on gets some
+  block light from a light that never goes out on its own.
+
+### Not in this release
+
+- Translations other than English for the building names (other languages fall back to English).
+- The hydroponic trays in the farms are scenery for Nerans: a colony works its farm through the stations.
+
 ## [2.7.2] - 2026-12-03
 
 ### Changed

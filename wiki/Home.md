@@ -101,6 +101,8 @@ land centred on a pad, or on an automatic Landing Pod: see **[Landing Pads](Land
   planets, environment and visits, contributing oxygen, and applying reversible terraforming overlays.
 - **[Mod Compatibility](Mod-Compatibility)** — what Nerospace shares with the other mods in your pack:
   energy, fluids and items cross the mod boundary; gas stays Nerospace-side.
+- **[Colony Buildings](Colony-Buildings)** — planetary homes, works, farms and landmarks that NeroColonies
+  colonies build from each planet's own blocks.
 - **[Planet Gravity](Planet-Gravity)** — each world's own gravity, biome variation, and how
   terraforming restores it.
 - **[Neroland Core](Neroland-Core)** — the required foundation library Nerospace is built on: one

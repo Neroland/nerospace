@@ -1,0 +1,131 @@
+{
+  "name": "blueprint.nerospace.ember_ash_garden",
+  "category": "farm",
+  "stage": "settled",
+  "priority": 49,
+  "max": 1,
+  "level": 1,
+  "upgrade_to": "nerospace:ember_ash_garden_2",
+  "unlocks": ["nerocolonies:farmer"],
+  "capacity": {"housing": 0, "storage": 0, "jobs": 1},
+  "colony_types": ["ember_forge"],
+  "palette": {
+    "#": "nerocolonies:farm_station",
+    "A": "nerospace:ashstone",
+    "B": "nerospace:basalt_spire",
+    "C": "nerospace:cindrite_block",
+    "D": "nerospace:hydroponics_tray",
+    "E": "nerospace:magma_glass",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "AAAAAAAAA",
+      "ABBBBBBBA",
+      "ABDDBDDBA",
+      "ABDDBDDBA",
+      "ABBBBBBBA",
+      "ABBBBBBBA",
+      "ABBBBBBBA",
+      "ABBBBBBBA",
+      "AAAAAAAAA"
+    ],
+    [
+      "BAACBCAAB",
+      "A_______A",
+      "A_______A",
+      "A_______A",
+      "B___B___B",
+      "A_______A",
+      "A_#_____A",
+      "A_______A",
+      "BAA___AAB"
+    ],
+    [
+      "B___B___B",
+      "_________",
+      "_________",
+      "_________",
+      "B___B___B",
+      "_________",
+      "_________",
+      "_________",
+      "B_______B"
+    ],
+    [
+      "B___B___B",
+      "_________",
+      "__EE_EE__",
+      "__EE_EE__",
+      "B___B___B",
+      "_________",
+      "_________",
+      "_________",
+      "B_______B"
+    ],
+    [
+      "E___B___E",
+      "_________",
+      "_________",
+      "_________",
+      "E___E___E",
+      "_________",
+      "_________",
+      "_________",
+      "E_______E"
+    ],
+    [
+      "____B____",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________"
+    ],
+    [
+      "....B....",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "........."
+    ],
+    [
+      "....B....",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "........."
+    ],
+    [
+      "....E....",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "........."
+    ]
+  ],
+  "materials": [
+    {"item": "nerospace:basalt_spire", "count": 32},
+    {"item": "nerospace:ashstone", "count": 24},
+    {"item": "nerospace:hydroponics_tray", "count": 8},
+    {"item": "nerospace:magma_glass", "count": 8},
+    {"item": "nerocolonies:farm_station", "count": 1},
+    {"item": "nerospace:cindrite_block", "count": 1}
+  ],
+  "rotate": true
+}

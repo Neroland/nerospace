@@ -1,0 +1,115 @@
+{
+  "name": "blueprint.nerospace.lunar_crater_greenhouse",
+  "category": "farm",
+  "stage": "settled",
+  "priority": 49,
+  "max": 1,
+  "level": 1,
+  "upgrade_to": "nerospace:lunar_crater_greenhouse_2",
+  "unlocks": ["nerocolonies:farmer"],
+  "capacity": {"housing": 0, "storage": 0, "jobs": 1},
+  "colony_types": ["lunar_outpost"],
+  "palette": {
+    "#": "nerocolonies:farm_station",
+    "A": "nerolandcore:starsteel_block",
+    "B": "nerolandcore:void_crystal_block",
+    "C": "nerospace:anorthosite",
+    "D": "nerospace:crater_glass",
+    "E": "nerospace:hull_window",
+    "F": "nerospace:hydroponics_tray",
+    "G": "nerospace:lunar_basalt[placed=false]",
+    "H": "nerospace:polished_lunar_basalt",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "GGGGGGGGG",
+      "GHHHHHHHG",
+      "GHFFHFFHG",
+      "GHFFHFFHG",
+      "GHHHHHHHG",
+      "GHHHHHHHG",
+      "GHHHHHHHG",
+      "GHHHHHHHG",
+      "GGGGGGGGG"
+    ],
+    [
+      "HCCDHDCCH",
+      "C__DBD__C",
+      "C__DDD__C",
+      "C_______C",
+      "H___H___H",
+      "C_______C",
+      "C_#_____C",
+      "C_______C",
+      "HCC___CCH"
+    ],
+    [
+      "H__DHD__H",
+      "___DDD___",
+      "___DDD___",
+      "_________",
+      "H___H___H",
+      "_________",
+      "_________",
+      "_________",
+      "H_______H"
+    ],
+    [
+      "H___H___H",
+      "_________",
+      "__EE_EE__",
+      "__EE_EE__",
+      "H___H___H",
+      "_________",
+      "_________",
+      "_________",
+      "H_______H"
+    ],
+    [
+      "B___H___B",
+      "_________",
+      "_________",
+      "_________",
+      "B___B___B",
+      "_________",
+      "_________",
+      "_________",
+      "B_______B"
+    ],
+    [
+      "____H____",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________"
+    ],
+    [
+      "....A....",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "........."
+    ]
+  ],
+  "materials": [
+    {"item": "nerospace:polished_lunar_basalt", "count": 31},
+    {"item": "nerospace:lunar_basalt", "count": 15},
+    {"item": "nerospace:anorthosite", "count": 9},
+    {"item": "nerolandcore:void_crystal_block", "count": 8},
+    {"item": "nerospace:hydroponics_tray", "count": 8},
+    {"item": "nerospace:crater_glass", "count": 7},
+    {"item": "nerospace:hull_window", "count": 4},
+    {"item": "nerocolonies:farm_station", "count": 1},
+    {"item": "nerolandcore:starsteel_block", "count": 1}
+  ],
+  "rotate": true
+}

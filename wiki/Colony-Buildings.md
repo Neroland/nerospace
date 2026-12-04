@@ -1,0 +1,100 @@
+# Colony Buildings
+
+Since 2.8.0 Nerospace ships **planetary colony buildings** for the NeroColonies mod: bigger homes,
+works, farms and a landmark for colonies founded on Nerospace's planets, each built from that planet's
+own blocks. They are data files only. Without NeroColonies they do nothing, and Nerospace never needs
+NeroColonies to run.
+
+You need **NeroColonies 1.0.0 or later**. That version builds levels I of the six planetary building
+pairs and upgrades them into the levels Nerospace adds.
+
+## Which colonies get them
+
+A colony founded on one of these worlds has the matching colony type, and only that type sees the
+buildings for it:
+
+| World | Colony type | Built from |
+| --- | --- | --- |
+| [Luna](Luna) | Lunar Outpost | anorthosite, polished lunar basalt, crater glass, hull plating |
+| [Mars](Mars) | Martian Settlement | martian sandstone and its strata, basalt columns, nerosteel |
+| [Glacira](Glacira) | Cryo Station | permafrost, packed cryo ice, aurora stone, glacite |
+| [Cindara](Cindara) | Ember Forge | ashstone, basalt spires, magma glass, cindrite |
+| [Greenxertz](Greenxertz) | Canopy Commune | bio-bark logs, xertz soil, glowcaps |
+| [Nyxara](Nyxara) | Twilight Enclave | dawnband stone, nyx stone, sunglass and twilight crystal |
+
+Europa, Titan and the [orbital stations](Orbital-Stations) have no colony type, so a colony there
+builds no planetary buildings. Hull windows, trusses and a few Neroland Core blocks (Starsteel, Nero Alloy,
+Plasma Glass and Void Crystal blocks) appear across all six.
+
+### Lighting
+
+Every roofed floor cell a Neran can stand on gets some block light, so hostile mobs cannot spawn indoors.
+Each building uses one light that never changes or goes out on its own:
+
+| Colony type | Light | Level |
+| --- | --- | --- |
+| Lunar Outpost, Martian Settlement, Cryo Station | Void Crystal Block (Neroland Core) | 6 |
+| Ember Forge | Magma Glass | 7 |
+| Canopy Commune | Glowcap Block | 10 |
+| Twilight Enclave | Void Crystal | 10 |
+
+Low rooms have lights in or under the ceiling. Tall halls and domes have lights set into the floor.
+
+## The buildings
+
+Each colony type gets four chains:
+
+| Chain | Levels | What it does |
+| --- | --- | --- |
+| Living quarters | II (11 × 11), III (15 × 15) | Upgrades the type's first NeroColonies building into housing: 3 habitat pods, then 5 |
+| Works | II (11 × 11), III (15 × 15) | Upgrades the type's industry building. Level II holds the station for the type's first job, level III adds the station for its researched job |
+| Farm | I (9 × 9), II (13 × 13), III (17 × 17) | Hydroponic beds under glazing, a Farm Station by the gate and, on level III, a Hydroponics Station. It teaches the farmer trade |
+| Landmark | one level, 21 × 21 | The type's monument, after the type's research |
+
+| Type | Living quarters | Works | Farm | Landmark |
+| --- | --- | --- | --- | --- |
+| Lunar Outpost | Regolith Dome II, III | Sinter Kiln II, III | Crater Greenhouse | Earthrise Dome |
+| Martian Settlement | Storm Shelter II, III | Water Works II, III | Dust Garden | Red Bastion |
+| Cryo Station | Cryo Habitat II, III | Methane Plant II, III | Thaw Garden | Aurora Vault |
+| Ember Forge | Forge Hall II, III | Sulfur Vats II, III | Ash Garden | Great Chimney |
+| Canopy Commune | Amber Biolab II, III | Sap Platform II, III | Glowcap Terrace | Canopy Crown |
+| Twilight Enclave | Observatory II, III | Lens Workshop II, III | Dusk Garden | Prism Crown |
+
+Level II needs a Growing colony and level III a Thriving one; the farm's level I needs a Settled
+colony. Every building has its entrance on its south side, is lit, and has a two-block-high way in to
+every pod and station.
+
+## How a colony builds them
+
+- **Only from storage.** A colony builds these only when the whole bill of materials is in its
+  storage, block for block, in the planet's own blocks. Mine and craft them on the planet, or bring them
+  with a [Cargo Rocket](Cargo-Rocket). Nothing is built from scrap or substitutes.
+- **Upgrades in place.** The level-I building's plot is set aside for level III from the start, and
+  the habitat pods and work stations of level II stand on the same spots in level III.
+- **Never in the way.** These buildings are never a stage requirement and never hold up the colony's
+  other building.
+
+The planet blocks used are all safe in a building: nothing that spreads, burns, poisons or changes on
+its own. Lunar basalt is placed so it never sinters, red regolith so it never drifts, and basalt
+columns so they never grow.
+
+## Things to know
+
+- The farm's hydroponic trays are scenery in a colony: Nerans work the farm through its stations, not
+  by planting the trays. A tray still grows crops for you if you plant one yourself under a hull
+  window inside an oxygen field.
+- Removing Nerospace removes these buildings from colonies: NeroColonies forgets them and leaves what
+  stands as a ruin. Removing NeroColonies leaves Nerospace unchanged.
+- Glowcap blocks and crater glass drop only with Silk Touch, so collect them that way for a colony's
+  bill.
+
+## For pack makers
+
+The buildings live in `data/nerospace/nerocolonies/blueprints/`. They are generated by
+`tools/gen_colony_blueprints.py` in the Nerospace source, which also checks them; a datapack can
+override any of them by id like any other data file.
+
+## See also
+
+- [Mod Compatibility](Mod-Compatibility): what Nerospace shares with the other mods in a pack
+- [Cargo Rocket](Cargo-Rocket): moving building blocks to a planet
