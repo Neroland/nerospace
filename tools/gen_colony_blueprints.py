@@ -9,7 +9,8 @@ Run from the repository root:
 NeroColonies (1.0.0+) builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``.
 Nerospace ships its planetary buildings there: for each of NeroColonies' six planetary colony types a
 housing and a works chain (levels II and III, reached as upgrades of NeroColonies' own vanilla-built
-level I), a farm (levels I to III) and a landmark, all built from that planet's own blocks. Nerospace
+level I), a farm (levels I to III) and a landmark, all built from that planet's own blocks. It also ships the
+Terraforming Spire (a wonder in four phases) and the Spaceport (three levels any colony type may build). Nerospace
 never depends on NeroColonies: these are data files, read only when NeroColonies is installed.
 
 The mod-building purity rule NeroColonies enforces: only ``nerospace:``, ``nerolandcore:`` and
@@ -1021,6 +1022,144 @@ def terraforming_spire(phase):
     return b
 
 
+# --------------------------------------------------------------------------- the Spaceport
+
+# The colony's end of rocket travel: a three-level chain on one plot, open to every colony type (the home world
+# included), built from hull metal in the rocket palette (steel with a nerosium-red stripe, ice-cyan glacite
+# on the control tower) so no colony needs another planet's stone.
+#
+# Every pad is a real Nerospace launch pad, laid in the floor layer (y = 0) and formed by geometry alone:
+#   level I    a 3 x 3 crew pad (pad tier 2: tier-1 and tier-2 rockets)
+#   level II   + a Fuel Tank on the crew pad's south edge, a 3 x 3 cargo bay with its own Fuel Tank and a
+#              fuel depot (two more Fuel Tanks) under a roof
+#   level III  the crew pad grows to 5 x 5 with a Launch Gantry on its north ring (the Heavy Launch Complex,
+#              pad tier 4), a control tower, light masts and a blast wall
+# The pads carry no block entity and no owner. The colony never places a Cargo Pad (an ownerless Cargo Pad can be
+# claimed by whoever reaches it first): the cargo bay is plain pad plates, and the owner swaps one for a Cargo
+# Pad of their own, which the colony then leaves alone (it never replaces or repairs over a block entity).
+#
+# Cells are given in plot coordinates relative to the south edge: dx from the centre column, dz rows in from
+# the south edge. Every level is centred on x and flush with the plot's south edge, as NeroColonies lays an
+# upgrade chain out, so one (dx, dz) is one plot cell at every level and a block entity keeps its cell.
+PORT = dict(
+    ground=ns("hull_plating"), wall=ns("nerosteel_block"), window=ns("hull_window"), truss=ns("truss[axis=y]"),
+    stripe=ns("nerosium_block"), cyan=ns("glacite_block"), frame=core("starsteel_block"),
+    trim=core("nero_alloy_block"), light=STEADY, pad=ns("rocket_launch_pad"), tank=ns("fuel_tank"),
+    gantry=ns("launch_gantry"))
+PORT_SIZE = {1: (11, 13), 2: (19, 15), 3: (21, 19)}     # level -> (width, depth)
+PORT_SKY = 15                                          # pads and the gantry are clear (air) up to this layer
+PORT_NAMES = {1: "Spaceport", 2: "Spaceport II", 3: "Spaceport III"}
+# The block-entity blocks a Spaceport places: each keeps its cell and state on every later level.
+PORT_KEEP = {ns("fuel_tank"), ns("launch_gantry")}
+
+
+def port_crew_pad(level):
+    """The crew pad's cells: 3 x 3 on levels I and II, 5 x 5 (the Heavy Launch Complex) on level III."""
+    if level < 3:
+        return [(dx, dz) for dx in rng(-1, 1) for dz in rng(6, 8)]
+    return [(dx, dz) for dx in rng(-2, 2) for dz in rng(6, 10)]
+
+
+PORT_CARGO_BAY = [(dx, dz) for dx in rng(5, 7) for dz in rng(6, 8)]
+PORT_GANTRY = (0, 11)                                  # on the 5 x 5's north ring
+
+
+def port_pads(level):
+    """Every launch-pad cell of a level, in plot coordinates."""
+    return port_crew_pad(level) + (PORT_CARGO_BAY if level >= 2 else [])
+
+
+def spaceport(level):
+    M = PORT
+    w, d = PORT_SIZE[level]
+    b = B(w, M["ground"], depth=d)
+
+    def P(dx, y, dz, s):
+        put(b, dx, y, dz, s)
+
+    def post(dx, dz, h):
+        for y in rng(1, h):
+            P(dx, y, dz, M["wall"])
+        P(dx, h + 1, dz, M["light"])
+
+    half = w // 2
+    # a red stripe round the crew pad's ring, on the floor
+    pad = set(port_crew_pad(level))
+    for dx in rng(-2 if level < 3 else -3, 2 if level < 3 else 3):
+        for dz in rng(5, 9 if level < 3 else 11):
+            if (dx, dz) not in pad:
+                P(dx, 0, dz, M["stripe"])
+    # light masts on the apron's corners
+    for dx in (-half, half):
+        post(dx, 1, 2)
+        post(dx, d - 2, 2)
+    if level >= 2:
+        # the crew pad's Fuel Tank on its south edge (it pumps into a rocket standing on the pad)
+        P(0, 0, 5, M["tank"])
+        # the cargo bay: a second pad with its own Fuel Tank, ringed by a stripe and lit at its corners
+        for dx in rng(4, 8):
+            for dz in rng(5, 9):
+                if (dx, dz) not in PORT_CARGO_BAY:
+                    P(dx, 0, dz, M["stripe"])
+        P(6, 0, 5, M["tank"])
+        post(8, 4, 1)
+        post(8, 10, 1)
+        # the fuel depot: a roofed store with two Fuel Tanks, its door on the south side
+        x0, x1, z0, z1 = -8, -4, 5, 9
+        for dx in rng(x0, x1):
+            for dz in rng(z0, z1):
+                if dx in (x0, x1) or dz in (z0, z1):
+                    for y in rng(1, 3):
+                        P(dx, y, dz, M["wall"])
+                P(dx, 4, dz, M["trim"] if dx in (x0, x1) or dz in (z0, z1) else M["ground"])
+        for dz in (6, 8):
+            P(x0, 2, dz, M["window"])
+            P(x1, 2, dz, M["window"])
+        P(-6, 1, z0, AIR)
+        P(-6, 2, z0, AIR)
+        P(-7, 1, 8, M["tank"])
+        P(-5, 1, 8, M["tank"])
+        P(-6, 3, z0, M["stripe"])                   # a red lintel over the door
+    if level >= 3:
+        # the Launch Gantry on the 5 x 5's north ring makes it a Heavy Launch Complex
+        P(PORT_GANTRY[0], 0, PORT_GANTRY[1], M["gantry"])
+        # the control tower: a stair of truss to a glazed cab, a glacite crown with a beacon
+        x0, x1, z0, z1 = -9, -5, 12, 16
+        cab = 7
+        for dx in rng(x0, x1):
+            for dz in rng(z0, z1):
+                edge = dx in (x0, x1) or dz in (z0, z1)
+                corner = dx in (x0, x1) and dz in (z0, z1)
+                if edge:
+                    for y in rng(1, cab + 2):
+                        P(dx, y, dz, M["frame"] if corner else M["wall"])
+                    if not corner:
+                        P(dx, cab + 1, dz, M["window"])
+                        P(dx, cab + 2, dz, M["window"])
+                P(dx, cab, dz, M["wall"] if edge else M["ground"])
+                P(dx, cab + 3, dz, M["cyan"])
+        P(-7, 1, z0, AIR)
+        P(-7, 2, z0, AIR)
+        for y in rng(1, cab):
+            P(-7, y, 14, M["truss"])                 # the climb through the cab floor
+        P(-7, cab + 4, 14, M["trim"])
+        P(-7, cab + 5, 14, M["light"])
+        # a blast wall along the back, behind the pad, and masts beside the cargo bay
+        for dx in rng(-3, 9):
+            P(dx, 1, d - 1, M["wall"])
+        for dx in (-3, 9):
+            post(dx, d - 1, 3)
+        post(3, 12, 2)
+    # last: the sky over every pad cell and the gantry stays clear, so a rocket can launch straight up
+    sky = port_pads(level) + ([PORT_GANTRY] if level >= 3 else [])
+    for (dx, dz) in sky:
+        for y in rng(1, PORT_SKY):
+            P(dx, y, dz, AIR)
+    for (dx, dz) in port_crew_pad(level) + (PORT_CARGO_BAY if level >= 2 else []):
+        P(dx, 0, dz, M["pad"])
+    return b
+
+
 # --------------------------------------------------------------------------- the catalogue
 
 # planet -> (housing tier I in NeroColonies, its name), (works tier I, its name), farm id/name
@@ -1076,6 +1215,12 @@ def catalogue():
             category="landmark", stage="thriving", priority=120, max=1, level=phase,
             upgrade_to=("terraforming_spire_%d" % (phase + 1)) if phase < 4 else None,
             colony_types=SPIRE_TYPES, light=SPIRE["light"]), SPIRE_NAMES[phase]))
+    for level in (1, 2, 3):
+        # no colony_types: every colony may build a Spaceport, the home world's generic colonies included
+        out.append(("spaceport_%d" % level, lambda lv=level: spaceport(lv), dict(
+            category="civic", stage={1: "settled", 2: "growing", 3: "thriving"}[level], priority=60, max=1,
+            level=level, upgrade_to=("spaceport_%d" % (level + 1)) if level < 3 else None,
+            colony_types=[], light=PORT["light"], spaceport=True), PORT_NAMES[level]))
     return out
 
 
@@ -1087,7 +1232,8 @@ TIER_ONE = {"nerocolonies:planetary/" + h: "nerospace:%s_2" % h
 # --------------------------------------------------------------------------- materials
 
 EXACT_PREFIX = ("nerocolonies:",)
-EXACT = {ns("void_crystal"), core("void_crystal_block"), ns("glowcap_block"), ns("hydroponics_tray"), ns("nyx_prism")}
+EXACT = {ns("void_crystal"), core("void_crystal_block"), ns("glowcap_block"), ns("hydroponics_tray"), ns("nyx_prism"),
+         ns("rocket_launch_pad"), ns("fuel_tank"), ns("launch_gantry")}
 
 
 def block_id(state):
@@ -1150,7 +1296,8 @@ def to_doc(bid, b, meta):
     doc["capacity"] = cap
     if meta.get("research"):
         doc["research"] = meta["research"]
-    doc["colony_types"] = list(meta["colony_types"])
+    if meta["colony_types"]:
+        doc["colony_types"] = list(meta["colony_types"])
     doc["palette"] = {ch: s for s, ch in sorted(palette.items(), key=lambda kv: kv[1])}
     doc["layers"] = layers
     doc["materials"] = materials_for(v for v in grid.values())
@@ -1434,6 +1581,67 @@ def check_chains(docs):
     return problems
 
 
+def plot_cells(doc):
+    """A blueprint's cells keyed by Spaceport plot coordinates (dx from the centre column, y, dz from the south)."""
+    W, D = len(doc["layers"][0][0]), len(doc["layers"][0])
+    return {(x - W // 2, y, D - 1 - z): s for (x, y, z), s in grid_of(doc).items()}
+
+
+def check_spaceport(docs):
+    """The Spaceport's own promises: every pad cell and the gantry open to the sky, the pads forming the tiers
+    the wiki names (crew 3 x 3, then a 5 x 5 Heavy Launch Complex; a separate 3 x 3 cargo bay), every Fuel Tank
+    beside a pad or inside the depot, and every block-entity block on the same plot cell, in the same state, on
+    every later level."""
+    problems = []
+    pad, gantry, tank = ns("rocket_launch_pad"), ns("launch_gantry"), ns("fuel_tank")
+    for level in (1, 2, 3):
+        bid = "spaceport_%d" % level
+        doc = docs.get(bid)
+        if doc is None:
+            problems.append("%s missing" % bid)
+            continue
+        cells = plot_cells(doc)
+        H = len(doc["layers"])
+        pads = {(dx, dz) for (dx, y, dz), s in cells.items() if s == pad and y == 0}
+        if any(block_id(s) == pad and y != 0 for (dx, y, dz), s in cells.items()):
+            problems.append("%s: a pad off the floor layer" % bid)
+        if pads != set(port_pads(level)):
+            problems.append("%s: pads %s" % (bid, sorted(pads ^ set(port_pads(level)))))
+        sky = set(pads) | {(dx, dz) for (dx, y, dz), s in cells.items() if block_id(s) == gantry}
+        for (dx, dz) in sorted(sky):
+            for y in range(1, H):
+                s = cells.get((dx, y, dz))
+                if s is not None and block_id(s) not in MOD_AIR:
+                    problems.append("%s: %s above the pad at %d,%d,%d" % (bid, block_id(s), dx, y, dz))
+            if any(cells.get((dx, y, dz)) is None for y in range(1, PORT_SKY + 1)):
+                problems.append("%s: the sky over %d,%d is not cleared to layer %d" % (bid, dx, dz, PORT_SKY))
+        # clusters: the crew pad and the cargo bay never touch, so each is a pad of its own
+        crew, bay = set(port_crew_pad(level)), set(PORT_CARGO_BAY) if level >= 2 else set()
+        if any((dx + a, dz + c) in bay for (dx, dz) in crew for a, c in ((1, 0), (-1, 0), (0, 1), (0, -1))):
+            problems.append("%s: the crew pad and the cargo bay touch" % bid)
+        gantries = [(dx, dz) for (dx, y, dz), s in cells.items() if block_id(s) == gantry]
+        if level == 3:
+            ring = {(dx, dz) for dx in rng(-3, 3) for dz in rng(5, 11)} - crew
+            if len(gantries) != 1 or gantries[0] not in ring:
+                problems.append("%s: no Launch Gantry on the 5 x 5 pad's ring" % bid)
+        elif gantries:
+            problems.append("%s: a gantry below level III" % bid)
+        for (dx, y, dz), s in cells.items():
+            if block_id(s) != tank:
+                continue
+            beside = any((dx + a, dz + c) in pads for a, c in ((1, 0), (-1, 0), (0, 1), (0, -1)))
+            if not (y == 0 and beside) and not (y == 1 and -8 <= dx <= -4 and 5 <= dz <= 9):
+                problems.append("%s: a Fuel Tank at %d,%d,%d is neither beside a pad nor in the depot"
+                                % (bid, dx, y, dz))
+        nxt = docs.get("spaceport_%d" % (level + 1))
+        if nxt is not None:
+            upper = plot_cells(nxt)
+            for p, s in cells.items():
+                if block_id(s) in PORT_KEEP and upper.get(p) != s:
+                    problems.append("%s: %s at %s is not kept in level %d" % (bid, block_id(s), p, level + 1))
+    return problems
+
+
 def load_lang():
     with open(LANG, encoding="utf-8") as f:
         return json.load(f)
@@ -1446,7 +1654,7 @@ def run_checks(docs):
         for p in check(bid, docs[bid], lang, docs):
             print("ERROR %s: %s" % (bid, p))
             failed += 1
-    for p in check_chains(docs):
+    for p in check_chains(docs) + check_spaceport(docs):
         print("ERROR %s" % p)
         failed += 1
     return failed
@@ -1462,7 +1670,7 @@ def summary(docs):
                                             sum(m["count"] for m in d["materials"])))
 
 
-EXPECTED = 52                  # 48 planetary buildings and the Terraforming Spire's four phases
+EXPECTED = 55                  # 48 planetary buildings, the Terraforming Spire's four phases, the Spaceport's three
 
 
 def main(argv):

@@ -2,8 +2,9 @@
 
 Since 2.8.0 Nerospace ships **planetary colony buildings** for the NeroColonies mod: bigger homes,
 works, farms and a landmark for colonies founded on Nerospace's planets, each built from that planet's
-own blocks. They are data files only. Without NeroColonies they do nothing, and Nerospace never needs
-NeroColonies to run.
+own blocks. Since 2.9.0 it adds the Terraforming Spire wonder, and since 2.10.0 a
+[Spaceport](#the-spaceport) any colony can build. They are data files only. Without NeroColonies they do
+nothing, and Nerospace never needs NeroColonies to run.
 
 You need **NeroColonies 1.0.0 or later**. That version builds levels I of the six planetary building
 pairs and upgrades them into the levels Nerospace adds.
@@ -88,6 +89,39 @@ back if the Spire is lost or the colony is dissolved.
 
 Without NeroColonies the Spire does nothing. A NeroColonies older than 1.0.0 has neither wonders nor mod
 buildings and ignores the Spire's files.
+
+## The Spaceport
+
+Since 2.10.0 every colony, of any type and on any world including the Overworld, can build a **Spaceport**:
+the colony's end of rocket travel, in three levels on one plot. It is built from hull plating, nerosteel,
+hull windows, nerosium and glacite with Neroland Core's Starsteel, Nero Alloy and Void Crystal blocks, and lit
+by Void Crystal Blocks.
+
+| Level | Size | Colony stage | What it adds |
+| --- | --- | --- | --- |
+| Spaceport | 11 × 13 | Settled | A landing apron with a 3 × 3 crew pad ringed in nerosium, and light masts |
+| Spaceport II | 19 × 15 | Growing | A [Fuel Tank](Fuel-Tank) beside the crew pad; a separate 3 × 3 cargo bay with its own Fuel Tank; a roofed fuel depot with two more Fuel Tanks |
+| Spaceport III | 21 × 19 | Thriving | The crew pad grows to 5 × 5 with a [Launch Gantry](Launch-Gantry) on its north edge; a control tower with a truss climb to a glazed cab; light masts and a blast wall |
+
+The pads are ordinary [Rocket Launch Pad](Rocket-Launch-Pad) plates set into the floor, so they work like
+any pad you build yourself (see [Launch Pad Build Guide](Launch-Pad-Build-Guide)):
+
+- The crew pad is a full 3 × 3 (pad tier 2) on the first two levels, and a Heavy Launch Complex (pad tier 4)
+  on level III.
+- The cargo bay is a pad of its own, with a gap between it and the crew pad, so a rocket on one never
+  blocks the other.
+- A Fuel Tank beside a pad pumps into the rocket standing on it, faster on a full 3 × 3 and fastest on the
+  Heavy Launch Complex. Fill the tanks with Rocket Fuel Canisters or by pipe; the colony does not fill them.
+- Nothing is ever built above a pad or the gantry, and the sky over them is cleared when the Spaceport goes
+  up, so a rocket always has a straight way up.
+
+The colony places no rockets and no Cargo Pad. To make the cargo bay a [Cargo Rocket](Cargo-Rocket) endpoint,
+break one of its plates (the middle one is best) and place a [Cargo Pad](Cargo-Pad) of your own there. It is
+yours like any Cargo Pad you place, and the colony leaves it alone: it never replaces or repairs over a block
+that stores contents (a block entity, like a machine), and the upgrade to level III keeps it. The same goes for the Fuel Tanks and the
+gantry, which stand on the same spots on every level.
+
+Without NeroColonies the Spaceport's files do nothing.
 
 ## How a colony builds them
 

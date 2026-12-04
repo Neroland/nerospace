@@ -10,6 +10,7 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -46,6 +47,12 @@ class ColonyBlueprintsTest {
     private static final List<String> SPIRE = List.of("terraforming_spire_1", "terraforming_spire_2",
             "terraforming_spire_3", "terraforming_spire_4");
 
+    /** The Spaceport's levels, which every colony type may build (no {@code colony_types}). */
+    private static final List<String> SPACEPORT = List.of("spaceport_1", "spaceport_2", "spaceport_3");
+
+    /** The block-entity blocks a Spaceport places, which NeroColonies never replaces during an upgrade. */
+    private static final Set<String> KEEP = Set.of("nerospace:fuel_tank", "nerospace:launch_gantry");
+
     private static Path repoRoot() {
         Path dir = Path.of("").toAbsolutePath();
         while (dir != null && !Files.isDirectory(dir.resolve("common").resolve("src").resolve("main"))) {
@@ -81,10 +88,10 @@ class ColonyBlueprintsTest {
     }
 
     @Test
-    @DisplayName("52 buildings, each keeping NeroColonies' mod-building rules")
+    @DisplayName("55 buildings, each keeping NeroColonies' mod-building rules")
     void pure() throws IOException {
         Map<String, JsonObject> all = blueprints();
-        assertEquals(52, all.size(), all.keySet().toString());
+        assertEquals(55, all.size(), all.keySet().toString());
         for (Map.Entry<String, JsonObject> entry : all.entrySet()) {
             String id = entry.getKey();
             JsonObject json = entry.getValue();
@@ -107,6 +114,10 @@ class ColonyBlueprintsTest {
                 assertEquals("nerospace", namespace(next), id + " upgrades out of its namespace");
                 assertTrue(all.containsKey(next.substring(next.indexOf(':') + 1)), id + " upgrades to a missing "
                         + next);
+            }
+            if (SPACEPORT.contains(id)) {
+                assertFalse(json.has("colony_types"), id + " is open to every colony type");
+                continue;
             }
             JsonArray types = json.getAsJsonArray("colony_types");
             if (SPIRE.contains(id)) {
@@ -183,6 +194,87 @@ class ColonyBlueprintsTest {
         Path langFile = repoRoot().resolve("common/src/main/resources/assets/nerospace/lang/en_us.json");
         JsonObject lang = JsonParser.parseString(Files.readString(langFile, StandardCharsets.UTF_8)).getAsJsonObject();
         assertTrue(lang.has("wonder.nerospace.terraforming_spire"), "the wonder's display name");
+    }
+
+    /** A blueprint's cells keyed by plot cell: x from the centre column, y, z rows in from the south edge. */
+    private static Map<List<Integer>, String> plotCells(JsonObject json) {
+        JsonObject palette = json.getAsJsonObject("palette");
+        JsonArray layers = json.getAsJsonArray("layers");
+        int depth = layers.get(0).getAsJsonArray().size();
+        int width = layers.get(0).getAsJsonArray().get(0).getAsString().length();
+        Map<List<Integer>, String> out = new HashMap<>();
+        for (int y = 0; y < layers.size(); y++) {
+            JsonArray rows = layers.get(y).getAsJsonArray();
+            for (int z = 0; z < rows.size(); z++) {
+                String row = rows.get(z).getAsString();
+                for (int x = 0; x < row.length(); x++) {
+                    String key = String.valueOf(row.charAt(x));
+                    if (palette.has(key)) {
+                        out.put(List.of(x - width / 2, y, depth - 1 - z), palette.get(key).getAsString());
+                    }
+                }
+            }
+        }
+        return out;
+    }
+
+    @Test
+    @DisplayName("the Spaceport chains in three levels, keeps its pads open to the sky and its machines in place")
+    void spaceport() throws IOException {
+        Map<String, JsonObject> all = blueprints();
+        int bill = 0;
+        int pads = 0;
+        for (int i = 0; i < SPACEPORT.size(); i++) {
+            String id = SPACEPORT.get(i);
+            JsonObject json = all.get(id);
+            assertNotNull(json, id);
+            assertEquals(i + 1, json.get("level").getAsInt(), id + " level");
+            if (i + 1 < SPACEPORT.size()) {
+                assertEquals("nerospace:" + SPACEPORT.get(i + 1), json.get("upgrade_to").getAsString());
+            } else {
+                assertFalse(json.has("upgrade_to"), "the last level upgrades to nothing");
+            }
+            int cost = 0;
+            for (JsonElement material : json.getAsJsonArray("materials")) {
+                cost += material.getAsJsonObject().get("count").getAsInt();
+            }
+            assertTrue(cost > bill, id + " costs more than the level before it");
+            bill = cost;
+            Map<List<Integer>, String> cells = plotCells(json);
+            int height = json.getAsJsonArray("layers").size();
+            int count = 0;
+            for (Map.Entry<List<Integer>, String> cell : cells.entrySet()) {
+                String block = blockId(cell.getValue());
+                if (!block.equals("nerospace:rocket_launch_pad") && !block.equals("nerospace:launch_gantry")) {
+                    continue;
+                }
+                int x = cell.getKey().get(0);
+                int y = cell.getKey().get(1);
+                int z = cell.getKey().get(2);
+                assertEquals(0, y, id + " has a pad or gantry off the floor layer");
+                if (block.equals("nerospace:rocket_launch_pad")) {
+                    count++;
+                }
+                for (int above = 1; above < height; above++) {
+                    String state = cells.get(List.of(x, above, z));
+                    assertTrue(state == null || AIR.contains(blockId(state)),
+                            id + " has " + state + " above the pad at " + x + "," + z);
+                }
+            }
+            assertTrue(count >= 9 && count > pads, id + " has " + count + " pad cells");
+            pads = count;
+            assertEquals(i == 2 ? 1 : 0, cells.values().stream()
+                    .filter(s -> blockId(s).equals("nerospace:launch_gantry")).count(), id + " gantries");
+            if (i + 1 < SPACEPORT.size()) {
+                Map<List<Integer>, String> upper = plotCells(all.get(SPACEPORT.get(i + 1)));
+                for (Map.Entry<List<Integer>, String> cell : cells.entrySet()) {
+                    if (KEEP.contains(blockId(cell.getValue()))) {
+                        assertEquals(cell.getValue(), upper.get(cell.getKey()),
+                                id + " moves its " + cell.getValue() + " at " + cell.getKey());
+                    }
+                }
+            }
+        }
     }
 
     @Test
