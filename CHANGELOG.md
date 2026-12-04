@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.10.0] - 2026-12-04
+
+### Added
+
+- **The Spaceport, a colony building for NeroColonies.** Three levels, `spaceport_1` to `spaceport_3`, each the
+  upgrade of the one before on one plot, open to every colony type including colonies on the home world. Level I
+  (11 x 13, Settled) is a landing apron with a 3 x 3 crew pad. Level II (19 x 15, Growing) adds a Fuel Tank beside
+  the crew pad, a separate 3 x 3 cargo bay with its own Fuel Tank and a roofed fuel depot holding two more. Level
+  III (21 x 19, Thriving) grows the crew pad to 5 x 5 with a Launch Gantry on its ring, a Heavy Launch Complex,
+  and adds a control tower, light masts and a blast wall. The pads are ordinary launch-pad plates in the floor
+  with clear sky above them, so they form pad tiers like any hand-built pad. The colony never places a Cargo Pad:
+  the owner swaps a cargo-bay plate for a Cargo Pad of their own, which the colony then leaves in place. Built from
+  hull plating, nerosteel, hull windows, nerosium and glacite with Neroland Core's Starsteel, Nero Alloy and Void
+  Crystal blocks. Data only; needs NeroColonies 1.0.0 or later. Nerospace still never depends on NeroColonies.
+- English names for the three Spaceport levels.
+- `tools/gen_colony_blueprints.py` builds the Spaceport (55 buildings in all) and checks that its pads and the
+  gantry are open to the sky, that the pads form the tiers above and that every Fuel Tank and the gantry keep
+  their plot cell on every later level. The unit test checks the same.
+
 ## [2.9.0] - 2026-12-04
 
 ### Added
