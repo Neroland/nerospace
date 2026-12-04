@@ -2,8 +2,9 @@
 
 Since 2.8.0 Nerospace ships **planetary colony buildings** for the NeroColonies mod: bigger homes,
 works, farms and a landmark for colonies founded on Nerospace's planets, each built from that planet's
-own blocks. Since 2.9.0 it adds the Terraforming Spire wonder, and since 2.10.0 a
-[Spaceport](#the-spaceport) any colony can build. They are data files only. Without NeroColonies they do
+own blocks. Since 2.9.0 it adds the Terraforming Spire wonder, since 2.10.0 a
+[Spaceport](#the-spaceport) any colony can build, and since 2.11.0 the Spaceport has a Cargo Pad and keeps
+its own Fuel Tanks fuelled. They are data files only. Without NeroColonies they do
 nothing, and Nerospace never needs NeroColonies to run.
 
 You need **NeroColonies 1.0.0 or later**. That version builds levels I of the six planetary building
@@ -100,7 +101,7 @@ by Void Crystal Blocks.
 | Level | Size | Colony stage | What it adds |
 | --- | --- | --- | --- |
 | Spaceport | 11 × 13 | Settled | A landing apron with a 3 × 3 crew pad ringed in nerosium, and light masts |
-| Spaceport II | 19 × 15 | Growing | A [Fuel Tank](Fuel-Tank) beside the crew pad; a separate 3 × 3 cargo bay with its own Fuel Tank; a roofed fuel depot with two more Fuel Tanks |
+| Spaceport II | 19 × 15 | Growing | A [Fuel Tank](Fuel-Tank) beside the crew pad; a separate 3 × 3 cargo bay with a [Cargo Pad](Cargo-Pad) at its centre and its own Fuel Tank; a roofed fuel depot with two more Fuel Tanks |
 | Spaceport III | 21 × 19 | Thriving | The crew pad grows to 5 × 5 with a [Launch Gantry](Launch-Gantry) on its north edge; a control tower with a truss climb to a glazed cab; light masts and a blast wall |
 
 The pads are ordinary [Rocket Launch Pad](Rocket-Launch-Pad) plates set into the floor, so they work like
@@ -111,15 +112,40 @@ any pad you build yourself (see [Launch Pad Build Guide](Launch-Pad-Build-Guide)
 - The cargo bay is a pad of its own, with a gap between it and the crew pad, so a rocket on one never
   blocks the other.
 - A Fuel Tank beside a pad pumps into the rocket standing on it, faster on a full 3 × 3 and fastest on the
-  Heavy Launch Complex. Fill the tanks with Rocket Fuel Canisters or by pipe; the colony does not fill them.
+  Heavy Launch Complex. Since 2.11.0 the colony keeps every Spaceport Fuel Tank stocked with
+  [Rocket Fuel Canisters](#keeping-the-tanks-fuelled) from its storage; you can also fill them by pipe.
 - Nothing is ever built above a pad or the gantry, and the sky over them is cleared when the Spaceport goes
   up, so a rocket always has a straight way up.
 
-The colony places no rockets and no Cargo Pad. To make the cargo bay a [Cargo Rocket](Cargo-Rocket) endpoint,
-break one of its plates (the middle one is best) and place a [Cargo Pad](Cargo-Pad) of your own there. It is
-yours like any Cargo Pad you place, and the colony leaves it alone: it never replaces or repairs over a block
-that stores contents (a block entity, like a machine), and the upgrade to level III keeps it. The same goes for the Fuel Tanks and the
-gantry, which stand on the same spots on every level.
+### The cargo bay's Cargo Pad
+
+Since 2.11.0 the colony builds a [Cargo Pad](Cargo-Pad) in the middle of the cargo bay, from level II, so the
+bay is a [Cargo Rocket](Cargo-Rocket) endpoint as soon as it stands. The pad is built without an owner:
+
+1. The colony's Owner, a Chief or an Ally right-clicks it with an empty hand while sneaking to claim it.
+   It stands on the colony's land, so nobody else can claim it, open it or change it
+   (see [Cargo Pad: Claimed land](Cargo-Pad#claimed-land)).
+2. The player who claimed it picks its destination and schedule in its screen, like any Cargo Pad. The
+   colony never chooses a route or a destination, and it places no rockets: bring your own
+   Cargo Rocket.
+
+The colony never replaces or repairs over a block that stores contents (a block entity, like a machine), so
+the Cargo Pad, the Fuel Tanks and the gantry stand on the same spots on every level and the upgrade to level
+III keeps them, contents, owner and route included.
+
+A Spaceport II finished before 2.11.0 keeps the plain plate in the middle of its cargo bay: the colony does
+not rebuild a finished level, and it never repairs over a block that is not the one its plan expects. The
+upgrade to Spaceport III lays the Cargo Pad there, or you can place one yourself. A Cargo Pad you placed in the
+bay under 2.10.0 stays yours and stays where it is.
+
+### Keeping the tanks fuelled
+
+Spaceport II and III ship a NeroColonies tending file: the colony's **Engineer** (or, when no Engineer is at
+work, the colony cycle) puts **Rocket Fuel Canisters** from colony storage into every Fuel Tank the Spaceport
+built, keeping up to 8 in each tank's slot. A tank burns a canister into 1,000 mB of rocket fuel whenever it
+has room, and nothing comes back out. Keep canisters in the colony's storage and the tanks stay full. The
+colony tends only the tanks its own Spaceport built, never one you place yourself, and never the Cargo
+Pad's hold.
 
 Without NeroColonies the Spaceport's files do nothing.
 

@@ -37,7 +37,9 @@ import za.co.neroland.nerospace.rocket.RocketLaunchPadBlock;
  * {@link RouteRegistry}; breaking it unregisters it and drops its cargo.
  *
  * <p>Interaction: empty hand opens the pad GUI; a Name Tag renames the pad (its route label); sneak +
- * empty hand claims an unowned pad. Comparator output follows the cargo fill level.</p>
+ * empty hand claims an unowned pad. On claimed ground (Neroland Core's {@code ClaimChecks}) only a player the
+ * claim lets act there may claim an unowned pad, change it or open it; the owner is never locked out
+ * ({@link CargoPadAccess}). Comparator output follows the cargo fill level.</p>
  */
 public class CargoPadBlock extends RocketLaunchPadBlock implements EntityBlock {
 
@@ -106,7 +108,12 @@ public class CargoPadBlock extends RocketLaunchPadBlock implements EntityBlock {
         if (stack.is(Items.NAME_TAG)) {
             if (level instanceof ServerLevel serverLevel && level.getBlockEntity(pos) instanceof CargoPadBlockEntity pad) {
                 Component custom = stack.get(DataComponents.CUSTOM_NAME);
-                if (custom != null && pad.rename(serverLevel, player, custom.getString())) {
+                CargoPadAccess.Verdict verdict = player instanceof ServerPlayer serverPlayer
+                        ? pad.manageVerdict(serverPlayer) : CargoPadAccess.Verdict.NOT_OWNER;
+                if (verdict == CargoPadAccess.Verdict.PROTECTED) {
+                    player.sendSystemMessage(Component.translatable("block.nerospace.cargo_pad.protected"));
+                } else if (custom != null && verdict.allowed()
+                        && pad.rename(serverLevel, (ServerPlayer) player, custom.getString())) {
                     if (!player.getAbilities().instabuild) {
                         stack.shrink(1);
                     }
@@ -136,12 +143,19 @@ public class CargoPadBlock extends RocketLaunchPadBlock implements EntityBlock {
             return InteractionResult.CONSUME;
         }
         if (player.isShiftKeyDown()) {
-            if (pad.claim(serverLevel, serverPlayer)) {
+            CargoPadAccess.Verdict claim = pad.claim(serverLevel, serverPlayer);
+            if (claim.allowed()) {
                 player.sendSystemMessage(Component.translatable("block.nerospace.cargo_pad.claimed"));
+            } else if (claim == CargoPadAccess.Verdict.PROTECTED) {
+                player.sendSystemMessage(Component.translatable("block.nerospace.cargo_pad.protected"));
             } else {
                 player.sendSystemMessage(Component.translatable("block.nerospace.cargo_pad.report",
                         pad.usedSlots(), pad.activeSlots(), pad.padTier()));
             }
+            return InteractionResult.SUCCESS;
+        }
+        if (!pad.openVerdict(serverPlayer).allowed()) {
+            player.sendSystemMessage(Component.translatable("block.nerospace.cargo_pad.protected"));
             return InteractionResult.SUCCESS;
         }
         return MenuOpener.openOrConsume(serverPlayer, pad);

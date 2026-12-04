@@ -2,6 +2,7 @@
   "block.nerospace.cargo_pad": "Cargo Pad",
   "block.nerospace.cargo_pad.claimed": "You now own this Cargo Pad",
   "block.nerospace.cargo_pad.not_owner": "Only this pad's owner can change it",
+  "block.nerospace.cargo_pad.protected": "This Cargo Pad stands on claimed land you may not use",
   "block.nerospace.cargo_pad.renamed": "Cargo Pad renamed to \"%s\"",
   "block.nerospace.cargo_pad.report": "Cargo Pad: %s/%s slots in the hold, pad reads as Tier %s (a cargo rocket needs Tier 2 — a full 3x3)",
   "container.nerospace.cargo_pad": "Cargo Pad",

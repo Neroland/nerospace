@@ -33,7 +33,9 @@ import org.junit.jupiter.api.Test;
  * materials, at least one material, never a Starter Works, {@code upgrade_to} only inside {@code nerospace}; plus
  * the shape the generator promises (48 planetary buildings and the four phases of the Terraforming Spire, a full
  * floor, display names in {@code en_us}). Since 2.9.0 it also checks the Spire's wonder file
- * ({@code data/nerospace/nerocolonies/wonders/terraforming_spire.json}) against the rules NeroColonies 1.0.0 applies.
+ * ({@code data/nerospace/nerocolonies/wonders/terraforming_spire.json}) against the rules NeroColonies 1.0.0 applies,
+ * since 2.10.0 the Spaceport, and since 2.11.0 the Spaceport's Cargo Pad and its tending file
+ * ({@code data/nerospace/nerocolonies/tending/spaceport.json}).
  * {@code tools/gen_colony_blueprints.py --check} is the fuller structural check.
  */
 class ColonyBlueprintsTest {
@@ -51,7 +53,14 @@ class ColonyBlueprintsTest {
     private static final List<String> SPACEPORT = List.of("spaceport_1", "spaceport_2", "spaceport_3");
 
     /** The block-entity blocks a Spaceport places, which NeroColonies never replaces during an upgrade. */
-    private static final Set<String> KEEP = Set.of("nerospace:fuel_tank", "nerospace:launch_gantry");
+    private static final Set<String> KEEP = Set.of("nerospace:fuel_tank", "nerospace:launch_gantry",
+            "nerospace:cargo_pad");
+
+    /** The launch-pad blocks: plain plates and (2.11.0) the Cargo Pad at the centre of the Spaceport's cargo bay. */
+    private static final Set<String> PADS = Set.of("nerospace:rocket_launch_pad", "nerospace:cargo_pad");
+
+    /** The Cargo Pad's plot cell (x from the centre column, z rows in from the south edge), from level II on. */
+    private static final List<Integer> CARGO_PAD = List.of(6, 0, 7);
 
     private static Path repoRoot() {
         Path dir = Path.of("").toAbsolutePath();
@@ -245,14 +254,14 @@ class ColonyBlueprintsTest {
             int count = 0;
             for (Map.Entry<List<Integer>, String> cell : cells.entrySet()) {
                 String block = blockId(cell.getValue());
-                if (!block.equals("nerospace:rocket_launch_pad") && !block.equals("nerospace:launch_gantry")) {
+                if (!PADS.contains(block) && !block.equals("nerospace:launch_gantry")) {
                     continue;
                 }
                 int x = cell.getKey().get(0);
                 int y = cell.getKey().get(1);
                 int z = cell.getKey().get(2);
                 assertEquals(0, y, id + " has a pad or gantry off the floor layer");
-                if (block.equals("nerospace:rocket_launch_pad")) {
+                if (PADS.contains(block)) {
                     count++;
                 }
                 for (int above = 1; above < height; above++) {
@@ -265,6 +274,21 @@ class ColonyBlueprintsTest {
             pads = count;
             assertEquals(i == 2 ? 1 : 0, cells.values().stream()
                     .filter(s -> blockId(s).equals("nerospace:launch_gantry")).count(), id + " gantries");
+            // one Cargo Pad from level II, at the cargo bay's centre, ringed by plain plates (a full 3 x 3)
+            assertEquals(i == 0 ? 0 : 1, cells.values().stream()
+                    .filter(s -> blockId(s).equals("nerospace:cargo_pad")).count(), id + " Cargo Pads");
+            if (i > 0) {
+                assertEquals("nerospace:cargo_pad", cells.get(CARGO_PAD), id + " Cargo Pad cell");
+                for (int dx = -1; dx <= 1; dx++) {
+                    for (int dz = -1; dz <= 1; dz++) {
+                        if (dx != 0 || dz != 0) {
+                            assertEquals("nerospace:rocket_launch_pad",
+                                    cells.get(List.of(CARGO_PAD.get(0) + dx, 0, CARGO_PAD.get(2) + dz)),
+                                    id + " plate beside the Cargo Pad");
+                        }
+                    }
+                }
+            }
             if (i + 1 < SPACEPORT.size()) {
                 Map<List<Integer>, String> upper = plotCells(all.get(SPACEPORT.get(i + 1)));
                 for (Map.Entry<List<Integer>, String> cell : cells.entrySet()) {
@@ -274,6 +298,38 @@ class ColonyBlueprintsTest {
                     }
                 }
             }
+        }
+    }
+
+    @Test
+    @DisplayName("the Spaceport's tending file keeps the Fuel Tanks stocked with canisters, and nothing else")
+    void spaceportTending() throws IOException {
+        Path file = repoRoot().resolve("common/src/main/resources/data/nerospace/nerocolonies/tending/spaceport.json");
+        JsonObject tending = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
+        Map<String, JsonObject> all = blueprints();
+        JsonArray buildings = tending.getAsJsonArray("buildings");
+        assertEquals(2, buildings.size(), buildings.toString());
+        JsonArray machines = tending.getAsJsonArray("machines");
+        assertEquals(1, machines.size(), "only the Fuel Tank is tended");
+        JsonObject tank = machines.get(0).getAsJsonObject();
+        assertEquals("nerospace:fuel_tank", tank.get("block").getAsString());
+        assertFalse(tank.has("inputs") || tank.has("outputs") || tank.has("power"), "fuel only: " + tank);
+        JsonArray fuel = tank.getAsJsonArray("fuel");
+        assertEquals(1, fuel.size());
+        JsonObject line = fuel.get(0).getAsJsonObject();
+        assertEquals("nerospace:rocket_fuel_canister", line.get("item").getAsString());
+        int keep = line.get("keep").getAsInt();
+        assertTrue(keep >= 1 && keep <= 256, "keep " + keep);
+        int budget = tank.get("budget").getAsInt();
+        assertTrue(budget >= 1 && budget <= 256, "budget " + budget);
+        for (JsonElement building : buildings) {
+            String id = building.getAsString();
+            assertEquals("nerospace", namespace(id), id);
+            JsonObject json = all.get(id.substring(id.indexOf(':') + 1));
+            assertNotNull(json, id);
+            assertTrue(json.getAsJsonObject("palette").entrySet().stream()
+                    .anyMatch(e -> blockId(e.getValue().getAsString()).equals("nerospace:fuel_tank")),
+                    id + " places no Fuel Tank");
         }
     }
 
