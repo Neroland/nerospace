@@ -5,7 +5,7 @@ works, farms and a landmark for colonies founded on Nerospace's planets, each bu
 own blocks. They are data files only. Without NeroColonies they do nothing, and Nerospace never needs
 NeroColonies to run.
 
-You need **NeroColonies 0.19.0 or later**. That version builds levels I of the six planetary building
+You need **NeroColonies 1.0.0 or later**. That version builds levels I of the six planetary building
 pairs and upgrades them into the levels Nerospace adds.
 
 ## Which colonies get them
@@ -66,7 +66,7 @@ every pod and station.
 
 ## The Terraforming Spire
 
-Since 2.9.0 Nerospace also ships a **wonder** for NeroColonies 0.20.0 or later: the Terraforming Spire, a
+Since 2.9.0 Nerospace also ships a **wonder** for NeroColonies 1.0.0 or later: the Terraforming Spire, a
 tower raised in four phases on one 19 × 19 plot. Any of the six planetary colony types may raise one, once
 the colony is Thriving, and a colony has at most one. It is built from hull plating, nerosteel, hull
 windows and trusses with Neroland Core's Starsteel, Nero Alloy, Plasma Glass and Void Crystal blocks, so
@@ -86,8 +86,8 @@ chunk is loaded. It changes the terraform stage Nerospace reports for that groun
 colony's claim unless the server lets it reach further, never enters another colony's claim, and is rolled
 back if the Spire is lost or the colony is dissolved.
 
-Without NeroColonies the Spire does nothing. A NeroColonies older than 0.20.0 has no wonders: it may
-offer the four phases as ordinary landmark buildings, with no effect.
+Without NeroColonies the Spire does nothing. A NeroColonies older than 1.0.0 has neither wonders nor mod
+buildings and ignores the Spire's files.
 
 ## How a colony builds them
 

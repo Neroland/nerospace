@@ -6,7 +6,7 @@ Run from the repository root:
     python3 tools/gen_colony_blueprints.py           # write the JSON, then check it
     python3 tools/gen_colony_blueprints.py --check   # check the shipped JSON only (fails on drift)
 
-NeroColonies (0.18+) builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``.
+NeroColonies (1.0.0+) builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``.
 Nerospace ships its planetary buildings there: for each of NeroColonies' six planetary colony types a
 housing and a works chain (levels II and III, reached as upgrades of NeroColonies' own vanilla-built
 level I), a farm (levels I to III) and a landmark, all built from that planet's own blocks. Nerospace
@@ -952,7 +952,7 @@ LANDMARKS = {
 
 # --------------------------------------------------------------------------- the Terraforming Spire
 
-# NeroColonies 0.20+ wonder: one building raised in four phases on one 19 x 19 plot, every phase the upgrade of
+# NeroColonies 1.0.0+ wonder: one building raised in four phases on one 19 x 19 plot, every phase the upgrade of
 # the one before (data/nerospace/nerocolonies/wonders/terraforming_spire.json names them). Built from hull
 # metal and Neroland Core alloys, not one planet's stone, so every planetary colony type can raise it. Each
 # phase keeps everything the phase before it placed and adds to it, so the footprint never shrinks.

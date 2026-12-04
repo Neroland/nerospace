@@ -32,7 +32,7 @@ import org.junit.jupiter.api.Test;
  * materials, at least one material, never a Starter Works, {@code upgrade_to} only inside {@code nerospace}; plus
  * the shape the generator promises (48 planetary buildings and the four phases of the Terraforming Spire, a full
  * floor, display names in {@code en_us}). Since 2.9.0 it also checks the Spire's wonder file
- * ({@code data/nerospace/nerocolonies/wonders/terraforming_spire.json}) against the rules NeroColonies 0.20 applies.
+ * ({@code data/nerospace/nerocolonies/wonders/terraforming_spire.json}) against the rules NeroColonies 1.0.0 applies.
  * {@code tools/gen_colony_blueprints.py --check} is the fuller structural check.
  */
 class ColonyBlueprintsTest {

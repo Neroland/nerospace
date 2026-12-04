@@ -67,7 +67,7 @@ gate again. None of these gates lock anything.
 
 ## Colony buildings (optional — NeroColonies)
 
-With NeroColonies 0.19.0 or later installed, colonies founded on Luna, Mars, Glacira, Cindara, Greenxertz
+With NeroColonies 1.0.0 or later installed, colonies founded on Luna, Mars, Glacira, Cindara, Greenxertz
 and Nyxara build Nerospace's planetary homes, works, farms and landmarks from that planet's own blocks. See
 [Colony Buildings](Colony-Buildings). Without NeroColonies those files are inert data in the jar.
 

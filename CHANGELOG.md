@@ -19,7 +19,7 @@ Written, not yet built or run in a game client.
   Any planetary colony type may raise it once the colony is Thriving. Each completed phase pushes a terraform
   overlay out from the Spire (16, 32, 64, then 96 blocks, inside the colony's claim unless the server allows
   more) and lifts a quarter more of the colony's oxygen demand, all of it once the Crown stands. Data only;
-  needs NeroColonies 0.20.0 or later. Nerospace still never depends on NeroColonies.
+  needs NeroColonies 1.0.0 or later. Nerospace still never depends on NeroColonies.
 - **Trusted terraform overlays in the public API.** `NerospaceTerraforming.applyTrusted(level, request)` and
   `rollbackTrusted(level, regionId)`: the actorless calls for a server-side system that governs its own
   ground (NeroColonies' wonders). They skip the claim policy, so the caller is responsible for where the
@@ -36,7 +36,7 @@ Written, not yet built or run in a game client.
   `data/nerospace/nerocolonies/blueprints/`, built from each planet's own blocks. For each of the six planetary
   colony types (Luna, Mars, Glacira, Cindara, Greenxertz, Nyxara): levels II and III of a living-quarters chain
   and a works chain, upgrading NeroColonies' own level-I planetary buildings; a hydroponic farm in three levels;
-  and a landmark. They are data only and need NeroColonies 0.19.0 or later; Nerospace still never depends on
+  and a landmark. They are data only and need NeroColonies 1.0.0 or later; Nerospace still never depends on
   NeroColonies. See the wiki page Colony Buildings.
 - English display names for the 48 buildings.
 - `tools/gen_colony_blueprints.py` generates and checks the buildings (`--check` reports drift), and a unit test
