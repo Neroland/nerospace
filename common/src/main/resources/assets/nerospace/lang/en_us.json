@@ -1786,6 +1786,10 @@
   "blueprint.nerospace.martian_storm_shelter_3": "Storm Shelter III",
   "blueprint.nerospace.martian_water_works_2": "Water Works II",
   "blueprint.nerospace.martian_water_works_3": "Water Works III",
+  "blueprint.nerospace.terraforming_spire_1": "Terraforming Spire, phase 1 of 4: Foundation Ring",
+  "blueprint.nerospace.terraforming_spire_2": "Terraforming Spire, phase 2 of 4: Core Column",
+  "blueprint.nerospace.terraforming_spire_3": "Terraforming Spire, phase 3 of 4: Emitter Gallery",
+  "blueprint.nerospace.terraforming_spire_4": "Terraforming Spire, phase 4 of 4: Crown",
   "blueprint.nerospace.twilight_dusk_garden": "Dusk Garden",
   "blueprint.nerospace.twilight_dusk_garden_2": "Dusk Garden II",
   "blueprint.nerospace.twilight_dusk_garden_3": "Dusk Garden III",
@@ -1793,5 +1797,6 @@
   "blueprint.nerospace.twilight_lens_workshop_3": "Lens Workshop III",
   "blueprint.nerospace.twilight_observatory_2": "Observatory II",
   "blueprint.nerospace.twilight_observatory_3": "Observatory III",
-  "blueprint.nerospace.twilight_prism_crown": "Prism Crown"
+  "blueprint.nerospace.twilight_prism_crown": "Prism Crown",
+  "wonder.nerospace.terraforming_spire": "Terraforming Spire"
 }

@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.9.0] - 2026-12-04
+
+### Added
+
+- **The Terraforming Spire, a NeroColonies wonder.** Four colony buildings, `terraforming_spire_1` to
+  `terraforming_spire_4` (Foundation Ring, Core Column, Emitter Gallery, Crown), each the upgrade of the one
+  before on one 19 x 19 plot, and the wonder file `data/nerospace/nerocolonies/wonders/terraforming_spire.json`.
+  Any planetary colony type may raise it once the colony is Thriving. Each completed phase pushes a terraform
+  overlay out from the Spire (16, 32, 64, then 96 blocks, inside the colony's claim unless the server allows
+  more) and lifts a quarter more of the colony's oxygen demand, all of it once the Crown stands. Data only;
+  needs NeroColonies 1.0.0 or later. Nerospace still never depends on NeroColonies.
+- **Trusted terraform overlays in the public API.** `NerospaceTerraforming.applyTrusted(level, request)` and
+  `rollbackTrusted(level, regionId)`: the actorless calls for a server-side system that governs its own
+  ground (NeroColonies' wonders). They skip the claim policy, so the caller is responsible for where the
+  region reaches. `applyTrusted` does nothing while the centre's chunk is unloaded.
+- English names for the four Spire phases and the wonder.
+- `tools/gen_colony_blueprints.py` builds the Spire (52 buildings in all), and the unit test checks the
+  wonder file and the phase chain.
+
 ## [2.8.0] - 2026-12-04
 
 ### Added
