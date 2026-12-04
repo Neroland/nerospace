@@ -33,8 +33,26 @@ its destination, schedule and flags; anyone may still put items in through the G
 players can route cargo **to** your pad only if you mark it **Public** in the GUI. A Name Tag renames
 the pad; the name is what other players see in their destination list.
 
+A pad with no owner (one a colony built, or one whose owner's data was erased) is claimed by right-clicking
+it with an empty hand while sneaking.
+
 Founded [orbital stations](Station-Charter) count as destinations too: a flight to a station lands on a
 Cargo Pad placed within six blocks of the station's landing pad.
+
+### Claimed land
+
+Since 2.11.0 a Cargo Pad respects land claims: a claims mod that answers Neroland Core's land-protection
+checks, such as a NeroColonies colony claim. On claimed ground:
+
+- An unowned pad can be claimed only by a player the claim lets build there. On a colony's land that is
+  the colony's Owner, Chiefs and Allies (and server operators).
+- Opening the pad's screen (the hold and the Launch button) and changing an unowned pad need the same
+  leave.
+- The pad's owner is never locked out: a claim drawn round a pad later does not stop its owner opening
+  or changing it.
+
+Anyone else sees "This Cargo Pad stands on claimed land you may not use". Off claimed land, or with no
+claims mod, nothing changes.
 
 ## The GUI
 

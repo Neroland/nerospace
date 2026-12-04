@@ -58,6 +58,34 @@ RouteRegistry
   straight after so the backup file never outlives the request.
 - Pads re-register on block-entity load (`dim,pos` match) so a store recovered "fresh" heals as
   chunks load; a recovered pad is unowned until its placer re-claims it (sneak + empty hand).
+- A pad placed without a placer (`setBlock`, e.g. by a NeroColonies Spaceport) registers itself
+  ownerless the same way, from its first tick (`ensureRegistered` with no owner).
+
+### Access on claimed ground (2.11.0) — `route.CargoPadAccess` (pure, unit-tested)
+
+The pad asks Neroland Core's land-protection SPI (`protection.ClaimChecks`) about its own block and feeds the
+answers to three pure rules; `protectedGround` is `ClaimChecks.isProtected(level, pos)` and `mayInteract`
+is `ClaimChecks.mayInteract(player, level, pos)` (queried only when the ground is protected):
+
+| Action | Where enforced | Rule |
+|---|---|---|
+| Claim (sneak + empty hand) | `CargoPadBlock.useWithoutItem` → `CargoPadBlockEntity.claim` | unowned, and `!protectedGround \|\| mayInteract` |
+| Manage (rename, route, schedule, public) | `CargoPadBlock.useItemOn` (Name Tag), `CargoPadMenu.clickMenuButton`, the menu's "may manage" flag | owner; else unowned and `!protectedGround \|\| mayInteract` |
+| Open (screen, hold, Launch) | `CargoPadBlock.useWithoutItem`, `CargoPadMenu.clickMenuButton` (Launch) | owner; else `!protectedGround \|\| mayInteract` |
+
+The owner always passes, so a claim drawn round a pad later never locks its owner out. Refusals send
+`block.nerospace.cargo_pad.protected`; nothing is logged. With no claims mod registered nothing is protected
+and behaviour is unchanged. The button handler re-asks on every press, so a claim that changes while the screen
+is open is honoured. Pipes, the route API and scheduled launches are not player actions and are not affected.
+
+### Colony Spaceport (2.11.0)
+
+`spaceport_2` and `spaceport_3` (`tools/gen_colony_blueprints.py`) place one Cargo Pad at the centre of the
+cargo bay (plot cell dx 6, dz 7), its eight neighbours plain plates, so the bay is a tier-2 3×3. It is placed
+ownerless; the claim rule above means only the colony's Owner, Chiefs and Allies (NeroColonies' claim check)
+can claim, open or change it. Routes stay the claiming player's choice; the colony never sets one. The
+Spaceport's tending file (`data/nerospace/nerocolonies/tending/spaceport.json`) keeps its Fuel Tanks stocked
+with Rocket Fuel Canisters; the Cargo Pad itself is not tended.
 
 ## 4. Formulas — `route.CargoFormulas` (unit-tested)
 
