@@ -23,8 +23,22 @@ buildings for it:
 | [Nyxara](Nyxara) | Twilight Enclave | dawnband stone, nyx stone, sunglass and twilight crystal |
 
 Europa, Titan and the [orbital stations](Orbital-Stations) have no colony type, so a colony there
-builds no planetary buildings. Hull windows, Europium Lamps, trusses and a few Neroland Core blocks
-(Starsteel, Nero Alloy, Plasma Glass and Void Crystal blocks) appear across all six.
+builds no planetary buildings. Hull windows, trusses and a few Neroland Core blocks (Starsteel, Nero Alloy,
+Plasma Glass and Void Crystal blocks) appear across all six.
+
+### Lighting
+
+Every roofed floor cell a Neran can stand on gets some block light, so hostile mobs cannot spawn indoors.
+Each building uses one light that never changes or goes out on its own:
+
+| Colony type | Light | Level |
+| --- | --- | --- |
+| Lunar Outpost, Martian Settlement, Cryo Station | Void Crystal Block (Neroland Core) | 6 |
+| Ember Forge | Magma Glass | 7 |
+| Canopy Commune | Glowcap Block | 10 |
+| Twilight Enclave | Void Crystal | 10 |
+
+Low rooms have lights in or under the ceiling. Tall halls and domes have lights set into the floor.
 
 ## The buildings
 

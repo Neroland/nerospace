@@ -10,8 +10,8 @@
   "colony_types": ["martian_settlement"],
   "palette": {
     "#": "nerocolonies:habitat_pod",
-    "A": "nerospace:basalt_column[segment=0]",
-    "B": "nerospace:europium_lamp[lit=true]",
+    "A": "nerolandcore:void_crystal_block",
+    "B": "nerospace:basalt_column[segment=0]",
     "C": "nerospace:hull_window",
     "D": "nerospace:martian_sandstone",
     "E": "nerospace:martian_sandstone_strata_1[axis=x]",
@@ -25,13 +25,13 @@
       "GDDDDDDDDDDDDDG",
       "GDDDDDDDDDDDDDG",
       "GDDDDDDDDDDDDDG",
+      "GDDDDDADDDDDDDG",
       "GDDDDDDDDDDDDDG",
       "GDDDDDDDDDDDDDG",
+      "GDDDDDDDADDDDDG",
       "GDDDDDDDDDDDDDG",
       "GDDDDDDDDDDDDDG",
-      "GDDDDDDDDDDDDDG",
-      "GDDDDDDDDDDDDDG",
-      "GDDDDDDDDDDDDDG",
+      "GDDDDDADDDDDDDG",
       "GDDDDDDDDDDDDDG",
       "GDDDDDDDDDDDDDG",
       "GDDDDDDDDDDDDDG",
@@ -39,7 +39,7 @@
     ],
     [
       "_______________",
-      "_ADDDDDDDDDDDA_",
+      "_BDDDDDDDDDDDB_",
       "DD___________DD",
       "_D___________D_",
       "_D___________D_",
@@ -52,11 +52,11 @@
       "DD___________DD",
       "_D___________D_",
       "_D___________D_",
-      "_ADDDA___ADDDA_"
+      "_BDDDB___BDDDB_"
     ],
     [
       "_______________",
-      "_AEEEEEEEEEEEA_",
+      "_BEEEEEEEEEEEB_",
       "DD___________DD",
       "_C___________C_",
       "_D___________D_",
@@ -69,11 +69,11 @@
       "DD___________DD",
       "_C___________C_",
       "_D___________D_",
-      "_AEEEE___EEEEA_"
+      "_BEEEE___EEEEB_"
     ],
     [
       "_______________",
-      "_ADDDDDDDDDDDA_",
+      "_BDDDDDDDDDDDB_",
       "DD___________DD",
       "_D___________D_",
       "_D___________D_",
@@ -86,11 +86,11 @@
       "DD___________DD",
       "_D___________D_",
       "_D___________D_",
-      "_ADDDD___DDDDA_"
+      "_BDDDD_A_DDDDB_"
     ],
     [
       "_______________",
-      "_AFFFFFFFFFFFA_",
+      "_BFFFFFFFFFFFB_",
       "DD___________DD",
       "_D___________D_",
       "_D___________D_",
@@ -103,24 +103,24 @@
       "DD___________DD",
       "_D___________D_",
       "_D___________D_",
-      "_AFFFFFFFFFFFA_"
+      "_BFFFFFFFFFFFB_"
     ],
     [
       "_______________",
-      "_ADDDDDDDDDDDA_",
-      "_D___________D_",
-      "_D_____B_____D_",
-      "_D___________D_",
-      "_D___________D_",
-      "_D___________D_",
-      "_D___________D_",
-      "_D___________D_",
-      "_D___________D_",
-      "_D___________D_",
-      "_D___________D_",
-      "_D_____B_____D_",
-      "_D___________D_",
-      "_ADDDDDDDDDDDA_"
+      "_BDDDDDDDDDDDB_",
+      "_DA_A_A__A_A_D_",
+      "_D_A_A_A__A_AD_",
+      "_DA_A______A_D_",
+      "_D_A_A______AD_",
+      "_DA_A________D_",
+      "_D_A_A_______D_",
+      "_DA_A_______AD_",
+      "_D_A_A_____A_D_",
+      "_DA_A_______AD_",
+      "_D_A_A____A__D_",
+      "_DA_A__A_A_A_D_",
+      "_D_A_A____A_AD_",
+      "_BDDDDDDDDDDDB_"
     ],
     [
       "...............",
@@ -147,7 +147,7 @@
       ".....C___C.....",
       ".E...D___D...E.",
       ".....C___C.....",
-      ".E...D_B_D...E.",
+      ".E...D_A_D...E.",
       ".....C___C.....",
       ".E...D___D...E.",
       ".....C___C.....",
@@ -164,7 +164,7 @@
       ".....D___D.....",
       ".....D___D.....",
       ".....D___D.....",
-      ".....D_B_D.....",
+      ".....D_A_D.....",
       ".....D___D.....",
       ".....D___D.....",
       ".....D___D.....",
@@ -192,14 +192,14 @@
     ]
   ],
   "materials": [
-    {"item": "nerospace:martian_sandstone", "count": 287},
+    {"item": "nerospace:martian_sandstone", "count": 285},
+    {"item": "nerolandcore:void_crystal_block", "count": 47},
     {"item": "nerospace:martian_sandstone_strata_1", "count": 21},
     {"item": "nerospace:red_regolith", "count": 20},
     {"item": "nerospace:basalt_column", "count": 10},
     {"item": "nerospace:martian_sandstone_strata_2", "count": 10},
     {"item": "nerospace:hull_window", "count": 8},
-    {"item": "nerocolonies:habitat_pod", "count": 5},
-    {"item": "nerospace:europium_lamp", "count": 4}
+    {"item": "nerocolonies:habitat_pod", "count": 5}
   ],
   "rotate": true
 }

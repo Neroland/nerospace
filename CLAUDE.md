@@ -161,8 +161,9 @@
 - **Colony buildings for NeroColonies are GENERATED: `tools/gen_colony_blueprints.py`** (stdlib only) writes the
   48 mod-building blueprints in `common/src/main/resources/data/nerospace/nerocolonies/blueprints/` and checks them
   (purity: only `nerospace:`/`nerolandcore:`/`nerocolonies:` blocks and items; sizes; full floor; a south
-  entrance and a walkable way to every colony block; light; level-II colony blocks on the same plot cell in
-  level III; `en_us` names). `--check` fails on drift. Edit the Python, never the JSON; then run
+  entrance and a walkable way to every colony block; every roofed walkable cell at block light >= 1 from a
+  steady light, Manhattan falloff, the generator adding lights until it holds; level-II colony blocks on the same
+  plot cell in level III; `en_us` names). `--check` fails on drift. Edit the Python, never the JSON; then run
   `python3 ../nerocolonies/tools/check_blueprints.py --mod nerospace <that folder>`. Data only: never a
   NeroColonies dependency.
 - Branding: `tools/gen_logo.py` → `art/logo/`; in-game mods-list icon

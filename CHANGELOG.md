@@ -19,7 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   NeroColonies. See the wiki page Colony Buildings.
 - English display names for the 48 buildings.
 - `tools/gen_colony_blueprints.py` generates and checks the buildings (`--check` reports drift), and a unit test
-  checks them against NeroColonies' mod-building rules.
+  checks them against NeroColonies' mod-building rules. Every roofed floor cell a Neran can stand on gets some
+  block light from a light that never goes out on its own.
 
 ### Not in this release
 

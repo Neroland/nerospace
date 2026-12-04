@@ -11,8 +11,8 @@
   "colony_types": ["cryo_station"],
   "palette": {
     "#": "nerocolonies:farm_station",
-    "A": "nerospace:aurora_stone",
-    "B": "nerospace:europium_lamp[lit=true]",
+    "A": "nerolandcore:void_crystal_block",
+    "B": "nerospace:aurora_stone",
     "C": "nerospace:glacite_block",
     "D": "nerospace:hull_window",
     "E": "nerospace:hydroponics_tray",
@@ -69,11 +69,11 @@
     [
       "F___FCFCF___F",
       "_____________",
-      "__DDDD_DDDD__",
-      "__DDDD_DDDD__",
+      "__ADDD_ADDD__",
+      "__DDDD_DDDA__",
       "F___F___F___F",
       "__DDDD_DDDD__",
-      "__DDDD_DDDD__",
+      "__ADDD_ADDD__",
       "_____________",
       "F___F___F___F",
       "_____________",
@@ -82,19 +82,19 @@
       "F___F___F___F"
     ],
     [
-      "B___BCFCB___B",
+      "A___ACFCA___A",
       "_____________",
       "_____________",
       "_____________",
-      "B___B___B___B",
+      "A___A___A___A",
       "_____________",
       "_____________",
       "_____________",
-      "B___B___B___B",
+      "A___A___A___A",
       "_____________",
       "_____________",
       "_____________",
-      "B___B___B___B"
+      "A___A___A___A"
     ],
     [
       "_____CFC_____",
@@ -142,7 +142,7 @@
       "............."
     ],
     [
-      "......A......",
+      "......B......",
       ".............",
       ".............",
       ".............",
@@ -161,8 +161,8 @@
     {"item": "nerospace:permafrost", "count": 76},
     {"item": "nerospace:hydroponics_tray", "count": 32},
     {"item": "nerospace:packed_cryo_ice", "count": 25},
-    {"item": "nerospace:europium_lamp", "count": 16},
-    {"item": "nerospace:hull_window", "count": 15},
+    {"item": "nerolandcore:void_crystal_block", "count": 21},
+    {"item": "nerospace:hull_window", "count": 13},
     {"item": "nerospace:glacite_block", "count": 5},
     {"item": "nerocolonies:farm_station", "count": 1},
     {"item": "nerospace:aurora_stone", "count": 1}

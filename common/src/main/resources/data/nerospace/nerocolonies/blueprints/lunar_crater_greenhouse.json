@@ -12,9 +12,9 @@
   "palette": {
     "#": "nerocolonies:farm_station",
     "A": "nerolandcore:starsteel_block",
-    "B": "nerospace:anorthosite",
-    "C": "nerospace:crater_glass",
-    "D": "nerospace:europium_lamp[lit=true]",
+    "B": "nerolandcore:void_crystal_block",
+    "C": "nerospace:anorthosite",
+    "D": "nerospace:crater_glass",
     "E": "nerospace:hull_window",
     "F": "nerospace:hydroponics_tray",
     "G": "nerospace:lunar_basalt[placed=false]",
@@ -34,20 +34,20 @@
       "GGGGGGGGG"
     ],
     [
-      "HBBCHCBBH",
-      "B__CDC__B",
-      "B__CCC__B",
-      "B_______B",
+      "HCCDHDCCH",
+      "C__DBD__C",
+      "C__DDD__C",
+      "C_______C",
       "H___H___H",
-      "B_______B",
-      "B_#_____B",
-      "B_______B",
-      "HBB___BBH"
+      "C_______C",
+      "C_#_____C",
+      "C_______C",
+      "HCC___CCH"
     ],
     [
-      "H__CHC__H",
-      "___CCC___",
-      "___CCC___",
+      "H__DHD__H",
+      "___DDD___",
+      "___DDD___",
       "_________",
       "H___H___H",
       "_________",
@@ -67,15 +67,15 @@
       "H_______H"
     ],
     [
-      "D___H___D",
+      "B___H___B",
       "_________",
       "_________",
       "_________",
-      "D___D___D",
+      "B___B___B",
       "_________",
       "_________",
       "_________",
-      "D_______D"
+      "B_______B"
     ],
     [
       "____H____",
@@ -104,7 +104,7 @@
     {"item": "nerospace:polished_lunar_basalt", "count": 31},
     {"item": "nerospace:lunar_basalt", "count": 15},
     {"item": "nerospace:anorthosite", "count": 9},
-    {"item": "nerospace:europium_lamp", "count": 8},
+    {"item": "nerolandcore:void_crystal_block", "count": 8},
     {"item": "nerospace:hydroponics_tray", "count": 8},
     {"item": "nerospace:crater_glass", "count": 7},
     {"item": "nerospace:hull_window", "count": 4},

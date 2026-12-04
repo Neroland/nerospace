@@ -11,8 +11,8 @@
   "colony_types": ["martian_settlement"],
   "palette": {
     "#": "nerocolonies:farm_station",
-    "A": "nerospace:basalt_column[segment=0]",
-    "B": "nerospace:europium_lamp[lit=true]",
+    "A": "nerolandcore:void_crystal_block",
+    "B": "nerospace:basalt_column[segment=0]",
     "C": "nerospace:hull_window",
     "D": "nerospace:hydroponics_tray",
     "E": "nerospace:martian_sandstone",
@@ -37,52 +37,22 @@
       "GGGGGGGGGGGGG"
     ],
     [
-      "AEEEAEAEAEEEA",
+      "BEEEBEBEBEEEB",
       "E___________E",
       "E___________E",
       "E___________E",
-      "A___A___A___A",
+      "B___B___B___B",
       "E___________E",
       "E___________E",
       "E___________E",
-      "A___A___A___A",
+      "B___B___B___B",
       "E___________E",
       "E___#_______E",
       "E___________E",
-      "AEEEA___AEEEA"
+      "BEEEB___BEEEB"
     ],
     [
-      "A___AEAEA___A",
-      "_____________",
-      "_____________",
-      "_____________",
-      "A___A___A___A",
-      "_____________",
-      "_____________",
-      "_____________",
-      "A___A___A___A",
-      "_____________",
-      "_____________",
-      "_____________",
-      "A___A___A___A"
-    ],
-    [
-      "A___AEAEA___A",
-      "_____________",
-      "__CCCC_CCCC__",
-      "__CCCC_CCCC__",
-      "A___A___A___A",
-      "__CCCC_CCCC__",
-      "__CCCC_CCCC__",
-      "_____________",
-      "A___A___A___A",
-      "_____________",
-      "_____________",
-      "_____________",
-      "A___A___A___A"
-    ],
-    [
-      "B___BEAEB___B",
+      "B___BEBEB___B",
       "_____________",
       "_____________",
       "_____________",
@@ -97,7 +67,37 @@
       "B___B___B___B"
     ],
     [
-      "_____EAE_____",
+      "B___BEBEB___B",
+      "_____________",
+      "__ACCC_ACCC__",
+      "__CCCC_CCCA__",
+      "B___B___B___B",
+      "__CCCC_CCCC__",
+      "__ACCC_ACCC__",
+      "_____________",
+      "B___B___B___B",
+      "_____________",
+      "_____________",
+      "_____________",
+      "B___B___B___B"
+    ],
+    [
+      "A___AEBEA___A",
+      "_____________",
+      "_____________",
+      "_____________",
+      "A___A___A___A",
+      "_____________",
+      "_____________",
+      "_____________",
+      "A___A___A___A",
+      "_____________",
+      "_____________",
+      "_____________",
+      "A___A___A___A"
+    ],
+    [
+      "_____EBE_____",
       "_____________",
       "_____________",
       "_____________",
@@ -112,7 +112,7 @@
       "_____________"
     ],
     [
-      "......A......",
+      "......B......",
       ".............",
       ".............",
       ".............",
@@ -127,7 +127,7 @@
       "............."
     ],
     [
-      "......A......",
+      "......B......",
       ".............",
       ".............",
       ".............",
@@ -192,8 +192,8 @@
     {"item": "nerospace:hydroponics_tray", "count": 32},
     {"item": "nerospace:basalt_column", "count": 25},
     {"item": "nerospace:red_regolith", "count": 22},
-    {"item": "nerospace:europium_lamp", "count": 16},
-    {"item": "nerospace:hull_window", "count": 16},
+    {"item": "nerolandcore:void_crystal_block", "count": 21},
+    {"item": "nerospace:hull_window", "count": 14},
     {"item": "nerocolonies:farm_station", "count": 1},
     {"item": "nerospace:nerosteel_block", "count": 1}
   ],

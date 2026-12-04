@@ -82,8 +82,8 @@
       "_______________",
       "_______________",
       "_______________",
-      "_______________",
-      "_B__B_____B__B_",
+      "_D_____________",
+      "_B__B_____B_DB_",
       "______BCB______",
       "_______________",
       "_______________",
@@ -158,7 +158,7 @@
       "..............."
     ],
     [
-      "...............",
+      ".D..........D..",
       ".BBGGGGGGGGGBB.",
       "..G....D....G..",
       "..G.........G..",
@@ -281,7 +281,7 @@
     {"item": "nerospace:stripped_bio_bark_log", "count": 138},
     {"item": "nerospace:bio_bark_log", "count": 120},
     {"item": "nerospace:xertz_soil", "count": 102},
-    {"item": "nerospace:glowcap_block", "count": 7},
+    {"item": "nerospace:glowcap_block", "count": 11},
     {"item": "nerocolonies:habitat_pod", "count": 5},
     {"item": "nerospace:hull_window", "count": 4}
   ],

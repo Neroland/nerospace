@@ -160,7 +160,7 @@
       "..............."
     ],
     [
-      "...............",
+      ".E..........E..",
       ".CCIIIIIIIIICC.",
       "..I....E....I..",
       "..I.........I..",
@@ -283,7 +283,7 @@
     {"item": "nerospace:stripped_bio_bark_log", "count": 138},
     {"item": "nerospace:bio_bark_log", "count": 120},
     {"item": "nerospace:xertz_soil", "count": 102},
-    {"item": "nerospace:glowcap_block", "count": 9},
+    {"item": "nerospace:glowcap_block", "count": 11},
     {"item": "nerospace:hull_window", "count": 4},
     {"item": "nerocolonies:farm_station", "count": 1},
     {"item": "nerocolonies:hydroponics_station", "count": 1},

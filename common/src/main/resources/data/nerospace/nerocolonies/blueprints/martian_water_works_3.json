@@ -11,8 +11,8 @@
   "palette": {
     "#": "nerocolonies:hydroponics_station",
     "A": "nerocolonies:refinery_station",
-    "B": "nerospace:basalt_column[segment=0]",
-    "C": "nerospace:europium_lamp[lit=true]",
+    "B": "nerolandcore:void_crystal_block",
+    "C": "nerospace:basalt_column[segment=0]",
     "D": "nerospace:hull_window",
     "E": "nerospace:martian_sandstone",
     "F": "nerospace:martian_sandstone_strata_1[axis=x]",
@@ -27,13 +27,13 @@
       "IEEEEEEEEEEEEEI",
       "IEEEEEEEEEEEEEI",
       "IEEEEEEEEEEEEEI",
+      "IEEEEEBEEEEEEEI",
       "IEEEEEEEEEEEEEI",
       "IEEEEEEEEEEEEEI",
+      "IEEEEEEEBEEEEEI",
       "IEEEEEEEEEEEEEI",
       "IEEEEEEEEEEEEEI",
-      "IEEEEEEEEEEEEEI",
-      "IEEEEEEEEEEEEEI",
-      "IEEEEEEEEEEEEEI",
+      "IEEEEEBEEEEEEEI",
       "IEEEEEEEEEEEEEI",
       "IEEEEEEEEEEEEEI",
       "IEEEEEEEEEEEEEI",
@@ -41,7 +41,7 @@
     ],
     [
       "H_____________H",
-      "_BEEEEEEEEEEEB_",
+      "_CEEEEEEEEEEEC_",
       "EE___________EE",
       "_E___________E_",
       "_E___________E_",
@@ -54,11 +54,11 @@
       "EE___________EE",
       "_E___________E_",
       "_E___________E_",
-      "_BEEEB___BEEEB_"
+      "_CEEEC___CEEEC_"
     ],
     [
       "H_____________H",
-      "_BFFFFFFFFFFFB_",
+      "_CFFFFFFFFFFFC_",
       "EE___________EE",
       "_D___________D_",
       "_E___________E_",
@@ -71,11 +71,11 @@
       "EE___________EE",
       "_D___________D_",
       "_E___________E_",
-      "_BFFFF___FFFFB_"
+      "_CFFFF___FFFFC_"
     ],
     [
       "D_____________D",
-      "_BEEEEEEEEEEEB_",
+      "_CEEEEEEEEEEEC_",
       "EE___________EE",
       "_E___________E_",
       "_E___________E_",
@@ -88,11 +88,11 @@
       "EE___________EE",
       "_E___________E_",
       "_E___________E_",
-      "_BEEEE___EEEEB_"
+      "_CEEEE_B_EEEEC_"
     ],
     [
       "D_____________D",
-      "_BGGGGGGGGGGGB_",
+      "_CGGGGGGGGGGGC_",
       "EE___________EE",
       "_E___________E_",
       "_E___________E_",
@@ -105,24 +105,24 @@
       "EE___________EE",
       "_E___________E_",
       "_E___________E_",
-      "_BGGGGGGGGGGGB_"
+      "_CGGGGGGGGGGGC_"
     ],
     [
       "D_____________D",
-      "_BEEEEEEEEEEEB_",
-      "_E___________E_",
-      "_E_____C_____E_",
-      "_E___________E_",
-      "_E___________E_",
-      "_E___________E_",
-      "_E___________E_",
-      "_E___________E_",
-      "_E___________E_",
-      "_E___________E_",
-      "_E___________E_",
-      "_E_____C_____E_",
-      "_E___________E_",
-      "_BEEEEEEEEEEEB_"
+      "_CEEEEEEEEEEEC_",
+      "_EB_B_B__B_B_E_",
+      "_E_B_B_B__B_BE_",
+      "_EB_B______B_E_",
+      "_E_B_B______BE_",
+      "_EB_B________E_",
+      "_E_B_B_______E_",
+      "_EB_B_______BE_",
+      "_E_B_B_____B_E_",
+      "_EB_B_______BE_",
+      "_E_B_B____B__E_",
+      "_EB_B__B_B_B_E_",
+      "_E_B_B____B_BE_",
+      "_CEEEEEEEEEEEC_"
     ],
     [
       "D.............D",
@@ -149,7 +149,7 @@
       ".....D___D.....",
       ".F...E___E...F.",
       ".....D___D.....",
-      ".F...E_C_E...F.",
+      ".F...E_B_E...F.",
       ".....D___D.....",
       ".F...E___E...F.",
       ".....D___D.....",
@@ -166,7 +166,7 @@
       ".....E___E.....",
       ".....E___E.....",
       ".....E___E.....",
-      ".....E_C_E.....",
+      ".....E_B_E.....",
       ".....E___E.....",
       ".....E___E.....",
       ".....E___E.....",
@@ -194,13 +194,13 @@
     ]
   ],
   "materials": [
-    {"item": "nerospace:martian_sandstone", "count": 287},
+    {"item": "nerospace:martian_sandstone", "count": 285},
+    {"item": "nerolandcore:void_crystal_block", "count": 47},
     {"item": "nerospace:martian_sandstone_strata_1", "count": 21},
     {"item": "nerospace:red_regolith", "count": 20},
     {"item": "nerospace:hull_window", "count": 11},
     {"item": "nerospace:basalt_column", "count": 10},
     {"item": "nerospace:martian_sandstone_strata_2", "count": 10},
-    {"item": "nerospace:europium_lamp", "count": 4},
     {"item": "nerospace:nerosteel_block", "count": 3},
     {"item": "nerocolonies:hydroponics_station", "count": 1},
     {"item": "nerocolonies:refinery_station", "count": 1}

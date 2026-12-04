@@ -84,7 +84,7 @@
       "_B___________B_",
       "_B___________B_",
       "DC___________CD",
-      "_CBBBD___DBBBC_"
+      "_CBBBD_E_DBBBC_"
     ],
     [
       "_______________",
@@ -108,16 +108,16 @@
       "_DDDDDDDDDDDDD_",
       "_B_____E_____B_",
       "_B___________B_",
-      "_C___________C_",
+      "_C____E______C_",
       "_B___________B_",
       "_B___________B_",
       "_C_____E_____C_",
       "_B___________B_",
-      "_B___________B_",
+      "_B____E______B_",
       "_C___________C_",
+      "_B_____E_____B_",
       "_B___________B_",
-      "_B___________B_",
-      "EC___________CE",
+      "EC___E_______CE",
       "_DDDDDDDDDDDDD_"
     ],
     [
@@ -346,7 +346,7 @@
     {"item": "nerospace:basalt_spire", "count": 215},
     {"item": "nerospace:ashstone", "count": 167},
     {"item": "nerospace:cindrite_block", "count": 17},
-    {"item": "nerospace:magma_glass", "count": 8},
+    {"item": "nerospace:magma_glass", "count": 10},
     {"item": "nerocolonies:fabricator_station", "count": 1},
     {"item": "nerocolonies:refinery_station", "count": 1}
   ],

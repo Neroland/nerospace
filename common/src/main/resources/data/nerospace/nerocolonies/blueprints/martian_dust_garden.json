@@ -11,8 +11,8 @@
   "colony_types": ["martian_settlement"],
   "palette": {
     "#": "nerocolonies:farm_station",
-    "A": "nerospace:basalt_column[segment=0]",
-    "B": "nerospace:europium_lamp[lit=true]",
+    "A": "nerolandcore:void_crystal_block",
+    "B": "nerospace:basalt_column[segment=0]",
     "C": "nerospace:hull_window",
     "D": "nerospace:hydroponics_tray",
     "E": "nerospace:martian_sandstone",
@@ -33,40 +33,18 @@
       "GGGGGGGGG"
     ],
     [
-      "AEEEAEEEA",
+      "BEEEBEEEB",
       "E_______E",
       "E_______E",
       "E_______E",
-      "A___A___A",
+      "B___B___B",
       "E_______E",
       "E_#_____E",
       "E_______E",
-      "AEE___EEA"
+      "BEE___EEB"
     ],
     [
-      "A__EAE__A",
-      "_________",
-      "_________",
-      "_________",
-      "A___A___A",
-      "_________",
-      "_________",
-      "_________",
-      "A_______A"
-    ],
-    [
-      "A__EAE__A",
-      "_________",
-      "__CC_CC__",
-      "__CC_CC__",
-      "A___A___A",
-      "_________",
-      "_________",
-      "_________",
-      "A_______A"
-    ],
-    [
-      "B___A___B",
+      "B__EBE__B",
       "_________",
       "_________",
       "_________",
@@ -77,7 +55,29 @@
       "B_______B"
     ],
     [
-      "____A____",
+      "B__EBE__B",
+      "_________",
+      "__AC_CA__",
+      "__CC_CC__",
+      "B___B___B",
+      "_________",
+      "_________",
+      "_________",
+      "B_______B"
+    ],
+    [
+      "A___B___A",
+      "_________",
+      "_________",
+      "_________",
+      "A___A___A",
+      "_________",
+      "_________",
+      "_________",
+      "A_______A"
+    ],
+    [
+      "____B____",
       "_________",
       "_________",
       "_________",
@@ -125,9 +125,9 @@
     {"item": "nerospace:martian_sandstone", "count": 31},
     {"item": "nerospace:red_regolith", "count": 15},
     {"item": "nerospace:basalt_column", "count": 12},
+    {"item": "nerolandcore:void_crystal_block", "count": 9},
     {"item": "nerospace:hydroponics_tray", "count": 8},
-    {"item": "nerospace:europium_lamp", "count": 7},
-    {"item": "nerospace:hull_window", "count": 5},
+    {"item": "nerospace:hull_window", "count": 4},
     {"item": "nerocolonies:farm_station", "count": 1},
     {"item": "nerospace:nerosteel_block", "count": 1}
   ],

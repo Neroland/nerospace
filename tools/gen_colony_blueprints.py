@@ -63,7 +63,11 @@ def rng(a, b):
 # placed=true (placed regolith never drifts). Basalt Column is placed by the colony, never by a player, so
 # it never grows.
 
-LAMP = ns("europium_lamp[lit=true]")
+# Lights hold one fixed level in every state: no random tick, no clock, weather or neighbour rule. Nyxara's
+# Void Crystal (10), Cindara's Magma Glass (7) and Greenxertz's Glowcap Block (10) are native; Luna, Mars and
+# Glacira have no steady light of their own (Aurora Stone follows the clock), so they use Neroland Core's
+# Void Crystal Block (6).
+STEADY = core("void_crystal_block")
 POD = nc("habitat_pod")
 FARM_STATION = nc("farm_station")
 HYDRO_STATION = nc("hydroponics_station")
@@ -74,16 +78,16 @@ TRAY = ns("hydroponics_tray")
 PLANETS = {
     "lunar_outpost": dict(
         ground=ns("lunar_basalt[placed=false]"), floor=ns("polished_lunar_basalt"), wall=ns("anorthosite"),
-        trim=ns("polished_lunar_basalt"), glass=ns("crater_glass"), window=ns("hull_window"), light=LAMP,
+        trim=ns("polished_lunar_basalt"), glass=ns("crater_glass"), window=ns("hull_window"), light=STEADY,
         metal=ns("hull_plating"), accent=core("starsteel_block"), path=ns("regolith")),
     "martian_settlement": dict(
         ground=ns("red_regolith[placed=true]"), floor=ns("martian_sandstone"), wall=ns("martian_sandstone"),
         bands=[ns("martian_sandstone_strata_%d[axis=x]" % i) for i in (1, 2, 3, 4)],
-        pillar=ns("basalt_column[segment=0]"), window=ns("hull_window"), light=LAMP,
+        pillar=ns("basalt_column[segment=0]"), window=ns("hull_window"), light=STEADY,
         metal=ns("nerosteel_block"), accent=core("nero_alloy_block")),
     "cryo_station": dict(
         ground=ns("permafrost"), floor=ns("permafrost"), wall=ns("permafrost"), rib=ns("packed_cryo_ice"),
-        glow=ns("aurora_stone"), metal=ns("glacite_block"), window=ns("hull_window"), light=LAMP,
+        glow=ns("aurora_stone"), metal=ns("glacite_block"), window=ns("hull_window"), light=STEADY,
         accent=core("plasma_glass_block")),
     "ember_forge": dict(
         ground=ns("ashstone"), floor=ns("basalt_spire"), wall=ns("ashstone"), pillar=ns("basalt_spire"),
@@ -96,7 +100,7 @@ PLANETS = {
         truss=ns("truss[axis=y]"), metal=ns("nerosteel_block"), accent=core("void_crystal_block")),
     "twilight_enclave": dict(
         ground=ns("nyx_stone"), floor=ns("dawnband_stone"), wall=ns("dawnband_stone"), plinth=ns("nyx_stone"),
-        window=ns("sunglass_crystal"), crown=ns("twilight_crystal"), prism=ns("nyx_prism"), light=LAMP,
+        window=ns("sunglass_crystal"), crown=ns("twilight_crystal"), prism=ns("nyx_prism"), light=ns("void_crystal"),
         metal=ns("nerosium_block"), accent=core("void_crystal_block")),
 }
 
@@ -341,7 +345,7 @@ def lunar_shell(b, tier, kind, M):
             b.set(x, 3, z, M["metal"])
     b.opening(c - half, c + half, c, z1, 1, 2)
     b.set(c, 3, z1, M["light"])
-    # lamps inside under the dome
+    # lights inside under the dome
     b.hang(c, top - 1, c, M["light"])
     if tier == 3:
         b.hang(c - 3, wall_h + 1, c, M["light"])
@@ -431,7 +435,7 @@ def cryo_shell(b, tier, kind, M):
                 b.set(c + dx, dy, z1, M["wall"])
     b.opening(c - 1, c + 1, z1, z1, 1, 3 if tier == 3 else 2)
     b.set(c, 3 if tier == 2 else 4, z1, M["glow"])
-    # lamps along the keystone
+    # lights along the keystone
     for z in range(2, n - 1, 4):
         b.hang(c, top - 1, z, M["light"])
     if tier == 3:
@@ -778,7 +782,7 @@ def landmark_martian(M):
     b.column(c, c, y, y + 4, M["pillar"])
     b.set(c, y + 5, c, M["light"])
     b.set(c, y + 6, c, M["accent"])
-    # the great door and lamps in the base hall
+    # the great door and lights in the base hall
     b.opening(c - 1, c + 1, n - 2, n - 1, 1, 3)
     for (xx, zz) in ((c - 4, c), (c + 4, c), (c, c - 4), (c, c + 4)):
         b.set(xx, 4, zz, M["light"])
@@ -1007,7 +1011,7 @@ TIER_ONE = {"nerocolonies:planetary/" + h: "nerospace:%s_2" % h
 # --------------------------------------------------------------------------- materials
 
 EXACT_PREFIX = ("nerocolonies:",)
-EXACT = {ns("europium_lamp"), ns("glowcap_block"), ns("hydroponics_tray"), ns("nyx_prism")}
+EXACT = {ns("void_crystal"), core("void_crystal_block"), ns("glowcap_block"), ns("hydroponics_tray"), ns("nyx_prism")}
 
 
 def block_id(state):
@@ -1015,7 +1019,7 @@ def block_id(state):
 
 
 def materials_for(states):
-    """The bill, as NeroColonies' own generator prices it: colony blocks and lamps one for one, bulk
+    """The bill, as NeroColonies' own generator prices it: colony blocks and lights one for one, bulk
     building blocks at 45 % (rounded up), largest first."""
     counts = {}
     for s in states:
@@ -1115,7 +1119,10 @@ ALLOWED_NS = ("nerospace", "nerolandcore", "nerocolonies")
 MOD_AIR = {"minecraft:air", "minecraft:cave_air", "minecraft:void_air"}
 CORE_BLOCKS = {"nero_alloy_block", "starsteel_block", "plasma_glass_block", "void_crystal_block"}
 COLONY_BLOCKS = {"habitat_pod", "farm_station", "hydroponics_station", "refinery_station", "fabricator_station"}
-LIGHTS = {ns("europium_lamp"), ns("glowcap_block"), ns("magma_glass"), ns("nyx_prism"), ns("aurora_stone")}
+# Block light of each steady light. Aurora Stone (clock-lit) and Nyx Prism (flares on a random tick) are
+# decoration here and never count.
+LIGHTS = {ns("void_crystal"): 10, ns("glowcap_block"): 10, ns("magma_glass"): 7, core("void_crystal_block"): 6,
+          core("plasma_glass_block"): 4}
 CLIMB = {ns("truss")}
 STAGES = ("settled", "growing", "thriving", "metropolis")
 
@@ -1190,6 +1197,58 @@ def walk(doc):
     return seen, g
 
 
+def light_at(g, lights, x, y, z):
+    """Block light at a cell: the brightest light less its Manhattan distance. Occlusion is ignored, so this
+    is an upper bound inside a single room; the shells here are open rooms, so it holds in practice."""
+    best = 0
+    for (lx, ly, lz), lv in lights:
+        best = max(best, lv - abs(lx - x) - abs(ly - y) - abs(lz - z))
+    return best
+
+
+def dark_cells(doc, seen=None, g=None):
+    """Walkable cells under a roof whose feet get no block light (hostile mobs spawn only at block light 0).
+    Open-sky cells are left to daylight."""
+    if seen is None:
+        seen, g = walk(doc)
+    lights = [(p, LIGHTS[block_id(s)]) for p, s in g.items() if block_id(s) in LIGHTS]
+    H = len(doc["layers"])
+    out = []
+    for (x, y, z) in sorted(seen):
+        roofed = any(g.get((x, yy, z)) is not None and block_id(g[(x, yy, z)]) not in MOD_AIR
+                     for yy in range(y + 2, H))
+        if roofed and light_at(g, lights, x, y, z) < 1:
+            out.append((x, y, z))
+    return out
+
+
+def light_up(bid, b, meta, light):
+    """Adds lights until no roofed walkable cell is dark, each time at the darkest cell: in the ceiling when
+    the room is two high, hung under it when that still reaches the floor, else set into the floor (a tall
+    hall or dome)."""
+    level = LIGHTS[block_id(light)]
+    for _ in range(400):
+        doc = to_doc(bid, b, meta)
+        seen, g = walk(doc)
+        dark = dark_cells(doc, seen, g)
+        if not dark:
+            return doc
+        lights = [(p, LIGHTS[block_id(s)]) for p, s in g.items() if block_id(s) in LIGHTS]
+        x, y, z = min(dark, key=lambda c: (light_at(g, lights, *c), c))
+        at = None
+        for top in range(y + 2, len(doc["layers"])):
+            here = b.get(x, top, z)
+            if here is not None and here != AIR:
+                at = top if top == y + 2 else top - 1
+                break
+        floor = b.get(x, y - 1, z)
+        if (at is None or at - y >= level) and floor is not None and floor != AIR \
+                and not floor.startswith("nerocolonies:") and block_id(floor) not in CLIMB:
+            at = y - 1
+        b.set(x, at, z, light)
+    raise SystemExit("%s: could not light every roofed cell" % bid)
+
+
 def check(bid, doc, lang, all_docs):
     problems = []
     pal = doc["palette"]
@@ -1251,6 +1310,9 @@ def check(bid, doc, lang, all_docs):
         problems.append("no light")
     # the south entrance and a way to every colony block
     seen, g = walk(doc)
+    dark = dark_cells(doc, seen, g)
+    if dark:
+        problems.append("%d roofed walkable cells at block light 0, e.g. %d,%d,%d" % ((len(dark),) + dark[0]))
     if not seen:
         problems.append("no south (+Z) entrance")
     else:
@@ -1329,7 +1391,7 @@ def main(argv):
     built = {}
     names = {}
     for bid, fn, meta, name in catalogue():
-        built[bid] = to_doc(bid, fn(), meta)
+        built[bid] = light_up(bid, fn(), meta, PLANETS[meta["colony_types"][0]]["light"])
         names["blueprint.nerospace." + bid] = name
     if len(built) != 48:
         raise SystemExit("expected 48 blueprints, built %d" % len(built))

@@ -83,7 +83,7 @@
       "_A___________A_",
       "_A___________A_",
       "_B___________B_",
-      "_BAAAC___CAAAB_"
+      "_BAAAC_D_CAAAB_"
     ],
     [
       "_______________",
@@ -107,16 +107,16 @@
       "_CCCCCCCCCCCCC_",
       "_A_____D_____A_",
       "_A___________A_",
-      "_B___________B_",
+      "_B____D______B_",
       "_A___________A_",
       "_A___________A_",
       "_B_____D_____B_",
       "_A___________A_",
-      "_A___________A_",
+      "_A____D______A_",
       "_B___________B_",
+      "_A_____D_____A_",
       "_A___________A_",
-      "_A___________A_",
-      "_B___________B_",
+      "_B___D_______B_",
       "_CCCCCCCCCCCCC_"
     ],
     [
@@ -294,7 +294,7 @@
     {"item": "nerospace:basalt_spire", "count": 197},
     {"item": "nerospace:ashstone", "count": 167},
     {"item": "nerospace:cindrite_block", "count": 13},
-    {"item": "nerospace:magma_glass", "count": 7},
+    {"item": "nerospace:magma_glass", "count": 9},
     {"item": "nerocolonies:habitat_pod", "count": 5}
   ],
   "rotate": true
