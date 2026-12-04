@@ -15,7 +15,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   `data/nerospace/nerocolonies/blueprints/`, built from each planet's own blocks. For each of the six planetary
   colony types (Luna, Mars, Glacira, Cindara, Greenxertz, Nyxara): levels II and III of a living-quarters chain
   and a works chain, upgrading NeroColonies' own level-I planetary buildings; a hydroponic farm in three levels;
-  and a landmark. They are data only and need NeroColonies 0.19.0 or later; Nerospace still never depends on
+  and a landmark. They are data only and need NeroColonies 1.0.0 or later; Nerospace still never depends on
   NeroColonies. See the wiki page Colony Buildings.
 - English display names for the 48 buildings.
 - `tools/gen_colony_blueprints.py` generates and checks the buildings (`--check` reports drift), and a unit test

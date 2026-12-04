@@ -5,7 +5,7 @@ works, farms and a landmark for colonies founded on Nerospace's planets, each bu
 own blocks. They are data files only. Without NeroColonies they do nothing, and Nerospace never needs
 NeroColonies to run.
 
-You need **NeroColonies 0.19.0 or later**. That version builds levels I of the six planetary building
+You need **NeroColonies 1.0.0 or later**. That version builds levels I of the six planetary building
 pairs and upgrades them into the levels Nerospace adds.
 
 ## Which colonies get them

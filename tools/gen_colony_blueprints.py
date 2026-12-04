@@ -6,7 +6,7 @@ Run from the repository root:
     python3 tools/gen_colony_blueprints.py           # write the JSON, then check it
     python3 tools/gen_colony_blueprints.py --check   # check the shipped JSON only (fails on drift)
 
-NeroColonies (0.18+) builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``.
+NeroColonies (1.0.0+) builds blueprints another mod ships under ``data/<modid>/nerocolonies/blueprints/``.
 Nerospace ships its planetary buildings there: for each of NeroColonies' six planetary colony types a
 housing and a works chain (levels II and III, reached as upgrades of NeroColonies' own vanilla-built
 level I), a farm (levels I to III) and a landmark, all built from that planet's own blocks. Nerospace
