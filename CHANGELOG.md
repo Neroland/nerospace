@@ -16,8 +16,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Nerosium to Nerosium Dust, and Twilight Crystal, Crazed Crystal, Mirror Crystal, Nyx Prism, Nyx Crystal Cluster,
   Shard Drift, Void Crystal and Frost Crystal Cluster back to their shards; Millstone recipes for Ashstone to Ash
   Dust and Tube Mat to Glowstone Dust. Launch pads, the Launch Controller and Gantry, Docking Rings, Landing Pods,
-  Cargo Pads, the Station Core, the Terraformer, the Quarry Controller and Frame, Solar Panels, the Village Core and
-  the Meteor Core are tagged `create:non_movable`, so a contraption cannot carry them away from the world data that
+  Cargo Pads, the Station Core, the Terraformer, the Quarry Controller and Frame, Solar Panels and the Village Core are
+  tagged `create:non_movable`, so a contraption cannot carry them away from the world data that
   records their position. Every file loads only when Create is installed (Forge 1.20.1, Fabric 1.20.1, NeoForge
   1.21.1); Nerospace does not depend on Create. New wiki page: Create Compatibility.
 

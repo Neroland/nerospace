@@ -59,6 +59,5 @@ position in world data or belongs to a structure checked block by block, and mov
 - [Quarry Controller](Quarry-Controller) and its Quarry Frame
 - [Solar Panel](Solar-Panel), all three tiers
 - [Village Core](Village-Core)
-- [Meteor Core](Meteor-Core)
 
 Every other Nerospace block, machines and pipes included, can ride a contraption as usual.
