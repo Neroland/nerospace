@@ -1,0 +1,99 @@
+{
+  "name": "blueprint.nerospace.cryo_habitat_2",
+  "category": "housing",
+  "stage": "growing",
+  "priority": 48,
+  "max": 1,
+  "level": 2,
+  "upgrade_to": "nerospace:cryo_habitat_3",
+  "roles": ["sleep"],
+  "capacity": {"housing": 6, "storage": 0, "jobs": 0},
+  "colony_types": ["cryo_station"],
+  "palette": {
+    "#": "nerocolonies:habitat_pod",
+    "A": "nerospace:aurora_stone",
+    "B": "nerospace:europium_lamp[lit=true]",
+    "C": "nerospace:glacite_block",
+    "D": "nerospace:hull_window",
+    "E": "nerospace:packed_cryo_ice",
+    "F": "nerospace:permafrost",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "FEFFFFFFFEF",
+      "FFFFFFFFFFF",
+      "FFFFFFFFFFF",
+      "FEFFFFFFFEF",
+      "FFFFFFFFFFF",
+      "FFFFFFFFFFF",
+      "FEFFFFFFFEF",
+      "FFFFFFFFFFF",
+      "FFFFFFFFFFF",
+      "FEFFFFFFFEF",
+      "FFFFFFFFFFF"
+    ],
+    [
+      "_ECCDCCDCE_",
+      "_F_______F_",
+      "_F_______F_",
+      "_E_______E_",
+      "_F_#_____F_",
+      "_F_______F_",
+      "_E_#___#_E_",
+      "_F_______F_",
+      "_F_______F_",
+      "_E_______E_",
+      "_FFF___FFF_"
+    ],
+    [
+      "_ECDCCDCCE_",
+      "_F_______F_",
+      "_F_______F_",
+      "_E_______E_",
+      "_F_______F_",
+      "_F_______F_",
+      "_E_______E_",
+      "_F_______F_",
+      "_F_______F_",
+      "_E_______E_",
+      "_FFF___FFF_"
+    ],
+    [
+      "__ECCDCCE__",
+      "__F_____F__",
+      "__F__B__F__",
+      "__E_____E__",
+      "__F_____F__",
+      "__F_____F__",
+      "__E__B__E__",
+      "__F_____F__",
+      "__F_____F__",
+      "__E_____E__",
+      "__FFFAFFF__"
+    ],
+    [
+      "___EECEE___",
+      "___FFAFF___",
+      "___FFAFF___",
+      "___EEAEE___",
+      "___FFAFF___",
+      "___FFAFF___",
+      "___EEAEE___",
+      "___FFAFF___",
+      "___FFAFF___",
+      "___EEAEE___",
+      "___FFFFF___"
+    ]
+  ],
+  "materials": [
+    {"item": "nerospace:permafrost", "count": 89},
+    {"item": "nerospace:packed_cryo_ice", "count": 22},
+    {"item": "nerospace:glacite_block", "count": 7},
+    {"item": "nerospace:aurora_stone", "count": 5},
+    {"item": "nerocolonies:habitat_pod", "count": 3},
+    {"item": "nerospace:hull_window", "count": 3},
+    {"item": "nerospace:europium_lamp", "count": 2}
+  ],
+  "rotate": true
+}

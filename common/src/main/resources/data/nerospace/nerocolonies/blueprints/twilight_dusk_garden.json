@@ -1,0 +1,122 @@
+{
+  "name": "blueprint.nerospace.twilight_dusk_garden",
+  "category": "farm",
+  "stage": "settled",
+  "priority": 49,
+  "max": 1,
+  "level": 1,
+  "upgrade_to": "nerospace:twilight_dusk_garden_2",
+  "unlocks": ["nerocolonies:farmer"],
+  "capacity": {"housing": 0, "storage": 0, "jobs": 1},
+  "colony_types": ["twilight_enclave"],
+  "palette": {
+    "#": "nerocolonies:farm_station",
+    "A": "nerospace:dawnband_stone",
+    "B": "nerospace:europium_lamp[lit=true]",
+    "C": "nerospace:hydroponics_tray",
+    "D": "nerospace:nyx_stone",
+    "E": "nerospace:sunglass_crystal",
+    "F": "nerospace:twilight_crystal",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "DDDDDDDDD",
+      "DAAAAAAAD",
+      "DACCACCAD",
+      "DACCACCAD",
+      "DAAAAAAAD",
+      "DAAAAAAAD",
+      "DAAAAAAAD",
+      "DAAAAAAAD",
+      "DDDDDDDDD"
+    ],
+    [
+      "DAADADAAD",
+      "A_______A",
+      "A_______A",
+      "A_______A",
+      "D___D___D",
+      "A_______A",
+      "A_#_____A",
+      "A_______A",
+      "DAA___AAD"
+    ],
+    [
+      "D___A___D",
+      "_________",
+      "_________",
+      "_________",
+      "D___D___D",
+      "_________",
+      "_________",
+      "_________",
+      "D_______D"
+    ],
+    [
+      "D___A___D",
+      "_________",
+      "__EE_EE__",
+      "__EE_EE__",
+      "D___D___D",
+      "_________",
+      "_________",
+      "_________",
+      "D_______D"
+    ],
+    [
+      "B___A___B",
+      "_________",
+      "_________",
+      "_________",
+      "B___B___B",
+      "_________",
+      "_________",
+      "_________",
+      "B_______B"
+    ],
+    [
+      "____A____",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________"
+    ],
+    [
+      "....F....",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "........."
+    ],
+    [
+      "....F....",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "........."
+    ]
+  ],
+  "materials": [
+    {"item": "nerospace:dawnband_stone", "count": 30},
+    {"item": "nerospace:nyx_stone", "count": 25},
+    {"item": "nerospace:hydroponics_tray", "count": 8},
+    {"item": "nerospace:europium_lamp", "count": 7},
+    {"item": "nerospace:sunglass_crystal", "count": 4},
+    {"item": "nerocolonies:farm_station", "count": 1},
+    {"item": "nerospace:twilight_crystal", "count": 1}
+  ],
+  "rotate": true
+}

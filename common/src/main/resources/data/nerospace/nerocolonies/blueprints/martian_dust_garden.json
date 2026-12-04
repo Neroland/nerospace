@@ -1,0 +1,135 @@
+{
+  "name": "blueprint.nerospace.martian_dust_garden",
+  "category": "farm",
+  "stage": "settled",
+  "priority": 49,
+  "max": 1,
+  "level": 1,
+  "upgrade_to": "nerospace:martian_dust_garden_2",
+  "unlocks": ["nerocolonies:farmer"],
+  "capacity": {"housing": 0, "storage": 0, "jobs": 1},
+  "colony_types": ["martian_settlement"],
+  "palette": {
+    "#": "nerocolonies:farm_station",
+    "A": "nerospace:basalt_column[segment=0]",
+    "B": "nerospace:europium_lamp[lit=true]",
+    "C": "nerospace:hull_window",
+    "D": "nerospace:hydroponics_tray",
+    "E": "nerospace:martian_sandstone",
+    "F": "nerospace:nerosteel_block",
+    "G": "nerospace:red_regolith[placed=true]",
+    "_": "minecraft:air"
+  },
+  "layers": [
+    [
+      "GGGGGGGGG",
+      "GEEEEEEEG",
+      "GEDDEDDEG",
+      "GEDDEDDEG",
+      "GEEEEEEEG",
+      "GEEEEEEEG",
+      "GEEEEEEEG",
+      "GEEEEEEEG",
+      "GGGGGGGGG"
+    ],
+    [
+      "AEEEAEEEA",
+      "E_______E",
+      "E_______E",
+      "E_______E",
+      "A___A___A",
+      "E_______E",
+      "E_#_____E",
+      "E_______E",
+      "AEE___EEA"
+    ],
+    [
+      "A__EAE__A",
+      "_________",
+      "_________",
+      "_________",
+      "A___A___A",
+      "_________",
+      "_________",
+      "_________",
+      "A_______A"
+    ],
+    [
+      "A__EAE__A",
+      "_________",
+      "__CC_CC__",
+      "__CC_CC__",
+      "A___A___A",
+      "_________",
+      "_________",
+      "_________",
+      "A_______A"
+    ],
+    [
+      "B___A___B",
+      "_________",
+      "_________",
+      "_________",
+      "B___B___B",
+      "_________",
+      "_________",
+      "_________",
+      "B_______B"
+    ],
+    [
+      "____A____",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________",
+      "_________"
+    ],
+    [
+      "....C....",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "........."
+    ],
+    [
+      "....C....",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "........."
+    ],
+    [
+      "....F....",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      ".........",
+      "........."
+    ]
+  ],
+  "materials": [
+    {"item": "nerospace:martian_sandstone", "count": 31},
+    {"item": "nerospace:red_regolith", "count": 15},
+    {"item": "nerospace:basalt_column", "count": 12},
+    {"item": "nerospace:hydroponics_tray", "count": 8},
+    {"item": "nerospace:europium_lamp", "count": 7},
+    {"item": "nerospace:hull_window", "count": 5},
+    {"item": "nerocolonies:farm_station", "count": 1},
+    {"item": "nerospace:nerosteel_block", "count": 1}
+  ],
+  "rotate": true
+}

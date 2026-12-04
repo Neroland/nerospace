@@ -65,6 +65,12 @@ mod on Core can read them: the player-scope record gates `nerospace:first_freigh
 one for a player and Nerospace sends them a Star Guide hint or refills their oxygen once, then closes the
 gate again. None of these gates lock anything.
 
+## Colony buildings (optional — NeroColonies)
+
+With NeroColonies 0.19.0 or later installed, colonies founded on Luna, Mars, Glacira, Cindara, Greenxertz
+and Nyxara build Nerospace's planetary homes, works, farms and landmarks from that planet's own blocks. See
+[Colony Buildings](Colony-Buildings). Without NeroColonies those files are inert data in the jar.
+
 ## The caveat worth reading
 
 All of the above is Nerospace's half of the deal: it speaks the standard, platform-native APIs. Whether
