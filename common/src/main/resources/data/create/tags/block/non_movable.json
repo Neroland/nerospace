@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    "nerospace:rocket_launch_pad",
+    "nerospace:launch_controller",
+    "nerospace:launch_controller_part",
+    "nerospace:launch_gantry",
+    "nerospace:docking_ring",
+    "nerospace:landing_pod",
+    "nerospace:cargo_pad",
+    "nerospace:station_core",
+    "nerospace:terraformer",
+    "nerospace:quarry_controller",
+    "nerospace:quarry_frame",
+    "nerospace:solar_panel",
+    "nerospace:solar_panel_t2",
+    "nerospace:solar_panel_t3",
+    "nerospace:village_core",
+    "nerospace:meteor_core"
+  ]
+}

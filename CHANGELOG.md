@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.11.0] - 2026-12-04
+
+### Added
+
+- **Create compatibility (optional, data only).** Crushing Wheel recipes for Methane Ice, Deuterium Ice, Oxidant
+  Ice, Sulfur Crust and Perchlorate Crust (their usual drop, 75% one more and 75% an Experience Nugget), Raw
+  Nerosium to Nerosium Dust, and Twilight Crystal, Crazed Crystal, Mirror Crystal, Nyx Prism, Nyx Crystal Cluster,
+  Shard Drift, Void Crystal and Frost Crystal Cluster back to their shards; Millstone recipes for Ashstone to Ash
+  Dust and Tube Mat to Glowstone Dust. Launch pads, the Launch Controller and Gantry, Docking Rings, Landing Pods,
+  Cargo Pads, the Station Core, the Terraformer, the Quarry Controller and Frame, Solar Panels, the Village Core and
+  the Meteor Core are tagged `create:non_movable`, so a contraption cannot carry them away from the world data that
+  records their position. Every file loads only when Create is installed (Forge 1.20.1, Fabric 1.20.1, NeoForge
+  1.21.1); Nerospace does not depend on Create. New wiki page: Create Compatibility.
+
+### Changed
+
+- Neroland Core 1.26.4 and NeroEconomy 0.9.2 (optional) are the compiled versions.
+- Loader patch updates: NeoForge 21.1.268 (1.21.1), 26.1.2.130, 26.2.0.95 and 26.3.0.119; Forge 47.1.47 (1.20.1)
+  and 66.1.9 (26.3); Fabric API 0.92.13 (1.20.1), 0.116.19 (1.21.1), 0.141.7 (1.21.11), 0.155.4 (26.1.2) and
+  0.161.1 (26.2).
+
 ## [2.10.0] - 2026-12-04
 
 ### Added

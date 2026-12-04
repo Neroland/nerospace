@@ -109,6 +109,7 @@
 - [Configuration](Configuration)
 - [Public Integration API](Public-API)
 - [Mod Compatibility](Mod-Compatibility)
+- [Create Compatibility](Create-Compatibility)
 - [Saved-Data Backups](Saved-Data-Backups)
 - [Roadmap](Roadmap)
 - [Future Features](Future-Features)
