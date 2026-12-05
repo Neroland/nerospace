@@ -97,8 +97,11 @@ public final class OxygenManager {
     /** Gas (mB) consumed per air unit restored — the conversion rate from a tank's oxygen to suit air. */
     private static final int AIRLOCK_MB_PER_AIR = 2;
 
-    /** Tank fraction (percent) at or below which an exposed player gets the one-off "oxygen low" cue. */
-    private static final int LOW_PERCENT = 20;
+    /**
+     * Tank fraction (percent) at or below which an exposed player gets the one-off "oxygen low" cue. Public since
+     * 2.12.0: the map range (Lifeline) warns at the same level.
+     */
+    public static final int LOW_PERCENT = 20;
     /** Minimum ticks between two non-urgent status cues, so walking along a bubble edge cannot spam. */
     private static final int STATUS_COOLDOWN_TICKS = 40;
 
@@ -527,6 +530,19 @@ public final class OxygenManager {
     /** Whether {@code pos} is inside a breathable zone (oxygen field, terraformed ground, pad radius). */
     public static boolean isBreathableAt(ServerLevel level, BlockPos pos) {
         return level.hasChunkAt(pos) && isBreathable(level, pos);
+    }
+
+    /**
+     * The oxygen an exposed player loses per {@link #CHECK_INTERVAL_TICKS} check where they stand now: the same
+     * formula {@link #tick} drains with (suit, O2 Reclaimers, an unshielded hazard here, the config multiplier).
+     * At least 1. Read-only; used by the map range (2.12.0). Server-side.
+     */
+    public static int exposedDrainPerCheck(ServerLevel level, Player player) {
+        HazardShield hazard = HazardShield.of(PlanetHazards.at(level, player.blockPosition(), player));
+        int reclaimers = za.co.neroland.nerospace.suit.SuitView.chestModules(player,
+                za.co.neroland.nerospace.suit.SuitIds.O2_RECLAIMER);
+        return Math.max(1, za.co.neroland.nerospace.suit.SuitOxygenMath.drain(isFullSuit(player), reclaimers,
+                hazard != HazardShield.NONE, NerospaceConfig.oxygenDrainMultiplier()));
     }
 
     /** Whether the player wears a full set of suit pieces (any frame, legacy or new) that are not breached. */

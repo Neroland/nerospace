@@ -3,15 +3,19 @@ package za.co.neroland.nerospace.map;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
 import org.jetbrains.annotations.Nullable;
 
+import it.unimi.dsi.fastutil.longs.LongIterator;
+
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -19,14 +23,23 @@ import net.minecraft.world.phys.AABB;
 
 import za.co.neroland.nerospace.api.NerospaceVisits;
 import za.co.neroland.nerospace.api.PlanetId;
+import za.co.neroland.nerospace.api.TerraformRegion;
+import za.co.neroland.nerospace.api.route.FlightState;
+import za.co.neroland.nerospace.platform.Services;
 import za.co.neroland.nerospace.rocket.PadRegistry;
 import za.co.neroland.nerospace.rocket.RocketEntity;
 import za.co.neroland.nerospace.rocket.StationRegistry;
+import za.co.neroland.nerospace.route.FlightRecord;
 import za.co.neroland.nerospace.route.PadRecord;
+import za.co.neroland.nerospace.route.RouteRecord;
 import za.co.neroland.nerospace.route.RouteRegistry;
 import za.co.neroland.nerospace.village.VillageCoreBlockEntity;
 import za.co.neroland.nerospace.village.VillagerCultures;
+import za.co.neroland.nerospace.world.OxygenFieldManager;
+import za.co.neroland.nerospace.world.OxygenManager;
 import za.co.neroland.nerospace.world.TerraformManager;
+import za.co.neroland.nerospace.world.TerraformOverlayState;
+import za.co.neroland.nerospace.world.planet.Planets;
 
 /** The live source: Nerospace's existing stores and the entities already loaded around the viewer. */
 final class ServerMapSource implements NerospaceMapSource {
@@ -116,5 +129,85 @@ final class ServerMapSource implements NerospaceMapSource {
     @Override
     public Set<PlanetId> visited(@Nullable MinecraftServer server, UUID player) {
         return server == null ? Set.of() : NerospaceVisits.visitedPlanets(server, player);
+    }
+
+    @Override
+    public Optional<Breath> breath(@Nullable MinecraftServer server, UUID player, ResourceKey<Level> dimension) {
+        ServerPlayer online = server == null ? null : server.getPlayerList().getPlayer(player);
+        if (online == null || !(online.level() instanceof ServerLevel level) || !level.dimension().equals(dimension)
+                || !OxygenManager.isAirless(dimension) || online.getAbilities().instabuild || online.isSpectator()
+                || online.getVehicle() instanceof RocketEntity) {
+            return Optional.empty();
+        }
+        return Optional.of(new Breath(Services.PLATFORM.getOxygen(online), OxygenManager.maxOxygenFor(online),
+                OxygenManager.exposedDrainPerCheck(level, online)));
+    }
+
+    @Override
+    public Collection<BlockPos> oxygenSources(@Nullable MinecraftServer server, ResourceKey<Level> dimension) {
+        ServerLevel level = server == null ? null : server.getLevel(dimension);
+        if (level == null) {
+            return List.of();
+        }
+        List<BlockPos> out = new ArrayList<>();
+        for (LongIterator it = OxygenFieldManager.get(level).sourceCells().iterator(); it.hasNext();) {
+            out.add(BlockPos.of(it.nextLong()));
+        }
+        return out;
+    }
+
+    @Override
+    public Collection<RouteLeg> routeLegs(@Nullable MinecraftServer server, UUID owner) {
+        if (server == null) {
+            return List.of();
+        }
+        RouteRegistry registry = RouteRegistry.get(server);
+        List<FlightRecord> live = registry.liveFlights();
+        List<RouteLeg> out = new ArrayList<>();
+        for (RouteRecord route : registry.routesOwnedBy(owner)) {
+            PadRecord origin = registry.pad(route.originPadId());
+            RouteRegistry.Endpoint destination = registry.endpoint(server, route.destinationPadId());
+            if (origin == null || destination == null) {
+                continue; // an end is gone: nothing to draw
+            }
+            List<FlightState> states = new ArrayList<>();
+            for (FlightRecord flight : live) {
+                if (flight.routeId() == route.id()) {
+                    states.add(flight.state());
+                }
+            }
+            int stationSlot = RouteRegistry.isStationId(route.destinationPadId())
+                    ? RouteRegistry.stationSlot(route.destinationPadId()) : -1;
+            out.add(new RouteLeg(route.id(), route.owner(), origin.dimension(), origin.pos(), destination.dimension(),
+                    destination.position(), stationSlot, states));
+        }
+        return out;
+    }
+
+    @Override
+    public Collection<TerraformStageField.Reach> terraformReaches(@Nullable MinecraftServer server,
+            ResourceKey<Level> dimension) {
+        ServerLevel level = server == null ? null : server.getLevel(dimension);
+        if (level == null || Planets.get(dimension) == null) {
+            return List.of();
+        }
+        List<TerraformStageField.Reach> out = new ArrayList<>();
+        TerraformManager.get(level).forEachMachine((centre, radius, hydration, life) -> {
+            if (radius > 0 || hydration > 0 || life > 0) {
+                out.add(new TerraformStageField.Reach(centre.getX(), centre.getZ(), radius, hydration, life));
+            }
+        });
+        for (TerraformRegion region : TerraformOverlayState.get(level).regions()) {
+            if (region.stage() > 0) {
+                out.add(TerraformStageField.Reach.region(region.center().getX(), region.center().getZ(),
+                        region.radius(), region.stage()));
+            }
+        }
+        return out;
+    }
+
+    @Override
+    public boolean dimensionAvailable(@Nullable MinecraftServer server, ResourceKey<Level> dimension) {
+        return server != null && Planets.isAvailable(server, dimension);
     }
 }

@@ -8,6 +8,7 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
@@ -27,6 +28,7 @@ import za.co.neroland.nerolandcore.map.MapDimensionBadge;
 import za.co.neroland.nerolandcore.map.MapLayerConformance;
 import za.co.neroland.nerolandcore.map.MapViewer;
 import za.co.neroland.nerospace.api.PlanetId;
+import za.co.neroland.nerospace.api.route.FlightState;
 import za.co.neroland.nerospace.registry.ModDimensions;
 import za.co.neroland.nerospace.rocket.PadRegistry;
 import za.co.neroland.nerospace.rocket.StationRegistry;
@@ -53,7 +55,12 @@ class NerospaceMapLayersTest {
         final List<ParkedRocket> rockets = new ArrayList<>();
         final List<Terraformed> terraformed = new ArrayList<>();
         final List<Habitat> habitats = new ArrayList<>();
+        final List<BlockPos> oxygen = new ArrayList<>();
+        final List<RouteLeg> routes = new ArrayList<>();
+        final List<TerraformStageField.Reach> reaches = new ArrayList<>();
         Set<PlanetId> visited = Set.of();
+        Set<ResourceKey<Level>> hidden = Set.of();
+        @Nullable Breath breath = new Breath(600, 900, 3);
 
         @Override
         public Collection<StationRegistry.StationEntry> stations(@Nullable MinecraftServer server) {
@@ -91,6 +98,32 @@ class NerospaceMapLayersTest {
                 BlockPos centre, int radius) {
             return STATION.equals(dim) ? habitats : List.of(); // deliberately unfiltered: the provider must filter
         }
+
+        @Override
+        public Optional<Breath> breath(@Nullable MinecraftServer server, UUID player, ResourceKey<Level> dim) {
+            return STATION.equals(dim) ? Optional.ofNullable(breath) : Optional.empty();
+        }
+
+        @Override
+        public Collection<BlockPos> oxygenSources(@Nullable MinecraftServer server, ResourceKey<Level> dim) {
+            return STATION.equals(dim) ? oxygen : List.of(); // deliberately unfiltered: the provider must filter
+        }
+
+        @Override
+        public Collection<RouteLeg> routeLegs(@Nullable MinecraftServer server, UUID owner) {
+            return routes; // deliberately every owner's routes: the provider must filter
+        }
+
+        @Override
+        public Collection<TerraformStageField.Reach> terraformReaches(@Nullable MinecraftServer server,
+                ResourceKey<Level> dim) {
+            return STATION.equals(dim) ? reaches : List.of();
+        }
+
+        @Override
+        public boolean dimensionAvailable(@Nullable MinecraftServer server, ResourceKey<Level> dim) {
+            return !hidden.contains(dim);
+        }
     }
 
     static Seeded seeded() {
@@ -120,6 +153,20 @@ class NerospaceMapLayersTest {
         s.habitats.add(new NerospaceMapSource.Habitat(new BlockPos(-10, 88, 12), "nerospace:brinekin"));
         s.habitats.add(new NerospaceMapSource.Habitat(new BlockPos(700, 88, 0), "nerospace:brinekin"));
         s.visited = Set.of(new PlanetId(Identifier.fromNamespaceAndPath("nerospace", "luna")));
+        s.oxygen.add(new BlockPos(2, 64, 30));
+        s.oxygen.add(new BlockPos(900, 64, 0));
+        s.routes.add(new NerospaceMapSource.RouteLeg(1, OWNER.toString(), STATION, new BlockPos(5, 64, 5), STATION,
+                new BlockPos(40, 64, 40), -1, List.of(FlightState.IN_FLIGHT)));
+        s.routes.add(new NerospaceMapSource.RouteLeg(2, THIRD.toString(), STATION, new BlockPos(6, 64, 6), STATION,
+                new BlockPos(7, 64, 7), -1, List.of()));
+        s.routes.add(new NerospaceMapSource.RouteLeg(3, OWNER.toString(), ModDimensions.OVERWORLD,
+                new BlockPos(0, 64, 0), STATION, new BlockPos(19, 64, 10), 1, List.of(FlightState.HOLDING)));
+        s.routes.add(new NerospaceMapSource.RouteLeg(4, OWNER.toString(), ModDimensions.LUNA_LEVEL,
+                new BlockPos(0, 64, 0), ModDimensions.MARS_LEVEL, new BlockPos(0, 64, 0), -1, List.of()));
+        s.routes.add(new NerospaceMapSource.RouteLeg(5, THIRD.toString(), ModDimensions.OVERWORLD,
+                new BlockPos(0, 64, 0), STATION, new BlockPos(29, 64, 20), 2, List.of()));
+        s.reaches.add(new TerraformStageField.Reach(40, 0, 48, 16, 0));
+        s.reaches.add(TerraformStageField.Reach.region(-60, 0, 20, 3));
         return s;
     }
 
@@ -146,6 +193,7 @@ class NerospaceMapLayersTest {
                 .expectEntitledSees(NerospaceMapLayers.ROCKETS, 1)
                 .expectEntitledSees(NerospaceMapLayers.TERRAFORM_REGIONS, 1)
                 .expectEntitledSees(NerospaceMapLayers.HABITATS, 1)
+                .expectEntitledSees(NerospaceMapLayers.CARGO_ROUTES, 1)
                 .verify();
     }
 
@@ -158,6 +206,7 @@ class NerospaceMapLayersTest {
                 .expectEntitledSees(NerospaceMapLayers.ROCKETS, 1)
                 .expectEntitledSees(NerospaceMapLayers.TERRAFORM_REGIONS, 1)
                 .expectEntitledSees(NerospaceMapLayers.HABITATS, 1)
+                .expectEmpty(NerospaceMapLayers.CARGO_ROUTES) // a member owns no route here
                 .verify();
     }
 
@@ -180,21 +229,23 @@ class NerospaceMapLayersTest {
         assertEquals(1, result.markers().stream().filter(m -> m.layer().equals(NerospaceMapLayers.ROCKETS)).count());
     }
 
-    /** 2.4.0 F25: six layers, the five old ids and scopes unchanged, habitats PROXIMITY. */
+    /** 2.4.0 F25 / 2.12.0: seven layers, the six old ids and scopes unchanged, cargo routes OWNER. */
     @Test
     void layerRosterIsAppendOnly() {
         NerospaceMapLayers layers = new NerospaceMapLayers(seeded());
         List<za.co.neroland.nerolandcore.map.MapLayerInfo> infos = layers.layers();
-        assertEquals(6, infos.size());
+        assertEquals(7, infos.size());
         assertEquals(List.of(NerospaceMapLayers.STATIONS, NerospaceMapLayers.LAUNCH_PADS, NerospaceMapLayers.PADS_NEARBY,
-                NerospaceMapLayers.ROCKETS, NerospaceMapLayers.TERRAFORM_REGIONS, NerospaceMapLayers.HABITATS),
+                NerospaceMapLayers.ROCKETS, NerospaceMapLayers.TERRAFORM_REGIONS, NerospaceMapLayers.HABITATS,
+                NerospaceMapLayers.CARGO_ROUTES),
                 infos.stream().map(za.co.neroland.nerolandcore.map.MapLayerInfo::id).toList());
         List<za.co.neroland.nerolandcore.map.MapScope> scopes = infos.stream()
                 .map(za.co.neroland.nerolandcore.map.MapLayerInfo::scope).toList();
         assertEquals(List.of(za.co.neroland.nerolandcore.map.MapScope.MEMBERS,
                 za.co.neroland.nerolandcore.map.MapScope.MEMBERS, za.co.neroland.nerolandcore.map.MapScope.PROXIMITY,
                 za.co.neroland.nerolandcore.map.MapScope.PROXIMITY, za.co.neroland.nerolandcore.map.MapScope.PROXIMITY,
-                za.co.neroland.nerolandcore.map.MapScope.PROXIMITY), scopes);
+                za.co.neroland.nerolandcore.map.MapScope.PROXIMITY, za.co.neroland.nerolandcore.map.MapScope.OWNER),
+                scopes);
         assertEquals("habitats", NerospaceMapLayers.HABITATS.getPath());
         assertEquals("brinekin", NerospaceMapLayers.cultureName("nerospace:brinekin"));
     }
