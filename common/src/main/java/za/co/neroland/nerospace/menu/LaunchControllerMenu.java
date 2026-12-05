@@ -375,7 +375,8 @@ public class LaunchControllerMenu extends AbstractContainerMenu {
 
     /** Bit per {@link Destinations} index the docked rocket can reach from here (server-computed). */
     public int rocketDestMask() {
-        return this.data.get(19);
+        return za.co.neroland.nerospace.rocket.MaskBits.join(this.data.get(19),
+                this.data.get(za.co.neroland.nerospace.rocket.LaunchControllerBlockEntity.DATA_MASK_HIGH));
     }
 
     /** Display name of the docked rocket's selected destination. */

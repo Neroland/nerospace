@@ -1,0 +1,8 @@
+{
+  "type": "minecraft:noise",
+  "noise": "nerospace:neptune/vegetation",
+  "shift_x": "nerospace:neptune/shift_x",
+  "shift_z": "nerospace:neptune/shift_z",
+  "xz_scale": 0.25,
+  "y_scale": 0.0
+}

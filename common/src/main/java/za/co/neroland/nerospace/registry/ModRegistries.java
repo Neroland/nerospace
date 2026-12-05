@@ -38,6 +38,7 @@ public final class ModRegistries {
         za.co.neroland.nerospace.world.planet.europa.EuropaContent.init();
         // 2.7.0: Titan, appended after Europa.
         za.co.neroland.nerospace.world.planet.titan.TitanContent.init();
+        za.co.neroland.nerospace.world.planet.solar.SolarContent.init();
         ModCreativeTab.init();
         za.co.neroland.nerospace.network.ModNetwork.init();
         za.co.neroland.nerospace.suit.SuitItems.init();

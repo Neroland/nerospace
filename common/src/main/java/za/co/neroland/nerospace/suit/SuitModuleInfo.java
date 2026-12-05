@@ -25,12 +25,13 @@ public final class SuitModuleInfo {
     public static final String SCANNER_KEY = "key.nerospace.suit_scanner";
 
     /** Ids named in {@link SuitIds} that are not registered as items in this release, so have nothing to hover. */
-    public static final Set<String> RESERVED = Set.of(SuitIds.PRESSURE_LINING, SuitIds.EVA_THRUSTERS,
+    public static final Set<String> RESERVED = Set.of(SuitIds.EVA_THRUSTERS,
             SuitIds.TOOL_LINK, SuitIds.UPLINK_VISOR, SuitIds.MAG_CLAMPS);
 
     /** Every installable item that carries an explanation. */
     public static final List<String> DESCRIBED = List.of(SuitIds.THERMAL_WEAVE, SuitIds.CRYO_WEAVE,
-            SuitIds.ADAPTIVE_WEAVE, SuitIds.RAD_LINING, SuitIds.LIFE_SUPPORT_TANK, SuitIds.O2_RECLAIMER,
+            SuitIds.ADAPTIVE_WEAVE, SuitIds.RAD_LINING, SuitIds.ACID_LINING, SuitIds.PRESSURE_LINING,
+            SuitIds.LIFE_SUPPORT_TANK, SuitIds.O2_RECLAIMER,
             SuitIds.POWER_CELL, SuitIds.SOLAR_SKIN, SuitIds.KINETIC_SHIELD, SuitIds.JUMP_JET, SuitIds.FLIGHT_HARNESS,
             SuitIds.HARDPOINT, SuitIds.NIGHT_VISOR, SuitIds.SURVEY_SCANNER, SuitIds.SPORE_FILTER,
             SuitIds.STRIDE_SERVOS, SuitIds.LEAP_SERVOS, SuitIds.SHOCK_ABSORBERS, SuitIds.GLIDE_FINS,

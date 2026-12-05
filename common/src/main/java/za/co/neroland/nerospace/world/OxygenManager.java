@@ -188,6 +188,7 @@ public final class OxygenManager {
                 if (hazard == HazardShield.RADIATION && player.tickCount % DAMAGE_INTERVAL_TICKS == 0) {
                     radiationHit(level, player);
                 }
+                za.co.neroland.nerospace.world.planet.solar.ExtraHazards.apply(level, player);
                 // Airlock: a worn suit beside a Gas Tank / Oxygen Generator holding O2 taps it to top up —
                 // a tank by the base door keeps you fuelled without a breathable bubble.
                 if (suited && oxygen < max) {

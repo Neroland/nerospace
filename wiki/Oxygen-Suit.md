@@ -34,8 +34,10 @@ A weave or lining shields you only when **all four** worn pieces carry it.
 
 - **Thermal Weave** — heat. Made from Cindrite.
 - **Cryo Weave** — all cold, including frigid worlds. Made from Glacite.
-- **Adaptive Weave** — heat and cold together. Mk IV.
+- **Adaptive Weave** — heat and cold together, and it also stands in for the Acid and Pressure linings. Mk IV.
 - **Rad Lining** — the existing item. Radiation, and it still sets `nerospace:rad_lining` so other mods that look for that component keep working.
+- **Acid Lining** — Venus acid rain. Crafted from Cindrite and Nerosteel, worn on all four pieces beside a Thermal Weave.
+- **Pressure Lining** — the crush of a solid gas-giant crust (Jupiter, Saturn, Uranus, Neptune). Crafted from a Meteor Core and Nerosteel.
 
 See [Suit Modules](Suit-Modules) for the rest.
 

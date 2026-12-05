@@ -22,7 +22,16 @@ import za.co.neroland.nerospace.world.planet.luna.LunaPlanet;
 import za.co.neroland.nerospace.world.planet.mars.MarsPlanet;
 import za.co.neroland.nerospace.world.planet.nyxara.NyxaraPlanet;
 import za.co.neroland.nerospace.world.planet.station.StationPlanet;
+import za.co.neroland.nerospace.world.planet.callisto.CallistoPlanet;
+import za.co.neroland.nerospace.world.planet.ganymede.GanymedePlanet;
+import za.co.neroland.nerospace.world.planet.jupiter.JupiterPlanet;
+import za.co.neroland.nerospace.world.planet.mercury.MercuryPlanet;
+import za.co.neroland.nerospace.world.planet.neptune.NeptunePlanet;
+import za.co.neroland.nerospace.world.planet.pluto.PlutoPlanet;
+import za.co.neroland.nerospace.world.planet.saturn.SaturnPlanet;
 import za.co.neroland.nerospace.world.planet.titan.TitanPlanet;
+import za.co.neroland.nerospace.world.planet.uranus.UranusPlanet;
+import za.co.neroland.nerospace.world.planet.venus.VenusPlanet;
 
 /**
  * The registry of Nerospace worlds. Order is the public 1.x order first (Greenxertz, Cindara, Glacira, Station)
@@ -41,10 +50,19 @@ public final class Planets {
     public static final PlanetDefinition NYXARA = NyxaraPlanet.INSTANCE;
     public static final PlanetDefinition EUROPA = EuropaPlanet.INSTANCE;
     public static final PlanetDefinition TITAN = TitanPlanet.INSTANCE;
+    public static final PlanetDefinition MERCURY = MercuryPlanet.INSTANCE;
+    public static final PlanetDefinition VENUS = VenusPlanet.INSTANCE;
+    public static final PlanetDefinition JUPITER = JupiterPlanet.INSTANCE;
+    public static final PlanetDefinition SATURN = SaturnPlanet.INSTANCE;
+    public static final PlanetDefinition URANUS = UranusPlanet.INSTANCE;
+    public static final PlanetDefinition NEPTUNE = NeptunePlanet.INSTANCE;
+    public static final PlanetDefinition PLUTO = PlutoPlanet.INSTANCE;
+    public static final PlanetDefinition GANYMEDE = GanymedePlanet.INSTANCE;
+    public static final PlanetDefinition CALLISTO = CallistoPlanet.INSTANCE;
 
-    /** Every planet, in the stable public order. */
+    /** Every planet, in the stable public order. Solar-system worlds are appended after Titan. */
     public static final List<PlanetDefinition> ALL = List.of(GREENXERTZ, CINDARA, GLACIRA, STATION, LUNA, MARS, NYXARA,
-            EUROPA, TITAN);
+            EUROPA, TITAN, MERCURY, VENUS, JUPITER, SATURN, URANUS, NEPTUNE, PLUTO, GANYMEDE, CALLISTO);
 
     private static final Map<ResourceKey<Level>, PlanetDefinition> BY_DIMENSION = new HashMap<>();
     private static final Map<Identifier, PlanetDefinition> BY_ID = new HashMap<>();

@@ -60,6 +60,11 @@ In the order you usually reach them:
 - **[Nyxara](Nyxara)**: tidally locked; Dayside, Twilight Band and Nightside; Voidglass, Void Crystal, flares, the Duskborn. Tier 4 after Deep Space progress.
 - **[Europa](Europa)**: an ice shell over a hidden ocean under a fixed Jupiter; Deuterium, Brine, hydrothermal vents, plume falls and radiation storms, the Brinekin. Tier 4.
 - **[Titan](Titan)**: Saturn's moon under a thick orange haze; tholin dunes, ice plains, cryovolcanoes and seas of liquid methane, slow falls, methane rain, the Hazeborn. Tier 4.
+- **[Mercury](Mercury)**: sun-baked basalt, solar scorch. Tier 3. Thermal Weave and Rad Lining.
+- **[Callisto](Callisto)**: Jupiter's outer cratered moon, mild cold. Tier 3.
+- **[Venus](Venus)**: acid heat over basalt. Tier 4. Thermal Weave and Acid Lining.
+- **[Jupiter](Jupiter)**, **[Saturn](Saturn)**, **[Uranus](Uranus)**, **[Neptune](Neptune)**: solid crusts (metallic hydrogen or ice), not empty gas. Tier 4. Pressure Lining, plus radiation or cryo gear as the world demands.
+- **[Ganymede](Ganymede)** and **[Pluto](Pluto)**: grooved ice in Jupiter's belt (Cryo Weave and Rad Lining), and frozen nitrogen at the edge (Cryo Weave). Tier 4.
 - **[Orbital Stations](Orbital-Stations)**: your own habitats in orbit, with classes, members and modules. Found one
   [where you stand](Orbital-Stations#placing-your-own-station), or land on a hand-placed
   [free dock](Orbital-Stations#free-docks).
@@ -133,10 +138,19 @@ land centred on a pad, or on an automatic Landing Pod: see **[Landing Pads](Land
 | **[Nyxara](Nyxara)** | Tier 4 rocket (Deep Space progress) | fixed sun in the west, galaxy in the east, flares | `~0.9×` | Tidally locked; Dayside, Twilight Band and Nightside by longitude; Voidglass, Void Crystal, Gravity Shards. **Radiation** everywhere ([Rad Lining](Oxygen-Suit#rad-lining-radiation)). |
 | **[Europa](Europa)** | Tier 4 rocket | black, a fixed Jupiter with drifting bands, a daily eclipse | `~0.13×` | Ice shell over a hidden ocean; Deuterium, Brine Salt, Oxidant Ice, hydrothermal vents. **Cold** (Cryo Suit on the surface, any Tier 2 suit under the ice) + **radiation** on the open surface (Rad Lining). |
 | **[Titan](Titan)** | Tier 4 rocket | thick orange haze, a dim ringed Saturn, methane rain | `~0.14×` | Tholin dunes, ice plains, cryovolcanic fields and polar methane seas; Clathrate Ore, Tholin Resin, liquid methane. Thick air: falls are slow. **Frigid cold** (Cryo or Adaptive Weave). |
+| **[Mercury](Mercury)** | Tier 3 rocket | huge sun, solar scorch | `0.38×` | Sun-baked basalt. **Heat** and **radiation** (Thermal Weave + Rad Lining). |
+| **[Venus](Venus)** | Tier 4 rocket | yellow acid haze | `0.90×` | Basalt under sulfuric cloud. **Heat** and **acid** (Thermal Weave + Acid Lining). The air never becomes breathable. |
+| **[Jupiter](Jupiter)** | Tier 4 rocket | banded deck, band storms | `1.65×` | Solid metallic-hydrogen crust, not empty gas. **Radiation** and **pressure** (Rad Lining + Pressure Lining). Moons: Europa, Ganymede, Callisto. |
+| **[Saturn](Saturn)** | Tier 4 rocket | pale gold, ring snow | `1.06×` | Solid ice crust under the rings. **Frigid cold** and **pressure** (Cryo Weave + Pressure Lining). Moon: Titan. |
+| **[Uranus](Uranus)** | Tier 4 rocket | cyan methane ice | `0.89×` | Solid ice-giant crust. **Frigid cold** and **pressure** (Cryo Weave + Pressure Lining). |
+| **[Neptune](Neptune)** | Tier 4 rocket | deep blue, dark storms | `1.14×` | Wind-cut ice crust. **Frigid cold** and **pressure** (Cryo Weave + Pressure Lining). |
+| **[Pluto](Pluto)** | Tier 4 rocket | dim sun, nitrogen snow | `0.07×` | Frozen nitrogen. **Frigid cold** (Cryo Weave). |
+| **[Ganymede](Ganymede)** | Tier 4 rocket | Jupiter fixed overhead | `0.15×` | Grooved ice, inside Jupiter's radiation belt. **Frigid cold** and **radiation** (Cryo Weave + Rad Lining). |
+| **[Callisto](Callisto)** | Tier 3 rocket | cratered dark ice | `0.13×` | Ancient craters outside the worst of the belt. **Mild cold** (any Tier 2 suit). |
 
 Full skies are drawn on Minecraft 26.1, 26.1.1, 26.1.2, 26.2 and 26.3 (NeoForge, Fabric and Forge); the 1.21 versions show each world's sky colours.
 
 All Nerospace dimensions are **airless** — without a breathable zone (an Oxygen Generator, a Launch
-Pad, terraformed ground (except on Europa), or a full Oxygen Suit) you will run out of oxygen and suffocate. They also
+Pad, terraformed ground (except on Europa, Titan, Venus and the gas-giant crusts), or a full Oxygen Suit) you will run out of oxygen and suffocate. They also
 each have their **own [gravity](Planet-Gravity)** — lighter than home out on the moons, near-weightless
 in orbit — which [terraforming](Terraformer) restores to normal as you reclaim the ground.

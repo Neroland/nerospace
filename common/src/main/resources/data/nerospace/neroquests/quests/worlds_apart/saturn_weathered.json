@@ -1,0 +1,25 @@
+{
+  "title": "quest.nerospace.worlds_apart.saturn_weathered.title",
+  "description": "quest.nerospace.worlds_apart.saturn_weathered.desc",
+  "icon": "nerospace:ring_dust_stone",
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "nerospace:worlds/saturn/weather"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 250
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 100
+    }
+  ],
+  "scope": "player",
+  "prerequisites": [
+    "nerospace:worlds_apart/saturn_landfall"
+  ]
+}

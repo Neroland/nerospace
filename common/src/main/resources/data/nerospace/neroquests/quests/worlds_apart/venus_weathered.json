@@ -1,0 +1,25 @@
+{
+  "title": "quest.nerospace.worlds_apart.venus_weathered.title",
+  "description": "quest.nerospace.worlds_apart.venus_weathered.desc",
+  "icon": "nerospace:acid_crust",
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "nerospace:worlds/venus/weather"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 250
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 100
+    }
+  ],
+  "scope": "player",
+  "prerequisites": [
+    "nerospace:worlds_apart/venus_landfall"
+  ]
+}

@@ -222,7 +222,16 @@ public final class StarGuide {
                     step("worlds_titan_ore", coreItem("methane_clathrate"), "worlds/titan/ore"),
                     step("worlds_titan_block", item("tholin_bricks"), "worlds/titan/block"),
                     step("worlds_titan_weather", item("methane_bucket"), "worlds/titan/weather"),
-                    step("worlds_titan_terraform", () -> ModBlocks.TERRAFORMER.get(), "worlds/titan/terraform"))));
+                    step("worlds_titan_terraform", () -> ModBlocks.TERRAFORMER.get(), "worlds/titan/terraform"))),
+            worlds("mercury", "mercury", "mercury_ore", "scorched_bricks", "sunbaked_regolith"),
+            worlds("venus", "venus", "venus_ore", "pyrite_bricks", "acid_crust"),
+            worlds("jupiter", "jupiter", "jupiter_ore", "band_bricks", "ammonia_cloudstone"),
+            worlds("saturn", "saturn", "saturn_ore", "ring_bricks", "ring_dust_stone"),
+            worlds("uranus", "uranus", "uranus_ore", "cyan_bricks", "methane_slate"),
+            worlds("neptune", "neptune", "neptune_ore", "storm_bricks", "wind_ridge_stone"),
+            worlds("pluto", "pluto", "pluto_ore", "nitrogen_bricks", "nitrogen_ice"),
+            worlds("ganymede", "ganymede", "ganymede_ore", "groove_bricks", "grooved_terrain"),
+            worlds("callisto", "callisto", "callisto_ore", "crater_bricks", "crater_regolith"));
 
     public static final int CHAPTER_COUNT = CHAPTERS.size();
 

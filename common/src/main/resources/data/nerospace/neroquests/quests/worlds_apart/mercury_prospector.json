@@ -1,0 +1,22 @@
+{
+  "title": "quest.nerospace.worlds_apart.mercury_prospector.title",
+  "description": "quest.nerospace.worlds_apart.mercury_prospector.desc",
+  "icon": "nerospace:mercury_ore",
+  "objectives": [
+    {
+      "type": "neroquests:collect_item",
+      "item": "nerospace:mercury_ore",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 250
+    }
+  ],
+  "scope": "player",
+  "prerequisites": [
+    "nerospace:worlds_apart/mercury_landfall"
+  ]
+}

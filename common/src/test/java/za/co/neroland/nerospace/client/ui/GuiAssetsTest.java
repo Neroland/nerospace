@@ -114,7 +114,21 @@ class GuiAssetsTest {
             "gui.nerospace.star_guide.chapter.worlds_europa", "gui.nerospace.star_guide.rail.worlds_europa",
             // 2.7.0 Titan, English only as well.
             "gui.nerospace.star_guide.chapter.worlds_titan", "gui.nerospace.star_guide.rail.worlds_titan",
-            "hud.nerospace.weather.methane_rain");
+            "hud.nerospace.weather.methane_rain",
+            "gui.nerospace.star_guide.chapter.worlds_mercury", "gui.nerospace.star_guide.rail.worlds_mercury",
+            "gui.nerospace.star_guide.chapter.worlds_venus", "gui.nerospace.star_guide.rail.worlds_venus",
+            "gui.nerospace.star_guide.chapter.worlds_jupiter", "gui.nerospace.star_guide.rail.worlds_jupiter",
+            "gui.nerospace.star_guide.chapter.worlds_saturn", "gui.nerospace.star_guide.rail.worlds_saturn",
+            "gui.nerospace.star_guide.chapter.worlds_uranus", "gui.nerospace.star_guide.rail.worlds_uranus",
+            "gui.nerospace.star_guide.chapter.worlds_neptune", "gui.nerospace.star_guide.rail.worlds_neptune",
+            "gui.nerospace.star_guide.chapter.worlds_pluto", "gui.nerospace.star_guide.rail.worlds_pluto",
+            "gui.nerospace.star_guide.chapter.worlds_ganymede", "gui.nerospace.star_guide.rail.worlds_ganymede",
+            "gui.nerospace.star_guide.chapter.worlds_callisto", "gui.nerospace.star_guide.rail.worlds_callisto",
+            "hud.nerospace.weather.solar_scorch", "hud.nerospace.weather.acid_rain",
+            "hud.nerospace.weather.band_storm", "hud.nerospace.weather.ring_snow",
+            "hud.nerospace.weather.ice_squall", "hud.nerospace.weather.dark_storm",
+            "hud.nerospace.weather.nitrogen_snow", "hud.nerospace.weather.rad_belt",
+            "hud.nerospace.weather.crater_dust");
 
     static List<String> usedKeys() {
         List<String> keys = new ArrayList<>(List.of(

@@ -198,6 +198,15 @@ public final class NerospaceConfig {
         SCHEMA.bool("weather.nyxara.enabled", true, true, "flares on Nyxara");
         SCHEMA.bool("weather.europa.enabled", true, true, "plume fall and radiation storms on Europa");
         SCHEMA.bool("weather.titan.enabled", true, true, "methane rain on Titan");
+        SCHEMA.bool("weather.mercury.enabled", true, true, "solar scorch on Mercury");
+        SCHEMA.bool("weather.venus.enabled", true, true, "acid rain on Venus");
+        SCHEMA.bool("weather.jupiter.enabled", true, true, "band storms on Jupiter");
+        SCHEMA.bool("weather.saturn.enabled", true, true, "ring snow on Saturn");
+        SCHEMA.bool("weather.uranus.enabled", true, true, "ice squalls on Uranus");
+        SCHEMA.bool("weather.neptune.enabled", true, true, "dark storms on Neptune");
+        SCHEMA.bool("weather.pluto.enabled", true, true, "nitrogen snow on Pluto");
+        SCHEMA.bool("weather.ganymede.enabled", true, true, "radiation-belt weather on Ganymede");
+        SCHEMA.bool("weather.callisto.enabled", true, true, "crater dust on Callisto");
     }
     private static final ConfigValue<Boolean> CLOCK_ENABLED = SCHEMA.bool("clock.enabled", true, true,
             "planet day/night clocks. false = every planet clock holds at noon (Greenxertz keeps its real day)");

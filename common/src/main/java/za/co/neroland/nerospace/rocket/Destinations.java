@@ -32,6 +32,15 @@ public final class Destinations {
     public static final int NYXARA = 7;
     public static final int EUROPA = 8;
     public static final int TITAN = 9;
+    public static final int MERCURY = 10;
+    public static final int VENUS = 11;
+    public static final int JUPITER = 12;
+    public static final int SATURN = 13;
+    public static final int URANUS = 14;
+    public static final int NEPTUNE = 15;
+    public static final int PLUTO = 16;
+    public static final int GANYMEDE = 17;
+    public static final int CALLISTO = 18;
 
     private static final List<ResourceKey<Level>> ORDER = List.of(
             ModDimensions.OVERWORLD,
@@ -43,7 +52,16 @@ public final class Destinations {
             ModDimensions.MARS_LEVEL,
             ModDimensions.NYXARA_LEVEL,
             ModDimensions.EUROPA_LEVEL,
-            ModDimensions.TITAN_LEVEL);
+            ModDimensions.TITAN_LEVEL,
+            ModDimensions.MERCURY_LEVEL,
+            ModDimensions.VENUS_LEVEL,
+            ModDimensions.JUPITER_LEVEL,
+            ModDimensions.SATURN_LEVEL,
+            ModDimensions.URANUS_LEVEL,
+            ModDimensions.NEPTUNE_LEVEL,
+            ModDimensions.PLUTO_LEVEL,
+            ModDimensions.GANYMEDE_LEVEL,
+            ModDimensions.CALLISTO_LEVEL);
 
     private Destinations() {
     }

@@ -121,7 +121,9 @@ class StarGuideLayoutFreezeTest {
             "worlds_titan/worlds_titan_terraform=worlds/titan/terraform");
 
     private static final List<String> WORLDS_ORDER = List.of("worlds_luna", "worlds_mars", "worlds_cindara",
-            "worlds_glacira", "worlds_greenxertz", "worlds_nyxara", "worlds_europa", "worlds_titan");
+            "worlds_glacira", "worlds_greenxertz", "worlds_nyxara", "worlds_europa", "worlds_titan",
+            "worlds_mercury", "worlds_venus", "worlds_jupiter", "worlds_saturn", "worlds_uranus", "worlds_neptune",
+            "worlds_pluto", "worlds_ganymede", "worlds_callisto");
 
     @Test
     @DisplayName("chapters 0-9: ids, step positions and advancements are the 1.6.0 layout")
@@ -167,7 +169,7 @@ class StarGuideLayoutFreezeTest {
     void worldsAppended() {
         // 2.4.0: Europa is chapter 16; 2.7.0: Titan is chapter 17, so there are 18. The per-chapter mask (<= 16 steps) is what must fit a
         // 16-bit data slot; the chapter count only sizes the data array and the varint button id (chapter * 16 + step).
-        assertEquals(18, StarGuide.CHAPTER_COUNT);
+        assertEquals(27, StarGuide.CHAPTER_COUNT);
         for (int i = 0; i < WORLDS_ORDER.size(); i++) {
             assertEquals(WORLDS_ORDER.get(i), StarGuide.CHAPTERS.get(10 + i).id());
         }

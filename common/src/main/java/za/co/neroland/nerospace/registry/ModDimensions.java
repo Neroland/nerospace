@@ -46,6 +46,16 @@ public final class ModDimensions {
     public static final ResourceKey<Level> EUROPA_LEVEL = level("europa");
     /** 2.7 world. Same rule: hidden wherever its dimension is absent. */
     public static final ResourceKey<Level> TITAN_LEVEL = level("titan");
+    /** Solar-system worlds. Hidden wherever the dimension JSON is absent. */
+    public static final ResourceKey<Level> MERCURY_LEVEL = level("mercury");
+    public static final ResourceKey<Level> VENUS_LEVEL = level("venus");
+    public static final ResourceKey<Level> JUPITER_LEVEL = level("jupiter");
+    public static final ResourceKey<Level> SATURN_LEVEL = level("saturn");
+    public static final ResourceKey<Level> URANUS_LEVEL = level("uranus");
+    public static final ResourceKey<Level> NEPTUNE_LEVEL = level("neptune");
+    public static final ResourceKey<Level> PLUTO_LEVEL = level("pluto");
+    public static final ResourceKey<Level> GANYMEDE_LEVEL = level("ganymede");
+    public static final ResourceKey<Level> CALLISTO_LEVEL = level("callisto");
 
     private static ResourceKey<LevelStem> stem(String name) {
         return ResourceKey.create(Registries.LEVEL_STEM, Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, name));

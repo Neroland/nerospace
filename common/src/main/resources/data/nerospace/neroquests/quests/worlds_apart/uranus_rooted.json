@@ -1,0 +1,25 @@
+{
+  "title": "quest.nerospace.worlds_apart.uranus_rooted.title",
+  "description": "quest.nerospace.worlds_apart.uranus_rooted.desc",
+  "icon": "nerospace:terraformer",
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "nerospace:worlds/uranus/terraform"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 400
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 200
+    }
+  ],
+  "scope": "player",
+  "prerequisites": [
+    "nerospace:worlds_apart/uranus_prospector"
+  ]
+}

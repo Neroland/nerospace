@@ -1,0 +1,34 @@
+package za.co.neroland.nerospace.world.planet.ganymede;
+
+import static za.co.neroland.nerospace.world.planet.TerraformTable.biome;
+import static za.co.neroland.nerospace.world.planet.TerraformTable.mc;
+import static za.co.neroland.nerospace.world.planet.TerraformTable.ns;
+import static za.co.neroland.nerospace.world.planet.TerraformTable.w;
+
+import java.util.List;
+import java.util.Optional;
+
+import za.co.neroland.nerospace.world.planet.TerraformTable;
+import za.co.neroland.nerospace.world.planet.TerraformTable.Rule;
+
+/** Ganymede terraform table. The crust blocks convert; hydration is water. */
+public final class GanymedeTerraform {
+
+    public static final TerraformTable TABLE = new TerraformTable("ganymede",
+            biome("terraformed_ganymede_rooted"), biome("terraformed_ganymede_hydrated"),
+            biome("terraformed_ganymede_living"),
+            mc("coarse_dirt"), mc("dirt"),
+            List.of(ns("ganymede_ice"), ns("grooved_terrain"), ns("ganymede_rock"), ns("ganymede_ore")),
+            Optional.empty(),
+            mc("water"),
+            List.of(w(mc("dead_bush"), 70), w(mc("short_dry_grass"), 30)),
+            List.of(),
+            List.of(),
+            List.of(ns("ganymede_ore")),
+            Optional.empty(), 0.05,
+            mc("white_ash"),
+            List.of());
+
+    private GanymedeTerraform() {
+    }
+}

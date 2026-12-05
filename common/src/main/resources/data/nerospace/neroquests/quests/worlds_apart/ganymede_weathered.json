@@ -1,0 +1,25 @@
+{
+  "title": "quest.nerospace.worlds_apart.ganymede_weathered.title",
+  "description": "quest.nerospace.worlds_apart.ganymede_weathered.desc",
+  "icon": "nerospace:grooved_terrain",
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "nerospace:worlds/ganymede/weather"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 250
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 100
+    }
+  ],
+  "scope": "player",
+  "prerequisites": [
+    "nerospace:worlds_apart/ganymede_landfall"
+  ]
+}

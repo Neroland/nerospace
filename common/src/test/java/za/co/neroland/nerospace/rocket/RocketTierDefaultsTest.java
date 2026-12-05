@@ -40,7 +40,8 @@ class RocketTierDefaultsTest {
         assertEquals(7, Destinations.NYXARA);
         assertEquals(8, Destinations.EUROPA);
         assertEquals(9, Destinations.TITAN);
-        assertEquals(10, Destinations.all().size());
+        assertEquals(18, Destinations.CALLISTO);
+        assertEquals(19, Destinations.all().size());
         assertEquals(ModDimensions.TITAN_LEVEL, Destinations.byIndex(Destinations.TITAN));
         assertEquals(ModDimensions.EUROPA_LEVEL, Destinations.byIndex(Destinations.EUROPA));
         assertEquals(ModDimensions.OVERWORLD, Destinations.byIndex(Destinations.HOME));
@@ -104,11 +105,12 @@ class RocketTierDefaultsTest {
         assertTrue(RocketTier.TIER_3.destinations().contains(ModDimensions.LUNA_LEVEL));
         assertTrue(RocketTier.TIER_3.destinations().contains(ModDimensions.MARS_LEVEL));
         assertFalse(RocketTier.TIER_3.destinations().contains(ModDimensions.GLACIRA_LEVEL));
-        assertEquals(9, RocketTier.TIER_4.destinations().size()); // every off-world destination
+        assertEquals(18, RocketTier.TIER_4.destinations().size()); // every off-world destination, solar worlds included
         assertFalse(RocketTier.TIER_3.destinations().contains(ModDimensions.EUROPA_LEVEL));
         assertEquals(ModDimensions.EUROPA_LEVEL, RocketTier.TIER_4.destinations().get(7), "Europa keeps its place");
         assertFalse(RocketTier.TIER_3.destinations().contains(ModDimensions.TITAN_LEVEL));
-        assertEquals(ModDimensions.TITAN_LEVEL, RocketTier.TIER_4.destinations().get(8), "Titan is appended last");
+        assertEquals(ModDimensions.TITAN_LEVEL, RocketTier.TIER_4.destinations().get(8), "Titan keeps its place");
+        assertEquals(ModDimensions.GANYMEDE_LEVEL, RocketTier.TIER_4.destinations().get(17));
     }
 
     @Test
@@ -146,7 +148,8 @@ class RocketTierDefaultsTest {
         // A Tier 4 rocket saved on Mars (global 6) or Nyxara (global 7) in 2.3.1 still points there.
         assertEquals(ModDimensions.MARS_LEVEL, Destinations.byIndex(6));
         assertEquals(ModDimensions.NYXARA_LEVEL, Destinations.byIndex(7));
-        assertEquals(RocketTier.TIER_3.destinations().size(), tiers231.get(2).size(), "only Tier 4 reaches Europa");
+        assertFalse(RocketTier.TIER_3.destinations().contains(ModDimensions.EUROPA_LEVEL), "only Tier 4 reaches Europa");
+        assertTrue(RocketTier.TIER_3.destinations().contains(ModDimensions.MERCURY_LEVEL));
     }
 
     @Test

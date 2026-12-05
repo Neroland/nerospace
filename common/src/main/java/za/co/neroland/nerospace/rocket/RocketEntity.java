@@ -224,6 +224,8 @@ public class RocketEntity extends Entity implements MenuProvider {
      * rider here; a rocket reloaded mid-descent has an empty list and releases whoever the passenger list holds.
      */
     private java.util.List<java.util.UUID> descentCrew = java.util.List.of();
+    /** Non-player living passengers for this descent. Unsaved, like {@link #descentCrew}. */
+    private java.util.List<java.util.UUID> descentLiving = java.util.List.of();
     @Nullable
     private Component arrivalMessage;
     private boolean arrivalPadMissing;
@@ -256,8 +258,9 @@ public class RocketEntity extends Entity implements MenuProvider {
 
     /**
      * Synced to the menu: [0]=fuel, [1]=capacity, [2]=tierOrdinal, [3]=launchable, [4]=destinationIndex,
-     * [5]=stationSlot (−1 = origin), [6]=destinationMask, [7]=oxygen, [8]=oxygenCapacity, [9]=padValid.
-     * All values stay &lt; 32767 so they survive the 16-bit ContainerData sync.
+     * [5]=stationSlot (−1 = origin), [6]=destinationMask low 15 bits, [7]=oxygen, [8]=oxygenCapacity, [9]=padValid,
+     * [19]=destinationMask high 15 bits. Each slot stays in 0..32767 so it survives the signed short sync;
+     * {@link MaskBits} joins them. Indices past 14 (Neptune and beyond) live in the high half.
      */
     private final ContainerData dataAccess = new ContainerData() {
         @Override
@@ -269,7 +272,8 @@ public class RocketEntity extends Entity implements MenuProvider {
                 case 3 -> isLaunchReady() ? 1 : 0;
                 case 4 -> getDestinationIndex();
                 case 5 -> getDockValue();
-                case 6 -> destinationMask();
+                case 6 -> MaskBits.low(destinationMask());
+                case RocketMenu.DATA_MASK_HIGH -> MaskBits.high(destinationMask());
                 case 7 -> getOxygen();
                 case 8 -> getTier().oxygenCapacity();
                 case 9 -> isOnValidPad() ? 1 : 0;
@@ -1620,6 +1624,8 @@ public class RocketEntity extends Entity implements MenuProvider {
                     rider.sendOverlayMessage(Component.translatable("entity.nerospace.rocket.descending"));
                     za.co.neroland.nerospace.world.OxygenManager.grantArrivalReserve(rider, reserve[i]);
                 }
+                arriving.rememberLiving(LivingPassengers.rideAcross(this, arriving, destination,
+                        spawn.x, spawn.y + DescentMath.DESCENT_HEIGHT + 1.0D, spawn.z));
         }
 
         // The in-flight rocket is expended; the arriving rocket carries the fuel left over.
@@ -1882,6 +1888,13 @@ public class RocketEntity extends Entity implements MenuProvider {
             // so a disconnect mid-descent cannot lose the progression (the arrival message may be lost; that is fine).
             arrivalDrives(level, rider);
         }
+        for (java.util.UUID id : this.descentLiving) {
+            Entity living = level.getEntity(id);
+            if (living instanceof net.minecraft.world.entity.LivingEntity mob && mob.isAlive() && mob.level() == level
+                    && mob.getVehicle() != this) {
+                mob.startRiding(this);
+            }
+        }
     }
 
     /**
@@ -1972,6 +1985,8 @@ public class RocketEntity extends Entity implements MenuProvider {
             }
         }
         this.descentCrew = java.util.List.of();
+        LivingPassengers.release(level, this, this.descentLiving);
+        this.descentLiving = java.util.List.of();
         this.descentFlight = null;
         for (ServerPlayer rider : released) {
             rider.stopRiding();
@@ -2108,6 +2123,10 @@ public class RocketEntity extends Entity implements MenuProvider {
         }
 
         if (!level().isClientSide() && player instanceof ServerPlayer serverPlayer) {
+            // A lead click seats leashed mobs into spare seats and leaves the console closed.
+            if (LivingPassengers.trySeat(this, serverPlayer)) {
+                return InteractionResult.SUCCESS;
+            }
             // Open the flight console WITHOUT boarding, sneaking or not (as 2.0) — the player enters the rocket when
             // they press Take seat (crew) or Launch (an empty rocket boards the presser as pilot). Default dock +
             // station/pad labels for the lists first.
@@ -2120,16 +2139,22 @@ public class RocketEntity extends Entity implements MenuProvider {
     // --- Passenger handling -------------------------------------------------
 
     /**
-     * 2.1: up to {@code rockets.maxCrew} players (hard cap four; 2.0 seated one). Only players ride; a crew member of
-     * this descent is always re-admitted, even past a lowered cap. Cargo rockets override this to stay uncrewed.
+     * 2.1: up to {@code rockets.maxCrew} seats (hard cap four). Players and other living entities ride; a crew member
+     * of this descent is always re-admitted, even past a lowered cap. Cargo rockets override this to stay uncrewed.
      */
     @Override
     protected boolean canAddPassenger(Entity passenger) {
-        if (!(passenger instanceof Player)) {
+        if (!(passenger instanceof Player) && !LivingPassengers.admitted(passenger)) {
             return false;
         }
         return this.descentCrew.contains(passenger.getUUID())
+                || this.descentLiving.contains(passenger.getUUID())
                 || Crew.hasSeat(getPassengers().size(), Crew.maxCrew());
+    }
+
+    /** Remembers living passengers that crossed with this descent. */
+    public void rememberLiving(java.util.List<java.util.UUID> ids) {
+        this.descentLiving = ids == null ? java.util.List.of() : java.util.List.copyOf(ids);
     }
 
     /**
@@ -2398,7 +2423,11 @@ public class RocketEntity extends Entity implements MenuProvider {
             public int get(int index) {
                 if (index == RocketMenu.DATA_GATE_MASK) {
                     refresh();
-                    return this.gate;
+                    return MaskBits.low(this.gate);
+                }
+                if (index == RocketMenu.DATA_GATE_HIGH) {
+                    refresh();
+                    return MaskBits.high(this.gate);
                 }
                 if (index == RocketMenu.DATA_REVEAL) {
                     refresh();

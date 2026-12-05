@@ -1,0 +1,77 @@
+{
+  "shaderDimension": "overworld",
+  "background": {
+    "zenith": "#081028",
+    "horizon": "#2060E0",
+    "nightZenith": "#040814",
+    "nightHorizon": "#101830",
+    "blend": "daylight",
+    "rampTopDeg": 80.0,
+    "rampTexture": "nerospace:textures/sky/horizon_ramp_soft.png"
+  },
+  "fog": {
+    "color": "#1840A0",
+    "nightColor": "#101830",
+    "start": 0.15,
+    "end": 0.85
+  },
+  "stars": {
+    "count": 8,
+    "brightness": 0.8,
+    "alwaysVisible": false,
+    "tint": "#FFFFFF",
+    "palette": "natural",
+    "twinkle": 0.3,
+    "sizeScale": 0.8
+  },
+  "sun": [
+    {
+      "id": "sol",
+      "texture": "nerospace:textures/sky/sun_white.png",
+      "size": 3.0,
+      "color": "#FFE6C0",
+      "glow": 0.5,
+      "orbitPeriodDays": 1.0,
+      "phaseOffset": 0.0,
+      "inclination": 18.0
+    }
+  ],
+  "moons": [],
+  
+  "bodies": [
+    {
+      "id": "deck",
+      "texture": "nerospace:textures/sky/solar_neptune.png",
+      "size": 8.0,
+      "color": "#FFFFFF",
+      "glow": 0.0,
+      "fixedAngle": { "yaw": 40.0, "pitch": 12.0 },
+      "phases": false,
+      "earthshine": 0.0
+    }
+  ],
+  "clouds": "none",
+  "horizonHaze": {
+    "color": "#2060E0",
+    "strength": 0.45,
+    "nightColor": "#101830",
+    "nightStrength": 0.3
+  },
+  "weatherTints": {
+    "DARK_STORM": {
+      "sky": "#101830",
+      "fog": "#1840A0",
+      "strengthAtPeak": 0.55,
+      "bodyFade": 0.4,
+      "starFade": 0.7,
+      "hazeBoost": 0.35,
+      "hazeColor": "#2060E0"
+    }
+  },
+  "gradient": [
+    { "phase": 0.0, "zenith": "#040814", "horizon": "#101830", "fog": "#101830" },
+    { "phase": 0.25, "zenith": "#081028", "horizon": "#2060E0", "fog": "#1840A0" },
+    { "phase": 0.5, "zenith": "#081028", "horizon": "#2060E0", "fog": "#1840A0" },
+    { "phase": 0.75, "zenith": "#040814", "horizon": "#101830", "fog": "#101830" }
+  ]
+}

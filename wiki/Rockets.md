@@ -7,7 +7,11 @@ for the uncrewed freight hull see [Cargo Rocket](Cargo-Rocket).
 ## Overview
 
 Deploy a rocket item onto a [launch pad](Rocket-Launch-Pad), fuel it, right-click it to open the flight
-console and press **Launch**. You board as the engines light and arrive on the destination pad a few
+console and press **Launch**. The console is a solar-system map: planets sit on orbits around the sun,
+a click selects one, and its moons (the Moon, Europa, Ganymede, Callisto, Titan) can be selected too.
+The panel lists the rocket tier and the suit modules that world needs, and whether you already meet them.
+Fuel, oxygen and power bars still say what they are and how full they are when you hover them.
+You board as the engines light and arrive on the destination pad a few
 seconds later. Each tier reaches every destination of the tiers below it plus its own, so a Tier 3 or Tier 4
 rocket still flies to [Luna](Luna) and [Mars](Mars). Every rocket can fly home.
 
@@ -15,8 +19,8 @@ rocket still flies to [Luna](Luna) and [Mars](Mars). Every rocket can fly home.
 | --- | --- | --- | --- |
 | **Tier 1** | Orbital Station, Luna | one pad block | Red livery, single bell, four raked fins, four landing legs, porthole cockpit |
 | **Tier 2** | Orbital Station, Luna, Greenxertz, Mars | 3×3 | Nerosium-purple livery, twin strap-on boosters, spinning radar dish, two fins |
-| **Tier 3** | Orbital Station, Luna, Greenxertz, Mars, Cindara | ringed 3×3 | Gold / green livery, main bell ringed by four verniers, fold-out solar wings, scanning dish boom, panoramic canopy, long nose |
-| **Tier 4** | Orbital Station, Luna, Greenxertz, Mars, Cindara, Glacira, Nyxara (after Deep Space progress), [Europa](Europa), [Titan](Titan) | Heavy Launch Complex | Ice-blue livery, wide five-engine core, four boosters, grid fins, heavy legs, the tallest nose |
+| **Tier 3** | Orbital Station, Luna, Greenxertz, Mars, Cindara, [Mercury](Mercury), [Callisto](Callisto) | ringed 3×3 | Gold / green livery, main bell ringed by four verniers, fold-out solar wings, scanning dish boom, panoramic canopy, long nose |
+| **Tier 4** | Everything Tier 3 reaches, plus Glacira, Nyxara (after Deep Space progress), [Europa](Europa), [Titan](Titan), [Venus](Venus), [Jupiter](Jupiter), [Saturn](Saturn), [Uranus](Uranus), [Neptune](Neptune), [Pluto](Pluto), [Ganymede](Ganymede) | Heavy Launch Complex | Ice-blue livery, wide five-engine core, four boosters, grid fins, heavy legs, the tallest nose |
 
 Each tier is bigger than the last, both in geometry and in scale, so the progression reads from across
 the base.
@@ -47,6 +51,11 @@ have four seats; bigger tiers go further, not fuller.
 - **Everyone goes.** The whole crew travels together, rides the descent down, and steps out beside the
   rocket when it lands. Each of you gets the arrival message, your own Star Guide progress and your own
   first-visit record.
+- **Living passengers.** Lead a villager, a sheep or any other living mob up to the hull and right-click
+  the rocket with them still on the lead. Each one takes a free seat (the same four seats the crew uses),
+  the lead drops, and they fly with you. They step off beside the hull on landing. A sheep does not count
+  as crew for the oxygen check or the pilot's seat: a player still has to fly the rocket. Cargo rockets
+  stay empty.
 - **Oxygen is shared.** With two or more aboard, the rocket needs enough onboard oxygen for every seat
   for the whole flight: the climb, the descent and the landing. A taller climb (see
   [Ascent height](#ascent-height)) needs a little more per seat. The consoles show **CREW n/4 · O₂ FOR n**:

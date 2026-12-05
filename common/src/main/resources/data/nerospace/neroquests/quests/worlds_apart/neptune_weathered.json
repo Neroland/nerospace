@@ -1,0 +1,25 @@
+{
+  "title": "quest.nerospace.worlds_apart.neptune_weathered.title",
+  "description": "quest.nerospace.worlds_apart.neptune_weathered.desc",
+  "icon": "nerospace:wind_ridge_stone",
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "nerospace:worlds/neptune/weather"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 250
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 100
+    }
+  ],
+  "scope": "player",
+  "prerequisites": [
+    "nerospace:worlds_apart/neptune_landfall"
+  ]
+}

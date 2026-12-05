@@ -151,6 +151,34 @@ public final class WeatherAmbience {
                         ModParticles.NEBULA_MOTE.isPresent() ? ModParticles.NEBULA_MOTE.get() : null, moteAcc, budget,
                         0.0, 0.005, 0.0);
             }
+            case "mercury", "callisto" -> {
+                float k = event == WeatherEvent.SOLAR_SCORCH || event == WeatherEvent.CRATER_DUST ? intensity : 0.0F;
+                dustAcc += NerospaceConfig.particleRate("dust") * weatherScale(0.0F, k);
+                dustAcc = spawn(level, centre, ModParticles.DUST.isPresent() ? ModParticles.DUST.get() : null, dustAcc,
+                        budget, 0.02, 0.0, 0.0);
+            }
+            case "venus", "jupiter", "neptune" -> {
+                float k = event == WeatherEvent.ACID_RAIN || event == WeatherEvent.BAND_STORM
+                        || event == WeatherEvent.DARK_STORM ? intensity : 0.0F;
+                ashAcc += NerospaceConfig.particleRate("ash") * weatherScale(0.0F, k);
+                ashAcc = spawn(level, centre, ModParticles.ASH.isPresent() ? ModParticles.ASH.get() : null, ashAcc,
+                        budget, 0.0, -0.04, 0.04);
+            }
+            case "saturn", "uranus", "pluto" -> {
+                float k = event == WeatherEvent.RING_SNOW || event == WeatherEvent.ICE_SQUALL
+                        || event == WeatherEvent.NITROGEN_SNOW ? intensity : 0.0F;
+                diamondAcc += NerospaceConfig.particleRate("diamond_dust") * weatherScale(0.0F, k);
+                diamondAcc = spawn(level, centre,
+                        ModParticles.DIAMOND_DUST.isPresent() ? ModParticles.DIAMOND_DUST.get() : null, diamondAcc,
+                        budget, 0.0, -0.02, 0.0);
+            }
+            case "ganymede" -> {
+                float k = event == WeatherEvent.RAD_BELT ? intensity : 0.0F;
+                moteAcc += NerospaceConfig.particleRate("nebula_mote") * 0.4F * weatherScale(0.0F, k);
+                moteAcc = spawn(level, centre,
+                        ModParticles.NEBULA_MOTE.isPresent() ? ModParticles.NEBULA_MOTE.get() : null, moteAcc, budget,
+                        0.0, 0.004, 0.0);
+            }
             case "titan" -> {
                 // Methane rain: slow, heavy drops. Cindara's ash particle (grey, falls at most 0.06 a tick) is the
                 // closest existing sprite; nothing falls in clear weather.

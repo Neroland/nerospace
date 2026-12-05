@@ -75,16 +75,17 @@ class TitanWorldTest {
         assertTrue(table.rules().contains(TerraformTable.Rule.NO_ATMOSPHERE));
         assertEquals("nerospace:liquid_methane", table.liquid().toString());
         assertEquals("nerospace:terraformed_titan_living", t().terraformLiving().orElseThrow().identifier().toString());
-        assertEquals(TerraformTables.ORDER.size() - 1, TerraformTables.indexOf(table), "appended last");
+        assertEquals(8, TerraformTables.indexOf(table), "Titan stays at terraform index 8");
     }
 
     @Test
     @DisplayName("appended after Europa in the planet list, the public API, the destinations and Tier 4")
     void appended() {
-        assertEquals(Planets.TITAN, Planets.ALL.get(Planets.ALL.size() - 1));
-        assertEquals(Planets.EUROPA, Planets.ALL.get(Planets.ALL.size() - 2));
+        assertEquals(Planets.EUROPA, Planets.ALL.get(Planets.ALL.indexOf(Planets.TITAN) - 1));
+        assertEquals(Planets.CALLISTO, Planets.ALL.get(Planets.ALL.size() - 1));
         List<?> api = NerospacePlanets.all();
-        assertEquals(NerospacePlanets.TITAN, api.get(api.size() - 1));
+        assertEquals(NerospacePlanets.CALLISTO, api.get(api.size() - 1));
+        assertEquals(NerospacePlanets.TITAN, api.get(8));
         assertEquals(9, Destinations.TITAN);
         assertEquals(Destinations.TITAN, Destinations.indexOf(ModDimensions.TITAN_LEVEL));
         assertEquals(8, Destinations.indexOf(ModDimensions.EUROPA_LEVEL), "Europa keeps its index");
