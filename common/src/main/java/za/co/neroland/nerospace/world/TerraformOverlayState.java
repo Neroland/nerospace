@@ -111,6 +111,15 @@ public final class TerraformOverlayState extends SavedData {
         return Optional.ofNullable(best).map(TerraformOverlayState::snapshot);
     }
 
+    /** Every region in this level, as snapshots (2.12.0: the map's terraform field reads them). */
+    public List<TerraformRegion> regions() {
+        List<TerraformRegion> out = new ArrayList<>(this.entries.size());
+        for (Entry entry : this.entries.values()) {
+            out.add(snapshot(entry));
+        }
+        return out;
+    }
+
     /** The region's baseline physical stage, for tests and for callers reasoning about rollback. */
     public int baselineStage(Identifier id) {
         Entry entry = this.entries.get(id.toString());

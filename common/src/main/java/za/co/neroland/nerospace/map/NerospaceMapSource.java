@@ -1,6 +1,8 @@
 package za.co.neroland.nerospace.map;
 
 import java.util.Collection;
+import java.util.List;
+import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 
@@ -12,6 +14,7 @@ import net.minecraft.server.MinecraftServer;
 import net.minecraft.world.level.Level;
 
 import za.co.neroland.nerospace.api.PlanetId;
+import za.co.neroland.nerospace.api.route.FlightState;
 import za.co.neroland.nerospace.rocket.PadRegistry;
 import za.co.neroland.nerospace.rocket.StationRegistry;
 import za.co.neroland.nerospace.route.PadRecord;
@@ -55,6 +58,66 @@ public interface NerospaceMapSource {
      */
     Collection<Habitat> habitatsNear(@Nullable MinecraftServer server, ResourceKey<Level> dimension, BlockPos centre,
             int radius);
+
+    // --- 2.12.0 (Core 1.27.0 map API). Defaults answer nothing, so an older seeded source still compiles. -------
+
+    /**
+     * The breathing state of {@code player} when they are online, in {@code dimension}, on an airless Nerospace
+     * world and exposed (not creative, not a spectator, not riding a rocket). Read from the player's own oxygen
+     * attachment; empty otherwise.
+     */
+    default Optional<Breath> breath(@Nullable MinecraftServer server, UUID player, ResourceKey<Level> dimension) {
+        return Optional.empty();
+    }
+
+    /** Oxygen source cells (Oxygen Generators and the like) registered in {@code dimension}. They carry no owner. */
+    default Collection<BlockPos> oxygenSources(@Nullable MinecraftServer server, ResourceKey<Level> dimension) {
+        return List.of();
+    }
+
+    /**
+     * Cargo routes the route registry records for {@code owner} (the provider re-checks the owner), with their
+     * resolved ends and the states of their unfinished flights.
+     */
+    default Collection<RouteLeg> routeLegs(@Nullable MinecraftServer server, UUID owner) {
+        return List.of();
+    }
+
+    /** Terraformer reach and overlay regions in {@code dimension}, from saved world data only. */
+    default Collection<TerraformStageField.Reach> terraformReaches(@Nullable MinecraftServer server,
+            ResourceKey<Level> dimension) {
+        return List.of();
+    }
+
+    /** Whether {@code dimension} exists on this server (a hidden planet is left off the chart). */
+    default boolean dimensionAvailable(@Nullable MinecraftServer server, ResourceKey<Level> dimension) {
+        return true;
+    }
+
+    /**
+     * One player's breathing state: oxygen left (may exceed {@code max} while a rocket's arrival reserve lasts),
+     * their normal tank size and what one check drains where they stand.
+     */
+    record Breath(int oxygen, int max, int drainPerCheck) {
+    }
+
+    /**
+     * One cargo route: the origin pad's end, the destination's end ({@code toStationSlot} is the station slot when
+     * the destination is a station, else -1), the owner UUID string and the states of its unfinished flights.
+     */
+    record RouteLeg(int id, String owner, ResourceKey<Level> fromDimension, BlockPos from,
+            ResourceKey<Level> toDimension, BlockPos to, int toStationSlot, List<FlightState> liveFlights) {
+
+        public RouteLeg {
+            owner = owner == null ? "" : owner;
+            liveFlights = liveFlights == null ? List.of() : List.copyOf(liveFlights);
+        }
+
+        /** Whether {@code player} owns this route (an erased owner owns nothing). */
+        public boolean ownedBy(@Nullable UUID player) {
+            return player != null && !this.owner.isEmpty() && this.owner.equals(player.toString());
+        }
+    }
 
     /** A landed, empty rocket: the entity's own id (world content, not a person) and where it stands. */
     record ParkedRocket(UUID entityId, BlockPos pos) {
