@@ -116,17 +116,13 @@ public final class LivingPassengers {
         if (!(mob instanceof Leashable leash) || !leash.isLeashed()) {
             return;
         }
-        // 26.2 made this a static <E extends Entity & Leashable> dropLeash(E, boolean, boolean).
-        //? if >=26.2 {
-        Leashable.dropLeash(leashed(mob), true, false);
+        // 1.21.11 replaced dropLeash(boolean, boolean) with removeLeash() (no item) and dropLeash() (drops the lead).
+        // The two-boolean overload is private. The player already holds the lead, so do not drop another.
+        //? if >=1.21.11 {
+        leash.removeLeash();
         //?} else {
         /*leash.dropLeash(true, false);
         *///?}
-    }
-
-    @SuppressWarnings("unchecked")
-    private static <E extends Entity & Leashable> E leashed(LivingEntity mob) {
-        return (E) mob;
     }
 
     private static Entity cross(Entity entity, ServerLevel destination, double x, double y, double z, float yaw) {
