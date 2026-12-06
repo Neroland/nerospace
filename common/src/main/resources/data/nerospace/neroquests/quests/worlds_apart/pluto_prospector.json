@@ -1,0 +1,22 @@
+{
+  "title": "quest.nerospace.worlds_apart.pluto_prospector.title",
+  "description": "quest.nerospace.worlds_apart.pluto_prospector.desc",
+  "icon": "nerospace:pluto_ore",
+  "objectives": [
+    {
+      "type": "neroquests:collect_item",
+      "item": "nerospace:pluto_ore",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 250
+    }
+  ],
+  "scope": "player",
+  "prerequisites": [
+    "nerospace:worlds_apart/pluto_landfall"
+  ]
+}

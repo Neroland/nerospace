@@ -40,6 +40,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   records their position. Every file loads only when Create is installed (Forge 1.20.1, Fabric 1.20.1, NeoForge
   1.21.1); Nerospace does not depend on Create. New wiki page: Create Compatibility.
 
+- **The Solar System.** Nine more worlds to fly to: Mercury, Venus, Jupiter, Saturn, Uranus, Neptune, Pluto,
+  Ganymede and Callisto, each with its own crust, surface and ore blocks, weather, a Destination Compass and Star
+  Guide steps. Hot worlds have lava seas and the cold ones frozen seas. Venus needs an Acid Lining and the giants a
+  Pressure Lining.
+- **Living passengers.** A leashed animal can ride along in a rocket. One seat stays free for a pilot, sneak-using
+  the rocket with no lead in hand sets the animals down, and an animal that cannot make the trip is left safely at
+  the pad.
+
 ### Changed
 
 - Neroland Core 1.27.0 and NeroEconomy 0.10.0 (optional) are the compiled versions.

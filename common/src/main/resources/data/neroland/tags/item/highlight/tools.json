@@ -50,6 +50,15 @@
     "nerospace:spore_bomb",
     "nerospace:rover",
     "nerospace:europa_compass",
-    "nerospace:titan_compass"
+    "nerospace:titan_compass",
+    "nerospace:mercury_compass",
+    "nerospace:venus_compass",
+    "nerospace:jupiter_compass",
+    "nerospace:saturn_compass",
+    "nerospace:uranus_compass",
+    "nerospace:neptune_compass",
+    "nerospace:pluto_compass",
+    "nerospace:ganymede_compass",
+    "nerospace:callisto_compass"
   ]
 }

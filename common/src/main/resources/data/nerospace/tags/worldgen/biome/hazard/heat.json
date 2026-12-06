@@ -1,6 +1,14 @@
 {
   "replace": false,
   "values": [
-    "nerospace:nyxara_dayside"
+    "nerospace:nyxara_dayside",
+    "nerospace:mercury_lowlands",
+    "nerospace:mercury_highlands",
+    "nerospace:mercury_plains",
+    "nerospace:mercury_rifts",
+    "nerospace:venus_lowlands",
+    "nerospace:venus_highlands",
+    "nerospace:venus_plains",
+    "nerospace:venus_rifts"
   ]
 }

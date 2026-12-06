@@ -31,6 +31,7 @@ public final class SuitSlotRules {
         weave(SuitIds.CRYO_WEAVE, SuitFrame.MK2, List.of(SuitIds.THERMAL_WEAVE, SuitIds.ADAPTIVE_WEAVE));
         weave(SuitIds.ADAPTIVE_WEAVE, SuitFrame.MK4, List.of(SuitIds.THERMAL_WEAVE, SuitIds.CRYO_WEAVE));
         lining(SuitIds.RAD_LINING, SuitFrame.MK2);
+        lining(SuitIds.ACID_LINING, SuitFrame.MK2);
         lining(SuitIds.PRESSURE_LINING, SuitFrame.MK2);
         module(SuitIds.LIFE_SUPPORT_TANK, SuitPiece.CHEST, SuitFrame.MK1, 2, List.of(), false, false);
         module(SuitIds.O2_RECLAIMER, SuitPiece.CHEST, SuitFrame.MK2, 2, List.of(), false, false);

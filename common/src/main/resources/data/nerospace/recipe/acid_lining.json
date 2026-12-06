@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "C": "#c:gems/cindrite",
+    "N": "nerospace:nerosteel_ingot"
+  },
+  "pattern": [
+    "CNC",
+    "NCN",
+    "CNC"
+  ],
+  "result": {
+    "id": "nerospace:acid_lining"
+  }
+}

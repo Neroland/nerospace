@@ -1,0 +1,25 @@
+{
+  "title": "quest.nerospace.worlds_apart.jupiter_weathered.title",
+  "description": "quest.nerospace.worlds_apart.jupiter_weathered.desc",
+  "icon": "nerospace:ammonia_cloudstone",
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "nerospace:worlds/jupiter/weather"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 250
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 100
+    }
+  ],
+  "scope": "player",
+  "prerequisites": [
+    "nerospace:worlds_apart/jupiter_landfall"
+  ]
+}

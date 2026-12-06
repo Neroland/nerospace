@@ -14,7 +14,17 @@ public enum WeatherEvent {
     DIAMOND_DUST,
     FLARE,
     /** 2.7.0: Titan's methane rain (appended; events persist by name). */
-    METHANE_RAIN;
+    METHANE_RAIN,
+    /** Solar-system worlds. Appended; events persist by name. */
+    SOLAR_SCORCH,
+    ACID_RAIN,
+    BAND_STORM,
+    RING_SNOW,
+    ICE_SQUALL,
+    DARK_STORM,
+    NITROGEN_SNOW,
+    RAD_BELT,
+    CRATER_DUST;
 
     public static WeatherEvent byName(String name) {
         if (name != null) {

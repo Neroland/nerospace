@@ -25,7 +25,7 @@ class DestinationListTest {
                 Destinations.GLACIRA, Destinations.LUNA, Destinations.MARS, Destinations.NYXARA, Destinations.EUROPA,
                 Destinations.TITAN),
                 entries.subList(1, 10));
-        assertEquals(10, entries.size());
+        assertEquals(19, entries.size());
         assertEquals(Destinations.HOME, entries.get(0), "the you-are-here node leads the list");
         for (int scroll = 0; scroll <= entries.size() - VISIBLE; scroll++) {
             for (int row = 0; row < VISIBLE; row++) {
@@ -33,7 +33,7 @@ class DestinationListTest {
             }
         }
         int last = DestinationList.clampScroll(99, entries.size(), VISIBLE);
-        assertEquals(Destinations.TITAN, DestinationList.indexAt(entries, last, VISIBLE - 1, VISIBLE));
+        assertEquals(Destinations.CALLISTO, DestinationList.indexAt(entries, last, VISIBLE - 1, VISIBLE));
         assertEquals(-1, DestinationList.indexAt(entries, 0, VISIBLE, VISIBLE));
     }
 

@@ -10,6 +10,26 @@
     "nerospace:titan_methane_seas",
     "nerospace:titan_dunes",
     "nerospace:titan_ice_plains",
-    "nerospace:titan_cryovolcanic_fields"
+    "nerospace:titan_cryovolcanic_fields",
+    "nerospace:saturn_lowlands",
+    "nerospace:saturn_highlands",
+    "nerospace:saturn_plains",
+    "nerospace:saturn_rifts",
+    "nerospace:uranus_lowlands",
+    "nerospace:uranus_highlands",
+    "nerospace:uranus_plains",
+    "nerospace:uranus_rifts",
+    "nerospace:neptune_lowlands",
+    "nerospace:neptune_highlands",
+    "nerospace:neptune_plains",
+    "nerospace:neptune_rifts",
+    "nerospace:pluto_lowlands",
+    "nerospace:pluto_highlands",
+    "nerospace:pluto_plains",
+    "nerospace:pluto_rifts",
+    "nerospace:ganymede_lowlands",
+    "nerospace:ganymede_highlands",
+    "nerospace:ganymede_plains",
+    "nerospace:ganymede_rifts"
   ]
 }

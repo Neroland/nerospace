@@ -20,5 +20,7 @@ public enum PlanetArchetype {
     /** A bioluminescent jungle. */
     JUNGLE,
     /** A tidally locked world with a habitable twilight band. */
-    TWILIGHT
+    TWILIGHT,
+    /** A gas giant flown as a solid metallic or ice crust, not empty sky. */
+    GAS_GIANT
 }

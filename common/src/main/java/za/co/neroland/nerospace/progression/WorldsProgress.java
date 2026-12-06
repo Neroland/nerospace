@@ -80,7 +80,8 @@ public final class WorldsProgress {
      * storm) counts while the player stands under the open sky.
      */
     public static final List<String> WORLDS = List.of("luna", "mars", "cindara", "glacira", "greenxertz", "nyxara",
-            "europa", "titan");
+            "europa", "titan", "mercury", "venus", "jupiter", "saturn", "uranus", "neptune", "pluto", "ganymede",
+            "callisto");
 
     private record Exposure(ResourceKey<Level> dimension, long since) {
     }

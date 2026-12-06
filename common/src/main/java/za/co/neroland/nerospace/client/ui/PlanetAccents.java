@@ -60,6 +60,33 @@ public final class PlanetAccents {
         if (d.equals(ModDimensions.TITAN_LEVEL)) {
             return new int[] { 0xFFD9964F, 0xFF6E4A2C };
         }
+        if (d.equals(ModDimensions.MERCURY_LEVEL)) {
+            return new int[] { 0xFFE07030, 0xFF6A3018 };
+        }
+        if (d.equals(ModDimensions.VENUS_LEVEL)) {
+            return new int[] { 0xFFE8C040, 0xFF6A4010 };
+        }
+        if (d.equals(ModDimensions.JUPITER_LEVEL)) {
+            return new int[] { 0xFFE09040, 0xFF6A2808 };
+        }
+        if (d.equals(ModDimensions.SATURN_LEVEL)) {
+            return new int[] { 0xFFE8D090, 0xFF6A5430 };
+        }
+        if (d.equals(ModDimensions.URANUS_LEVEL)) {
+            return new int[] { 0xFF40E0D0, 0xFF106060 };
+        }
+        if (d.equals(ModDimensions.NEPTUNE_LEVEL)) {
+            return new int[] { 0xFF2060E0, 0xFF102060 };
+        }
+        if (d.equals(ModDimensions.PLUTO_LEVEL)) {
+            return new int[] { 0xFFC8D0E0, 0xFF404858 };
+        }
+        if (d.equals(ModDimensions.GANYMEDE_LEVEL)) {
+            return new int[] { 0xFFC0C8D0, 0xFF404850 };
+        }
+        if (d.equals(ModDimensions.CALLISTO_LEVEL)) {
+            return new int[] { 0xFFA08060, 0xFF4A3828 };
+        }
         return new int[] { HOME, HOME_DARK };
     }
 }

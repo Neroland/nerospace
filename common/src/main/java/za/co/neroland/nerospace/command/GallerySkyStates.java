@@ -122,6 +122,15 @@ public final class GallerySkyStates {
                 face("saturn", 0.30, Weather.CLEAR, 20.0F, -38.0F, "saturn"),
                 face("methane_sea", 0.30, Weather.CLEAR, 20.0F, -12.0F, "methane_sea"),
                 face("methane_rain", 0.30, Weather.START, 20.0F, -12.0F, "methane_rain")));
+        t.put("mercury", with(day(), face("solar_scorch", NOON, Weather.START, 0.0F, -40.0F, "solar_scorch")));
+        t.put("venus", with(day(), face("acid_rain", NOON, Weather.START, 180.0F, -10.0F, "acid_rain")));
+        t.put("jupiter", with(day(), face("band_storm", NOON, Weather.START, 90.0F, -8.0F, "band_storm")));
+        t.put("saturn", with(day(), face("ring_snow", NOON, Weather.START, -30.0F, -18.0F, "ring_snow")));
+        t.put("uranus", with(day(), face("ice_squall", NOON, Weather.START, 0.0F, -12.0F, "ice_squall")));
+        t.put("neptune", with(day(), face("dark_storm", NIGHT, Weather.START, 180.0F, -16.0F, "dark_storm")));
+        t.put("pluto", with(day(), face("nitrogen_snow", NIGHT, Weather.START, 90.0F, -20.0F, "nitrogen_snow")));
+        t.put("ganymede", with(day(), face("rad_belt", NOON, Weather.START, 10.0F, -42.0F, "rad_belt")));
+        t.put("callisto", with(day(), face("crater_dust", NOON, Weather.START, 180.0F, -8.0F, "crater_dust")));
         TABLE = Collections.unmodifiableMap(t);
     }
 

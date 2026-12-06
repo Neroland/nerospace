@@ -1693,3 +1693,6 @@ if __name__ == "__main__":
     print("gen_planet_textures: target = %s" % target_label())
     base = os.path.join(root, "src/main/resources/assets/nerospace/textures")
     write_all(os.path.join(base, "block"), os.path.join(base, "item"))
+    # Solar-system crusts, sky discs and map icons live in gen_solar_system (additive, idempotent).
+    import gen_solar_system
+    gen_solar_system.generate()

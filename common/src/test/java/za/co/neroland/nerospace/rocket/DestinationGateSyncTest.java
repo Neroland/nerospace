@@ -98,8 +98,10 @@ class DestinationGateSyncTest {
                 1, Destinations.all().size()), "stepping skips the gated world");
         assertEquals(Destinations.TITAN, DestinationSelection.step(T4_FROM_OVERWORLD, viewerMask,
                 Destinations.EUROPA, 1, Destinations.all().size()), "Titan follows Europa");
+        assertEquals(Destinations.MERCURY, DestinationSelection.step(T4_FROM_OVERWORLD, viewerMask,
+                Destinations.TITAN, 1, Destinations.all().size()), "Mercury follows Titan");
         assertEquals(Destinations.STATION, DestinationSelection.step(T4_FROM_OVERWORLD, viewerMask,
-                Destinations.TITAN, 1, Destinations.all().size()), "and wraps after the last world");
+                Destinations.CALLISTO, 1, Destinations.all().size()), "and wraps after the last world");
         assertEquals(Outcome.OK, DestinationSelection.evaluate(Destinations.NYXARA, T4_FROM_OVERWORLD,
                 DestinationSelection.viewerGateMask(false, 0), T4_DEFAULT, false), "clearance granted");
         assertTrue(DestinationSelection.gateOpenFor(false, true));

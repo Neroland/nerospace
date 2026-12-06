@@ -78,7 +78,9 @@ public class LaunchControllerBlockEntity extends BlockEntity implements MenuProv
      * Synced data slots (0..23): [22] the docked rocket's {@code StationSlot}, [23] its pad index (append-only). The
      * menu sizes its client-side mirror from this — keep them in lockstep.
      */
-    public static final int DATA_COUNT = 30;
+    public static final int DATA_COUNT = 31;
+    /** High 15 bits of the docked rocket's destination mask. */
+    public static final int DATA_MASK_HIGH = 30;
     /** Data index of the docked rocket's docking slot ({@link DockSelection}). */
     public static final int DATA_STATION = 22;
     /** Data index of the docked rocket's landing-pad index ({@link PadSelection}). */
@@ -147,7 +149,8 @@ public class LaunchControllerBlockEntity extends BlockEntity implements MenuProv
                 case 16 -> rocketO2Pct;
                 case 17 -> rocketPowerPct;
                 case 18 -> rocketDest;
-                case 19 -> rocketMask;
+                case 19 -> MaskBits.low(rocketMask);
+                case DATA_MASK_HIGH -> MaskBits.high(rocketMask);
                 case 20 -> rocketLaunchable ? 1 : 0;
                 case 21 -> builtTier;
                 case DATA_STATION -> rocketStation;

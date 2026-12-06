@@ -1,0 +1,77 @@
+{
+  "shaderDimension": "overworld",
+  "background": {
+    "zenith": "#1A1410",
+    "horizon": "#A08060",
+    "nightZenith": "#0C0806",
+    "nightHorizon": "#2A2018",
+    "blend": "daylight",
+    "rampTopDeg": 80.0,
+    "rampTexture": "nerospace:textures/sky/horizon_ramp_soft.png"
+  },
+  "fog": {
+    "color": "#6A5040",
+    "nightColor": "#2A2018",
+    "start": 0.15,
+    "end": 0.85
+  },
+  "stars": {
+    "count": 40,
+    "brightness": 0.8,
+    "alwaysVisible": false,
+    "tint": "#FFFFFF",
+    "palette": "natural",
+    "twinkle": 0.3,
+    "sizeScale": 0.8
+  },
+  "sun": [
+    {
+      "id": "sol",
+      "texture": "nerospace:textures/sky/sun_white.png",
+      "size": 7.0,
+      "color": "#FFE6C0",
+      "glow": 0.5,
+      "orbitPeriodDays": 1.0,
+      "phaseOffset": 0.0,
+      "inclination": 18.0
+    }
+  ],
+  "moons": [],
+  
+  "bodies": [
+    {
+      "id": "jupiter",
+      "texture": "nerospace:textures/sky/jupiter.png",
+      "size": 28.0,
+      "color": "#FFFFFF",
+      "glow": 0.0,
+      "fixedAngle": { "yaw": 10.0, "pitch": 42.0 },
+      "phases": false,
+      "earthshine": 0.0
+    }
+  ],
+  "clouds": "none",
+  "horizonHaze": {
+    "color": "#A08060",
+    "strength": 0.45,
+    "nightColor": "#2A2018",
+    "nightStrength": 0.3
+  },
+  "weatherTints": {
+    "CRATER_DUST": {
+      "sky": "#2A2018",
+      "fog": "#6A5040",
+      "strengthAtPeak": 0.55,
+      "bodyFade": 0.4,
+      "starFade": 0.7,
+      "hazeBoost": 0.35,
+      "hazeColor": "#A08060"
+    }
+  },
+  "gradient": [
+    { "phase": 0.0, "zenith": "#0C0806", "horizon": "#2A2018", "fog": "#2A2018" },
+    { "phase": 0.25, "zenith": "#1A1410", "horizon": "#A08060", "fog": "#6A5040" },
+    { "phase": 0.5, "zenith": "#1A1410", "horizon": "#A08060", "fog": "#6A5040" },
+    { "phase": 0.75, "zenith": "#0C0806", "horizon": "#2A2018", "fog": "#2A2018" }
+  ]
+}

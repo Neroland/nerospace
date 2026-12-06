@@ -1,0 +1,22 @@
+{
+  "title": "quest.nerospace.worlds_apart.callisto_landfall.title",
+  "description": "quest.nerospace.worlds_apart.callisto_landfall.desc",
+  "icon": "nerospace:crater_regolith",
+  "objectives": [
+    {
+      "type": "neroquests:reach_dimension",
+      "dimension": "nerospace:callisto"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 150
+    },
+    {
+      "type": "neroquests:mod_hook",
+      "gate": "nerospace:hook/worlds_briefing"
+    }
+  ],
+  "scope": "player"
+}

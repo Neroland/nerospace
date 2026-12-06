@@ -37,7 +37,7 @@ import za.co.neroland.nerospace.suit.SuitIds;
 class SurvivalSources270Test {
 
     /** Suit ids that are data only in 2.7.0 (not registered as items), so they need no source. */
-    private static final Set<String> SUIT_DATA_ONLY = Set.of(SuitIds.PRESSURE_LINING, SuitIds.EVA_THRUSTERS,
+    private static final Set<String> SUIT_DATA_ONLY = Set.of(SuitIds.EVA_THRUSTERS,
             SuitIds.TOOL_LINK, SuitIds.UPLINK_VISOR, SuitIds.MAG_CLAMPS);
 
     /** Registered with no survival source on purpose. */
@@ -62,7 +62,8 @@ class SurvivalSources270Test {
                 SuitIds.CRYO_WEAVE, SuitIds.ADAPTIVE_WEAVE, SuitIds.RAD_LINING, SuitIds.LIFE_SUPPORT_TANK,
                 SuitIds.O2_RECLAIMER, SuitIds.POWER_CELL, SuitIds.SOLAR_SKIN, SuitIds.KINETIC_SHIELD, SuitIds.JUMP_JET,
                 SuitIds.FLIGHT_HARNESS, SuitIds.NIGHT_VISOR, SuitIds.SURVEY_SCANNER, SuitIds.SPORE_FILTER,
-                SuitIds.STRIDE_SERVOS, SuitIds.LEAP_SERVOS, SuitIds.SHOCK_ABSORBERS, SuitIds.GLIDE_FINS)) {
+                SuitIds.STRIDE_SERVOS, SuitIds.LEAP_SERVOS, SuitIds.SHOCK_ABSORBERS, SuitIds.GLIDE_FINS,
+                SuitIds.ACID_LINING, SuitIds.PRESSURE_LINING)) {
             source(id, "recipe:" + id.substring(id.indexOf(':') + 1));
         }
         // Titan: natural blocks drop themselves, building blocks are crafted, resin is ground or dropped.

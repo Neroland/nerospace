@@ -47,10 +47,19 @@ public final class NerospacePlanets {
     public static final PlanetId EUROPA = of("europa");
     /** Titan ({@code nerospace:titan}) — added in 2.7. Its dimension may not exist on every server yet. */
     public static final PlanetId TITAN = of("titan");
+    public static final PlanetId MERCURY = of("mercury");
+    public static final PlanetId VENUS = of("venus");
+    public static final PlanetId JUPITER = of("jupiter");
+    public static final PlanetId SATURN = of("saturn");
+    public static final PlanetId URANUS = of("uranus");
+    public static final PlanetId NEPTUNE = of("neptune");
+    public static final PlanetId PLUTO = of("pluto");
+    public static final PlanetId GANYMEDE = of("ganymede");
+    public static final PlanetId CALLISTO = of("callisto");
 
-    /** 1.x order first, 2.0 planets appended. */
+    /** 1.x order first, later worlds appended. Solar-system worlds follow Titan. */
     private static final List<PlanetId> ALL = List.of(GREENXERTZ, CINDARA, GLACIRA, STATION, LUNA, MARS, NYXARA,
-            EUROPA, TITAN);
+            EUROPA, TITAN, MERCURY, VENUS, JUPITER, SATURN, URANUS, NEPTUNE, PLUTO, GANYMEDE, CALLISTO);
 
     private NerospacePlanets() {
     }

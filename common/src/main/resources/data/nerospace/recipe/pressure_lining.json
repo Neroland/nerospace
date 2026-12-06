@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "M": "nerospace:meteor_core",
+    "N": "nerospace:nerosteel_ingot"
+  },
+  "pattern": [
+    "NMN",
+    "MNM",
+    "NMN"
+  ],
+  "result": {
+    "id": "nerospace:pressure_lining"
+  }
+}

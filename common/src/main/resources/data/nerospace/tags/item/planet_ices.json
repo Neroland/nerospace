@@ -9,6 +9,12 @@
     "nerospace:europa_ice",
     "nerospace:shell_ice",
     "nerospace:titan_ice",
-    "nerospace:methane_frost"
+    "nerospace:methane_frost",
+    "nerospace:saturn_ice",
+    "nerospace:uranus_ice",
+    "nerospace:neptune_ice",
+    "nerospace:nitrogen_ice",
+    "nerospace:ganymede_ice",
+    "nerospace:callisto_ice"
   ]
 }

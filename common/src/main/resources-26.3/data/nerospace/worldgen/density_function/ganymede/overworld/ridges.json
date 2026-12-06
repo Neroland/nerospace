@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:noise",
+    "noise": "nerospace:ganymede/ridge",
+    "shift_x": "nerospace:ganymede/shift_x",
+    "shift_z": "nerospace:ganymede/shift_z",
+    "xz_scale": 0.25,
+    "y_scale": 0.0
+  }
+}
