@@ -16,6 +16,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Tesserite (Venus), Jovium (Jupiter), Cronium (Saturn), Caelite (Uranus), Abyssite (Neptune), Charonite (Pluto),
   Ganymedite (Ganymede) and Callistite (Callisto). Nerospace generates them in each world's crust, and the
   prospector quests and Star Guide steps ask for the raw material.
+- **Skies.** Each new world has its own sky, and the giants' moons hang over
+  them (Io, Ganymede and Callisto over Jupiter, Titan and Rhea over Saturn, Titania and Miranda over Uranus, Triton
+  over Neptune), with Jupiter over Ganymede and Callisto.
 - **Living ground on the new worlds.** Terraformed solar worlds seed livestock at the Living stage: Ember Strutters
   on Mercury and Venus, Dune Drifters on Jupiter and Saturn, Woolly Drifts on Uranus, Neptune and Pluto, and Moon
   Hoppers on Ganymede and Callisto.
