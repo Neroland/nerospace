@@ -2,16 +2,19 @@ package za.co.neroland.nerospace.client;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 import com.mojang.blaze3d.platform.InputConstants;
 
+import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.player.Inventory;
@@ -23,75 +26,74 @@ import org.jetbrains.annotations.Nullable;
 import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.api.Hazard;
 import za.co.neroland.nerospace.api.PlanetTraits;
-import za.co.neroland.nerospace.client.ui.DestinationList;
-import za.co.neroland.nerospace.client.ui.SolarSystemLayout;
+import za.co.neroland.nerospace.client.ui.DestinationPanel;
+import za.co.neroland.nerospace.client.ui.Glyphs;
 import za.co.neroland.nerospace.client.ui.LandingPicker;
+import za.co.neroland.nerospace.client.ui.PendingSelection;
 import za.co.neroland.nerospace.client.ui.PlanetAccents;
-import za.co.neroland.nerospace.client.ui.PlanetCard;
 import za.co.neroland.nerospace.client.ui.PlanetCardData;
 import za.co.neroland.nerospace.client.ui.PlanetCardFocus;
-import za.co.neroland.nerospace.client.ui.PendingSelection;
+import za.co.neroland.nerospace.client.ui.RocketConsoleLayout;
+import za.co.neroland.nerospace.client.ui.SolarSystemLayout;
 import za.co.neroland.nerospace.rocket.Crew;
 import za.co.neroland.nerospace.rocket.DestinationSelection;
 import za.co.neroland.nerospace.rocket.DestinationTrace;
 import za.co.neroland.nerospace.rocket.Destinations;
-import za.co.neroland.nerospace.rocket.GearRequirements;
-import za.co.neroland.nerospace.suit.SuitIds;
-import za.co.neroland.nerospace.suit.SuitView;
-import za.co.neroland.nerospace.world.planet.solar.ExtraHazards;
 import za.co.neroland.nerospace.rocket.DockSelection;
+import za.co.neroland.nerospace.rocket.GearRequirements;
 import za.co.neroland.nerospace.rocket.PadSelection;
 import za.co.neroland.nerospace.rocket.RocketEntity;
 import za.co.neroland.nerospace.rocket.RocketMenu;
+import za.co.neroland.nerospace.suit.SuitIds;
+import za.co.neroland.nerospace.suit.SuitView;
 import za.co.neroland.nerospace.world.OxygenManager;
 import za.co.neroland.nerospace.world.planet.PlanetDefinition;
 import za.co.neroland.nerospace.world.planet.Planets;
 import za.co.neroland.nerospace.world.planet.WeatherEvent;
+import za.co.neroland.nerospace.world.planet.solar.ExtraHazards;
 
 /**
- * The in-rocket flight console. The left well is a solar-system map (planets on orbits, moons around their
- * parent). The right well keeps the fuel, oxygen and power gauges, the selected world's card, and the dock,
- * pad, launch and take-seat controls. Keyboard up/down still steps the destination list.
+ * The in-rocket flight console ({@link RocketConsoleLayout}): a header with the tier and crew line; a static
+ * solar-system map (sun, orbit rings, moons round their parents, a selection reticle and name tag, a course line,
+ * dimmed locked worlds) beside the destination card ({@link DestinationPanel}); and a bottom row with the systems
+ * well (gauges and the fuel intake), the player inventory and the launch well (status, Launch, Take seat).
  *
- * <p>Procedural (no PNG): the layout, fields and states here are final. The
- * player is NOT aboard when the console opens: Take seat boards them (as crew, or as the pilot of an empty hull)
- * and keeps the console open; pressing Launch on an empty rocket boards the presser as pilot and lifts off.</p>
+ * <p>Procedural (no PNG). The player is NOT aboard when the console opens: Take seat boards them (as crew, or as the
+ * pilot of an empty hull) and keeps the console open; pressing Launch on an empty rocket boards the presser as pilot
+ * and lifts off. Clicking a world sets the course; the wheel over the map and the arrow keys step through the
+ * selectable worlds in map order; Enter launches when ready.</p>
  */
 public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
 
     private static final Identifier TEXTURE =
             Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "textures/gui/rocket.png");
+    private static final Identifier SUN =
+            Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "textures/gui/planet/sun.png");
     private static final int ACCENT = 0xFFE0506A; // rocket red
     private static final int FUEL = 0xFFF0703C;   // fuel orange-red
     private static final int O2 = 0xFF3CC8E6;     // oxygen cyan
     private static final int POWER = 0xFFF5C542;  // power amber
     private static final int GOOD = 0xFF54D46A;   // ready green
+    private static final int WARN = 0xFFF0A83C;
     private static final int HULL = 0xFF0D1119;
     private static final int WELL = 0xFF0A1018;
+    private static final int HEADER = 0xFF14283C;
+    private static final int SPACE = 0xFF05080F;
+    private static final int ORBIT = 0xFF111C2A;
+    private static final int MOON_ORBIT = 0xFF22344A;
+    private static final int COUNTER = 0xFF5E7186;
+    private static final int LOCK_TINT = 0xFF5C626C;
+    private static final int GATE_RING = 0xFF582D70;
+    private static final int PREVIEW_RING = 0xFF4A5868;
+    private static final int CREW_TEXT = 0xFFBFEFFF;
+    private static final int[] STAR_COLOURS = { 0xFF2A3848, 0xFF3E5068, 0xFF55708C, 0xFF8FA8C4 };
+    /** 90 static stars, packed {@code x, y, colour} (map-relative). */
+    private static final int[] STARS = stars();
 
-    private static final int W = 348;
-    /** Base hull height with the vanilla 3 main-inventory rows; grows 18px per extra modded row. */
-    private static final int BASE_H = 316;
+    private static final int W = RocketConsoleLayout.W;
 
-    /** Solar-system map (panel-relative). Replaces the three-card list. */
-    private static final int LIST_X = 8;
-    private static final int LIST_Y = 20;
-    private static final int MAP_SIZE = 148;
-    private static final int VISIBLE = 3;
-    private static final int CHEVRON_Y = 118;
-    // Instrument well, to the right of the map.
-    private static final int RX = 216;
-    private static final int GW = 116;
-    // Selected destination's standard card.
-    private static final int CARD_X = 216;
-    private static final int CARD_Y = 108;
-    // Stacked control rows under the card.
-    private static final int DOCK_ROW_Y = 190;
-    private static final int LAUNCH_ROW_Y = 206;
-    private static final int ROW_W = 96;
-    /** The Launch row is shared (2.1): Launch on the left, Take seat beside it. */
-    private static final int LAUNCH_W = 40;
-    private static final int SEAT_W = ROW_W - LAUNCH_W - 2;
+    /** What a map body is this frame, in priority order (design spec 5.4). */
+    private enum Body { HERE, SELECTED, GATE, PREVIEW, TIER, RANGE, AVAILABLE }
 
     private SpaceButton launchButton;
     /** 2.1: the viewer takes a seat (crew, or pilot of an empty hull) without launching. */
@@ -100,8 +102,16 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
     @Nullable
     private Crew.SeatAnswer seatShown;
     private int seatCrewShown = -1;
+    /** The status key the inactive Launch button's tooltip was last made for (null = no tooltip set). */
+    @Nullable
+    private String launchTipFor;
     private SpaceButton stationButton;
     private SpaceButton padButton;
+    /** The full "Dock at" / "Land at" sentences the two landing buttons' tooltips were last made for. */
+    @Nullable
+    private String stationTipFor;
+    @Nullable
+    private String padTipFor;
     /** The 2.0 cyclers, kept beside the rows (same ids, same behaviour). */
     private SpaceButton stationCycleButton;
     private SpaceButton padCycleButton;
@@ -114,33 +124,25 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
     /** Optimistic dock / pad picks ({@link DockSelection#encode} / {@link PadSelection#encode} values). */
     private final PendingSelection dockPending = new PendingSelection();
     private final PendingSelection padPending = new PendingSelection();
-    private SpaceButton upButton;
-    private SpaceButton downButton;
-    /** One focusable, narrated stand-in per visible card row. */
-    private final PlanetCardFocus[] rowFocus = new PlanetCardFocus[VISIBLE];
+    /** One focusable, narrated stand-in over the destination card (keyboard and narrator users). */
+    private PlanetCardFocus cardFocus;
 
-    /** Index of the first visible list entry. */
-    private int scroll;
-    /** The selection last scrolled into view (−1 = scroll on the next frame). */
-    private int ensuredIndex = -1;
     /** The optimistic highlight: a click shows at once, the synced index settles it. */
     private final PendingSelection pending = new PendingSelection();
-    /** A brief "can't select: …" notice and when it expires. */
+    /** A brief notice ("can't select: …", "Needs a Tier 4 rocket") and when it expires. */
     @Nullable
     private Component status;
     private long statusUntil;
     private int mouseX;
     private int mouseY;
-    /** Destination indices shown in the list this frame, in {@link Destinations} order. */
-    private final List<Integer> entries = new ArrayList<>();
-    /** Locked destinations a station Observatory reveals this frame (shown as LOCKED_TIER cards). */
+    /** Locked destinations a station Observatory reveals this frame (dotted on the map, previewable in the card). */
     private final List<Integer> revealed = new ArrayList<>();
-    /** A revealed locked destination the player clicked to preview in the standard card, or −1. */
+    /** A revealed locked destination the player clicked to preview in the card, or −1. */
     private int previewIndex = -1;
 
     public RocketScreen(RocketMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title, TEXTURE, ACCENT, W,
-                BASE_H + (RocketMenu.mainRows(playerInventory) - 3) * 18);
+                RocketConsoleLayout.height(RocketMenu.mainRows(playerInventory)));
         this.titleLabelY = -100;        // header drawn manually in extractForeground
         this.inventoryLabelY = 10_000;  // hide the redundant inventory label
     }
@@ -148,36 +150,22 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
     @Override
     protected void init() {
         super.init();
-        this.upButton = new SpaceButton(this.leftPos + LIST_X, this.topPos + CHEVRON_Y, 28, 8,
-                Component.literal("▲"), ACCENT, b -> scrollBy(-1));
-        this.addRenderableWidget(this.upButton);
-        this.downButton = new SpaceButton(this.leftPos + LIST_X + 32, this.topPos + CHEVRON_Y, 28, 8,
-                Component.literal("▼"), ACCENT, b -> scrollBy(1));
-        this.addRenderableWidget(this.downButton);
-        for (int row = 0; row < VISIBLE; row++) {
-            final int r = row;
-            this.rowFocus[row] = new PlanetCardFocus(this.leftPos + LIST_X, this.topPos + LIST_Y + row * PlanetCard.COMPACT_H,
-                    b -> {
-                        int index = DestinationList.indexAt(this.entries, this.scroll, r, VISIBLE);
-                        if (index >= 0) {
-                            clickCard(index);
-                        }
-                    });
-            this.addRenderableWidget(this.rowFocus[row]);
-        }
-
-        // "Dock at" (Orbital Station) and "Land at" (every other destination) share one row: the labelled row opens
-        // the list, the small » beside it is the 2.0 cycler (same button ids, same behaviour).
-        this.stationButton = new SpaceButton(this.leftPos + RX, this.topPos + DOCK_ROW_Y, ROW_W - 14, 12,
+        // "Dock at" (Orbital Station) and "Land at" (every other destination) share one row in the card: the
+        // labelled button opens the list, the small » beside it is the 2.0 cycler (same button ids, same behaviour).
+        int[] land = RocketConsoleLayout.LAND_BUTTON;
+        int[] cycle = RocketConsoleLayout.CYCLE_BUTTON;
+        this.stationButton = new SpaceButton(this.leftPos + land[0], this.topPos + land[1], land[2], land[3],
                 Component.empty(), ACCENT, b -> openPicker(true));
+        this.stationButton.setLeftIcon(Glyphs.Glyph.DOCK);
         this.addRenderableWidget(this.stationButton);
-        this.padButton = new SpaceButton(this.leftPos + RX, this.topPos + DOCK_ROW_Y, ROW_W - 14, 12,
+        this.padButton = new SpaceButton(this.leftPos + land[0], this.topPos + land[1], land[2], land[3],
                 Component.empty(), O2, b -> openPicker(false));
+        this.padButton.setLeftIcon(Glyphs.Glyph.PAD);
         this.addRenderableWidget(this.padButton);
-        this.stationCycleButton = new SpaceButton(this.leftPos + RX + ROW_W - 12, this.topPos + DOCK_ROW_Y, 12, 12,
+        this.stationCycleButton = new SpaceButton(this.leftPos + cycle[0], this.topPos + cycle[1], cycle[2], cycle[3],
                 Component.literal("»"), ACCENT, b -> sendButton(RocketMenu.BUTTON_CYCLE_STATION));
         this.addRenderableWidget(this.stationCycleButton);
-        this.padCycleButton = new SpaceButton(this.leftPos + RX + ROW_W - 12, this.topPos + DOCK_ROW_Y, 12, 12,
+        this.padCycleButton = new SpaceButton(this.leftPos + cycle[0], this.topPos + cycle[1], cycle[2], cycle[3],
                 Component.literal("»"), O2, b -> sendButton(RocketMenu.BUTTON_CYCLE_PAD));
         this.addRenderableWidget(this.padCycleButton);
         this.padCycleButton.setTooltip(Tooltip.create(Component.translatable("gui.nerospace.picker.cycle")));
@@ -185,18 +173,28 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
         this.stationCycleButton.setTooltip(Tooltip.create(hasCharter()
                 ? Component.translatable("gui.nerospace.picker.cycle")
                 : Component.translatable("item.nerospace.station_charter.needed")));
+        this.stationTipFor = null;
+        this.padTipFor = null;
         this.picker.close();
 
-        this.launchButton = new SpaceButton(this.leftPos + RX, this.topPos + LAUNCH_ROW_Y, LAUNCH_W, 16,
+        int[] launch = RocketConsoleLayout.LAUNCH_BUTTON;
+        this.launchButton = new SpaceButton(this.leftPos + launch[0], this.topPos + launch[1], launch[2], launch[3],
                 Component.translatable("gui.nerospace.rocket.launch"), ACCENT, b -> sendButton(RocketMenu.BUTTON_LAUNCH));
         this.addRenderableWidget(this.launchButton);
-        this.seatButton = new SpaceButton(this.leftPos + RX + LAUNCH_W + 2, this.topPos + LAUNCH_ROW_Y, SEAT_W, 16,
+        this.launchTipFor = null;
+        int[] seat = RocketConsoleLayout.SEAT_BUTTON;
+        this.seatButton = new SpaceButton(this.leftPos + seat[0], this.topPos + seat[1], seat[2], seat[3],
                 Component.translatable("gui.nerospace.rocket.take_seat"), O2,
                 b -> sendButton(RocketMenu.BUTTON_TAKE_SEAT));
         this.addRenderableWidget(this.seatButton);
         this.seatShown = null;
         this.seatCrewShown = -1;
-        this.ensuredIndex = -1;
+
+        // Added last: a mouse click on a landing button reaches the button first (see mouseClicked).
+        int[] card = RocketConsoleLayout.CARD;
+        this.cardFocus = new PlanetCardFocus(this.leftPos + card[0], this.topPos + card[1], card[2], card[3], b -> {
+        });
+        this.addRenderableWidget(this.cardFocus);
     }
 
     // --- Procedural hull -----------------------------------------------------
@@ -208,10 +206,13 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
         int h = this.imageHeight; // grows with extra modded inventory rows
         g.fill(l - 2, t - 2, l + W + 2, t + h + 2, INK);     // outer rim
         g.fill(l, t, l + W, t + h, HULL);                    // hull body
-        g.fill(l, t, l + W, t + 16, 0xFF14283C);             // header band
-        g.fill(l, t + 16, l + W, t + 17, ACCENT);            // accent rule under the header
-        well(g, l + LIST_X, t + LIST_Y, MAP_SIZE, 188);      // solar-system map
-        well(g, l + RX, t + 20, 124, 84);                    // instrument well
+        fill(g, RocketConsoleLayout.HEADER, HEADER);
+        fill(g, RocketConsoleLayout.HEADER_RULE, ACCENT);
+        well(g, RocketConsoleLayout.MAP, SPACE);
+        well(g, RocketConsoleLayout.CARD, WELL);
+        well(g, RocketConsoleLayout.SYSTEMS, WELL);
+        well(g, RocketConsoleLayout.LAUNCH, WELL);
+        drawMapBackdrop(g);
         for (int i = 0; i < this.menu.slots.size(); i++) {
             Slot slot = this.menu.slots.get(i);
             if (i == 0) {
@@ -226,9 +227,15 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
         rivet(g, l + W - 5, t + h - 5);
     }
 
-    private void well(GuiGraphicsExtractor g, int x, int y, int w, int h) {
-        g.fill(x - 1, y - 1, x + w + 1, y + h + 1, INK);
-        g.fill(x, y, x + w, y + h, WELL);
+    private void fill(GuiGraphicsExtractor g, int[] r, int colour) {
+        g.fill(this.leftPos + r[0], this.topPos + r[1], this.leftPos + r[0] + r[2], this.topPos + r[1] + r[3], colour);
+    }
+
+    private void well(GuiGraphicsExtractor g, int[] r, int colour) {
+        int x = this.leftPos + r[0];
+        int y = this.topPos + r[1];
+        g.fill(x - 1, y - 1, x + r[2] + 1, y + r[3] + 1, INK);
+        g.fill(x, y, x + r[2], y + r[3], colour);
     }
 
     private void rivet(GuiGraphicsExtractor g, int x, int y) {
@@ -247,22 +254,397 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
     @Override
     protected void extractForeground(GuiGraphicsExtractor g) {
         long now = System.currentTimeMillis();
-        label(g, Component.translatable("gui.nerospace.rocket.title", this.menu.getTier().level()), 10, 4, TITLE);
-        // 2.1 crew: players aboard of the seats, and how many seats the onboard oxygen covers for this flight.
-        Component crew = SpaceButton.fit(this.font, Component.translatable("gui.nerospace.rocket.crew_line",
-                this.menu.getCrew(), this.menu.getMaxCrew(), this.menu.getOxygenFor()), 96);
-        label(g, crew, W - 8 - this.font.width(crew), 4, this.menu.isOxygenShort() ? 0xFFF0A83C : 0xFFBFEFFF);
+        DestinationPanel.Ink ink = new DestinationPanel.Ink(g, this.font, this.leftPos, this.topPos, this.mouseX,
+                this.mouseY);
+        rebuildRevealed();
+        int synced = this.menu.getDestinationIndex();
+        if (this.pending.reconcile(synced, this.menu.getLastOutcomeCode(), now) == PendingSelection.Result.REFUSED) {
+            showStatus(refusalReason(this.pending.refusal(), synced), now);
+        }
+        int selected = this.pending.shown(synced);
+        if (this.previewIndex >= 0 && !this.revealed.contains(this.previewIndex)) {
+            this.previewIndex = -1;
+        }
+        boolean listOpen = this.picker.isOpen();
 
-        // Instrument well: three compact gauges, status and trip cost.
-        int fpct = this.menu.getFuelPercent();
-        label(g, Component.translatable("gui.nerospace.rocket.fuel_line", fpct), RX + 2, 22, 0xFFFFC9B0);
-        fluidGauge(g, RX + 2, 31, GW, 6, fpct / 100f, FUEL);
-        int opct = this.menu.getOxygenPercent();
-        label(g, Component.translatable("gui.nerospace.rocket.oxygen_line", opct), RX + 2, 44, 0xFFBFEFFF);
-        fluidGauge(g, RX + 2, 53, GW, 6, opct / 100f, O2);
-        int ppct = this.menu.getPowerPercent();
-        label(g, Component.translatable("gui.nerospace.rocket.power_line", ppct), RX + 2, 66, 0xFFF6DC8A);
-        segGauge(g, RX + 2, 75, GW, 6, ppct / 100f, POWER);
+        drawHeader(ink);
+        drawMap(ink, selected, listOpen);
+        boolean previewShown = this.previewIndex >= 0;
+        drawCard(ink, selected, previewShown, listOpen);
+        landingRow(selected, previewShown, now);
+        listOpen = this.picker.isOpen(); // closed above when the destination changed under it
+        drawSystems(g, ink);
+        drawLaunch(ink, now);
+
+        if (listOpen) {
+            this.picker.setEntries(this.pickerDock ? LandingLists.docks(hasCharter())
+                    : LandingLists.pads(Destinations.byIndex(shownSelection())));
+            this.picker.draw(g, this.font, this.mouseX, this.mouseY, this.pickerDock ? shownDock() : shownPad(), ACCENT);
+        }
+        if (this.status != null && now < this.statusUntil) {
+            drawNotice(g, this.status);
+        }
+        List<Component> tip = ink.tooltip();
+        if (tip != null && !listOpen) {
+            g.setComponentTooltipForNextFrame(this.font, tip, this.mouseX, this.mouseY);
+        }
+    }
+
+    /** Header: rocket glyph, title, and the crew line right-aligned in whatever width the title leaves. */
+    private void drawHeader(DestinationPanel.Ink ink) {
+        int y = RocketConsoleLayout.TEXT_Y;
+        Glyphs.draw(ink.g, Glyphs.Glyph.ROCKET, this.leftPos + RocketConsoleLayout.GLYPH_X, this.topPos + y, ACCENT);
+        int titleW = ink.fit(Component.translatable("gui.nerospace.rocket.title", this.menu.getTier().level()),
+                RocketConsoleLayout.TITLE_X, y, RocketConsoleLayout.TITLE_MAX, TITLE, false);
+        // 2.1 crew: players aboard of the seats, and how many seats the onboard oxygen covers for this flight.
+        int crew = this.menu.getCrew();
+        int seats = this.menu.getMaxCrew();
+        int oxygenFor = this.menu.getOxygenFor();
+        int avail = RocketConsoleLayout.CREW_RIGHT
+                - (RocketConsoleLayout.TITLE_X + titleW + RocketConsoleLayout.CREW_GAP);
+        Component full = Component.translatable("gui.nerospace.rocket.crew_line", crew, seats, oxygenFor);
+        Component shortLine = Component.translatable("gui.nerospace.rocket.crew_short", crew, seats, oxygenFor);
+        Component shown = ink.width(full) <= avail ? full
+                : ink.width(shortLine) <= avail ? shortLine : ink.cut(shortLine, Math.max(0, avail));
+        ink.text(shown, RocketConsoleLayout.CREW_RIGHT - ink.width(shown), y,
+                this.menu.isOxygenShort() ? WARN : CREW_TEXT, false);
+        int[] hover = RocketConsoleLayout.CREW_HOVER;
+        if (ink.hovered(hover[0], hover[1], hover[2], hover[3])) {
+            List<Component> lines = new ArrayList<>();
+            for (String line : Component.translatable("gui.nerospace.rocket.crew.tooltip", crew, seats, oxygenFor)
+                    .getString().split("\n")) {
+                lines.add(Component.literal(line));
+            }
+            ink.tooltip(lines);
+        }
+    }
+
+    // --- Solar-system map ----------------------------------------------------
+
+    private static int[] stars() {
+        int[] out = new int[90 * 3];
+        for (int i = 0; i < 90; i++) {
+            int h = i * 0x9E3779B1 + 0x7F4A7C15;
+            h ^= h >>> 15;
+            h *= 0x85EBCA6B;
+            h ^= h >>> 13;
+            h *= 0xC2B2AE35;
+            h ^= h >>> 16;
+            h &= 0x7FFFFFFF;
+            out[i * 3] = 2 + h % (SolarSystemLayout.MAP_W - 4);
+            out[i * 3 + 1] = 2 + (h >> 10) % (SolarSystemLayout.MAP_H - 4);
+            out[i * 3 + 2] = STAR_COLOURS[(h >> 20) % 4];
+        }
+        return out;
+    }
+
+    /** Stars, planet orbits (the selected world's ring in its accent) and moon orbits: under everything else. */
+    private void drawMapBackdrop(GuiGraphicsExtractor g) {
+        int ox = this.leftPos + RocketConsoleLayout.MAP[0];
+        int oy = this.topPos + RocketConsoleLayout.MAP[1];
+        for (int i = 0; i < STARS.length; i += 3) {
+            g.fill(ox + STARS[i], oy + STARS[i + 1], ox + STARS[i] + 1, oy + STARS[i + 1] + 1, STARS[i + 2]);
+        }
+        int selected = shownSelection();
+        SolarSystemLayout.Node selNode = SolarSystemLayout.byIndex(selected);
+        int selRing = selNode == null ? -1 : SolarSystemLayout.ringOf(selNode);
+        int selColour = DestinationPanel.mix(SPACE, PlanetAccents.of(Destinations.byIndex(selected)), 0.5F);
+        for (int ring = 0; ring < SolarSystemLayout.RINGS; ring++) {
+            int colour = ring == selRing ? selColour : ORBIT;
+            int[] px = SolarSystemLayout.ringPixels(ring);
+            for (int i = 0; i < px.length; i += 2) {
+                g.fill(ox + px[i], oy + px[i + 1], ox + px[i] + 1, oy + px[i + 1] + 1, colour);
+            }
+        }
+        for (SolarSystemLayout.Node node : SolarSystemLayout.nodes()) {
+            if (!node.moon()) {
+                continue;
+            }
+            int[] px = SolarSystemLayout.moonOrbitPixels(node);
+            for (int i = 0; i < px.length; i += 2) {
+                g.fill(ox + px[i], oy + px[i + 1], ox + px[i] + 1, oy + px[i + 1] + 1, MOON_ORBIT);
+            }
+        }
+    }
+
+    private void drawMap(DestinationPanel.Ink ink, int selected, boolean listOpen) {
+        GuiGraphicsExtractor g = ink.g;
+        int[] map = RocketConsoleLayout.MAP;
+        int ox = this.leftPos + map[0];
+        int oy = this.topPos + map[1];
+        int mask = this.menu.getDestinationMask();
+        int gate = this.menu.getGateMask();
+        int here = hereIndex();
+        int tier = this.menu.getTier().level();
+
+        // Course line from the world the player is on to the selection, marching every 8 game ticks.
+        if (here >= 0 && selected >= 0 && here != selected) {
+            int phase = (int) ((gameTick() / 8L) & 1L);
+            int dim = DestinationPanel.mix(SPACE, ACCENT, 0.55F);
+            int[] dots = SolarSystemLayout.courseDots(here, selected);
+            for (int i = 0; i < dots.length; i += 3) {
+                int c = (dots[i + 2] ^ phase) == 0 ? ACCENT : dim;
+                g.fill(ox + dots[i], oy + dots[i + 1], ox + dots[i] + 1, oy + dots[i + 1] + 1, c);
+            }
+        }
+
+        DestinationPanel.icon(g, SUN, DestinationPanel.SUN_TEXTURE, ox + SolarSystemLayout.CX - 12,
+                oy + SolarSystemLayout.CY - 12, 24, 0xFFFFFFFF);
+
+        int hover = listOpen ? -1 : SolarSystemLayout.hit(this.mouseX - ox, this.mouseY - oy);
+        for (SolarSystemLayout.Node node : SolarSystemLayout.nodes()) {
+            int[] c = SolarSystemLayout.position(node);
+            int s = node.size();
+            Body state = bodyState(node.index(), mask, gate, here, selected, tier);
+            boolean locked = state == Body.GATE || state == Body.PREVIEW || state == Body.TIER || state == Body.RANGE;
+            DestinationPanel.icon(g, DestinationPanel.iconTexture(node.icon()), DestinationPanel.ICON_TEXTURE,
+                    ox + c[0] - s / 2, oy + c[1] - s / 2, s, locked ? LOCK_TINT : 0xFFFFFFFF);
+        }
+        for (SolarSystemLayout.Node node : SolarSystemLayout.nodes()) {
+            Body state = bodyState(node.index(), mask, gate, here, selected, tier);
+            if (state == Body.GATE || state == Body.PREVIEW) {
+                int[] c = SolarSystemLayout.position(node);
+                dottedRing(g, ox + c[0], oy + c[1], node.size() / 2 + 2, state == Body.GATE ? GATE_RING : PREVIEW_RING);
+            }
+        }
+        SolarSystemLayout.Node hereNode = here >= 0 ? SolarSystemLayout.byIndex(here) : null;
+        if (hereNode != null && bodyState(here, mask, gate, here, selected, tier) == Body.HERE) {
+            int[] c = SolarSystemLayout.position(hereNode);
+            int x = ox + c[0];
+            int ty = oy + c[1] - hereNode.size() / 2 - 6;
+            g.fill(x - 3, ty, x + 3, ty + 1, 0xFFFFFFFF);
+            g.fill(x - 2, ty + 1, x + 2, ty + 2, 0xFFFFFFFF);
+            g.fill(x - 1, ty + 2, x + 1, ty + 3, 0xFFFFFFFF);
+        }
+        SolarSystemLayout.Node selNode = SolarSystemLayout.byIndex(selected);
+        if (selNode != null) {
+            reticle(g, selNode, ox, oy);
+        }
+        if (hover >= 0) {
+            SolarSystemLayout.Node node = SolarSystemLayout.byIndex(hover);
+            if (node != null) {
+                int[] c = SolarSystemLayout.position(node);
+                int r = node.size() / 2 + 2;
+                int x = ox + c[0];
+                int y = oy + c[1];
+                g.fill(x - r, y - r, x + r, y - r + 1, 0xFFFFFFFF);
+                g.fill(x - r, y + r - 1, x + r, y + r, 0xFFFFFFFF);
+                g.fill(x - r, y - r, x - r + 1, y + r, 0xFFFFFFFF);
+                g.fill(x + r - 1, y - r, x + r, y + r, 0xFFFFFFFF);
+            }
+        }
+        if (selNode != null) {
+            nameTag(ink, selNode, ox, oy);
+        }
+
+        ink.fit(Component.translatable("gui.nerospace.rocket.map"), RocketConsoleLayout.MAP_TITLE_X,
+                RocketConsoleLayout.MAP_TITLE_Y, RocketConsoleLayout.MAP_TITLE_MAX, SUBTLE, false);
+        int reachable = 0;
+        int total = 0;
+        for (int i = 0; i < Destinations.all().size(); i++) {
+            if (i == here) {
+                continue;
+            }
+            total++;
+            if (!this.revealed.contains(i) && DestinationSelection.selectable(i, mask, gate)) {
+                reachable++;
+            }
+        }
+        ink.fitRight(Component.translatable("gui.nerospace.rocket.map.in_range", reachable, total),
+                RocketConsoleLayout.COUNTER_RIGHT, RocketConsoleLayout.COUNTER_Y, RocketConsoleLayout.COUNTER_MAX,
+                COUNTER);
+
+        if (hover >= 0) {
+            ink.tooltip(bodyTooltip(hover, bodyState(hover, mask, gate, here, selected, tier)));
+        }
+    }
+
+    /** Four white corner brackets round the selected body, each arm 3 px. */
+    private static void reticle(GuiGraphicsExtractor g, SolarSystemLayout.Node node, int ox, int oy) {
+        int[] c = SolarSystemLayout.position(node);
+        int x = ox + c[0];
+        int y = oy + c[1];
+        int r = node.size() / 2 + 3;
+        int arm = 3;
+        for (int sx = -1; sx <= 1; sx += 2) {
+            for (int sy = -1; sy <= 1; sy += 2) {
+                int ex = x + sx * r - (sx > 0 ? 1 : 0);
+                int ey = y + sy * r - (sy > 0 ? 1 : 0);
+                int hx0 = sx < 0 ? ex : ex - arm + 1;
+                int vy0 = sy < 0 ? ey : ey - arm + 1;
+                g.fill(hx0, ey, hx0 + arm, ey + 1, 0xFFFFFFFF);
+                g.fill(ex, vy0, ex + 1, vy0 + arm, 0xFFFFFFFF);
+            }
+        }
+    }
+
+    /** A dotted square of half-size {@code r} round {@code (x, y)}: every second pixel on all four sides. */
+    private static void dottedRing(GuiGraphicsExtractor g, int x, int y, int r, int colour) {
+        for (int i = -r; i <= r; i += 2) {
+            g.fill(x + i, y - r - 1, x + i + 1, y - r, colour);
+            g.fill(x + i, y + r, x + i + 1, y + r + 1, colour);
+            g.fill(x - r - 1, y + i, x - r, y + i + 1, colour);
+            g.fill(x + r, y + i, x + r + 1, y + i + 1, colour);
+        }
+    }
+
+    /** The selected world's name on a small plate in its accent, placed clear of the other bodies. */
+    private void nameTag(DestinationPanel.Ink ink, SolarSystemLayout.Node node, int ox, int oy) {
+        ResourceKey<Level> key = Destinations.byIndex(node.index());
+        if (key == null) {
+            return;
+        }
+        Component full = Destinations.displayName(key);
+        Component name = ink.cut(full, 84);
+        int tagW = ink.width(name) + 6;
+        int[] r = SolarSystemLayout.tagRect(node.index(), tagW);
+        int x = ox + r[0];
+        int y = oy + r[1];
+        ink.g.fill(x, y, x + r[2], y + r[3], PlanetAccents.of(key));
+        ink.g.fill(x + 1, y + 1, x + r[2] - 1, y + r[3] - 1, 0xF00A1018);
+        ink.text(name, x + 3 - this.leftPos, y + 2 - this.topPos, 0xFFFFFFFF, false);
+        if (name != full && ink.hovered(x - this.leftPos, y - this.topPos, r[2], r[3])) {
+            ink.tooltip(List.of(full));
+        }
+    }
+
+    private Body bodyState(int index, int mask, int gate, int here, int selected, int rocketTier) {
+        int bit = 1 << index;
+        boolean inMask = (mask & bit) != 0;
+        if (index == here && !inMask) {
+            return Body.HERE;
+        }
+        if (index == selected) {
+            return Body.SELECTED;
+        }
+        if ((gate & bit) != 0) {
+            return Body.GATE;
+        }
+        if (this.revealed.contains(index)) {
+            return Body.PREVIEW;
+        }
+        if (inMask) {
+            return Body.AVAILABLE;
+        }
+        return unlockTier(index) > rocketTier ? Body.TIER : Body.RANGE;
+    }
+
+    private static int unlockTier(int index) {
+        ResourceKey<Level> key = Destinations.byIndex(index);
+        PlanetDefinition planet = key == null ? null : Planets.get(key);
+        return planet != null ? planet.unlockTier() : 1;
+    }
+
+    /** Name; "Moon of" / "Orbits"; what a click does or why it cannot; gravity and suit (not for Home). */
+    private List<Component> bodyTooltip(int index, Body state) {
+        List<Component> lines = new ArrayList<>();
+        ResourceKey<Level> key = Destinations.byIndex(index);
+        if (key == null) {
+            return lines;
+        }
+        lines.add(Destinations.displayName(key).copy().withStyle(ChatFormatting.WHITE));
+        SolarSystemLayout.Node node = SolarSystemLayout.byIndex(index);
+        if (node != null && node.moon()) {
+            ResourceKey<Level> parent = Destinations.byIndex(node.parent());
+            if (parent != null) {
+                lines.add(Component.translatable(index == Destinations.STATION ? "gui.nerospace.rocket.map.orbits"
+                        : "gui.nerospace.rocket.map.moon_of", Destinations.displayName(parent))
+                        .withStyle(ChatFormatting.GRAY));
+            }
+        }
+        MutableComponent reason = switch (state) {
+            case AVAILABLE -> Component.translatable("gui.nerospace.rocket.map.click").withStyle(ChatFormatting.AQUA);
+            case SELECTED -> Component.translatable("gui.nerospace.rocket.course_set").withStyle(ChatFormatting.GREEN);
+            case HERE -> Component.translatable("gui.nerospace.card.here").withStyle(ChatFormatting.GOLD);
+            case TIER, PREVIEW -> Component.translatable("gui.nerospace.rocket.lock.tier", unlockTier(index))
+                    .withStyle(ChatFormatting.GOLD);
+            case GATE -> Component.translatable("gui.nerospace.card.gate_tooltip").withStyle(ChatFormatting.GOLD);
+            case RANGE -> Component.translatable("gui.nerospace.rocket.lock.range").withStyle(ChatFormatting.GOLD);
+        };
+        lines.add(reason);
+        if (index != Destinations.HOME) {
+            PlanetCardData d = cardData(index);
+            lines.add(Component.literal(String.format(Locale.ROOT, "%.2f g · ", d.gravity()))
+                    .append(Component.translatable(PlanetCardData.suitKey(true, d.hazard(), d.needsRadLining(),
+                            d.requiredSuit())))
+                    .withStyle(ChatFormatting.GRAY));
+        }
+        return lines;
+    }
+
+    // --- Destination card ----------------------------------------------------
+
+    /** The card: the clicked Observatory preview, else the selection when it is in range; the focus stand-in. */
+    private void drawCard(DestinationPanel.Ink ink, int selected, boolean previewShown, boolean listOpen) {
+        int index = previewShown ? this.previewIndex
+                : (selected >= 0 && (this.menu.getDestinationMask() & (1 << selected)) != 0 ? selected : -1);
+        SolarSystemLayout.Node node = index >= 0 ? SolarSystemLayout.byIndex(index) : null;
+        ResourceKey<Level> key = index >= 0 ? Destinations.byIndex(index) : null;
+        if (node == null || key == null) {
+            this.cardFocus.show(null);
+            return;
+        }
+        PlanetCardData data = cardData(index);
+        PlanetDefinition planet = Planets.get(key);
+        int tier = this.menu.getTier().level();
+        List<GearRequirements.Need> needs = planet == null ? List.of()
+                : GearRequirements.forPlanet(planet, tier, gearWorn());
+        Component note = null;
+        if (previewShown) {
+            ResourceKey<Level> selKey = Destinations.byIndex(selected);
+            note = Component.translatable("gui.nerospace.rocket.preview_note",
+                    selKey != null ? Destinations.displayName(selKey) : Component.empty());
+        } else if (data.chosenPad().isEmpty()) {
+            note = Component.translatable("gui.nerospace.card.no_pad");
+        }
+        DestinationPanel.draw(ink, new DestinationPanel.Model(data, node.icon(), previewShown, planet, needs, tier,
+                note));
+        this.cardFocus.show(listOpen ? null : data);
+    }
+
+    /** The "Dock at" / "Land at" buttons: glyph and name only, the full sentence in the tooltip. */
+    private void landingRow(int selected, boolean previewShown, long now) {
+        reconcilePicks(now);
+        boolean stationDest = this.menu.isStationDestination();
+        boolean padDest = this.menu.isPadDestination();
+        boolean listOpen = this.picker.isOpen();
+        boolean shown = !listOpen && !previewShown;
+        this.stationButton.visible = stationDest && shown;
+        this.stationButton.active = stationDest;
+        this.stationCycleButton.visible = stationDest && shown;
+        this.stationCycleButton.active = stationDest;
+        if (stationDest) {
+            Component name = ClientStations.label(shownDock());
+            this.stationButton.setMessage(name);
+            Component sentence = Component.translatable("gui.nerospace.rocket.dock_at", name);
+            String text = sentence.getString();
+            if (!text.equals(this.stationTipFor)) {
+                this.stationTipFor = text;
+                this.stationButton.setTooltip(Tooltip.create(sentence));
+            }
+        }
+        this.padButton.visible = padDest && shown;
+        this.padButton.active = padDest;
+        this.padCycleButton.visible = padDest && shown;
+        this.padCycleButton.active = padDest;
+        if (padDest) {
+            Component name = LandingLists.padLabel(Destinations.byIndex(selected), shownPad());
+            this.padButton.setMessage(name);
+            Component sentence = Component.translatable("gui.nerospace.rocket.land_at", name);
+            String text = sentence.getString();
+            if (!text.equals(this.padTipFor)) {
+                this.padTipFor = text;
+                this.padButton.setTooltip(Tooltip.create(sentence));
+            }
+        }
+        if (listOpen && !(this.pickerDock ? stationDest : padDest)) {
+            this.picker.close(); // the destination changed under the list
+        }
+    }
+
+    // --- Systems and launch wells --------------------------------------------
+
+    private void drawSystems(GuiGraphicsExtractor g, DestinationPanel.Ink ink) {
         long tick = gameTick();
         int fuel = this.menu.getFuel();
         int oxygen = this.menu.getOxygen();
@@ -270,19 +652,68 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
         this.fuelWindow.sample(tick, fuel);
         this.oxygenWindow.sample(tick, oxygen);
         this.powerWindow.sample(tick, power);
-        gaugeTooltip(RX + 2, 31, GW, 6, lines -> {
+
+        int fpct = this.menu.getFuelPercent();
+        gaugeRow(g, ink, 0, Glyphs.Glyph.FUEL, "gui.nerospace.rocket.fuel_label", fpct, FUEL, 0xFFFFC9B0);
+        int[] bar = RocketConsoleLayout.gaugeBar(0);
+        fluidGauge(g, bar[0], bar[1], bar[2], bar[3], fpct / 100f, FUEL);
+        int opct = this.menu.getOxygenPercent();
+        gaugeRow(g, ink, 1, Glyphs.Glyph.O2, "gui.nerospace.rocket.oxygen_label", opct, O2, 0xFFBFEFFF);
+        bar = RocketConsoleLayout.gaugeBar(1);
+        fluidGauge(g, bar[0], bar[1], bar[2], bar[3], opct / 100f, O2);
+        int ppct = this.menu.getPowerPercent();
+        gaugeRow(g, ink, 2, Glyphs.Glyph.POWER, "gui.nerospace.rocket.power_label", ppct, POWER, 0xFFF6DC8A);
+        bar = RocketConsoleLayout.gaugeBar(2);
+        segGauge(g, bar[0], bar[1], bar[2], bar[3], ppct / 100f, POWER);
+
+        int[] hover = RocketConsoleLayout.gaugeHover(0);
+        gaugeTooltip(hover[0], hover[1], hover[2], hover[3], lines -> {
             GaugeTooltips.tank(lines, GaugeTooltips.tr("rocket_fuel"), Component.translatable("block.nerospace.rocket_fuel"),
                     fuel, this.menu.getCapacity(), this.fuelWindow.perTick());
             if (this.menu.getFuelCost() > 0) {
                 lines.add(GaugeTooltips.tr("trip_cost", GaugeMath.grouped(this.menu.getFuelCost())));
             }
         });
-        gaugeTooltip(RX + 2, 53, GW, 6, lines -> GaugeTooltips.tank(lines, GaugeTooltips.tr("rocket_oxygen"),
-                Component.translatable("gas.nerospace.oxygen"), oxygen, this.menu.getOxygenCapacity(),
-                this.oxygenWindow.perTick()));
-        gaugeTooltip(RX + 2, 75, GW, 6, lines -> GaugeTooltips.energy(lines, GaugeTooltips.tr("rocket_power"), power,
-                this.menu.getPowerCapacity(), this.powerWindow.perTick(), -1, -1));
+        hover = RocketConsoleLayout.gaugeHover(1);
+        gaugeTooltip(hover[0], hover[1], hover[2], hover[3], lines -> GaugeTooltips.tank(lines,
+                GaugeTooltips.tr("rocket_oxygen"), Component.translatable("gas.nerospace.oxygen"), oxygen,
+                this.menu.getOxygenCapacity(), this.oxygenWindow.perTick()));
+        hover = RocketConsoleLayout.gaugeHover(2);
+        gaugeTooltip(hover[0], hover[1], hover[2], hover[3], lines -> GaugeTooltips.energy(lines,
+                GaugeTooltips.tr("rocket_power"), power, this.menu.getPowerCapacity(), this.powerWindow.perTick(), -1,
+                -1));
 
+        // Fuel intake: the cost of one trip beside the slot.
+        int cost = this.menu.getFuelCost();
+        ink.fit(Component.translatable("gui.nerospace.rocket.trip_label"), RocketConsoleLayout.TRIP_X,
+                RocketConsoleLayout.TRIP_LABEL_Y, RocketConsoleLayout.TRIP_MAX, SUBTLE, false);
+        Component value = cost > 0
+                ? Component.translatable("gui.nerospace.rocket.trip_value", GaugeMath.grouped(cost))
+                : Component.literal("—");
+        ink.fit(value, RocketConsoleLayout.TRIP_X, RocketConsoleLayout.TRIP_VALUE_Y, RocketConsoleLayout.TRIP_MAX,
+                fuel < cost ? WARN : TITLE, false);
+        int[] trip = RocketConsoleLayout.TRIP_HOVER;
+        if (ink.hovered(trip[0], trip[1], trip[2], trip[3])) {
+            List<Component> lines = new ArrayList<>();
+            if (cost > 0) {
+                lines.add(GaugeTooltips.tr("trip_cost", GaugeMath.grouped(cost)));
+            }
+            lines.add(Component.translatable("gui.nerospace.rocket.intake.tooltip"));
+            ink.tooltip(lines);
+        }
+    }
+
+    /** One gauge row's glyph, label (dropped when it does not fit) and percentage. */
+    private void gaugeRow(GuiGraphicsExtractor g, DestinationPanel.Ink ink, int row, Glyphs.Glyph glyph, String labelKey,
+            int pct, int colour, int textColour) {
+        int y = RocketConsoleLayout.GAUGE_TEXT_Y[row];
+        Glyphs.draw(g, glyph, this.leftPos + RocketConsoleLayout.GAUGE_X, this.topPos + y, colour);
+        ink.drop(Component.translatable(labelKey), RocketConsoleLayout.GAUGE_LABEL_X, y,
+                RocketConsoleLayout.GAUGE_LABEL_MAX, textColour);
+        ink.fitRight(Component.literal(pct + "%"), RocketConsoleLayout.GAUGE_PCT_RIGHT, y, 26, textColour);
+    }
+
+    private void drawLaunch(DestinationPanel.Ink ink, long now) {
         boolean padValid = this.menu.isPadValid();
         boolean ready = this.menu.isLaunchable();
         String statusKey;
@@ -292,115 +723,31 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
             statusColor = ACCENT;
         } else if (!ready && this.menu.isOxygenShort()) {
             statusKey = "gui.nerospace.rocket.needs_oxygen"; // 2.1: the shared reserve does not cover every seat
-            statusColor = 0xFFF0A83C;
+            statusColor = WARN;
         } else if (!ready) {
             statusKey = "gui.nerospace.rocket.needs_fuel";
-            statusColor = 0xFFF0A83C;
+            statusColor = WARN;
         } else {
             statusKey = "gui.nerospace.rocket.pad_ready";
             statusColor = GOOD;
         }
-        label(g, Component.translatable(statusKey), RX + 2, 86, statusColor);
-        label(g, Component.translatable("gui.nerospace.rocket.cost", this.menu.getFuelCost()), RX + 2, 95, 0xFFCFE7FF);
+        int[] light = RocketConsoleLayout.STATUS_LIGHT;
+        fill(ink.g, light, statusColor);
+        fill(ink.g, new int[] { light[0], light[1], light[2], 1 }, 0x66FFFFFF);
+        Component statusText = Component.translatable(statusKey);
+        int lines = ink.wrapLines(statusText, RocketConsoleLayout.STATUS_W).size();
+        ink.wrap2(statusText, RocketConsoleLayout.STATUS_X,
+                lines >= 2 ? RocketConsoleLayout.STATUS_Y_TWO : RocketConsoleLayout.STATUS_Y_ONE,
+                RocketConsoleLayout.STATUS_W, statusColor);
 
-        // Destination list: reachable destinations in Destinations order, plus the "you are here" node.
-        rebuildEntries();
-        int synced = this.menu.getDestinationIndex();
-        if (this.pending.reconcile(synced, this.menu.getLastOutcomeCode(), now) == PendingSelection.Result.REFUSED) {
-            showStatus(refusalReason(this.pending.refusal(), synced), now);
+        this.launchButton.active = ready;
+        this.launchButton.setSelected(ready && ((now / 500L) & 1L) == 0L);
+        String tipFor = ready ? null : statusKey;
+        if (tipFor == null ? this.launchTipFor != null : !tipFor.equals(this.launchTipFor)) {
+            this.launchTipFor = tipFor;
+            this.launchButton.setTooltip(tipFor == null ? null : Tooltip.create(statusText));
         }
-        int selected = this.pending.shown(synced);
-        if (selected != this.ensuredIndex && this.entries.contains(selected)) {
-            // Keep the selection in view (on open, and after every pick by click, key or server).
-            this.scroll = DestinationList.scrollToShow(this.entries, this.scroll, selected, VISIBLE);
-            this.ensuredIndex = selected;
-        }
-        this.scroll = DestinationList.clampScroll(this.scroll, this.entries.size(), VISIBLE);
-        drawSolarMap(g, selected, now);
-        PlanetCardData hovered = null;
-        for (PlanetCardFocus focus : this.rowFocus) {
-            if (focus != null) {
-                focus.show(null);
-            }
-        }
-        if (this.upButton != null && this.downButton != null) {
-            this.upButton.visible = false;
-            this.downButton.visible = false;
-        }
-
-        // The selected destination's standard card (or a clicked Observatory preview).
-        ResourceKey<Level> selectedKey = Destinations.byIndex(selected);
-        if (this.previewIndex >= 0 && this.revealed.contains(this.previewIndex)) {
-            PlanetCard.draw(g, this.font, this.leftPos + CARD_X, this.topPos + CARD_Y, cardData(this.previewIndex),
-                    false, false, now);
-        } else if (selectedKey != null && (this.menu.getDestinationMask() & (1 << selected)) != 0) {
-            PlanetCard.draw(g, this.font, this.leftPos + CARD_X, this.topPos + CARD_Y, cardData(selected), false,
-                    false, now);
-        }
-        drawGear(g, selected);
-
-        // "Dock at" / "Land at" rows (reconciled with the server like the destination list).
-        reconcilePicks(now);
-        boolean stationDest = this.menu.isStationDestination();
-        boolean padDest = this.menu.isPadDestination();
-        boolean listOpen = this.picker.isOpen();
-        if (this.stationButton != null && this.stationCycleButton != null) {
-            this.stationButton.visible = stationDest && !listOpen;
-            this.stationButton.active = stationDest;
-            this.stationCycleButton.visible = stationDest && !listOpen;
-            this.stationCycleButton.active = stationDest;
-            if (stationDest) {
-                this.stationButton.setMessage(Component.translatable("gui.nerospace.rocket.dock_at",
-                        ClientStations.label(shownDock())));
-            }
-        }
-        if (this.padButton != null && this.padCycleButton != null) {
-            this.padButton.visible = padDest && !listOpen;
-            this.padButton.active = padDest;
-            this.padCycleButton.visible = padDest && !listOpen;
-            this.padCycleButton.active = padDest;
-            if (padDest) {
-                this.padButton.setMessage(Component.translatable("gui.nerospace.rocket.land_at",
-                        LandingLists.padLabel(selectedKey, shownPad())));
-            }
-        }
-        if (listOpen && !(this.pickerDock ? stationDest : padDest)) {
-            this.picker.close(); // the destination changed under the list
-            listOpen = false;
-        }
-
-        if (this.launchButton != null) {
-            this.launchButton.visible = !listOpen;
-            this.launchButton.active = ready;
-            this.launchButton.setSelected(ready && ((now / 500L) & 1L) == 0L);
-        }
-        if (this.seatButton != null) {
-            this.seatButton.visible = !listOpen;
-            updateSeatButton();
-        }
-        if (listOpen) {
-            // The list covers the cards and controls: nothing under it may take a click or the keyboard focus.
-            for (PlanetCardFocus focus : this.rowFocus) {
-                if (focus != null) {
-                    focus.visible = false;
-                    focus.active = false;
-                }
-            }
-            if (this.upButton != null && this.downButton != null) {
-                this.upButton.visible = false;
-                this.downButton.visible = false;
-            }
-            this.picker.setEntries(this.pickerDock ? LandingLists.docks(hasCharter())
-                    : LandingLists.pads(Destinations.byIndex(shownSelection())));
-            this.picker.draw(g, this.font, this.mouseX, this.mouseY, this.pickerDock ? shownDock() : shownPad(), ACCENT);
-            hovered = null;
-        }
-        if (this.status != null && now < this.statusUntil) {
-            drawNotice(g, this.status);
-        }
-        if (hovered != null) {
-            g.setComponentTooltipForNextFrame(this.font, PlanetCard.tooltip(hovered, true), this.mouseX, this.mouseY);
-        }
+        updateSeatButton();
     }
 
     // --- Dock / pad lists ----------------------------------------------------
@@ -435,10 +782,10 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
     private void openPicker(boolean dock) {
         this.pickerDock = dock;
         playClick();
-        int rows = 9;
+        int[] p = RocketConsoleLayout.PICKER;
         this.picker.open(Component.translatable(dock ? "gui.nerospace.picker.dock_title" : "gui.nerospace.picker.land_title"),
                 dock ? LandingLists.docks(hasCharter()) : LandingLists.pads(Destinations.byIndex(shownSelection())),
-                dock ? shownDock() : shownPad(), this.leftPos + LIST_X, this.topPos + LIST_Y, 170, rows);
+                dock ? shownDock() : shownPad(), this.leftPos + p[0], this.topPos + p[1], p[2], p[3]);
     }
 
     /** Picks a row: highlighted at once, sent to the server, and reconciled with the synced value. */
@@ -465,15 +812,18 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
     }
 
     private void showStatus(Component reason, long now) {
-        this.status = Component.translatable("gui.nerospace.dest.cant_select", reason);
+        showNotice(Component.translatable("gui.nerospace.dest.cant_select", reason), now);
+    }
+
+    private void showNotice(Component text, long now) {
+        this.status = text;
         this.statusUntil = now + 2500L;
     }
 
     /** The player-facing reason for a refused pick of {@code index}. */
     private Component reasonFor(DestinationSelection.Outcome outcome, int index) {
         if (outcome == DestinationSelection.Outcome.PREVIEW) {
-            PlanetDefinition planet = Planets.get(Destinations.byIndex(index));
-            return Component.translatable("gui.nerospace.card.tier_tooltip", planet != null ? planet.unlockTier() : 1);
+            return Component.translatable("gui.nerospace.card.tier_tooltip", unlockTier(index));
         }
         return Component.translatable(DestinationSelection.refusalKey(outcome));
     }
@@ -489,13 +839,10 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
         return this.pending.shown(this.menu.getDestinationIndex());
     }
 
-    private void rebuildEntries() {
-        int mask = this.menu.getDestinationMask();
-        int here = hereIndex();
+    private void rebuildRevealed() {
         this.revealed.clear();
-        this.revealed.addAll(revealedLocked(mask, here, this.menu.getTier().level(), this.menu.getRevealCount()));
-        this.entries.clear();
-        this.entries.addAll(DestinationList.entries(mask, here, Destinations.all().size(), this.revealed));
+        this.revealed.addAll(revealedLocked(this.menu.getDestinationMask(), hereIndex(), this.menu.getTier().level(),
+                this.menu.getRevealCount()));
     }
 
     /**
@@ -542,7 +889,7 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
         boolean reachable = (mask & (1 << index)) != 0;
         boolean here = current && !reachable;
         boolean gate = (this.menu.getGateMask() & (1 << index)) != 0;
-        boolean tierLocked = this.revealed.contains(index); // an Observatory preview: full LOCKED_TIER card
+        boolean tierLocked = this.revealed.contains(index); // an Observatory preview
         PlanetCardData.State state = PlanetCardData.stateFor(here, gate && !tierLocked, tierLocked,
                 index == shownSelection());
         double gravity = traits != null ? traits.defaultGravity() : 1.0D;
@@ -605,42 +952,57 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
             return true;
         }
         if (event.button() == InputConstants.MOUSE_BUTTON_LEFT) {
-            int mapHit = SolarSystemLayout.hit((int) event.x() - this.leftPos, (int) event.y() - this.topPos,
-                    LIST_X, LIST_Y, MAP_SIZE, this.minecraft.level == null ? 0L : this.minecraft.level.getGameTime());
-            if (mapHit >= 0) {
-                clickCard(mapHit);
+            int hit = mapHit(event.x(), event.y());
+            if (hit >= 0) {
+                clickBody(hit);
                 return true;
             }
-            for (int row = 0; row < VISIBLE; row++) {
-                int index = DestinationList.indexAt(this.entries, this.scroll, row, VISIBLE);
-                if (index < 0) {
-                    break;
-                }
-                int x = this.leftPos + LIST_X;
-                int y = this.topPos + LIST_Y + row * PlanetCard.COMPACT_H;
-                if (PlanetCard.hit(x, y, true, event.x(), event.y())) {
-                    clickCard(index);
-                    return true;
-                }
+        }
+        // The card is a drawing: its focus stand-in serves the keyboard only, so a click never presses it.
+        boolean focusActive = this.cardFocus != null && this.cardFocus.active;
+        if (focusActive) {
+            this.cardFocus.active = false;
+        }
+        try {
+            //? if >=1.21.9 {
+            return super.mouseClicked(event, doubleClick);
+            //?} else {
+            /*return super.mouseClicked(event.x(), event.y(), event.button());
+            *///?}
+        } finally {
+            if (focusActive) {
+                this.cardFocus.active = true;
             }
         }
-        //? if >=1.21.9 {
-        return super.mouseClicked(event, doubleClick);
-        //?} else {
-        /*return super.mouseClicked(event.x(), event.y(), event.button());
-        *///?}
     }
 
-    private void clickCard(int index) {
-        if (this.revealed.contains(index)) {
-            // An Observatory preview: toggles the standard card, never selectable — say why.
-            this.previewIndex = this.previewIndex == index ? -1 : index;
-            playClick();
-            showStatus(reasonFor(DestinationSelection.Outcome.PREVIEW, index), System.currentTimeMillis());
-            return;
+    /** The map body under the screen position, or −1. */
+    private int mapHit(double x, double y) {
+        int[] map = RocketConsoleLayout.MAP;
+        return SolarSystemLayout.hit((int) Math.floor(x) - this.leftPos - map[0],
+                (int) Math.floor(y) - this.topPos - map[1]);
+    }
+
+    /** A click on a map body (design spec 5.4): select, preview, or say why not. */
+    private void clickBody(int index) {
+        long now = System.currentTimeMillis();
+        int selected = shownSelection();
+        Body state = bodyState(index, this.menu.getDestinationMask(), this.menu.getGateMask(), hereIndex(), selected,
+                this.menu.getTier().level());
+        switch (state) {
+            case SELECTED -> this.previewIndex = -1; // back from a preview to the course
+            case PREVIEW -> {
+                // An Observatory preview: toggles the card, never selectable — say why.
+                this.previewIndex = this.previewIndex == index ? -1 : index;
+                playClick();
+                showStatus(reasonFor(DestinationSelection.Outcome.PREVIEW, index), now);
+            }
+            case TIER -> showNotice(Component.translatable("gui.nerospace.rocket.lock.tier", unlockTier(index)), now);
+            default -> {
+                this.previewIndex = -1;
+                select(index);
+            }
         }
-        this.previewIndex = -1;
-        select(index);
     }
 
     /** Picks {@code index}: highlighted at once, sent to the server, and reconciled with the synced value. */
@@ -663,7 +1025,20 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
         }
     }
 
-    /** Up/Down move the selection through the selectable cards; Enter launches when ready. */
+    /** Selects the previous ({@code dir} −1) or next (+1) selectable world in map order; no wrap. */
+    private void stepSelection(int dir) {
+        int mask = this.menu.getDestinationMask();
+        int gate = this.menu.getGateMask();
+        int current = shownSelection();
+        int next = SolarSystemLayout.step(current, dir,
+                i -> !this.revealed.contains(i) && DestinationSelection.selectable(i, mask, gate));
+        if (next >= 0 && next != current) {
+            this.previewIndex = -1;
+            select(next);
+        }
+    }
+
+    /** Up/Left and Down/Right step the selection through the map; Enter launches when ready. */
     //? if >=1.21.9 {
     @Override
     public boolean keyPressed(KeyEvent event) {
@@ -689,14 +1064,12 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
                 this.picker.close();
                 return true;
             }
-        }
-        if (event.isUp() || event.isDown()) {
-            int current = shownSelection();
-            int next = nextSelectable(current, event.isUp() ? -1 : 1);
-            if (next >= 0 && next != current) {
-                this.previewIndex = -1;
-                select(next);
+            if (event.isLeft() || event.isRight()) {
+                return true;
             }
+        }
+        if (event.isUp() || event.isDown() || event.isLeft() || event.isRight()) {
+            stepSelection(event.isUp() || event.isLeft() ? -1 : 1);
             return true;
         }
         if (event.isConfirmation() && this.launchButton != null && this.launchButton.active
@@ -710,21 +1083,6 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
         //?} else {
         /*return super.keyPressed(event.key(), event.scancode(), event.modifiers());
         *///?}
-    }
-
-    /** The next selectable list entry after {@code current} in direction {@code dir}, or −1 (no wrap). */
-    private int nextSelectable(int current, int dir) {
-        int mask = this.menu.getDestinationMask();
-        int gate = this.menu.getGateMask();
-        int at = this.entries.indexOf(current);
-        int i = at < 0 ? (dir > 0 ? -1 : this.entries.size()) : at;
-        for (i += dir; i >= 0 && i < this.entries.size(); i += dir) {
-            int index = this.entries.get(i);
-            if (!this.revealed.contains(index) && DestinationSelection.selectable(index, mask, gate)) {
-                return index;
-            }
-        }
-        return -1;
     }
 
     /**
@@ -782,18 +1140,12 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
             }
             return true;
         }
-        int x = this.leftPos + LIST_X;
-        int y = this.topPos + LIST_Y;
-        if (mouseX >= x && mouseX < x + PlanetCard.COMPACT_W && mouseY >= y
-                && mouseY < y + VISIBLE * PlanetCard.COMPACT_H && scrollY != 0.0D) {
-            scrollBy(scrollY > 0.0D ? -1 : 1);
+        if (scrollY != 0.0D && RocketConsoleLayout.inside(RocketConsoleLayout.MAP, mouseX - this.leftPos,
+                mouseY - this.topPos)) {
+            stepSelection(scrollY > 0.0D ? -1 : 1);
             return true;
         }
         return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
-    }
-
-    private void scrollBy(int delta) {
-        this.scroll = Math.max(0, Math.min(this.scroll + delta, Math.max(0, this.entries.size() - VISIBLE)));
     }
 
     // --- Slot wells ----------------------------------------------------------
@@ -805,7 +1157,7 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
         g.fill(x, y, x + 16, y + 16, WELL);
     }
 
-    /** The fuel-intake recess: framed in fuel orange; pulses with a small arrow while empty. */
+    /** The fuel-intake recess: framed in fuel orange, pulsing while empty. */
     private void fuelSlotWell(GuiGraphicsExtractor g, int dx, int dy) {
         int x = this.leftPos + dx;
         int y = this.topPos + dy;
@@ -815,12 +1167,6 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
         g.fill(x - 2, y - 2, x + 18, y + 18, rim);
         g.fill(x - 1, y - 1, x + 17, y + 17, INK);
         g.fill(x, y, x + 16, y + 16, 0xFF1A1208);
-        if (empty) {
-            int ax = x + 8;
-            g.fill(ax - 3, y - 7, ax + 3, y - 5, rim);
-            g.fill(ax - 2, y - 5, ax + 2, y - 3, rim);
-            g.fill(ax - 1, y - 3, ax + 1, y - 2, rim);
-        }
     }
 
     private static int dim(int argb, float f) {
@@ -831,60 +1177,8 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
         return (a << 24) | (r << 16) | (gg << 8) | b;
     }
 
-    /** Accent of the selected destination (kept for callers that tint by planet). */
-    private void drawSolarMap(GuiGraphicsExtractor g, int selected, long now) {
-        int ox = LIST_X;
-        int oy = LIST_Y;
-        int cx = ox + MAP_SIZE / 2;
-        int cy = oy + MAP_SIZE / 2;
-        g.fill(this.leftPos + cx - 3, this.topPos + cy - 3, this.leftPos + cx + 4, this.topPos + cy + 4, 0xFFFFE08A);
-        long time = this.minecraft.level == null ? now : this.minecraft.level.getGameTime();
-        int hover = SolarSystemLayout.hit(this.mouseX - this.leftPos, this.mouseY - this.topPos, ox, oy, MAP_SIZE, time);
-        for (SolarSystemLayout.Node node : SolarSystemLayout.nodes()) {
-            int[] at = SolarSystemLayout.position(node, ox, oy, MAP_SIZE, time);
-            int r = node.index() == selected ? 5 : (node.parent() != null ? 2 : 3);
-            int color = node.index() == selected ? 0xFFFFFFFF : node.color();
-            if (node.index() == hover) {
-                color = 0xFFFFFFFF;
-            }
-            g.fill(this.leftPos + at[0] - r, this.topPos + at[1] - r, this.leftPos + at[0] + r + 1,
-                    this.topPos + at[1] + r + 1, color);
-        }
-        if (hover >= 0) {
-            var key = Destinations.byIndex(hover);
-            if (key != null) {
-                g.setComponentTooltipForNextFrame(this.font, java.util.List.of(Destinations.displayName(key)),
-                        this.mouseX, this.mouseY);
-            }
-        }
-    }
-
-    private void drawGear(GuiGraphicsExtractor g, int selected) {
-        var key = Destinations.byIndex(selected);
-        PlanetDefinition planet = key == null ? null : Planets.get(key);
-        if (planet == null || this.menu.getTier() == null) {
-            return;
-        }
-        GearRequirements.Worn worn = gearWorn();
-        int y = LIST_Y + MAP_SIZE + 4;
-        for (GearRequirements.Need need : GearRequirements.forPlanet(planet, this.menu.getTier().level(), worn)) {
-            if (y > LIST_Y + 184) {
-                break;
-            }
-            Component line = need.kind() == GearRequirements.Kind.TIER
-                    ? Component.translatable(need.met() ? "gui.nerospace.rocket.gear.have"
-                            : "gui.nerospace.rocket.gear.need",
-                            Component.translatable("gui.nerospace.rocket.gear.tier", need.tier()))
-                    : Component.translatable(need.met() ? "gui.nerospace.rocket.gear.have"
-                            : "gui.nerospace.rocket.gear.need",
-                            Component.translatable(GearRequirements.langKey(need.kind())));
-            label(g, line, LIST_X, y, need.met() ? GOOD : 0xFFF0A83C);
-            y += 9;
-        }
-    }
-
     private GearRequirements.Worn gearWorn() {
-        var player = this.minecraft.player;
+        var player = this.minecraft == null ? null : this.minecraft.player;
         if (player == null) {
             return GearRequirements.Worn.NONE;
         }

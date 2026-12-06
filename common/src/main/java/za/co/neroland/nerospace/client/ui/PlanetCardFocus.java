@@ -10,21 +10,21 @@ import net.minecraft.network.chat.MutableComponent;
 import org.jetbrains.annotations.Nullable;
 
 /**
- * An invisible, focusable stand-in for one compact {@link PlanetCard} row: Tab reaches it, Enter/Space
- * activates it, and its narration reads the card's tooltip lines. The host screen still draws the card and handles
- * mouse clicks; this widget only adds the focus ring and the narration.
+ * An invisible, focusable stand-in for a drawn destination card (the rocket console's {@link DestinationPanel}): Tab
+ * reaches it, Enter/Space activates it, and its narration reads the card's tooltip lines. The host screen still draws
+ * the card and handles mouse clicks; this widget only adds the focus ring and the narration.
  */
 public final class PlanetCardFocus extends Button {
 
     private static final int FOCUS_RING = 0xFFFFFFFF;
 
-    public PlanetCardFocus(int x, int y, OnPress onPress) {
-        super(x, y, PlanetCard.COMPACT_W, PlanetCard.COMPACT_H, Component.empty(), onPress, DEFAULT_NARRATION);
+    public PlanetCardFocus(int x, int y, int width, int height, OnPress onPress) {
+        super(x, y, width, height, Component.empty(), onPress, DEFAULT_NARRATION);
         this.visible = false;
         this.active = false;
     }
 
-    /** Points this row at {@code data} (or hides it when the row is empty). */
+    /** Points this stand-in at {@code data} (or hides it when there is no card). */
     public void show(@Nullable PlanetCardData data) {
         this.visible = data != null;
         this.active = data != null;

@@ -73,11 +73,12 @@ public class RocketMenu extends AbstractContainerMenu {
     private static final int FUEL_SLOT_INDEX = 0;
     private static final int PLAYER_INV_START = 1;
 
-    private static final int FUEL_SLOT_X = 322;
-    private static final int FUEL_SLOT_Y = 36;
-    /** Player-inventory block origin (must match RocketScreen's grid). */
-    public static final int INV_X = 90;
-    public static final int INV_Y = 230;
+    /** Fuel intake in the console's systems well (RocketConsoleLayout.FUEL_SLOT). */
+    private static final int FUEL_SLOT_X = 13;
+    private static final int FUEL_SLOT_Y = 253;
+    /** Player-inventory block origin (must match RocketConsoleLayout.INV_X / INV_Y). */
+    public static final int INV_X = 96;
+    public static final int INV_Y = 199;
 
     private final ContainerData data;
     private final Container fuelContainer;

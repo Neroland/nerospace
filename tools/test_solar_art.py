@@ -47,6 +47,28 @@ class SolarArtTest(unittest.TestCase):
         self.assertEqual((lo, lo, hi, hi), img.getbbox())
         self.assertEqual({0, 255}, set(img.getchannel("A").tobytes()))
 
+    def test_every_other_destination_and_the_sun_has_a_map_icon(self):
+        ids = {"home", "station", "greenxertz", "cindara", "glacira", "luna", "mars", "nyxara", "europa", "titan",
+               "sun"}
+        self.assertEqual({i + ".png" for i in ids}, set(art.GUI_EXTRA))
+        self.assertFalse(set(art.GUI_EXTRA) & set(art.GUI))
+        for name, make in art.GUI_EXTRA.items():
+            img = make()
+            self.assertEqual(data(img), data(make()), name)
+            if name == "sun.png":
+                self.assertEqual((art.SUN_SIZE, art.SUN_SIZE), img.size)
+                self.assertEqual(255, img.getpixel((art.SUN_SIZE // 2, art.SUN_SIZE // 2))[3])
+                self.assertEqual(0, img.getpixel((0, art.SUN_SIZE // 2))[3])
+            else:
+                self.assertEqual((art.GUI_SIZE, art.GUI_SIZE), img.size, name)
+                self.assertEqual({0, 255}, set(img.getchannel("A").tobytes()), name)   # hard edge, like the nine
+                self.assertEqual(0, img.getpixel((0, 0))[3], name)
+
+    def test_the_new_worlds_add_no_sky_body(self):
+        self.assertEqual(27, len(art.SKY) + len(art.GUI))
+        for world in art.ICON_SURFACES:
+            self.assertNotIn(world, art.WORLDS)
+
 
 if __name__ == "__main__":
     unittest.main()

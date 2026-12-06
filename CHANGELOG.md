@@ -31,6 +31,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   Hoppers on Ganymede and Callisto.
 - **Gallery.** `/nerospace gallery` shows the new worlds' blocks, compasses and linings, and now also every
   Neroland Core ore and raw material whose home is Nerospace, the nine solar ores included.
+- **Rocket console.** The rocket screen is redesigned around a solar-system map: the sun, orbit rings and every
+  world's icon, with moons and the station near their parent, a selection reticle, a course line and hover details.
+  The destination card lists gravity, hazard, storms and a requirements checklist, and no text is cut off.
 - **Living passengers.** A leashed animal can ride along in a rocket. One seat stays free for a pilot, sneak-using
   the rocket with no lead in hand sets the animals down, and an animal that cannot make the trip is left safely at
   the pad.

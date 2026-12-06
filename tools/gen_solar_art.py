@@ -10,6 +10,9 @@ Everything is produced here from each world's own palette, so the art can be re-
   WORLDS table in tools/gen_solar_system.py).
 * ``textures/sky/solar_<id>.png`` (64x64 globe), ``textures/sky/square/solar_<id>.png`` (64x64, the flat square body
   style: the same surface on a hard-edged square, no lighting) and ``textures/gui/planet/<id>.png`` (32x32 icon).
+* ``textures/gui/planet/<id>.png`` for the worlds whose sky bodies come from tools/gen_sky_textures.py (section
+  ``gui_extra``): home, luna, mars, greenxertz, cindara, glacira, nyxara, europa, titan (32x32 icons in the same
+  style), ``station.png`` (32x32, not a globe) and ``sun.png`` (48x48, the only one with soft alpha).
 * ``textures/item/<id>_compass.png`` (the destination-compass case with the world's own face), ``acid_lining.png``
   and ``pressure_lining.png`` (the lining-sheet family of rad_lining).
 * Neroland Core (``--core-out``): ``block/<ore>.png`` on the world's crust and ``item/<raw>.png`` for cinnabar
@@ -35,7 +38,7 @@ Usage
     python3 tools/gen_solar_art.py                  # fill in whatever is missing (mod and Core)
     python3 tools/gen_solar_art.py --force          # re-render every asset this script owns
     python3 tools/gen_solar_art.py --out DIR        # render everything into DIR instead (review; Core into DIR/core)
-    python3 tools/gen_solar_art.py --only block,sky # sections: block, item, sky, gui, core
+    python3 tools/gen_solar_art.py --only block,sky # sections: block, item, sky, gui, gui_extra, core
     python3 tools/gen_solar_art.py --core-out DIR   # Neroland Core's textures folder (default: the sibling checkout
                                                     #   ../neroland-core/common/src/main/resources/assets/nerolandcore/textures)
 """
@@ -1468,6 +1471,8 @@ def crater_shade(craters, x, y, z, depth=0.34, rim=0.22):
 
 
 _SURF = {}
+STATE_INIT = {}   # world -> fn(st): extra surface state (the map-only worlds further down)
+SURFACE_GLOW = {}  # world -> fn(st, x, y, z) -> (colour, amount) or None: light the surface gives off itself
 
 
 def surf_state(world):
@@ -1484,6 +1489,8 @@ def surf_state(world):
             st["bright"] = crater_field(world + "/bright", 7, 0.05, 0.11, 1.0)
         elif world == "pluto":
             st["craters"] = crater_field(world, 14, 0.04, 0.12, 2.0)
+        elif world in STATE_INIT:
+            STATE_INIT[world](st)
         _SURF[world] = st
     return _SURF[world]
 
@@ -1698,7 +1705,12 @@ def globe_sample(world, u, v, strong):
     if d2 > 1.0:
         return None, 0.0
     z = math.sqrt(1.0 - d2)
-    return mul3(SURFACES[world](st, x, y, z), shade_globe(x, y, z, strong)), 1.0
+    c = mul3(SURFACES[world](st, x, y, z), shade_globe(x, y, z, strong))
+    if world in SURFACE_GLOW:
+        glow = SURFACE_GLOW[world](st, x, y, z)
+        if glow is not None:
+            c = lerp3(c, glow[0], glow[1])
+    return c, 1.0
 
 
 def shade_globe(x, y, z, strong):
@@ -1777,6 +1789,280 @@ for _id in WORLDS:
     GUI["%s.png" % _id] = (lambda w=_id: render_body(w, GUI_SIZE, "icon"))
 
 
+# --- map icons of the worlds that have no sky body here -----------------------------------------------------
+# The rocket console's map needs an icon for every destination and for the sun. These ten worlds get their sky
+# bodies from tools/gen_sky_textures.py; here they only get a 32x32 map icon in the family style, from each world's
+# own block palette (tools/gen_planet_textures.py) and PlanetAccents. Ids are the destinations' lang ids.
+def great_arcs(name, count, width):
+    """Random great-circle arcs: (normal, centre, reach, width). A point is on an arc when it is close to the
+    circle's plane and within ``reach`` of the arc's centre."""
+    rng = random.Random(seed_for(name + "/arcs"))
+    out = []
+    while len(out) < count:
+        n = (rng.uniform(-1, 1), rng.uniform(-1, 1), rng.uniform(-0.5, 0.5))
+        c = (rng.uniform(-0.8, 0.8), rng.uniform(-0.8, 0.8), rng.uniform(0.3, 1.0))
+        ln = math.sqrt(n[0] ** 2 + n[1] ** 2 + n[2] ** 2)
+        lc = math.sqrt(c[0] ** 2 + c[1] ** 2 + c[2] ** 2)
+        if ln < 0.3 or lc < 0.3:
+            continue
+        out.append(((n[0] / ln, n[1] / ln, n[2] / ln), (c[0] / lc, c[1] / lc, c[2] / lc),
+                    rng.uniform(0.8, 1.5), width * rng.uniform(0.7, 1.3)))
+    return out
+
+
+def arc_cover(arcs, x, y, z, wobble):
+    best = 0.0
+    for n, c, reach, width in arcs:
+        d = abs(x * n[0] + y * n[1] + z * n[2] + wobble)
+        if d >= width:
+            continue
+        far = math.sqrt((x - c[0]) ** 2 + (y - c[1]) ** 2 + (z - c[2]) ** 2)
+        if far < reach:
+            best = max(best, (1.0 - d / width) * clamp((reach - far) * 4.0))
+    return best
+
+
+def surf_home(st, x, y, z):
+    n = st["n"]
+    land = n.fbm(x * 1.5 + 2.0, y * 1.5 + 7.0, z * 1.5, 4)
+    sea = ramp3([(0.06, 0.16, 0.44), (0.10, 0.28, 0.62), (0.16, 0.42, 0.76)], (land - 0.2) * 3.0)
+    c = sea
+    if land > 0.52:
+        dry = n.fbm(x * 2.6 + 11, y * 2.6, z * 2.6 + 3, 3) - abs(y) * 0.25
+        ground = ramp3([(0.14, 0.42, 0.16), (0.24, 0.56, 0.22), (0.50, 0.58, 0.28), (0.74, 0.64, 0.38)],
+                       dry * 1.6 - 0.2)
+        c = lerp3(sea, ground, clamp((land - 0.52) * 30.0))
+    cap = abs(y) + (n.fbm(x * 4, y * 4, z * 4 + 5, 2) - 0.5) * 0.18
+    if cap > 0.86:
+        c = lerp3(c, (0.95, 0.97, 1.0), clamp((cap - 0.86) * 14.0))
+    cloud = n.fbm(x * 2.2 + y * 1.2 + 30, y * 4.4 + 9, z * 2.2, 4)
+    return lerp3(c, (0.96, 0.97, 0.98), clamp((cloud - 0.53) * 6.0) * 0.92)
+
+
+def surf_luna(st, x, y, z):
+    n = st["n"]
+    c = ramp3([(0.52, 0.53, 0.54), (0.64, 0.65, 0.66), (0.76, 0.77, 0.78), (0.86, 0.87, 0.88)],
+              n.fbm(x * 2.4 + 4, y * 2.4, z * 2.4, 4) * 1.3 - 0.15)
+    mare = n.fbm(x * 1.25 + 21, y * 1.25 + 5, z * 1.25, 3)
+    c = lerp3(c, (0.30, 0.31, 0.34), clamp((mare - 0.50) * 9.0) * 0.85)      # lunar basalt
+    return mul3(c, crater_shade(st["craters"], x, y, z, 0.38, 0.30))
+
+
+def surf_mars(st, x, y, z):
+    n = st["n"]
+    c = ramp3([(0.56, 0.24, 0.12), (0.71, 0.33, 0.16), (0.80, 0.42, 0.22), (0.88, 0.60, 0.40)],
+              n.fbm(x * 2.2, y * 2.2 + 8, z * 2.2, 4) * 1.3 - 0.15)
+    mare = n.fbm(x * 1.5 + 13, y * 1.9 + 3, z * 1.5, 3) - abs(y + 0.15) * 0.18
+    c = lerp3(c, (0.26, 0.13, 0.10), clamp((mare - 0.46) * 9.0) * 0.82)      # the dark maria
+    c = mul3(c, crater_shade(st["craters"], x, y, z, 0.22, 0.14))
+    cap = -y + (n.fbm(x * 5 + 2, y * 5, z * 5, 2) - 0.5) * 0.14
+    if cap > 0.80:
+        c = lerp3(c, (0.97, 0.94, 0.90), clamp((cap - 0.80) * 16.0))
+    if y > 0.90:
+        c = lerp3(c, (0.92, 0.86, 0.80), clamp((y - 0.90) * 14.0))
+    return c
+
+
+def surf_greenxertz(st, x, y, z):
+    n = st["n"]
+    t = n.fbm(x * 2.0 + 3, y * 2.0, z * 2.0, 4)
+    c = ramp3([(0.08, 0.26, 0.13), (0.11, 0.38, 0.19), (0.18, 0.56, 0.30), (0.25, 0.75, 0.44), (0.52, 0.90, 0.50)],
+              t * 1.5 - 0.25)
+    sea = n.fbm(x * 1.6 + 40, y * 1.6 + 9, z * 1.6, 3)
+    c = lerp3(c, (0.07, 0.30, 0.36), clamp((sea - 0.56) * 12.0) * 0.9)       # teal seas
+    glow = n.fbm(x * 6 + 5, y * 6, z * 6 + 2, 2)
+    return lerp3(c, (0.65, 1.0, 0.30), clamp((glow - 0.66) * 9.0) * 0.7)     # glowcap groves
+
+
+def cindara_crack(st, x, y, z):
+    n = st["n"]
+    wx = (n.fbm(x * 2.0 + 50, y * 2.0, z * 2.0, 2) - 0.5) * 0.5
+    a = abs(n.fbm(x * 2.3 + 7 + wx, y * 2.3 + wx, z * 2.3, 2) - 0.5)
+    b = abs(n.fbm(x * 1.7 + 60, y * 1.7 + 31 - wx, z * 1.7 + 9, 2) - 0.5) * 1.5
+    return min(a, b)
+
+
+def surf_cindara(st, x, y, z):
+    n = st["n"]
+    c = ramp3([(0.22, 0.14, 0.12), (0.33, 0.21, 0.15), (0.45, 0.28, 0.19), (0.56, 0.36, 0.24)],
+              n.fbm(x * 3.0, y * 3.0 + 5, z * 3.0, 3) * 1.4 - 0.2)
+    e = cindara_crack(st, x, y, z)
+    return lerp3(c, (0.62, 0.20, 0.08), clamp(1.0 - e / 0.06) * 0.55)        # scorched edges of the plates
+
+
+def glow_cindara(st, x, y, z):
+    e = cindara_crack(st, x, y, z)
+    if e >= 0.04:
+        return None
+    t = 1.0 - e / 0.04
+    return lerp3((1.0, 0.36, 0.10), (1.0, 0.74, 0.36), t), clamp(t * 2.2) * 0.95
+
+
+def surf_glacira(st, x, y, z):
+    n = st["n"]
+    t = n.fbm(x * 2.0, y * 2.0, z * 2.0 + 4, 4)
+    c = ramp3([(0.12, 0.34, 0.56), (0.20, 0.50, 0.74), (0.42, 0.76, 0.94), (0.76, 0.92, 1.0), (0.96, 0.99, 1.0)],
+              t * 1.6 - 0.22)
+    cap = abs(y) + (n.fbm(x * 3 + 8, y * 3, z * 3, 3) - 0.5) * 0.45
+    c = lerp3(c, (0.97, 0.99, 1.0), clamp((cap - 0.52) * 5.0))               # the ice sheets reach far down
+    rift = abs(n.fbm(x * 2.6 + 70, y * 2.6 + 3, z * 2.6, 2) - 0.5)
+    return lerp3(c, (0.10, 0.30, 0.54), clamp(1.0 - rift / 0.03) * 0.65 * clamp(1.4 - cap * 1.4))
+
+
+def nyx_glint(st, x, y, z):
+    n = st["n"]
+    return n.fbm(x * 4.2 + 3, y * 4.2 + 17, z * 4.2, 2)
+
+
+def surf_nyxara(st, x, y, z):
+    n = st["n"]
+    t = n.fbm(x * 2.2 + 2, y * 2.2, z * 2.2, 4)
+    c = ramp3([(0.16, 0.11, 0.30), (0.24, 0.16, 0.42), (0.34, 0.19, 0.58), (0.46, 0.25, 0.72), (0.61, 0.36, 0.90)],
+              t * 1.5 - 0.22)
+    vein = abs(n.fbm(x * 2.8 + 90, y * 2.8, z * 2.8 + 6, 2) - 0.5)
+    return lerp3(c, (0.61, 0.36, 0.90), clamp(1.0 - vein / 0.035) * 0.6)     # crystal seams
+
+
+def glow_nyxara(st, x, y, z):
+    g = nyx_glint(st, x, y, z)
+    if g <= 0.72:
+        return None
+    return (0.90, 0.83, 0.98), clamp((g - 0.72) * 16.0) * 0.95               # nyx prisms catching the light
+
+
+def surf_europa(st, x, y, z):
+    n = st["n"]
+    c = ramp3([(0.72, 0.70, 0.62), (0.84, 0.82, 0.74), (0.93, 0.91, 0.84), (0.98, 0.97, 0.92)],
+              n.fbm(x * 2.0, y * 2.0, z * 2.0 + 6, 4) * 1.4 - 0.15)
+    chaos = n.fbm(x * 1.7 + 25, y * 1.7, z * 1.7 + 12, 3)
+    c = lerp3(c, (0.70, 0.52, 0.38), clamp((chaos - 0.60) * 7.0) * 0.5)      # chaos terrain
+    wob = (n.fbm(x * 3 + 5, y * 3 + 5, z * 3, 2) - 0.5) * 0.10
+    line = arc_cover(st["arcs"], x, y, z, wob)
+    return lerp3(c, (0.60, 0.32, 0.20), clamp(line * 1.6) * 0.9)             # the lineae
+
+
+def surf_titan(st, x, y, z):
+    n = st["n"]
+    band = 0.5 + 0.26 * math.sin(y * 5.2 + 0.6) + (n.fbm(x * 1.2, y * 3.2, z * 1.2 + 1, 3) - 0.5) * 0.5
+    c = ramp3([(0.62, 0.36, 0.14), (0.80, 0.52, 0.22), (0.90, 0.64, 0.30), (0.97, 0.78, 0.44)], band)
+    c = lerp3(c, (0.50, 0.28, 0.12), clamp((-y - 0.50) * 3.0) * 0.6)         # the dark polar hood
+    haze = clamp((0.42 - z) / 0.42)                                          # thick haze: the limb goes soft
+    return lerp3(c, (0.86, 0.58, 0.34), haze * 0.75)
+
+
+def _init_luna(st):
+    st["craters"] = crater_field("luna", 34, 0.05, 0.22, 2.0)
+
+
+def _init_mars(st):
+    st["craters"] = crater_field("mars", 12, 0.05, 0.14, 2.0)
+
+
+def _init_europa(st):
+    st["arcs"] = great_arcs("europa", 12, 0.04)
+
+
+ICON_SURFACES = {"home": surf_home, "luna": surf_luna, "mars": surf_mars, "greenxertz": surf_greenxertz,
+                 "cindara": surf_cindara, "glacira": surf_glacira, "nyxara": surf_nyxara, "europa": surf_europa,
+                 "titan": surf_titan}
+SURFACES.update(ICON_SURFACES)
+for _id in ICON_SURFACES:
+    BODY_RADIUS[_id] = 0.8
+STATE_INIT.update({"luna": _init_luna, "mars": _init_mars, "europa": _init_europa})
+SURFACE_GLOW.update({"cindara": glow_cindara, "nyxara": glow_nyxara})
+
+# The Orbital Station is not a globe: a ring on four spokes round a hub, two solar wings on a truss.
+ST_STEEL = [(54, 62, 76), (92, 104, 122), (140, 152, 168), (190, 200, 212), (232, 238, 244)]
+ST_PANEL = [(20, 44, 96), (34, 74, 150), (64, 118, 204)]
+ST_TEAL = [(23, 98, 91), (46, 196, 182), (170, 246, 236)]   # PlanetAccents' station pair and a glint
+
+
+def render_station(size=32, n=4):
+    img = Image.new("RGBA", (size, size), CLEAR)
+    px = img.load()
+    k = size / 32.0
+
+    def sample(fx, fy):
+        x, y = (fx - size / 2.0) / k, (fy - size / 2.0) / k                  # 32-px design space, origin centre
+        lit = clamp(0.5 - (x * 0.42 + y * 0.50) / 14.0)                      # the family's top-left key light
+        r = math.hypot(x, y)
+        if r <= 3.2:                                                         # hub and its window
+            return pick(ST_TEAL, 0.45 + lit * 0.5 if r > 1.3 else 0.99)
+        if r <= 4.6:
+            return pick(ST_STEEL, lit * 0.9 + 0.1)
+        if 7.6 <= r <= 10.6:                                                 # habitat ring
+            edge = 0.0 if r < 8.3 else (0.25 if r > 9.9 else 0.5)
+            return pick(ST_STEEL, clamp(lit * 0.8 + edge * 0.45))
+        ax, ay = abs(x), abs(y)
+        if 11.6 <= ax <= 15.6 and ay <= 6.4:                                 # solar wings
+            if ax < 12.2 or ax > 15.0 or ay > 5.8:
+                return ST_STEEL[1]
+            if int((y + 6.4) / 2.14) != int((y + 5.9) / 2.14):
+                return ST_PANEL[0]
+            return ST_PANEL[2] if (x * 0.42 + y * 0.50) < -4.0 else ST_PANEL[1]
+        if ay <= 0.9 and r < 11.6:                                           # truss through the hub
+            return ST_STEEL[2]
+        if ax <= 0.9 and r < 7.6:                                            # the other two spokes
+            return ST_STEEL[1]
+        return None
+
+    for py in range(size):
+        for pxx in range(size):
+            acc, cover = [0.0, 0.0, 0.0], 0
+            for sy in range(n):
+                for sx in range(n):
+                    c = sample(pxx + (sx + 0.5) / n, py + (sy + 0.5) / n)
+                    if c is not None:
+                        acc = [acc[i] + c[i] for i in range(3)]
+                        cover += 1
+            if cover * 2 >= n * n:
+                px[pxx, py] = (int(acc[0] / cover + 0.5), int(acc[1] / cover + 0.5), int(acc[2] / cover + 0.5), 255)
+    return img
+
+
+SUN_SIZE = 48
+SUN_DISC = 14.0    # disc radius in texels (a 28 px disc)
+SUN_GLOW = 23.0    # the corona has faded to nothing here
+
+
+def render_sun(size=SUN_SIZE, n=4):
+    """The map's sun: a yellow-white disc that warms to orange at the limb, inside a soft corona. The only icon with
+    soft alpha."""
+    img = Image.new("RGBA", (size, size), CLEAR)
+    px = img.load()
+    k = size / float(SUN_SIZE)
+    core, mid, rim, corona = hexc("#FFFBE0"), hexc("#FFE27A"), hexc("#F09A2C"), hexc("#FFBE5A")
+    for py in range(size):
+        for pxx in range(size):
+            r = g = b = cover = 0.0
+            for sy in range(n):
+                for sx in range(n):
+                    d = math.hypot(pxx + (sx + 0.5) / n - size / 2.0, py + (sy + 0.5) / n - size / 2.0) / k
+                    if d <= SUN_DISC:
+                        t = d / SUN_DISC
+                        c = lerp3(core, mid, clamp(t / 0.80) ** 2.0) if t < 0.80 else lerp3(mid, rim, (t - 0.80) / 0.20)
+                        a = 1.0
+                    elif d < SUN_GLOW:
+                        t = (d - SUN_DISC) / (SUN_GLOW - SUN_DISC)
+                        c, a = lerp3(rim, corona, clamp(t * 3.0)), 0.62 * (1.0 - t) ** 2.4
+                    else:
+                        continue
+                    r, g, b, cover = r + c[0] * a, g + c[1] * a, b + c[2] * a, cover + a
+            if cover > 0.0:
+                alpha = int(cover / (n * n) * 255.0 + 0.5)
+                if alpha > 0:
+                    px[pxx, py] = (int(clamp(r / cover) * 255.0 + 0.5), int(clamp(g / cover) * 255.0 + 0.5),
+                                   int(clamp(b / cover) * 255.0 + 0.5), alpha)
+    return img
+
+
+GUI_EXTRA = {}
+for _id in ICON_SURFACES:
+    GUI_EXTRA["%s.png" % _id] = (lambda w=_id: render_body(w, GUI_SIZE, "icon"))
+GUI_EXTRA["station.png"] = render_station
+GUI_EXTRA["sun.png"] = render_sun
+
+
 # --- output -------------------------------------------------------------------------------------------------
 def rel(path):
     try:
@@ -1795,7 +2081,7 @@ def save(make, path, force, optimize=False):
     return True
 
 
-SECTIONS = ("block", "item", "sky", "gui", "core")
+SECTIONS = ("block", "item", "sky", "gui", "gui_extra", "core")
 
 
 def main(argv=None):
@@ -1829,6 +2115,10 @@ def main(argv=None):
     if "gui" in only:
         print("gen_solar_art: map icons")
         for name, make in GUI.items():
+            save(make, os.path.join(tex, "gui", "planet", name), force, optimize=True)
+    if "gui_extra" in only:
+        print("gen_solar_art: map icons of the other worlds, the station and the sun")
+        for name, make in GUI_EXTRA.items():
             save(make, os.path.join(tex, "gui", "planet", name), force, optimize=True)
     if "core" in only:
         core = os.path.join(args.out, "core") if args.out else args.core_out

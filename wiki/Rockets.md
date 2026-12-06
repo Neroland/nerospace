@@ -7,10 +7,14 @@ for the uncrewed freight hull see [Cargo Rocket](Cargo-Rocket).
 ## Overview
 
 Deploy a rocket item onto a [launch pad](Rocket-Launch-Pad), fuel it, right-click it to open the flight
-console and press **Launch**. The console is a solar-system map: planets sit on orbits around the sun,
-a click selects one, and its moons (the Moon, Europa, Ganymede, Callisto, Titan) can be selected too.
-The panel lists the rocket tier and the suit modules that world needs, and whether you already meet them.
-Fuel, oxygen and power bars still say what they are and how full they are when you hover them.
+console and press **Launch**. The left of the console is a map of the solar system: every world sits on its
+orbit around the sun, with moons (the Moon, Europa, Ganymede, Callisto, Titan) and the Orbital Station beside
+their planet. Click a world, scroll over the map or use the arrow keys to set a course; a dotted line runs from
+where you are to the selected world, and worlds this rocket cannot reach yet are dimmed. Hover a world for its
+name and why it is locked. The card on the right shows the selected world's gravity, hazard and storms, the
+gear it needs (ticked when you wear it) and where you will land or dock. Below sit the fuel, oxygen and power
+gauges with the fuel slot and the cost of one trip, your inventory, and the launch status with **Launch** and
+**Take seat**. Press Enter to launch when the rocket is ready.
 You board as the engines light and arrive on the destination pad a few
 seconds later. Each tier reaches every destination of the tiers below it plus its own, so a Tier 3 or Tier 4
 rocket still flies to [Luna](Luna) and [Mars](Mars). Every rocket can fly home.
