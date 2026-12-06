@@ -9,16 +9,6 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- **Create compatibility (optional, data only).** Crushing Wheel recipes for Methane Ice, Deuterium Ice, Oxidant
-  Ice, Sulfur Crust and Perchlorate Crust (their usual drop, 75% one more and 75% an Experience Nugget), Raw
-  Nerosium to Nerosium Dust, and Twilight Crystal, Crazed Crystal, Mirror Crystal, Nyx Prism, Nyx Crystal Cluster,
-  Shard Drift, Void Crystal and Frost Crystal Cluster back to their shards; Millstone recipes for Ashstone to Ash
-  Dust and Tube Mat to Glowstone Dust. Launch pads, the Launch Controller and Gantry, Docking Rings, Landing Pods,
-  Cargo Pads, the Station Core, the Terraformer, the Quarry Controller and Frame, Solar Panels and the Village Core are
-  tagged `create:non_movable`, so a contraption cannot carry them away from the world data that
-  records their position. Every file loads only when Create is installed (Forge 1.20.1, Fabric 1.20.1, NeoForge
-  1.21.1); Nerospace does not depend on Create. New wiki page: Create Compatibility.
-
 - **The Solar System.** Nine more worlds to fly to: Mercury, Venus, Jupiter, Saturn, Uranus, Neptune, Pluto,
   Ganymede and Callisto, each with its own crust and surface blocks, an ore, weather, a Destination Compass and Star
   Guide steps. Hot worlds have lava seas and the cold ones frozen seas. Venus needs an Acid Lining and the giants a
@@ -40,8 +30,46 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Neroland Core 1.29.0 (now the minimum, for the solar ores) and NeroEconomy 0.9.2 (optional) are the compiled
-  versions.
+- Neroland Core 1.29.0 is now the minimum (the solar ores live there).
+
+## [2.12.0] - 2026-12-05
+
+### Added
+
+- **Map answers for Neroland Core 1.27.0.** A map mod (such as NeroMaps) can now draw five more things from
+  Nerospace, each scoped to the player looking at the map:
+  - **Lifeline.** On an airless world, an online player sees how far their suit's oxygen will carry them on foot
+    (walking pace, from their current tank and their real drain, suit, hazards and reclaimers included), a warning
+    ring where the tank reaches 20%, and up to four nearest places to refill: their own and shared stations' pads,
+    and launch pads and oxygen sources near them. Nothing in creative, spectator or a rocket.
+  - **Star Chart.** The Sol, Xertz, Red Giant, Glacira and Nyxara systems with their planets and moons, each marked
+    visited from the player's own visit record; a player's own and shared stations orbit Earth, and their own
+    cross-world cargo routes link the bodies. A world the server has turned off is left out.
+  - **Cargo routes.** A route's owner sees it as a directed line from pad to pad on the map, coloured by state:
+    flowing (a rocket is on its way), idle, or stalled (a rocket is holding).
+  - **Terraform stage field.** `nerospace:terraform`, stage 0 to 3 per chunk (rooted, hydrated, living), from the
+    Terraformers' saved radii and terraform regions, the same for every player.
+  - **Station cards.** A station marker opens the player's own `stations` link section for that station, with no
+    crew list and no actions.
+- New pure rules with their own unit tests: `OxygenReach`, `RouteFlowRule`, `TerraformStageField`, `StarChart`; the
+  map layers are also run through Core's `MapLayerConformance`.
+- English text for the cargo-route layer, the route states, the Lifeline, the terraform field and every chart body.
+- New wiki page: Map Layers.
+- **Create compatibility (optional, data only).** Crushing Wheel recipes for Methane Ice, Deuterium Ice, Oxidant
+  Ice, Sulfur Crust and Perchlorate Crust (their usual drop, 75% one more and 75% an Experience Nugget), Raw
+  Nerosium to Nerosium Dust, and Twilight Crystal, Crazed Crystal, Mirror Crystal, Nyx Prism, Nyx Crystal Cluster,
+  Shard Drift, Void Crystal and Frost Crystal Cluster back to their shards; Millstone recipes for Ashstone to Ash
+  Dust and Tube Mat to Glowstone Dust. Launch pads, the Launch Controller and Gantry, Docking Rings, Landing Pods,
+  Cargo Pads, the Station Core, the Terraformer, the Quarry Controller and Frame, Solar Panels and the Village Core are
+  tagged `create:non_movable`, so a contraption cannot carry them away from the world data that
+  records their position. Every file loads only when Create is installed (Forge 1.20.1, Fabric 1.20.1, NeoForge
+  1.21.1); Nerospace does not depend on Create. New wiki page: Create Compatibility.
+
+### Changed
+
+- Neroland Core 1.27.0 and NeroEconomy 0.10.0 (optional) are the compiled versions.
+- The link module's `stations` section accepts `members=omit`, which leaves the crew list out of each row (the
+  station card uses it); without it the section is unchanged.
 - Loader patch updates: NeoForge 21.1.268 (1.21.1), 26.1.2.130, 26.2.0.95 and 26.3.0.119; Forge 66.1.9 (26.3); Fabric API 0.92.13 (1.20.1), 0.116.19 (1.21.1), 0.141.7 (1.21.11), 0.155.4 (26.1.2),
   0.161.1 (26.2) and 0.169.0 (26.3).
 

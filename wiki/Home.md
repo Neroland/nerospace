@@ -106,6 +106,8 @@ land centred on a pad, or on an automatic Landing Pod: see **[Landing Pads](Land
   planets, environment and visits, contributing oxygen, and applying reversible terraforming overlays.
 - **[Mod Compatibility](Mod-Compatibility)** — what Nerospace shares with the other mods in your pack:
   energy, fluids and items cross the mod boundary; gas stays Nerospace-side.
+- **[Map Layers](Map-Layers)** — what a map mod (such as NeroMaps) shows from Nerospace: stations, pads, cargo
+  routes, the oxygen Lifeline, the Star Chart and the terraform field, each only for the player looking.
 - **[Create Compatibility](Create-Compatibility)** — optional Crushing Wheel and Millstone recipes and the blocks a
   Create contraption leaves in place; loads only when Create is installed.
 - **[Colony Buildings](Colony-Buildings)** — planetary homes, works, farms and landmarks that NeroColonies

@@ -300,12 +300,15 @@ public final class NerospaceLinkSnapshots implements LinkSnapshotProvider {
                         entry));
             }
             // Members: every visible station is one the requester owns or belongs to, so they are a party to
-            // this list. UUID strings only — never names; never shown to anyone else.
-            JsonArray members = new JsonArray();
-            for (String m : entry.members()) {
-                members.add(m);
+            // this list. UUID strings only — never names; never shown to anyone else. 2.12.0: members=omit
+            // (a map marker card) leaves the list out, so a card never shows the crew.
+            if (!omitMembers(params)) {
+                JsonArray members = new JsonArray();
+                for (String m : entry.members()) {
+                    members.add(m);
+                }
+                row.add("members", members);
             }
-            row.add("members", members);
             rows.add(row);
         }
         root.add("stations", rows);
@@ -314,6 +317,11 @@ public final class NerospaceLinkSnapshots implements LinkSnapshotProvider {
         root.addProperty("registry_capacity", StationRegistry.MAX_STATIONS);
         root.addProperty("registry_full", registry.isFull());
         return root;
+    }
+
+    /** Whether the request asks for the station rows without their member list ({@code members=omit}). */
+    static boolean omitMembers(@org.jetbrains.annotations.Nullable Map<String, String> params) {
+        return params != null && "omit".equals(params.get("members"));
     }
 
     // --- planets ------------------------------------------------------------

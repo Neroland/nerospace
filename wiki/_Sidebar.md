@@ -119,6 +119,7 @@
 - [Public Integration API](Public-API)
 - [Mod Compatibility](Mod-Compatibility)
 - [Create Compatibility](Create-Compatibility)
+- [Map Layers](Map-Layers)
 - [Saved-Data Backups](Saved-Data-Backups)
 - [Roadmap](Roadmap)
 - [Future Features](Future-Features)
