@@ -29,6 +29,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Living ground on the new worlds.** Terraformed solar worlds seed livestock at the Living stage: Ember Strutters
   on Mercury and Venus, Dune Drifters on Jupiter and Saturn, Woolly Drifts on Uranus, Neptune and Pluto, and Moon
   Hoppers on Ganymede and Callisto.
+- **Gallery.** `/nerospace gallery` shows the new worlds' blocks, compasses and linings, and now also every
+  Neroland Core ore and raw material whose home is Nerospace, the nine solar ores included.
 - **Living passengers.** A leashed animal can ride along in a rocket. One seat stays free for a pilot, sneak-using
   the rocket with no lead in hand sets the animals down, and an animal that cannot make the trip is left safely at
   the pad.
