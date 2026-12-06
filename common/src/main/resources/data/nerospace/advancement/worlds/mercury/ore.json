@@ -5,7 +5,10 @@
       "conditions": {
         "items": [
           {
-            "items": "nerospace:mercury_ore"
+            "items": [
+              "nerolandcore:raw_cinnabar",
+              "nerolandcore:cinnabar_ore"
+            ]
           }
         ]
       },

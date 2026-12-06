@@ -4,7 +4,7 @@
   "size": 7,
   "targets": [
     {
-      "state": "nerospace:pluto_ore",
+      "state": "nerolandcore:charonite_ore",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:nitrogen_ice"

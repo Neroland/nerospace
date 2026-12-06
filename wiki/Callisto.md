@@ -13,7 +13,7 @@ The outermost Galilean moon, outside the worst of the belt: ancient craters, dar
 | Weather | Crater Dust |
 | Place | Moon of [Jupiter](Jupiter) |
 
-The ground is solid. Callisto's stone is `callisto_ice`, the surface is `crater_regolith`, and `callisto_ore` generates in the crust. `crater_bricks` craft from four crust blocks. A terraformer can root the ground; a finished patch becomes breathable.
+The ground is solid. Callisto's stone is `callisto_ice`, the surface is `crater_regolith`, and Callistite Ore (`nerolandcore:callistite_ore`, from Neroland Core) generates in the crust and drops Raw Callistite. `crater_bricks` craft from four crust blocks. A terraformer can root the ground; a finished patch becomes breathable. Living ground is stocked with Moon Hoppers.
 
 Pick Callisto on the rocket's solar-system map. Its parent lists it with the other moons.
 

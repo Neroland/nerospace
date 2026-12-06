@@ -1,11 +1,11 @@
 {
   "title": "quest.nerospace.worlds_apart.callisto_prospector.title",
   "description": "quest.nerospace.worlds_apart.callisto_prospector.desc",
-  "icon": "nerospace:callisto_ore",
+  "icon": "nerolandcore:raw_callistite",
   "objectives": [
     {
       "type": "neroquests:collect_item",
-      "item": "nerospace:callisto_ore",
+      "item": "nerolandcore:raw_callistite",
       "count": 8
     }
   ],

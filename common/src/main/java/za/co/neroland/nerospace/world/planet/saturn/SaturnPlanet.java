@@ -19,7 +19,7 @@ public final class SaturnPlanet extends PlanetDefinition {
 
     public static final double PEAK = 0.55;
     public static final double FLOOR = 0.06;
-    public static final double PLANET_SOLAR = 6.0;
+    public static final double PLANET_SOLAR = 6.8;
     public static final WeatherParams WEATHER = new WeatherParams(WeatherEvent.RING_SNOW, 80000L,
             4000, 9000);
 

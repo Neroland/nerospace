@@ -19,7 +19,7 @@ public final class GanymedePlanet extends PlanetDefinition {
 
     public static final double PEAK = 0.5;
     public static final double FLOOR = 0.06;
-    public static final double PLANET_SOLAR = 7.0;
+    public static final double PLANET_SOLAR = 7.4;
     public static final WeatherParams WEATHER = new WeatherParams(WeatherEvent.RAD_BELT, 80000L,
             4000, 8000);
 

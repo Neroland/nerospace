@@ -1,11 +1,11 @@
 {
   "title": "quest.nerospace.worlds_apart.pluto_prospector.title",
   "description": "quest.nerospace.worlds_apart.pluto_prospector.desc",
-  "icon": "nerospace:pluto_ore",
+  "icon": "nerolandcore:raw_charonite",
   "objectives": [
     {
       "type": "neroquests:collect_item",
-      "item": "nerospace:pluto_ore",
+      "item": "nerolandcore:raw_charonite",
       "count": 8
     }
   ],

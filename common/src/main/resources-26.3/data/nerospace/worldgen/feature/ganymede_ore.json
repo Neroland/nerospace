@@ -4,7 +4,7 @@
   "size": 7,
   "targets": [
     {
-      "state": "nerospace:ganymede_ore",
+      "state": "nerolandcore:ganymedite_ore",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:ganymede_ice"

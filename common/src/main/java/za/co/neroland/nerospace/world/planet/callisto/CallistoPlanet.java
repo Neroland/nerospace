@@ -19,7 +19,7 @@ public final class CallistoPlanet extends PlanetDefinition {
 
     public static final double PEAK = 0.55;
     public static final double FLOOR = 0.07;
-    public static final double PLANET_SOLAR = 6.4;
+    public static final double PLANET_SOLAR = 6.7;
     public static final WeatherParams WEATHER = new WeatherParams(WeatherEvent.CRATER_DUST, 110000L,
             3000, 7000);
 

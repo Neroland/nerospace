@@ -13,7 +13,7 @@ A crushing oven of sulfuric cloud over a basalt crust. Acid rain eats an unlined
 | Weather | Acid Rain |
 | Place | Orbits the Sun on its own |
 
-The ground is solid. Venus's stone is `venus_basalt`, the surface is `acid_crust`, and `venus_ore` generates in the crust. `pyrite_bricks` craft from four crust blocks. A terraformer can root the ground; the air stays unbreathable.
+The ground is solid. Venus's stone is `venus_basalt`, the surface is `acid_crust`, and Tesserite Ore (`nerolandcore:tesserite_ore`, from Neroland Core) generates in the crust and drops Raw Tesserite. `pyrite_bricks` craft from four crust blocks. A terraformer can root the ground; the air stays unbreathable. Living ground is stocked with Ember Strutters.
 
 Pick Venus on the rocket's solar-system map. It is drawn on its own orbit.
 

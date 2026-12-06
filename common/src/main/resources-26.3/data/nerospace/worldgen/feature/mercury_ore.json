@@ -4,7 +4,7 @@
   "size": 7,
   "targets": [
     {
-      "state": "nerospace:mercury_ore",
+      "state": "nerolandcore:cinnabar_ore",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:scorched_basalt"

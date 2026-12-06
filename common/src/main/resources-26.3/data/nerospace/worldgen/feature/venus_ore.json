@@ -4,7 +4,7 @@
   "size": 7,
   "targets": [
     {
-      "state": "nerospace:venus_ore",
+      "state": "nerolandcore:tesserite_ore",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:venus_basalt"

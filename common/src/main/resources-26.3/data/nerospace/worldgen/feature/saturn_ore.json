@@ -4,7 +4,7 @@
   "size": 7,
   "targets": [
     {
-      "state": "nerospace:saturn_ore",
+      "state": "nerolandcore:cronium_ore",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:saturn_ice"

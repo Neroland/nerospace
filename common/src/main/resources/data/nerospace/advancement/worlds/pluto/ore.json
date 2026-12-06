@@ -5,7 +5,10 @@
       "conditions": {
         "items": [
           {
-            "items": "nerospace:pluto_ore"
+            "items": [
+              "nerolandcore:raw_charonite",
+              "nerolandcore:charonite_ore"
+            ]
           }
         ]
       },

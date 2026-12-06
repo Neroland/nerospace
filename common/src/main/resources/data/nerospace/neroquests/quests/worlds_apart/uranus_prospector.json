@@ -1,11 +1,11 @@
 {
   "title": "quest.nerospace.worlds_apart.uranus_prospector.title",
   "description": "quest.nerospace.worlds_apart.uranus_prospector.desc",
-  "icon": "nerospace:uranus_ore",
+  "icon": "nerolandcore:raw_caelite",
   "objectives": [
     {
       "type": "neroquests:collect_item",
-      "item": "nerospace:uranus_ore",
+      "item": "nerolandcore:raw_caelite",
       "count": 8
     }
   ],

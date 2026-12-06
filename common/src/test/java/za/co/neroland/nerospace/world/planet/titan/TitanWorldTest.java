@@ -64,7 +64,9 @@ class TitanWorldTest {
         assertTrue(t().weather().hasWeather());
         assertFalse(t().secondaryWeather().hasWeather());
         assertEquals(WeatherEvent.METHANE_RAIN, WeatherEvent.byName("METHANE_RAIN"));
-        assertEquals(WeatherEvent.values().length - 1, WeatherEvent.METHANE_RAIN.ordinal(), "appended last");
+        // Appended after the 2.6 events (later events, such as the solar-system worlds', come after it).
+        assertEquals(WeatherEvent.FLARE.ordinal() + 1, WeatherEvent.METHANE_RAIN.ordinal(), "appended after FLARE");
+        assertEquals(6, WeatherEvent.METHANE_RAIN.ordinal(), "Titan's event keeps its place");
     }
 
     @Test

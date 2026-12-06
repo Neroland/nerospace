@@ -13,7 +13,7 @@ Jupiter's largest moon: grooved ice lanes and a rockier ancient terrain, still i
 | Weather | Rad Belt |
 | Place | Moon of [Jupiter](Jupiter) |
 
-The ground is solid. Ganymede's stone is `ganymede_ice`, the surface is `grooved_terrain`, and `ganymede_ore` generates in the crust. `groove_bricks` craft from four crust blocks. A terraformer can root the ground; a finished patch becomes breathable.
+The ground is solid. Ganymede's stone is `ganymede_ice`, the surface is `grooved_terrain`, and Ganymedite Ore (`nerolandcore:ganymedite_ore`, from Neroland Core) generates in the crust and drops Raw Ganymedite. `groove_bricks` craft from four crust blocks. A terraformer can root the ground; a finished patch becomes breathable. Living ground is stocked with Moon Hoppers.
 
 Pick Ganymede on the rocket's solar-system map. Its parent lists it with the other moons.
 

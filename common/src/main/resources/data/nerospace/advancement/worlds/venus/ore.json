@@ -5,7 +5,10 @@
       "conditions": {
         "items": [
           {
-            "items": "nerospace:venus_ore"
+            "items": [
+              "nerolandcore:raw_tesserite",
+              "nerolandcore:tesserite_ore"
+            ]
           }
         ]
       },

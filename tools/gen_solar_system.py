@@ -1,30 +1,25 @@
 #!/usr/bin/env python3
-"""Generate the solar-system worlds added beside Titan: data, Java planet rows, textures, lang.
+"""Generate the solar-system worlds added beside Titan: data, Java planet rows, lang, quests, wiki pages.
 
 The worldgen noise is Titan's pipeline with the planet id, surface blocks and sea level swapped, so each
-world is a real solid crust (caves, hills, four biomes) rather than an empty box. Textures are painted
-here, in the same additive 16x16 style as tools/gen_planet_textures.py. Edit this table, then run:
+world is a real solid crust (caves, hills, four biomes) rather than an empty box. Edit this table, then run:
 
     python3 tools/gen_solar_system.py
     python3 tools/gen_sky_overlays.py
 
-Existing files are overwritten for generated paths (the outputs are owned by this script). Block textures
-are still additive unless --force is passed.
+Existing files are overwritten for generated paths (the outputs are owned by this script). Textures (blocks,
+compasses, linings, sky discs and planet icons) are painted by tools/gen_solar_art.py, not here.
+
+Each world's ore is Neroland Core's (1.29.0+), like Titan's nerolandcore:clathrate_ore: Nerospace registers no
+ore block or item for it and only names it by id (worldgen, terraform table, advancements, quests, Star Guide).
+Core owns its block, raw item, loot, tags and art. The raw drop is nerolandcore:raw_<mineral>.
 """
 from __future__ import annotations
 
 import json
 import os
-import random
 import shutil
-import sys
-import zlib
 from pathlib import Path
-
-try:
-    from PIL import Image, ImageDraw
-except ModuleNotFoundError:
-    raise SystemExit("gen_solar_system: install pillow (pip install pillow)")
 
 REPO = Path(__file__).resolve().parent.parent
 COMMON = REPO / "common" / "src" / "main"
@@ -35,77 +30,89 @@ JAVA = COMMON / "java" / "za" / "co" / "neroland" / "nerospace"
 ASSETS = RES / "assets" / "nerospace"
 
 # id, English name, tier, gravity, hazard, archetype, temp band, radiation, day ticks,
-# solar, daylight peak, daylight floor, weather event, mean interval, min dur, max dur,
+# solar (high enough that the day-average clears SolarMath.LEGACY_FLAT 2.0, SolarAverageTest), daylight peak,
+# daylight floor, weather event, mean interval, min dur, max dur,
 # mining speed, miner tier, salt, colony profile, no atmosphere,
-# crust, surface, accent, ore, bricks,
+# crust, surface, accent, ore (a Neroland Core block id), bricks,
 # map colour, sound, sky zenith/horizon/fog/night zenith/night horizon,
 # accent argb, dark argb, sea level, continentalness octave, parent lang or "",
 # orbit au, orbit angle turns, pressure, acid, gear words for the wiki.
 WORLDS = [
     ("mercury", "Mercury", 3, 0.38, "HEAT", "VOLCANIC", "INFERNAL", 3, 176000, 4.6, 1.0, 0.14,
      "SOLAR_SCORCH", 90000, 3000, 7000, 0.85, 2, "0x4D455243L", "scorched_basin", False,
-     "scorched_basalt", "sunbaked_regolith", "caloris_glass", "mercury_ore", "scorched_bricks",
+     "scorched_basalt", "sunbaked_regolith", "caloris_glass", "nerolandcore:cinnabar_ore", "scorched_bricks",
      "TERRACOTTA_ORANGE", "BASALT", "#2A1008", "#E07030", "#C45A28", "#100404", "#3A1408",
      "0xFFE07030", "0xFF6A3018", 12, -7, "", 0.39, 0.12, False, False,
      "Thermal Weave and Rad Lining",
      "A sun-baked iron crust. Days are long and blinding, nights hard and cold, and the open ground is irradiated."),
     ("venus", "Venus", 4, 0.90, "HEAT", "VOLCANIC", "INFERNAL", 1, 243000, 12.0, 0.42, 0.06,
      "ACID_RAIN", 70000, 5000, 11000, 0.6, 3, "0x56454E55L", "acid_shore", True,
-     "venus_basalt", "acid_crust", "pyrite_sand", "venus_ore", "pyrite_bricks",
+     "venus_basalt", "acid_crust", "pyrite_sand", "nerolandcore:tesserite_ore", "pyrite_bricks",
      "COLOR_YELLOW", "STONE", "#6A4010", "#E8C040", "#C48820", "#2A1808", "#4A3010",
      "0xFFE8C040", "0xFF6A4010", 18, -8, "", 0.72, 0.38, False, True,
      "Thermal Weave and Acid Lining",
      "A crushing oven of sulfuric cloud over a basalt crust. Acid rain eats an unlined suit. The air never becomes breathable."),
-    ("jupiter", "Jupiter", 4, 1.65, "RADIATION", "GAS_GIANT", "COLD", 3, 10000, 5.2, 0.7, 0.08,
+    ("jupiter", "Jupiter", 4, 1.65, "RADIATION", "GAS_GIANT", "COLD", 3, 10000, 5.3, 0.7, 0.08,
      "BAND_STORM", 50000, 4000, 9000, 0.5, 4, "0x4A555049L", "metallic_deck", True,
-     "metallic_hydrogen", "ammonia_cloudstone", "red_spot_stone", "jupiter_ore", "band_bricks",
+     "metallic_hydrogen", "ammonia_cloudstone", "red_spot_stone", "nerolandcore:jovium_ore", "band_bricks",
      "COLOR_ORANGE", "METAL", "#3A2010", "#E09040", "#C06020", "#140808", "#3A2018",
      "0xFFE09040", "0xFF6A2808", 8, -11, "", 2.4, 0.55, True, False,
      "Rad Lining and Pressure Lining",
      "A solid metallic-hydrogen deck under the cloud bands, heavy to walk and washed in magnetospheric radiation. The Great Red Spot is a stone basin."),
-    ("saturn", "Saturn", 4, 1.06, "COLD", "GAS_GIANT", "FRIGID", 1, 11000, 6.0, 0.55, 0.06,
+    ("saturn", "Saturn", 4, 1.06, "COLD", "GAS_GIANT", "FRIGID", 1, 11000, 6.8, 0.55, 0.06,
      "RING_SNOW", 80000, 4000, 9000, 0.6, 3, "0x53415455L", "ring_plain", True,
-     "saturn_ice", "ring_dust_stone", "gold_haze_rock", "saturn_ore", "ring_bricks",
+     "saturn_ice", "ring_dust_stone", "gold_haze_rock", "nerolandcore:cronium_ore", "ring_bricks",
      "TERRACOTTA_YELLOW", "STONE", "#3A3020", "#E8D090", "#C4A060", "#141008", "#3A3020",
      "0xFFE8D090", "0xFF6A5430", 10, -10, "", 3.3, 0.72, True, False,
      "Cryo Weave and Pressure Lining",
      "A pale gold ice crust. Ring-shadow lanes stripe the ground, and ammonia snow falls in slow sheets."),
-    ("uranus", "Uranus", 4, 0.89, "COLD", "GAS_GIANT", "FRIGID", 0, 17200, 7.5, 0.4, 0.05,
+    ("uranus", "Uranus", 4, 0.89, "COLD", "GAS_GIANT", "FRIGID", 0, 17200, 9.2, 0.4, 0.05,
      "ICE_SQUALL", 60000, 5000, 10000, 0.55, 4, "0x5552414EL", "ice_giant_crust", True,
-     "uranus_ice", "methane_slate", "cyan_cloudstone", "uranus_ore", "cyan_bricks",
+     "uranus_ice", "methane_slate", "cyan_cloudstone", "nerolandcore:caelite_ore", "cyan_bricks",
      "COLOR_CYAN", "GLASS", "#103038", "#40E0D0", "#208888", "#041018", "#103038",
      "0xFF40E0D0", "0xFF106060", 14, -9, "", 4.2, 0.08, True, False,
      "Cryo Weave and Pressure Lining",
      "A featureless-looking methane ice giant up close is anything but: tilted seasons, cyan slate, and squalls that sand the crust smooth."),
-    ("neptune", "Neptune", 4, 1.14, "COLD", "GAS_GIANT", "FRIGID", 0, 16100, 8.0, 0.35, 0.05,
+    ("neptune", "Neptune", 4, 1.14, "COLD", "GAS_GIANT", "FRIGID", 0, 16100, 10.3, 0.35, 0.05,
      "DARK_STORM", 45000, 5000, 12000, 0.5, 4, "0x4E455054L", "wind_crust", True,
-     "neptune_ice", "wind_ridge_stone", "dark_storm_basalt", "neptune_ore", "storm_bricks",
+     "neptune_ice", "wind_ridge_stone", "dark_storm_basalt", "nerolandcore:abyssite_ore", "storm_bricks",
      "COLOR_BLUE", "DEEPSLATE", "#081028", "#2060E0", "#1840A0", "#040814", "#101830",
      "0xFF2060E0", "0xFF102060", 16, -8, "", 5.0, 0.84, True, False,
      "Cryo Weave and Pressure Lining",
      "The deepest blue ice, cut by wind ridges. Dark storms crawl the crust and the sun is a small hard point."),
     ("pluto", "Pluto", 4, 0.07, "COLD", "FROZEN", "FRIGID", 0, 153000, 16.0, 0.22, 0.04,
      "NITROGEN_SNOW", 100000, 4000, 8000, 0.75, 3, "0x504C5554L", "nitrogen_plain", False,
-     "nitrogen_ice", "tholin_frost", "pluto_rock", "pluto_ore", "nitrogen_bricks",
+     "nitrogen_ice", "tholin_frost", "pluto_rock", "nerolandcore:charonite_ore", "nitrogen_bricks",
      "COLOR_LIGHT_BLUE", "GLASS", "#101018", "#C8D0E0", "#8898B0", "#06060C", "#181820",
      "0xFFC8D0E0", "0xFF404858", 6, -6, "", 5.8, 0.22, False, False,
      "Cryo Weave",
      "Frozen nitrogen over a dark tholin rock. Gravity is a suggestion. The sun is a bright star and the snow never melts."),
-    ("ganymede", "Ganymede", 4, 0.15, "COLD", "FROZEN", "FRIGID", 2, 172000, 7.0, 0.5, 0.06,
+    ("ganymede", "Ganymede", 4, 0.15, "COLD", "FROZEN", "FRIGID", 2, 172000, 7.4, 0.5, 0.06,
      "RAD_BELT", 80000, 4000, 8000, 0.7, 3, "0x47414E59L", "grooved_ice", False,
-     "ganymede_ice", "grooved_terrain", "ganymede_rock", "ganymede_ore", "groove_bricks",
+     "ganymede_ice", "grooved_terrain", "ganymede_rock", "nerolandcore:ganymedite_ore", "groove_bricks",
      "COLOR_GRAY", "STONE", "#1A1C22", "#C0C8D0", "#808890", "#08080C", "#202028",
      "0xFFC0C8D0", "0xFF404850", 10, -7, "jupiter", 2.55, 0.62, False, False,
      "Cryo Weave and Rad Lining",
      "Jupiter's largest moon: grooved ice lanes and a rockier ancient terrain, still inside the radiation belt."),
-    ("callisto", "Callisto", 3, 0.13, "COLD", "BARREN_MOON", "COLD", 0, 400000, 6.4, 0.55, 0.07,
+    ("callisto", "Callisto", 3, 0.13, "COLD", "BARREN_MOON", "COLD", 0, 400000, 6.7, 0.55, 0.07,
      "CRATER_DUST", 110000, 3000, 7000, 0.8, 2, "0x43414C4CL", "crater_field", False,
-     "callisto_ice", "crater_regolith", "callisto_rock", "callisto_ore", "crater_bricks",
+     "callisto_ice", "crater_regolith", "callisto_rock", "nerolandcore:callistite_ore", "crater_bricks",
      "COLOR_BROWN", "STONE", "#1A1410", "#A08060", "#6A5040", "#0C0806", "#2A2018",
      "0xFFA08060", "0xFF4A3828", 8, -6, "jupiter", 2.7, 0.33, False, False,
      "a Tier 2 Pathfinder suit (mild cold)",
      "The outermost Galilean moon, outside the worst of the belt: ancient craters, dark ice, and dust that hangs after a strike."),
 ]
+
+
+# The stage-3 livestock each world's terraform table seeds (and its Living biome spawns), always an existing
+# Nerospace species: the hot worlds take Cindara's strutter, the gas giants Titan's drifter, the outer ice worlds
+# Glacira's woolly drift and the Jovian moons Luna's hopper.
+FAUNA = {
+    "mercury": "ember_strutter", "venus": "ember_strutter",
+    "jupiter": "dune_drifter", "saturn": "dune_drifter",
+    "uranus": "woolly_drift", "neptune": "woolly_drift", "pluto": "woolly_drift",
+    "ganymede": "moon_hopper", "callisto": "moon_hopper",
+}
 
 
 def W(i):
@@ -118,6 +125,28 @@ def W(i):
 
 def worlds():
     return [W(i) for i in range(len(WORLDS))]
+
+
+def core_path(w) -> str:
+    """The ore's path in Neroland Core, e.g. cinnabar_ore."""
+    ns, path = w["ore"].split(":")
+    if ns != "nerolandcore" or not path.endswith("_ore"):
+        raise SystemExit("ore must be a nerolandcore:<mineral>_ore id: " + w["ore"])
+    return path
+
+
+def mineral(w) -> str:
+    """The mineral word, e.g. cinnabar."""
+    return core_path(w)[:-len("_ore")]
+
+
+def raw_item(w) -> str:
+    """Core's raw drop for the ore, e.g. nerolandcore:raw_cinnabar."""
+    return "nerolandcore:raw_" + mineral(w)
+
+
+def mineral_name(w) -> str:
+    return mineral(w).replace("_", " ").title()
 
 
 def rewrite(text: str, w: dict) -> str:
@@ -366,11 +395,12 @@ def biome(w, suffix, temp, downfall, fog, grass, water, features) -> dict:
     }
 
 
-def biome263(base: dict) -> dict:
-    out = dict(base)
-    out.pop("spawn_costs", None)
-    out.pop("spawners", None)
-    return out
+def biome263(base: dict, where: str) -> str:
+    """The 26.3 overlay text, exactly as tools/gen_biome_overlays.py writes it (BiomeOverlay26_3Test checks it)."""
+    import sys
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import gen_biome_overlays
+    return json.dumps(gen_biome_overlays.convert(base, where), indent=2, sort_keys=True) + "\n"
 
 
 def loot(item: str, modern: bool) -> dict:
@@ -450,7 +480,7 @@ def ore_feature(w, modern: bool) -> dict:
             "discard_chance_on_air_exposure": 0.4,
             "size": 7,
             "targets": [{
-                "state": "nerospace:" + w["ore"],
+                "state": w["ore"],
                 "target": {"predicate_type": "minecraft:block_match", "block": "nerospace:" + w["crust"]},
             }],
         }
@@ -460,7 +490,7 @@ def ore_feature(w, modern: bool) -> dict:
             "discard_chance_on_air_exposure": 0.4,
             "size": 7,
             "targets": [{
-                "state": {"Name": "nerospace:" + w["ore"]},
+                "state": {"Name": w["ore"]},
                 "target": {"predicate_type": "minecraft:block_match", "block": "nerospace:" + w["crust"]},
             }],
         },
@@ -539,6 +569,7 @@ def java_terraform(w) -> str:
     return f'''package za.co.neroland.nerospace.world.planet.{w["id"]};
 
 import static za.co.neroland.nerospace.world.planet.TerraformTable.biome;
+import static za.co.neroland.nerospace.world.planet.TerraformTable.core;
 import static za.co.neroland.nerospace.world.planet.TerraformTable.mc;
 import static za.co.neroland.nerospace.world.planet.TerraformTable.ns;
 import static za.co.neroland.nerospace.world.planet.TerraformTable.w;
@@ -549,20 +580,20 @@ import java.util.Optional;
 import za.co.neroland.nerospace.world.planet.TerraformTable;
 import za.co.neroland.nerospace.world.planet.TerraformTable.Rule;
 
-/** {w["name"]} terraform table. The crust blocks convert; hydration is water. */
+/** {w["name"]} terraform table. The crust blocks convert; hydration is water. The ore is Neroland Core's. */
 public final class {cls}Terraform {{
 
     public static final TerraformTable TABLE = new TerraformTable("{w["id"]}",
             biome("terraformed_{w["id"]}_rooted"), biome("terraformed_{w["id"]}_hydrated"),
             biome("terraformed_{w["id"]}_living"),
             mc("coarse_dirt"), mc("dirt"),
-            List.of(ns("{w["crust"]}"), ns("{w["surface"]}"), ns("{w["accent"]}"), ns("{w["ore"]}")),
+            List.of(ns("{w["crust"]}"), ns("{w["surface"]}"), ns("{w["accent"]}")),
             Optional.empty(),
             mc("water"),
             List.of(w(mc("dead_bush"), 70), w(mc("short_dry_grass"), 30)),
             List.of(),
-            List.of(),
-            List.of(ns("{w["ore"]}")),
+            List.of(ns("{FAUNA[w["id"]]}")),
+            List.of(core("{core_path(w)}")),
             Optional.empty(), 0.05,
             mc("white_ash"),
             {rules});
@@ -582,7 +613,6 @@ def java_content(rows) -> str:
             (w["crust"], w["map_color"], w["sound"], "1.8F, 6.0F"),
             (w["surface"], w["map_color"], "STONE" if w["sound"] == "BASALT" else w["sound"], "0.6F"),
             (w["accent"], w["map_color"], w["sound"], "1.5F, 6.0F"),
-            (w["ore"], w["map_color"], "STONE", "3.0F, 3.0F"),
             (w["bricks"], w["map_color"], "STONE", "1.6F, 6.0F"),
         ):
             const = block.upper()
@@ -637,8 +667,8 @@ import za.co.neroland.nerospace.suit.SuitIds;
 import za.co.neroland.nerospace.suit.SuitModuleItem;
 
 /**
- * Crust blocks, ores, bricks and compasses for the solar-system worlds. Appended after Titan so earlier raw ids
- * stay put. Ores are Nerospace's own blocks (no Neroland Core item), so an older or absent Core still loads.
+ * Crust blocks, bricks and compasses for the solar-system worlds. Appended after Titan so earlier raw ids stay put.
+ * Each world's ore is Neroland Core's (1.29.0+) and is only named by id, like Titan's clathrate ore.
  */
 public final class SolarContent {{
 
@@ -674,99 +704,25 @@ public final class SolarContent {{
 '''
 
 
-def hex_rgb(h):
-    h = h.lstrip("#")
-    return tuple(int(h[i:i + 2], 16) for i in (0, 2, 4))
-
-
-def mix(a, b, t):
-    return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
-
-
-FORCE = False
-
-
-def seed_of(text: str) -> int:
-    """Stable across runs (str hash is salted per process)."""
-    return zlib.crc32(text.encode("utf-8"))
-
-
-def paint_block(path: Path, colors, seed: int, ore=False) -> None:
-    if path.exists() and not FORCE:
-        return  # additive: never repaint existing art
-    if path.exists() and "--force" not in os.sys.argv:
-        return
-    rng = random.Random(seed)
-    img = Image.new("RGBA", (16, 16))
-    px = img.load()
-    c0, c1, c2 = colors
-    for y in range(16):
-        for x in range(16):
-            n = rng.random()
-            base = mix(c0, c1, n)
-            if (x + y) % 7 == 0:
-                base = mix(base, c2, 0.55)
-            if ore and rng.random() < 0.08:
-                base = c2
-            # bevel
-            if x == 0 or y == 0:
-                base = mix(base, (255, 255, 255), 0.18)
-            if x == 15 or y == 15:
-                base = mix(base, (0, 0, 0), 0.22)
-            px[x, y] = base + (255,)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    img.save(path)
-
-
-def paint_disc(path: Path, colors, size: int, seed: int, rings=False) -> None:
-    if path.exists() and not FORCE:
-        return  # additive: never repaint existing art
-    if path.exists() and "--force" not in os.sys.argv:
-        return
-    rng = random.Random(seed)
-    img = Image.new("RGBA", (size, size), (0, 0, 0, 0))
-    px = img.load()
-    cx = cy = (size - 1) / 2.0
-    r = size * 0.46
-    c0, c1, c2 = colors
-    for y in range(size):
-        for x in range(size):
-            dx = (x - cx) / r
-            dy = (y - cy) / r
-            d2 = dx * dx + dy * dy
-            if d2 > 1.0:
-                continue
-            light = max(0.35, 1.0 - d2 * 0.55)
-            band = abs(dy)
-            col = c0 if band < 0.25 else (c1 if band < 0.55 else c2)
-            if rings and 0.72 < d2 < 0.95 and abs(dy) < 0.18:
-                col = mix(c2, (255, 240, 200), 0.6)
-            if rng.random() < 0.04:
-                col = mix(col, c2, 0.4)
-            shaded = tuple(max(0, min(255, int(ch * light))) for ch in col)
-            alpha = 255 if d2 < 0.9 else int(255 * (1.0 - d2) / 0.1)
-            px[x, y] = shaded + (alpha,)
-    path.parent.mkdir(parents=True, exist_ok=True)
-    img.save(path)
-
-
-def paint_item(path: Path, colors) -> None:
-    if path.exists() and not FORCE:
-        return  # additive: never repaint existing art
-    if path.exists() and "--force" not in os.sys.argv:
-        return
-    img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
-    d = ImageDraw.Draw(img)
-    c0, c1, c2 = colors
-    d.rounded_rectangle((2, 2, 13, 13), 3, fill=c0 + (255,), outline=c2 + (255,))
-    d.rectangle((5, 5, 10, 10), fill=c1 + (255,))
-    path.parent.mkdir(parents=True, exist_ok=True)
-    img.save(path)
+# Textures (block, compass, lining, sky disc and planet icon PNGs) are painted by tools/gen_solar_art.py.
 
 
 def append_lang(keys: dict) -> None:
     path = ASSETS / "lang" / "en_us.json"
     text = path.read_text(encoding="utf-8")
+    current = json.loads(text)
+    # Keys this script owns keep their place but take the generated text when it has changed.
+    out = []
+    for line in text.split("\n"):
+        stripped_line = line.strip()
+        if stripped_line.startswith('"') and '": ' in stripped_line:
+            key = json.loads(stripped_line.split('": ', 1)[0] + '"')
+            if key in keys and current.get(key) != keys[key]:
+                comma = "," if stripped_line.endswith(",") else ""
+                line = "  " + json.dumps(key, ensure_ascii=False) + ": " + json.dumps(keys[key], ensure_ascii=False) + comma
+        out.append(line)
+    text = "\n".join(out)
+    path.write_text(text, encoding="utf-8")
     missing = {k: v for k, v in keys.items() if json.dumps(k) not in text}
     if not missing:
         return
@@ -843,7 +799,7 @@ def generate() -> None:
             write(RES / "data/nerospace/worldgen/biome" / f"{w['id']}_{suffix}.json",
                   json.dumps(b, indent=2) + "\n")
             write(RES263 / "data/nerospace/worldgen/biome" / f"{w['id']}_{suffix}.json",
-                  json.dumps(biome263(b), indent=2) + "\n")
+                  biome263(b, f"nerospace:{w['id']}_{suffix}"))
         for stage, temp, grass in (
             ("rooted", 0.5, "#6a8f4e"),
             ("hydrated", 0.6, "#7aa85a"),
@@ -851,16 +807,19 @@ def generate() -> None:
         ):
             b = biome(w, stage, temp, 0.4, "#88a070", grass, "#3a6a88", [])
             b["carvers"] = []
+            if stage == "living":
+                b["spawners"]["creature"] = [{"type": "nerospace:" + FAUNA[w["id"]], "maxCount": 2,
+                                              "minCount": 1, "weight": 6}]
             write(RES / "data/nerospace/worldgen/biome" / f"terraformed_{w['id']}_{stage}.json",
                   json.dumps(b, indent=2) + "\n")
             write(RES263 / "data/nerospace/worldgen/biome" / f"terraformed_{w['id']}_{stage}.json",
-                  json.dumps(biome263(b), indent=2) + "\n")
+                  biome263(b, f"nerospace:terraformed_{w['id']}_{stage}"))
 
         write(ASSETS / "sky" / f"{w['id']}.json", sky_json(w))
         write(JAVA / "world/planet" / w["id"] / f"{w['name']}Planet.java", java_planet(w))
         write(JAVA / "world/planet" / w["id"] / f"{w['name']}Terraform.java", java_terraform(w))
 
-        for block in (w["crust"], w["surface"], w["accent"], w["ore"], w["bricks"]):
+        for block in (w["crust"], w["surface"], w["accent"], w["bricks"]):
             write(ASSETS / "models/block" / f"{block}.json", json.dumps(cube(block), indent=2) + "\n")
             write(ASSETS / "blockstates" / f"{block}.json", json.dumps(blockstate(block), indent=2) + "\n")
             write(ASSETS / "models/item" / f"{block}.json", json.dumps(item_model_block(block), indent=2) + "\n")
@@ -889,7 +848,8 @@ def generate() -> None:
         write(RES / "data/nerospace/advancement" / f"{w['id']}.json", json.dumps(arrive, indent=2) + "\n")
         ore_adv = {
             "parent": "nerospace:" + w["id"],
-            "criteria": {"has_item": {"conditions": {"items": [{"items": "nerospace:" + w["ore"]}]},
+            # Core's raw drop, or the ore block itself when mined with Silk Touch.
+            "criteria": {"has_item": {"conditions": {"items": [{"items": [raw_item(w), w["ore"]]}]},
                                        "trigger": "minecraft:inventory_changed"}},
             "requirements": [["has_item"]],
             "sends_telemetry_event": False,
@@ -934,9 +894,9 @@ def generate() -> None:
                      {"type": "neroquests:reach_dimension", "dimension": "nerospace:" + w["id"]},
                      [{"type": "neroquests:xp", "amount": 150},
                       {"type": "neroquests:mod_hook", "gate": "nerospace:hook/worlds_briefing"}])
-        pros = quest(w, "prospector", "nerospace:" + w["ore"],
+        pros = quest(w, "prospector", raw_item(w),
                      "nerospace:worlds_apart/" + w["id"] + "_landfall",
-                     {"type": "neroquests:collect_item", "item": "nerospace:" + w["ore"], "count": 8},
+                     {"type": "neroquests:collect_item", "item": raw_item(w), "count": 8},
                      [{"type": "neroquests:xp", "amount": 250}])
         wea = quest(w, "weathered", "nerospace:" + w["surface"],
                     "nerospace:worlds_apart/" + w["id"] + "_landfall",
@@ -950,27 +910,9 @@ def generate() -> None:
         for kind, obj in (("landfall", land), ("prospector", pros), ("weathered", wea), ("rooted", root)):
             write(qdir / f"{w['id']}_{kind}.json", json.dumps(obj, indent=2) + "\n")
 
-        # Textures.
-        cols = (hex_rgb(w["zenith"]), hex_rgb(w["horizon"]), hex_rgb(w["fog"]))
-        paint_block(ASSETS / "textures/block" / f"{w['crust']}.png", cols, seed_of(w["crust"]) & 0xFFFFFFFF)
-        paint_block(ASSETS / "textures/block" / f"{w['surface']}.png",
-                    (hex_rgb(w["horizon"]), hex_rgb(w["fog"]), hex_rgb(w["zenith"])), seed_of(w["surface"]) & 0xFFFFFFFF)
-        paint_block(ASSETS / "textures/block" / f"{w['accent']}.png",
-                    (hex_rgb(w["fog"]), hex_rgb(w["horizon"]), hex_rgb(w["night_h"])), seed_of(w["accent"]) & 0xFFFFFFFF, ore=False)
-        paint_block(ASSETS / "textures/block" / f"{w['ore']}.png", cols, seed_of(w["ore"]) & 0xFFFFFFFF, ore=True)
-        paint_block(ASSETS / "textures/block" / f"{w['bricks']}.png",
-                    (hex_rgb(w["horizon"]), hex_rgb(w["zenith"]), hex_rgb(w["fog"])), seed_of(w["bricks"]) & 0xFFFFFFFF)
-        paint_disc(ASSETS / "textures/sky" / f"solar_{w['id']}.png", cols, 64, seed_of("sky" + w["id"]) & 0xFFFFFFFF,
-                   rings=(w["id"] == "saturn"))
-        paint_disc(ASSETS / "textures/sky/square" / f"solar_{w['id']}.png", cols, 64,
-                   seed_of("sq" + w["id"]) & 0xFFFFFFFF, rings=(w["id"] == "saturn"))
-        paint_disc(ASSETS / "textures/gui/planet" / f"{w['id']}.png", cols, 32, seed_of("gui" + w["id"]) & 0xFFFFFFFF,
-                   rings=(w["id"] == "saturn"))
-        paint_item(ASSETS / "textures/item" / f"{w['id']}_compass.png", cols)
+        # Textures: tools/gen_solar_art.py.
 
     write(JAVA / "world/planet/solar/SolarContent.java", java_content(rows))
-    paint_item(ASSETS / "textures/item/acid_lining.png", (hex_rgb("#6A4010"), hex_rgb("#E8C040"), hex_rgb("#FFF0A0")))
-    paint_item(ASSETS / "textures/item/pressure_lining.png", (hex_rgb("#2060E0"), hex_rgb("#C0C8D0"), hex_rgb("#E8D090")))
     write(ASSETS / "models/item/acid_lining.json", json.dumps(item_model_flat("acid_lining"), indent=2) + "\n")
     write(ASSETS / "models/item/pressure_lining.json", json.dumps(item_model_flat("pressure_lining"), indent=2) + "\n")
     for lining in ("acid_lining", "pressure_lining"):
@@ -1012,19 +954,17 @@ def generate() -> None:
 
     blocks = []
     for w in rows:
-        blocks.extend("nerospace:" + b for b in (w["crust"], w["surface"], w["accent"], w["ore"], w["bricks"]))
+        # Nerospace's own blocks only: the ores are Neroland Core's, and Core tags them (c:ores, mineable, ...).
+        blocks.extend("nerospace:" + b for b in (w["crust"], w["surface"], w["accent"], w["bricks"]))
     append_values(RES / "data/minecraft/tags/block/mineable/pickaxe.json", blocks)
     append_values(RES / "data/minecraft/tags/block/needs_stone_tool.json", blocks)
     # Carvers (caves, canyons) only cut the overworld replaceables; Titan's crust is listed there too.
     append_values(RES / "data/minecraft/tags/block/overworld_carver_replaceables.json",
                   [b for w in rows for b in ("nerospace:" + w["crust"], "nerospace:" + w["surface"],
-                                             "nerospace:" + w["accent"], "nerospace:" + w["ore"])])
+                                             "nerospace:" + w["accent"])])
     motion = RES263 / "data/minecraft/tags/block/blocks_motion_no_leaves.json"
     if motion.exists():
         append_values(motion, blocks)
-    ores = ["nerospace:" + w["ore"] for w in rows]
-    append_values(RES / "data/c/tags/block/ores.json", ores)
-    append_values(RES / "data/c/tags/item/ores.json", ores)
     ices = ["nerospace:" + w["crust"] for w in rows if w["crust"].endswith("_ice")]
     append_values(RES / "data/nerospace/tags/block/planet_ices.json", ices)
     append_values(RES / "data/nerospace/tags/item/planet_ices.json", ices)
@@ -1071,8 +1011,6 @@ def generate() -> None:
         lang[f"item.nerospace.{w['surface']}"] = w["name"] + " Surface"
         lang[f"block.nerospace.{w['accent']}"] = w["name"] + " Stone"
         lang[f"item.nerospace.{w['accent']}"] = w["name"] + " Stone"
-        lang[f"block.nerospace.{w['ore']}"] = w["name"] + " Ore"
-        lang[f"item.nerospace.{w['ore']}"] = w["name"] + " Ore"
         lang[f"block.nerospace.{w['bricks']}"] = w["name"] + " Bricks"
         lang[f"item.nerospace.{w['bricks']}"] = w["name"] + " Bricks"
         lang[f"item.nerospace.{w['id']}_compass"] = w["name"] + " Compass"
@@ -1087,14 +1025,15 @@ def generate() -> None:
         lang[f"gui.nerospace.star_guide.chapter.worlds_{w['id']}"] = w["name"]
         lang[f"gui.nerospace.star_guide.rail.worlds_{w['id']}"] = w["name"]
         lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_arrive"] = "Land on " + w["name"]
-        lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_ore"] = "Mine " + w["name"] + " ore"
+        lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_ore"] = "Mine " + mineral_name(w)
         lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_block"] = "Lay " + w["name"] + " bricks"
         lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_weather"] = "Weather " + w["name"]
         lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_terraform"] = "Root " + w["name"]
         lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_arrive.text"] = (
             "Set foot on " + w["name"] + ". " + w["blurb"])
         lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_ore.text"] = (
-            "Dig into the " + w["name"] + " crust and carry home a block of " + w["name"] + " ore.")
+            "Dig into the " + w["name"] + " crust for " + mineral_name(w) + " Ore and carry home Raw "
+            + mineral_name(w) + ".")
         lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_block.text"] = (
             "Build with something only " + w["name"] + " gives you: place " + w["name"] + " Bricks.")
         lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_weather.text"] = (
@@ -1107,7 +1046,8 @@ def generate() -> None:
         lang[f"quest.nerospace.worlds_apart.{w['id']}_landfall.title"] = w["name"] + " landfall"
         lang[f"quest.nerospace.worlds_apart.{w['id']}_landfall.desc"] = "Set down on " + w["name"] + "."
         lang[f"quest.nerospace.worlds_apart.{w['id']}_prospector.title"] = w["name"] + " prospector"
-        lang[f"quest.nerospace.worlds_apart.{w['id']}_prospector.desc"] = "Bring home eight " + w["name"] + " ore."
+        lang[f"quest.nerospace.worlds_apart.{w['id']}_prospector.desc"] = (
+            "Bring home eight Raw " + mineral_name(w) + " from " + w["name"] + ".")
         lang[f"quest.nerospace.worlds_apart.{w['id']}_weathered.title"] = w["name"] + " weathered"
         lang[f"quest.nerospace.worlds_apart.{w['id']}_weathered.desc"] = "Stand through " + w["name"] + "'s weather."
         lang[f"quest.nerospace.worlds_apart.{w['id']}_rooted.title"] = w["name"] + " rooted"
@@ -1153,7 +1093,7 @@ def wiki_page(w) -> str:
 | Weather | {w['weather'].replace('_', ' ').title()} |
 | Place | {parent} |
 
-The ground is solid. {w['name']}'s stone is `{w['crust']}`, the surface is `{w['surface']}`, and `{w['ore']}` generates in the crust. `{w['bricks']}` craft from four crust blocks. A terraformer can root the ground; {"the air stays unbreathable" if w['no_atmo'] else "a finished patch becomes breathable"}.
+The ground is solid. {w['name']}'s stone is `{w['crust']}`, the surface is `{w['surface']}`, and {mineral_name(w)} Ore (`{w['ore']}`, from Neroland Core) generates in the crust and drops Raw {mineral_name(w)}. `{w['bricks']}` craft from four crust blocks. A terraformer can root the ground; {"the air stays unbreathable" if w['no_atmo'] else "a finished patch becomes breathable"}. Living ground is stocked with {FAUNA[w['id']].replace('_', ' ').title()}s.
 
 Pick {w['name']} on the rocket's solar-system map. {"Its parent lists it with the other moons." if w['parent'] else "It is drawn on its own orbit."}
 
@@ -1162,5 +1102,4 @@ Config: `weather.{w['id']}.enabled` (default on).
 
 
 if __name__ == "__main__":
-    FORCE = "--force" in sys.argv[1:]
     generate()

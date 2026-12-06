@@ -5,7 +5,10 @@
       "conditions": {
         "items": [
           {
-            "items": "nerospace:ganymede_ore"
+            "items": [
+              "nerolandcore:raw_ganymedite",
+              "nerolandcore:ganymedite_ore"
+            ]
           }
         ]
       },

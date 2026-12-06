@@ -1,11 +1,11 @@
 {
   "title": "quest.nerospace.worlds_apart.jupiter_prospector.title",
   "description": "quest.nerospace.worlds_apart.jupiter_prospector.desc",
-  "icon": "nerospace:jupiter_ore",
+  "icon": "nerolandcore:raw_jovium",
   "objectives": [
     {
       "type": "neroquests:collect_item",
-      "item": "nerospace:jupiter_ore",
+      "item": "nerolandcore:raw_jovium",
       "count": 8
     }
   ],

@@ -6,7 +6,7 @@
     "targets": [
       {
         "state": {
-          "Name": "nerospace:pluto_ore"
+          "Name": "nerolandcore:charonite_ore"
         },
         "target": {
           "predicate_type": "minecraft:block_match",

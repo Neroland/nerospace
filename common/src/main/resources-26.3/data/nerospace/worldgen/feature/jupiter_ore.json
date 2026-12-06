@@ -4,7 +4,7 @@
   "size": 7,
   "targets": [
     {
-      "state": "nerospace:jupiter_ore",
+      "state": "nerolandcore:jovium_ore",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:metallic_hydrogen"

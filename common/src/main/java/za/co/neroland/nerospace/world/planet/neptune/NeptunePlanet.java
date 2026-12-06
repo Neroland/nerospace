@@ -19,7 +19,7 @@ public final class NeptunePlanet extends PlanetDefinition {
 
     public static final double PEAK = 0.35;
     public static final double FLOOR = 0.05;
-    public static final double PLANET_SOLAR = 8.0;
+    public static final double PLANET_SOLAR = 10.3;
     public static final WeatherParams WEATHER = new WeatherParams(WeatherEvent.DARK_STORM, 45000L,
             5000, 12000);
 

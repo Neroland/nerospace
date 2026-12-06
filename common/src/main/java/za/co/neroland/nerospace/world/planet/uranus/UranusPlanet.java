@@ -19,7 +19,7 @@ public final class UranusPlanet extends PlanetDefinition {
 
     public static final double PEAK = 0.4;
     public static final double FLOOR = 0.05;
-    public static final double PLANET_SOLAR = 7.5;
+    public static final double PLANET_SOLAR = 9.2;
     public static final WeatherParams WEATHER = new WeatherParams(WeatherEvent.ICE_SQUALL, 60000L,
             5000, 10000);
 

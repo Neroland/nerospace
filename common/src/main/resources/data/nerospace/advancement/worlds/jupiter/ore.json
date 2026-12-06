@@ -5,7 +5,10 @@
       "conditions": {
         "items": [
           {
-            "items": "nerospace:jupiter_ore"
+            "items": [
+              "nerolandcore:raw_jovium",
+              "nerolandcore:jovium_ore"
+            ]
           }
         ]
       },

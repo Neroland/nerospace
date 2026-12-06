@@ -392,7 +392,8 @@ class SkyAssetsTest {
         try (Stream<Path> s = Files.list(base)) {
             s.filter(p -> p.toString().endsWith(".json")).sorted().forEach(types::add);
         }
-        assertEquals(9, types.size()); // 2.7.0: Titan
+        // One dimension type per world (the Station's is space.json).
+        assertEquals(za.co.neroland.nerospace.world.planet.Planets.ALL.size(), types.size());
         for (Path t : types) {
             for (Path f : new Path[] {t, shared263.resolve(t.getFileName())}) {
                 if (!Files.isRegularFile(f)) {

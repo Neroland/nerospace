@@ -19,7 +19,7 @@ public final class JupiterPlanet extends PlanetDefinition {
 
     public static final double PEAK = 0.7;
     public static final double FLOOR = 0.08;
-    public static final double PLANET_SOLAR = 5.2;
+    public static final double PLANET_SOLAR = 5.3;
     public static final WeatherParams WEATHER = new WeatherParams(WeatherEvent.BAND_STORM, 50000L,
             4000, 9000);
 

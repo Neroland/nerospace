@@ -4,7 +4,7 @@
   "size": 7,
   "targets": [
     {
-      "state": "nerospace:neptune_ore",
+      "state": "nerolandcore:abyssite_ore",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:neptune_ice"

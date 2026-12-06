@@ -4,7 +4,7 @@
   "size": 7,
   "targets": [
     {
-      "state": "nerospace:callisto_ore",
+      "state": "nerolandcore:callistite_ore",
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:callisto_ice"

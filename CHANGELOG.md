@@ -20,16 +20,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   1.21.1); Nerospace does not depend on Create. New wiki page: Create Compatibility.
 
 - **The Solar System.** Nine more worlds to fly to: Mercury, Venus, Jupiter, Saturn, Uranus, Neptune, Pluto,
-  Ganymede and Callisto, each with its own crust, surface and ore blocks, weather, a Destination Compass and Star
+  Ganymede and Callisto, each with its own crust and surface blocks, an ore, weather, a Destination Compass and Star
   Guide steps. Hot worlds have lava seas and the cold ones frozen seas. Venus needs an Acid Lining and the giants a
-  Pressure Lining.
+  Pressure Lining. The nine ores live in Neroland Core 1.29.0 and drop raw materials there: Cinnabar (Mercury),
+  Tesserite (Venus), Jovium (Jupiter), Cronium (Saturn), Caelite (Uranus), Abyssite (Neptune), Charonite (Pluto),
+  Ganymedite (Ganymede) and Callistite (Callisto). Nerospace generates them in each world's crust, and the
+  prospector quests and Star Guide steps ask for the raw material.
+- **Living ground on the new worlds.** Terraformed solar worlds seed livestock at the Living stage: Ember Strutters
+  on Mercury and Venus, Dune Drifters on Jupiter and Saturn, Woolly Drifts on Uranus, Neptune and Pluto, and Moon
+  Hoppers on Ganymede and Callisto.
 - **Living passengers.** A leashed animal can ride along in a rocket. One seat stays free for a pilot, sneak-using
   the rocket with no lead in hand sets the animals down, and an animal that cannot make the trip is left safely at
   the pad.
 
 ### Changed
 
-- Neroland Core 1.26.4 and NeroEconomy 0.9.2 (optional) are the compiled versions.
+- Neroland Core 1.29.0 (now the minimum, for the solar ores) and NeroEconomy 0.9.2 (optional) are the compiled
+  versions.
 - Loader patch updates: NeoForge 21.1.268 (1.21.1), 26.1.2.130, 26.2.0.95 and 26.3.0.119; Forge 66.1.9 (26.3); Fabric API 0.92.13 (1.20.1), 0.116.19 (1.21.1), 0.141.7 (1.21.11), 0.155.4 (26.1.2),
   0.161.1 (26.2) and 0.169.0 (26.3).
 

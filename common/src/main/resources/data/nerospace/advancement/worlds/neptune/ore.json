@@ -5,7 +5,10 @@
       "conditions": {
         "items": [
           {
-            "items": "nerospace:neptune_ore"
+            "items": [
+              "nerolandcore:raw_abyssite",
+              "nerolandcore:abyssite_ore"
+            ]
           }
         ]
       },

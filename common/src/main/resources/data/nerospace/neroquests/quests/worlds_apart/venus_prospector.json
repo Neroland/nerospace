@@ -1,11 +1,11 @@
 {
   "title": "quest.nerospace.worlds_apart.venus_prospector.title",
   "description": "quest.nerospace.worlds_apart.venus_prospector.desc",
-  "icon": "nerospace:venus_ore",
+  "icon": "nerolandcore:raw_tesserite",
   "objectives": [
     {
       "type": "neroquests:collect_item",
-      "item": "nerospace:venus_ore",
+      "item": "nerolandcore:raw_tesserite",
       "count": 8
     }
   ],

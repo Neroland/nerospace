@@ -81,7 +81,8 @@ class GallerySkyStatesTest {
         assertTrue(GallerySkyStates.find("luna", "eclipse").isEmpty());
         assertTrue(GallerySkyStates.find("mars", "").isEmpty());
         assertTrue(GallerySkyStates.find("mars", null).isEmpty());
-        assertTrue(GallerySkyStates.find("pluto", "noon").isEmpty());
+        assertTrue(GallerySkyStates.find("eris", "noon").isEmpty()); // not a Nerospace world
+        assertEquals("noon", GallerySkyStates.find("pluto", "noon").orElseThrow().name());
     }
 
     @Test
