@@ -1,0 +1,22 @@
+{
+  "title": "quest.nerospace.worlds_apart.ganymede_prospector.title",
+  "description": "quest.nerospace.worlds_apart.ganymede_prospector.desc",
+  "icon": "nerolandcore:raw_ganymedite",
+  "objectives": [
+    {
+      "type": "neroquests:collect_item",
+      "item": "nerolandcore:raw_ganymedite",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 250
+    }
+  ],
+  "scope": "player",
+  "prerequisites": [
+    "nerospace:worlds_apart/ganymede_landfall"
+  ]
+}

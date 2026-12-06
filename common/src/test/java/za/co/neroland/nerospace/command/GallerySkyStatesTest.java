@@ -28,16 +28,25 @@ import za.co.neroland.nerospace.world.planet.nyxara.worldgen.FixedXBands;
 /** The {@code /nerospace gallery sky} state table, its parsing and the Nyxara viewing spots: pure, no server. */
 class GallerySkyStatesTest {
 
-    private static final Map<String, List<String>> SPECIFIC = Map.of(
-            "luna", List.of("earthrise"),
-            "mars", List.of("dust_storm", "blue_sunset"),
-            "cindara", List.of("eclipse", "ash_fall"),
-            "glacira", List.of("aurora", "diamond_dust", "twilight"),
-            "greenxertz", List.of("spore_bloom", "twin_noon"),
-            "nyxara", List.of("flare", "galaxy_side", "band", "dayside", "nightside"),
-            "station", List.of("planet_night", "sunrise"),
-            "europa", List.of("eclipse", "plume_fall", "radiation_storm"),
-            "titan", List.of("saturn", "methane_sea", "methane_rain"));
+    private static final Map<String, List<String>> SPECIFIC = Map.ofEntries(
+            Map.entry("luna", List.of("earthrise")),
+            Map.entry("mars", List.of("dust_storm", "blue_sunset")),
+            Map.entry("cindara", List.of("eclipse", "ash_fall")),
+            Map.entry("glacira", List.of("aurora", "diamond_dust", "twilight")),
+            Map.entry("greenxertz", List.of("spore_bloom", "twin_noon")),
+            Map.entry("nyxara", List.of("flare", "galaxy_side", "band", "dayside", "nightside")),
+            Map.entry("station", List.of("planet_night", "sunrise")),
+            Map.entry("europa", List.of("eclipse", "plume_fall", "radiation_storm")),
+            Map.entry("titan", List.of("saturn", "methane_sea", "methane_rain")),
+            Map.entry("mercury", List.of("solar_scorch")),
+            Map.entry("venus", List.of("acid_rain")),
+            Map.entry("jupiter", List.of("band_storm")),
+            Map.entry("saturn", List.of("ring_snow")),
+            Map.entry("uranus", List.of("ice_squall")),
+            Map.entry("neptune", List.of("dark_storm")),
+            Map.entry("pluto", List.of("nitrogen_snow")),
+            Map.entry("ganymede", List.of("rad_belt")),
+            Map.entry("callisto", List.of("crater_dust")));
 
     @Test
     @DisplayName("every world has a row, with dawn, noon, dusk, night and its own states, no duplicates")
@@ -72,7 +81,8 @@ class GallerySkyStatesTest {
         assertTrue(GallerySkyStates.find("luna", "eclipse").isEmpty());
         assertTrue(GallerySkyStates.find("mars", "").isEmpty());
         assertTrue(GallerySkyStates.find("mars", null).isEmpty());
-        assertTrue(GallerySkyStates.find("pluto", "noon").isEmpty());
+        assertTrue(GallerySkyStates.find("eris", "noon").isEmpty()); // not a Nerospace world
+        assertEquals("noon", GallerySkyStates.find("pluto", "noon").orElseThrow().name());
     }
 
     @Test

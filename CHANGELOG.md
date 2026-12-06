@@ -7,6 +7,36 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.13.0] - 2026-12-06
+
+### Added
+
+- **The Solar System.** Nine more worlds to fly to: Mercury, Venus, Jupiter, Saturn, Uranus, Neptune, Pluto,
+  Ganymede and Callisto, each with its own crust and surface blocks, an ore, weather, a Destination Compass and Star
+  Guide steps. Hot worlds have lava seas and the cold ones frozen seas. Venus needs an Acid Lining and the giants a
+  Pressure Lining. The nine ores live in Neroland Core 1.29.0 and drop raw materials there: Cinnabar (Mercury),
+  Tesserite (Venus), Jovium (Jupiter), Cronium (Saturn), Caelite (Uranus), Abyssite (Neptune), Charonite (Pluto),
+  Ganymedite (Ganymede) and Callistite (Callisto). Nerospace generates them in each world's crust, and the
+  prospector quests and Star Guide steps ask for the raw material.
+- **Skies.** Each new world has its own sky, and the giants' moons hang over
+  them (Io, Ganymede and Callisto over Jupiter, Titan and Rhea over Saturn, Titania and Miranda over Uranus, Triton
+  over Neptune), with Jupiter over Ganymede and Callisto.
+- **Living ground on the new worlds.** Terraformed solar worlds seed livestock at the Living stage: Ember Strutters
+  on Mercury and Venus, Dune Drifters on Jupiter and Saturn, Woolly Drifts on Uranus, Neptune and Pluto, and Moon
+  Hoppers on Ganymede and Callisto.
+- **Gallery.** `/nerospace gallery` shows the new worlds' blocks, compasses and linings, and now also every
+  Neroland Core ore and raw material whose home is Nerospace, the nine solar ores included.
+- **Rocket console.** The rocket screen is redesigned around a solar-system map: the sun, orbit rings and every
+  world's icon, with moons and the station near their parent, a selection reticle, a course line and hover details.
+  The destination card lists gravity, hazard, storms and a requirements checklist, and no text is cut off.
+- **Living passengers.** A leashed animal can ride along in a rocket. One seat stays free for a pilot, sneak-using
+  the rocket with no lead in hand sets the animals down, and an animal that cannot make the trip is left safely at
+  the pad.
+
+### Changed
+
+- Neroland Core 1.29.0 is now the minimum (the solar ores live there).
+
 ## [2.12.0] - 2026-12-05
 
 ### Added

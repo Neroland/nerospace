@@ -251,7 +251,7 @@ public final class PlanetCard {
      * The card's clock dial ({@link ClockDial}): phase 0 is sunrise (hand to the right), 0.25 noon (up), the face
      * lit by the planet's daylight curve; a fixed-clock planet shows only the sun dot.
      */
-    private static void dial(GuiGraphicsExtractor g, int x, int y, int r, PlanetCardData d, int accent) {
+    static void dial(GuiGraphicsExtractor g, int x, int y, int r, PlanetCardData d, int accent) {
         java.util.Optional<PlanetDefinition> planet = Planets.byDimension(d.dimension());
         DaylightCurve curve = planet.map(PlanetDefinition::daylight).orElse(null);
         boolean fixed = planet.map(p -> p.traits().fixedClock()).orElse(Boolean.FALSE);

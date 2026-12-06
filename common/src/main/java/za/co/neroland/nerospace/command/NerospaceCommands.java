@@ -318,7 +318,7 @@ public final class NerospaceCommands {
         List<Block> blocks = new ArrayList<>();
         for (Block block : BuiltInRegistries.BLOCK) {
             Identifier bid = BuiltInRegistries.BLOCK.getKey(block);
-            if (!NerospaceCommon.MOD_ID.equals(bid.getNamespace())) {
+            if (!NerospaceCommon.MOD_ID.equals(bid.getNamespace()) && !nerospaceCoreOre(bid)) {
                 continue;
             }
             if (block != ModBlocks.ROCKET_FUEL_BLOCK.get()) { // skip the fluid block (renders oddly free-standing)
@@ -910,6 +910,15 @@ public final class NerospaceCommands {
     }
 
     /**
+     * A Neroland Core ore or raw material whose home mod is Nerospace (every Nerospace ore has lived in Core since
+     * Core 1.25.0, the solar-system ores since 1.29.0). The gallery shows them with Nerospace's own blocks and items.
+     */
+    private static boolean nerospaceCoreOre(Identifier id) {
+        return "nerolandcore".equals(id.getNamespace()) && NerospaceCommon.MOD_ID.equals(
+                za.co.neroland.nerolandcore.ore.CoreOres.homeMods().get(id.getPath()));
+    }
+
+    /**
      * The item wall: a Station Wall facing east at {@code x = wx}, starting at {@code z = wz0} and running south,
      * with glow item frames holding every Nerospace item that is not a block (blocks are on the block grid; the
      * suit pieces are worn on the suit stands). Groups run left to right — materials, food, tools and gear,
@@ -938,15 +947,19 @@ public final class NerospaceCommands {
                 ModItems.STATION_CHARTER.get(), ModItems.METEOR_TRACKER.get(), ModItems.RAD_LINING.get(),
                 za.co.neroland.nerospace.world.planet.greenxertz.GreenxertzContent.SPORE_BOMB.get(),
                 za.co.neroland.nerospace.world.planet.europa.EuropaContent.BRINE_BUCKET.get(),
-                za.co.neroland.nerospace.world.planet.titan.TitanContent.METHANE_BUCKET.get());
+                za.co.neroland.nerospace.world.planet.titan.TitanContent.METHANE_BUCKET.get(),
+                za.co.neroland.nerospace.world.planet.solar.SolarContent.ACID_LINING.get(),
+                za.co.neroland.nerospace.world.planet.solar.SolarContent.PRESSURE_LINING.get());
         java.util.Set<Item> vehicles = java.util.Set.of(ModItems.ROCKET_TIER_1.get(), ModItems.ROCKET_TIER_2.get(),
                 ModItems.ROCKET_TIER_3.get(), ModItems.ROCKET_TIER_4.get(), ModItems.CARGO_ROCKET.get(),
                 ModItems.CARGO_CRATE.get(), za.co.neroland.nerospace.world.planet.mars.MarsContent.ROVER.get());
-        java.util.Set<Item> creative = java.util.Set.of(ModItems.STATION_COMPASS.get(), ModItems.GREENXERTZ_COMPASS.get(),
+        java.util.Set<Item> creative = new java.util.HashSet<>(java.util.List.of(ModItems.STATION_COMPASS.get(),
+                ModItems.GREENXERTZ_COMPASS.get(),
                 ModItems.CINDARA_COMPASS.get(), ModItems.GLACIRA_COMPASS.get(), ModItems.LUNA_COMPASS.get(),
                 ModItems.MARS_COMPASS.get(), ModItems.NYXARA_COMPASS.get(), ModItems.EUROPA_COMPASS.get(),
                 za.co.neroland.nerospace.world.planet.titan.TitanContent.TITAN_COMPASS.get(),
-                ModItems.METEOR_CALLER.get());
+                ModItems.METEOR_CALLER.get()));
+        creative.addAll(za.co.neroland.nerospace.world.planet.solar.SolarContent.compasses());
 
         List<Item> materialsGroup = new ArrayList<>();
         List<Item> foodGroup = new ArrayList<>();
@@ -956,7 +969,7 @@ public final class NerospaceCommands {
         List<Item> eggsGroup = new ArrayList<>();
         for (Item item : BuiltInRegistries.ITEM) {
             Identifier id = BuiltInRegistries.ITEM.getKey(item);
-            if (!NerospaceCommon.MOD_ID.equals(id.getNamespace()) || item instanceof BlockItem
+            if ((!NerospaceCommon.MOD_ID.equals(id.getNamespace()) && !nerospaceCoreOre(id)) || item instanceof BlockItem
                     || wornOnStands.contains(item)) {
                 continue;
             }

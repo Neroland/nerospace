@@ -85,7 +85,9 @@ class PlanetTraitsCompatTest {
     void allOrder() {
         assertEquals(List.of(NerospacePlanets.GREENXERTZ, NerospacePlanets.CINDARA, NerospacePlanets.GLACIRA,
                 NerospacePlanets.STATION, NerospacePlanets.LUNA, NerospacePlanets.MARS, NerospacePlanets.NYXARA,
-                NerospacePlanets.EUROPA, NerospacePlanets.TITAN),
+                NerospacePlanets.EUROPA, NerospacePlanets.TITAN, NerospacePlanets.MERCURY, NerospacePlanets.VENUS,
+                NerospacePlanets.JUPITER, NerospacePlanets.SATURN, NerospacePlanets.URANUS, NerospacePlanets.NEPTUNE,
+                NerospacePlanets.PLUTO, NerospacePlanets.GANYMEDE, NerospacePlanets.CALLISTO),
                 NerospacePlanets.all());
     }
 

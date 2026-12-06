@@ -63,6 +63,8 @@ public final class ModCreativeTab {
                                 .forEach(s -> output.accept(s.get()));
                         za.co.neroland.nerospace.world.planet.titan.TitanContent.creativeContents()
                                 .forEach(s -> output.accept(s.get()));
+                        za.co.neroland.nerospace.world.planet.solar.SolarContent.creativeContents()
+                                .forEach(s -> output.accept(s.get()));
                     })
                     .build());
 

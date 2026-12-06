@@ -1,0 +1,66 @@
+{
+  "shaderDimension": "overworld",
+  "background": {
+    "zenith": "#2A1008",
+    "horizon": "#E07030",
+    "nightZenith": "#100404",
+    "nightHorizon": "#3A1408",
+    "blend": "daylight",
+    "rampTopDeg": 80.0,
+    "rampTexture": "nerospace:textures/sky/horizon_ramp_soft.png"
+  },
+  "fog": {
+    "color": "#C45A28",
+    "nightColor": "#3A1408",
+    "start": 0.15,
+    "end": 0.85
+  },
+  "stars": {
+    "count": 40,
+    "brightness": 0.8,
+    "alwaysVisible": false,
+    "tint": "#FFFFFF",
+    "palette": "natural",
+    "twinkle": 0.3,
+    "sizeScale": 0.8
+  },
+  "sun": [
+    {
+      "id": "sol",
+      "texture": "nerospace:textures/sky/sun_white.png",
+      "size": 14.0,
+      "color": "#FFE6C0",
+      "glow": 0.5,
+      "orbitPeriodDays": 1.0,
+      "phaseOffset": 0.0,
+      "inclination": 18.0
+    }
+  ],
+  "moons": [],
+  
+  "bodies": [],
+  "clouds": "none",
+  "horizonHaze": {
+    "color": "#E07030",
+    "strength": 0.45,
+    "nightColor": "#3A1408",
+    "nightStrength": 0.3
+  },
+  "weatherTints": {
+    "SOLAR_SCORCH": {
+      "sky": "#3A1408",
+      "fog": "#C45A28",
+      "strengthAtPeak": 0.55,
+      "bodyFade": 0.4,
+      "starFade": 0.7,
+      "hazeBoost": 0.35,
+      "hazeColor": "#E07030"
+    }
+  },
+  "gradient": [
+    { "phase": 0.0, "zenith": "#100404", "horizon": "#3A1408", "fog": "#3A1408" },
+    { "phase": 0.25, "zenith": "#2A1008", "horizon": "#E07030", "fog": "#C45A28" },
+    { "phase": 0.5, "zenith": "#2A1008", "horizon": "#E07030", "fog": "#C45A28" },
+    { "phase": 0.75, "zenith": "#100404", "horizon": "#3A1408", "fog": "#3A1408" }
+  ]
+}

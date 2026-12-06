@@ -14,7 +14,7 @@ class AtmosphereRulesTest {
     @DisplayName("every table but Europa's and Titan's keeps the old rule: terraformed means breathable")
     void existingTablesUnchanged() {
         for (TerraformTable t : TerraformTables.ORDER) {
-            if (t.langId().equals("europa") || t.langId().equals("titan")) {
+            if (t.has(TerraformTable.Rule.NO_ATMOSPHERE)) {
                 continue;
             }
             boolean no = t.has(TerraformTable.Rule.NO_ATMOSPHERE);

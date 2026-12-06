@@ -52,9 +52,14 @@ public class RocketMenu extends AbstractContainerMenu {
 
     /**
      * Synced values: 0..13 as before, [14] = destinationGateMask, [15] = Observatory reveal count; 2.1 appends
-     * [16] players aboard, [17] seats the onboard oxygen covers this flight ("O₂ for N"), [18] seats per rocket.
+     * [16] players aboard, [17] seats the onboard oxygen covers this flight ("O₂ for N"), [18] seats per rocket,
+     * [19] destination-mask high 15 bits, [20] gate-mask high 15 bits.
      */
-    public static final int DATA_COUNT = 19;
+    public static final int DATA_COUNT = 21;
+    /** High 15 bits of the destination mask ({@link MaskBits}). */
+    public static final int DATA_MASK_HIGH = 19;
+    /** High 15 bits of the per-viewer gate mask. */
+    public static final int DATA_GATE_HIGH = 20;
     /** Data index of the number of players aboard (2.1). */
     public static final int DATA_CREW = 16;
     /** Data index of how many seats the onboard oxygen covers for this flight (2.1). */
@@ -68,11 +73,12 @@ public class RocketMenu extends AbstractContainerMenu {
     private static final int FUEL_SLOT_INDEX = 0;
     private static final int PLAYER_INV_START = 1;
 
-    private static final int FUEL_SLOT_X = 186;
-    private static final int FUEL_SLOT_Y = 30;
-    /** Player-inventory block origin (must match RocketScreen's grid). */
-    public static final int INV_X = 26;
-    public static final int INV_Y = 164;
+    /** Fuel intake in the console's systems well (RocketConsoleLayout.FUEL_SLOT). */
+    private static final int FUEL_SLOT_X = 13;
+    private static final int FUEL_SLOT_Y = 253;
+    /** Player-inventory block origin (must match RocketConsoleLayout.INV_X / INV_Y). */
+    public static final int INV_X = 96;
+    public static final int INV_Y = 199;
 
     private final ContainerData data;
     private final Container fuelContainer;
@@ -349,7 +355,7 @@ public class RocketMenu extends AbstractContainerMenu {
     }
 
     public int getDestinationMask() {
-        return this.data.get(6);
+        return MaskBits.join(this.data.get(6), this.data.get(DATA_MASK_HIGH));
     }
 
     // --- Orbital-station selection (shown only when the Orbital Station is the destination) ----------
@@ -382,7 +388,7 @@ public class RocketMenu extends AbstractContainerMenu {
 
     /** Bit per destination index whose Core gate is closed for this viewer (LOCKED_GATE cards). */
     public int getGateMask() {
-        return this.data.get(DATA_GATE_MASK);
+        return MaskBits.join(this.data.get(DATA_GATE_MASK), this.data.get(DATA_GATE_HIGH));
     }
 
     /** The server's last answer to this viewer's pick ({@link DestinationSelection#encodeOutcome}); 0 = none yet. */

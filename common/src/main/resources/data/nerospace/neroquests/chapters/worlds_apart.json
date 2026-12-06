@@ -161,6 +161,186 @@
       "quest": "nerospace:worlds_apart/titan_rooted",
       "x": 3,
       "y": 7
+    },
+    {
+      "quest": "nerospace:worlds_apart/mercury_landfall",
+      "x": 0,
+      "y": 8
+    },
+    {
+      "quest": "nerospace:worlds_apart/mercury_prospector",
+      "x": 1,
+      "y": 8
+    },
+    {
+      "quest": "nerospace:worlds_apart/mercury_weathered",
+      "x": 2,
+      "y": 8
+    },
+    {
+      "quest": "nerospace:worlds_apart/mercury_rooted",
+      "x": 3,
+      "y": 8
+    },
+    {
+      "quest": "nerospace:worlds_apart/venus_landfall",
+      "x": 0,
+      "y": 9
+    },
+    {
+      "quest": "nerospace:worlds_apart/venus_prospector",
+      "x": 1,
+      "y": 9
+    },
+    {
+      "quest": "nerospace:worlds_apart/venus_weathered",
+      "x": 2,
+      "y": 9
+    },
+    {
+      "quest": "nerospace:worlds_apart/venus_rooted",
+      "x": 3,
+      "y": 9
+    },
+    {
+      "quest": "nerospace:worlds_apart/jupiter_landfall",
+      "x": 0,
+      "y": 10
+    },
+    {
+      "quest": "nerospace:worlds_apart/jupiter_prospector",
+      "x": 1,
+      "y": 10
+    },
+    {
+      "quest": "nerospace:worlds_apart/jupiter_weathered",
+      "x": 2,
+      "y": 10
+    },
+    {
+      "quest": "nerospace:worlds_apart/jupiter_rooted",
+      "x": 3,
+      "y": 10
+    },
+    {
+      "quest": "nerospace:worlds_apart/saturn_landfall",
+      "x": 0,
+      "y": 11
+    },
+    {
+      "quest": "nerospace:worlds_apart/saturn_prospector",
+      "x": 1,
+      "y": 11
+    },
+    {
+      "quest": "nerospace:worlds_apart/saturn_weathered",
+      "x": 2,
+      "y": 11
+    },
+    {
+      "quest": "nerospace:worlds_apart/saturn_rooted",
+      "x": 3,
+      "y": 11
+    },
+    {
+      "quest": "nerospace:worlds_apart/uranus_landfall",
+      "x": 0,
+      "y": 12
+    },
+    {
+      "quest": "nerospace:worlds_apart/uranus_prospector",
+      "x": 1,
+      "y": 12
+    },
+    {
+      "quest": "nerospace:worlds_apart/uranus_weathered",
+      "x": 2,
+      "y": 12
+    },
+    {
+      "quest": "nerospace:worlds_apart/uranus_rooted",
+      "x": 3,
+      "y": 12
+    },
+    {
+      "quest": "nerospace:worlds_apart/neptune_landfall",
+      "x": 0,
+      "y": 13
+    },
+    {
+      "quest": "nerospace:worlds_apart/neptune_prospector",
+      "x": 1,
+      "y": 13
+    },
+    {
+      "quest": "nerospace:worlds_apart/neptune_weathered",
+      "x": 2,
+      "y": 13
+    },
+    {
+      "quest": "nerospace:worlds_apart/neptune_rooted",
+      "x": 3,
+      "y": 13
+    },
+    {
+      "quest": "nerospace:worlds_apart/pluto_landfall",
+      "x": 0,
+      "y": 14
+    },
+    {
+      "quest": "nerospace:worlds_apart/pluto_prospector",
+      "x": 1,
+      "y": 14
+    },
+    {
+      "quest": "nerospace:worlds_apart/pluto_weathered",
+      "x": 2,
+      "y": 14
+    },
+    {
+      "quest": "nerospace:worlds_apart/pluto_rooted",
+      "x": 3,
+      "y": 14
+    },
+    {
+      "quest": "nerospace:worlds_apart/ganymede_landfall",
+      "x": 0,
+      "y": 15
+    },
+    {
+      "quest": "nerospace:worlds_apart/ganymede_prospector",
+      "x": 1,
+      "y": 15
+    },
+    {
+      "quest": "nerospace:worlds_apart/ganymede_weathered",
+      "x": 2,
+      "y": 15
+    },
+    {
+      "quest": "nerospace:worlds_apart/ganymede_rooted",
+      "x": 3,
+      "y": 15
+    },
+    {
+      "quest": "nerospace:worlds_apart/callisto_landfall",
+      "x": 0,
+      "y": 16
+    },
+    {
+      "quest": "nerospace:worlds_apart/callisto_prospector",
+      "x": 1,
+      "y": 16
+    },
+    {
+      "quest": "nerospace:worlds_apart/callisto_weathered",
+      "x": 2,
+      "y": 16
+    },
+    {
+      "quest": "nerospace:worlds_apart/callisto_rooted",
+      "x": 3,
+      "y": 16
     }
   ]
 }

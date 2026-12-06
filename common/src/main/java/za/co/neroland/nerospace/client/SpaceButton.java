@@ -9,6 +9,8 @@ import net.minecraft.network.chat.Component;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerospace.client.ui.Glyphs;
+
 /**
  * A sci-fi styled button for the Nerospace machine screens: a dark recessed body with a glowing
  * accent border (brighter on hover or when {@linkplain #setSelected selected}) and centred text,
@@ -19,6 +21,9 @@ public class SpaceButton extends Button {
     private final int accent;
     private boolean selected;
     private boolean dotted;
+    /** An optional glyph at the left edge; with it the label is left-aligned beside the glyph. */
+    @Nullable
+    private Glyphs.Glyph leftIcon;
     /** A tooltip set by the screen; the automatic full-label tip never replaces it. */
     private boolean explicitTooltip;
     /** The label the automatic full-label tooltip was made for (null = none set). */
@@ -43,6 +48,11 @@ public class SpaceButton extends Button {
         this.dotted = dotted;
     }
 
+    /** Puts {@code glyph} (tinted with the accent) at the left edge and left-aligns the label after it; null clears. */
+    public void setLeftIcon(@Nullable Glyphs.Glyph glyph) {
+        this.leftIcon = glyph;
+    }
+
     @Override
     public void setTooltip(@Nullable Tooltip tooltip) {
         this.explicitTooltip = tooltip != null;
@@ -63,9 +73,17 @@ public class SpaceButton extends Button {
         int textColor = drawFrame(extractor);
         Font font = Minecraft.getInstance().font;
         Component message = getMessage();
+        int textY = getY() + (getHeight() - 8) / 2;
+        if (this.leftIcon != null) {
+            Glyphs.draw(extractor, this.leftIcon, getX() + 4, textY, this.active ? this.accent : textColor);
+            Component shown = fit(font, message, getWidth() - 19);
+            autoTooltip(message, shown != message);
+            extractor.text(font, shown, getX() + 15, textY, textColor, true);
+            return;
+        }
         Component shown = fit(font, message, getWidth() - 4);
         autoTooltip(message, shown != message);
-        extractor.centeredText(font, shown, getX() + getWidth() / 2, getY() + (getHeight() - 8) / 2, textColor);
+        extractor.centeredText(font, shown, getX() + getWidth() / 2, textY, textColor);
     }
 
     /**

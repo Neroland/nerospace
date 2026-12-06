@@ -1,0 +1,11 @@
+{
+  "type": "minecraft:cache",
+  "input": {
+    "type": "minecraft:noise",
+    "noise": "nerospace:callisto/ridge",
+    "shift_x": "nerospace:callisto/shift_x",
+    "shift_z": "nerospace:callisto/shift_z",
+    "xz_scale": 0.25,
+    "y_scale": 0.0
+  }
+}

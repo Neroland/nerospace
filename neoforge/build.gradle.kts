@@ -57,6 +57,7 @@ val legacyRegistrySuites = listOf(
         "za.co.neroland.nerospace.client.ui.DestinationListTest",
         "za.co.neroland.nerospace.client.ui.PlanetAccentsTest",
         "za.co.neroland.nerospace.client.ui.PlanetCardStateTest",
+        "za.co.neroland.nerospace.client.ui.SolarSystemLayoutTest.oneNodePerDestination",
         "za.co.neroland.nerospace.command.GallerySkyStatesTest",
         "za.co.neroland.nerospace.config.ConfigSchemaCompatTest",
         "za.co.neroland.nerospace.data.Compliance21Test",

@@ -155,7 +155,7 @@ Server settings (in `config/nerospace.properties`, see [Configuration](Configura
 | `clock.enabled` | `true` | | `false` holds every planet clock at noon (Greenxertz keeps its real day) |
 | `solar.clockDriven` | `true` | | `false` = the 1.x flat double solar rate everywhere |
 | `weather.enabled` | `true` | | `false` = clear skies everywhere |
-| `weather.<planet>.enabled` | `true` | | per world: `mars`, `cindara`, `glacira`, `greenxertz`, `nyxara`, `europa` (one switch for both Europa events), `titan` |
+| `weather.<planet>.enabled` | `true` | | per world: `mars`, `cindara`, `glacira`, `greenxertz`, `nyxara`, `europa` (one switch for both Europa events), `titan`, `mercury`, `venus`, `jupiter`, `saturn`, `uranus`, `neptune`, `pluto`, `ganymede`, `callisto` |
 | `weather.frequencyMultiplier` | `1.0` | 0.1–10 | higher = weather starts more often |
 | `weather.durationMultiplier` | `1.0` | 0.1–10 | higher = weather lasts longer |
 | `weather.emberStrikeIntervalTicks` | `100` | 40–12 000 | ticks between Cindara ember strikes near each player |

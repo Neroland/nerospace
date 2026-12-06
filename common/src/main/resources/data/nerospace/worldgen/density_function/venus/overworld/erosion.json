@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:flat_cache",
+  "argument": {
+    "type": "minecraft:shifted_noise",
+    "noise": "nerospace:venus/erosion",
+    "shift_x": "nerospace:venus/shift_x",
+    "shift_y": 0.0,
+    "shift_z": "nerospace:venus/shift_z",
+    "xz_scale": 0.25,
+    "y_scale": 0.0
+  }
+}

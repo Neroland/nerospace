@@ -28,9 +28,13 @@ import za.co.neroland.nerospace.world.planet.nyxara.worldgen.FixedXBands;
 class DestinationCompassTest {
 
     private static final String[] COMPASSES = { "station_compass", "greenxertz_compass", "cindara_compass",
-        "glacira_compass", "luna_compass", "mars_compass", "nyxara_compass", "europa_compass", "titan_compass" };
+        "glacira_compass", "luna_compass", "mars_compass", "nyxara_compass", "europa_compass", "titan_compass",
+        "mercury_compass", "venus_compass", "jupiter_compass", "saturn_compass", "uranus_compass", "neptune_compass",
+        "pluto_compass", "ganymede_compass", "callisto_compass" };
     /** Compasses added after 1.x ship English only (community translations come later). */
-    private static final java.util.Set<String> ENGLISH_ONLY = java.util.Set.of("europa_compass", "titan_compass");
+    private static final java.util.Set<String> ENGLISH_ONLY = java.util.Set.of("europa_compass", "titan_compass",
+            "mercury_compass", "venus_compass", "jupiter_compass", "saturn_compass", "uranus_compass",
+            "neptune_compass", "pluto_compass", "ganymede_compass", "callisto_compass");
     private static final String[] LANGS = { "en_us", "it_it", "zh_cn" };
 
     private static JsonObject json(String path) throws IOException {

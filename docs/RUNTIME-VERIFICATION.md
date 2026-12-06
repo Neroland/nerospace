@@ -57,8 +57,9 @@ For each world, check the sky at sunrise, noon, sunset and midnight (`/nerospace
 At every scale and in every language: no text overlaps, nothing runs outside its panel, long labels end in "…" and
 show the full text in a tooltip.
 
-1. **Rocket screen:** the destination list of planet cards scrolls; the selected card shows gravity, hazard and suit,
-   weather, clock and landing pad. Nyxara shows its lock reason until Deep Space progress.
+1. **Rocket screen:** the solar-system map shows every world on its orbit with its icon, no overlaps and no clipped
+   text; the destination card shows gravity, hazard, storms, the requirements checklist and the landing pad. Nyxara
+   shows its lock reason on hover until Deep Space progress.
 2. **Launch Controller:** `◀ name ▶` destination arrows, pad/wall/gantry icons, hub gauges.
 3. **Station Console:** all four tabs (Overview, Members, Docking, Build); rename box and buttons do not collide.
 4. **Star Guide:** chapter rail scrolls with the wheel; Worlds chapters named by planet; bonus step dotted with a
@@ -69,7 +70,7 @@ show the full text in a tooltip.
 
 ### F. Destination selection
 
-1. On a Tier 4 rocket, click each destination card, then use the mouse wheel and Up/Down/Enter. Expect: the highlight
+1. On a Tier 4 rocket, click each world on the map, then use the mouse wheel over the map and the arrow keys. Expect: the reticle
    moves at once with a click sound, the selection survives closing and reopening the screen, and a locked world is
    refused with its reason.
 2. Same on the Launch Controller with `◀` / `▶`.

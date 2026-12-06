@@ -80,13 +80,19 @@ class TerraformFaunaTableTest {
     }
 
     @Test
-    @DisplayName("Luna, Mars, Nyxara and Europa Living biomes spawn their species on both resource trees")
+    @DisplayName("Luna, Mars, Nyxara, Europa and the solar-system Living biomes spawn their species on both trees")
     void livingBiomesSpawnTheirFauna() throws IOException {
-        for (TerraformTable t : new TerraformTable[] {
+        java.util.List<TerraformTable> tables = new java.util.ArrayList<>(java.util.List.of(
                 za.co.neroland.nerospace.world.planet.luna.LunaTerraform.TABLE,
                 za.co.neroland.nerospace.world.planet.mars.MarsTerraform.TABLE,
                 za.co.neroland.nerospace.world.planet.nyxara.NyxaraTerraform.TABLE,
-                za.co.neroland.nerospace.world.planet.europa.EuropaTerraform.TABLE}) {
+                za.co.neroland.nerospace.world.planet.europa.EuropaTerraform.TABLE));
+        // The generated solar-system worlds (tools/gen_solar_system.py FAUNA) too.
+        for (String id : java.util.List.of("mercury", "venus", "jupiter", "saturn", "uranus", "neptune", "pluto",
+                "ganymede", "callisto")) {
+            tables.add(TerraformTables.forLangId(id).orElseThrow());
+        }
+        for (TerraformTable t : tables) {
             String biome = t.living().identifier().getPath();
             String species = t.fauna().get(0).toString();
             for (String tree : new String[] {"resources", "resources-26.3"}) {

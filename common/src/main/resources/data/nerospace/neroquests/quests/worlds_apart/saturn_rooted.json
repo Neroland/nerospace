@@ -1,0 +1,25 @@
+{
+  "title": "quest.nerospace.worlds_apart.saturn_rooted.title",
+  "description": "quest.nerospace.worlds_apart.saturn_rooted.desc",
+  "icon": "nerospace:terraformer",
+  "objectives": [
+    {
+      "type": "neroquests:gate_open",
+      "gate": "nerospace:worlds/saturn/terraform"
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 400
+    },
+    {
+      "type": "neroquests:currency",
+      "amount": 200
+    }
+  ],
+  "scope": "player",
+  "prerequisites": [
+    "nerospace:worlds_apart/saturn_prospector"
+  ]
+}

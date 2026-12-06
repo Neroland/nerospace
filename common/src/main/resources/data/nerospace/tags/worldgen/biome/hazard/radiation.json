@@ -6,6 +6,18 @@
     "nerospace:europa_ice_plains",
     "nerospace:europa_chaos",
     "nerospace:europa_lineae",
-    "nerospace:europa_penitentes"
+    "nerospace:europa_penitentes",
+    "nerospace:mercury_lowlands",
+    "nerospace:mercury_highlands",
+    "nerospace:mercury_plains",
+    "nerospace:mercury_rifts",
+    "nerospace:jupiter_lowlands",
+    "nerospace:jupiter_highlands",
+    "nerospace:jupiter_plains",
+    "nerospace:jupiter_rifts",
+    "nerospace:ganymede_lowlands",
+    "nerospace:ganymede_highlands",
+    "nerospace:ganymede_plains",
+    "nerospace:ganymede_rifts"
   ]
 }

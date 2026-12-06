@@ -1,0 +1,97 @@
+{
+  "shaderDimension": "overworld",
+  "background": {
+    "zenith": "#3A2010",
+    "horizon": "#E09040",
+    "nightZenith": "#140808",
+    "nightHorizon": "#3A2018",
+    "blend": "daylight",
+    "rampTopDeg": 80.0,
+    "rampTexture": "nerospace:textures/sky/horizon_ramp_soft.png"
+  },
+  "fog": {
+    "color": "#C06020",
+    "nightColor": "#3A2018",
+    "start": 0.15,
+    "end": 0.85
+  },
+  "stars": {
+    "count": 8,
+    "brightness": 0.8,
+    "alwaysVisible": false,
+    "tint": "#FFFFFF",
+    "palette": "natural",
+    "twinkle": 0.3,
+    "sizeScale": 0.8
+  },
+  "sun": [
+    {
+      "id": "sol",
+      "texture": "nerospace:textures/sky/sun_white.png",
+      "size": 7.0,
+      "color": "#FFE6C0",
+      "glow": 0.5,
+      "orbitPeriodDays": 1.0,
+      "phaseOffset": 0.0,
+      "inclination": 18.0
+    }
+  ],
+  "moons": [],
+  
+  "bodies": [
+    {
+      "id": "io",
+      "texture": "nerospace:textures/sky/io.png",
+      "size": 7.0,
+      "color": "#FFFFFF",
+      "glow": 0.0,
+      "fixedAngle": { "yaw": 40.0, "pitch": 22.0 },
+      "phases": false,
+      "earthshine": 0.0
+    },
+    {
+      "id": "ganymede",
+      "texture": "nerospace:textures/sky/solar_ganymede.png",
+      "size": 6.0,
+      "color": "#FFFFFF",
+      "glow": 0.0,
+      "fixedAngle": { "yaw": -55.0, "pitch": 34.0 },
+      "phases": false,
+      "earthshine": 0.0
+    },
+    {
+      "id": "callisto",
+      "texture": "nerospace:textures/sky/solar_callisto.png",
+      "size": 4.0,
+      "color": "#FFFFFF",
+      "glow": 0.0,
+      "fixedAngle": { "yaw": 120.0, "pitch": 16.0 },
+      "phases": false,
+      "earthshine": 0.0
+    }
+  ],
+  "clouds": "none",
+  "horizonHaze": {
+    "color": "#E09040",
+    "strength": 0.45,
+    "nightColor": "#3A2018",
+    "nightStrength": 0.3
+  },
+  "weatherTints": {
+    "BAND_STORM": {
+      "sky": "#3A2018",
+      "fog": "#C06020",
+      "strengthAtPeak": 0.55,
+      "bodyFade": 0.4,
+      "starFade": 0.7,
+      "hazeBoost": 0.35,
+      "hazeColor": "#E09040"
+    }
+  },
+  "gradient": [
+    { "phase": 0.0, "zenith": "#140808", "horizon": "#3A2018", "fog": "#3A2018" },
+    { "phase": 0.25, "zenith": "#3A2010", "horizon": "#E09040", "fog": "#C06020" },
+    { "phase": 0.5, "zenith": "#3A2010", "horizon": "#E09040", "fog": "#C06020" },
+    { "phase": 0.75, "zenith": "#140808", "horizon": "#3A2018", "fog": "#3A2018" }
+  ]
+}

@@ -10,7 +10,9 @@ public final class SuitIds {
     public static final String CRYO_WEAVE = "nerospace:cryo_weave";
     public static final String ADAPTIVE_WEAVE = "nerospace:adaptive_weave";
     public static final String RAD_LINING = "nerospace:rad_lining";
-    /** Reserved for Milestone C. Not registered as an item in this release. */
+    /** Chest lining against Venus acid. Registered with the solar-system worlds. */
+    public static final String ACID_LINING = "nerospace:acid_lining";
+    /** Chest lining against a gas giant's crush. Registered with the solar-system worlds. */
     public static final String PRESSURE_LINING = "nerospace:pressure_lining";
 
     public static final String LIFE_SUPPORT_TANK = "nerospace:life_support_tank";

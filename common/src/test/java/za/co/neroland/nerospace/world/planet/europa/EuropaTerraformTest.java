@@ -59,12 +59,14 @@ class EuropaTerraformTest {
         assertEquals(List.of(Rule.OPEN_WATER_SPRING, Rule.OPEN_OCEAN, Rule.NO_ATMOSPHERE), T.rules());
         assertTrue(T.has(Rule.OPEN_OCEAN));
         assertTrue(T.has(Rule.NO_ATMOSPHERE));
-        // No other table opens an ocean, and only Titan (2.7.0) also keeps its world airless, so the others'
-        // conversion and breathing are unchanged.
+        // No other table opens an ocean. Only Titan (2.7.0) and the solar-system worlds whose air can never be made
+        // breathable (Venus and the four giants) also keep their world airless, so the others' conversion and
+        // breathing are unchanged.
+        java.util.Set<String> airless = java.util.Set.of("titan", "venus", "jupiter", "saturn", "uranus", "neptune");
         for (TerraformTable other : TerraformTables.ORDER) {
             if (other != T) {
                 assertFalse(other.has(Rule.OPEN_OCEAN), other.langId());
-                assertEquals(other.langId().equals("titan"), other.has(Rule.NO_ATMOSPHERE), other.langId());
+                assertEquals(airless.contains(other.langId()), other.has(Rule.NO_ATMOSPHERE), other.langId());
             }
         }
     }

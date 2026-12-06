@@ -1,0 +1,22 @@
+{
+  "title": "quest.nerospace.worlds_apart.neptune_prospector.title",
+  "description": "quest.nerospace.worlds_apart.neptune_prospector.desc",
+  "icon": "nerolandcore:raw_abyssite",
+  "objectives": [
+    {
+      "type": "neroquests:collect_item",
+      "item": "nerolandcore:raw_abyssite",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 250
+    }
+  ],
+  "scope": "player",
+  "prerequisites": [
+    "nerospace:worlds_apart/neptune_landfall"
+  ]
+}

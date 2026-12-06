@@ -1,0 +1,22 @@
+{
+  "title": "quest.nerospace.worlds_apart.uranus_prospector.title",
+  "description": "quest.nerospace.worlds_apart.uranus_prospector.desc",
+  "icon": "nerolandcore:raw_caelite",
+  "objectives": [
+    {
+      "type": "neroquests:collect_item",
+      "item": "nerolandcore:raw_caelite",
+      "count": 8
+    }
+  ],
+  "rewards": [
+    {
+      "type": "neroquests:xp",
+      "amount": 250
+    }
+  ],
+  "scope": "player",
+  "prerequisites": [
+    "nerospace:worlds_apart/uranus_landfall"
+  ]
+}

@@ -90,7 +90,7 @@ public final class StarGuide {
     }
 
     /** An item icon by Nerospace id, looked up lazily (the table is built before registries are populated). */
-    /** An item of Neroland Core's by id (2.7.0: Titan's clathrate), resolved at display time. */
+    /** An item of Neroland Core's by id (Titan's clathrate, the solar worlds' raw ores), resolved at display time. */
     private static Supplier<ItemLike> coreItem(String path) {
         net.minecraft.resources.Identifier id = net.minecraft.resources.Identifier.fromNamespaceAndPath("nerolandcore", path);
         return () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getValue(id);
@@ -111,11 +111,17 @@ public final class StarGuide {
      */
     private static Chapter worlds(String planet, String arriveAdvancement, String oreIcon, String blockIcon,
             String weatherIcon) {
+        return worlds(planet, arriveAdvancement, item(oreIcon), blockIcon, weatherIcon);
+    }
+
+    /** A Worlds chapter whose ore step shows an item given directly (the solar worlds: Neroland Core's raw ore). */
+    private static Chapter worlds(String planet, String arriveAdvancement, Supplier<? extends ItemLike> oreIcon,
+            String blockIcon, String weatherIcon) {
         String p = "worlds_" + planet + "_";
         String a = "worlds/" + planet + "/";
         return new Chapter("worlds_" + planet, List.of(
                 step(p + "arrive", item(blockIcon), arriveAdvancement),
-                step(p + "ore", item(oreIcon), a + "ore"),
+                step(p + "ore", oreIcon, a + "ore"),
                 step(p + "block", item(blockIcon), a + "block"),
                 step(p + "weather", item(weatherIcon), a + "weather"),
                 step(p + "terraform", () -> ModBlocks.TERRAFORMER.get(), a + "terraform")));
@@ -222,7 +228,17 @@ public final class StarGuide {
                     step("worlds_titan_ore", coreItem("methane_clathrate"), "worlds/titan/ore"),
                     step("worlds_titan_block", item("tholin_bricks"), "worlds/titan/block"),
                     step("worlds_titan_weather", item("methane_bucket"), "worlds/titan/weather"),
-                    step("worlds_titan_terraform", () -> ModBlocks.TERRAFORMER.get(), "worlds/titan/terraform"))));
+                    step("worlds_titan_terraform", () -> ModBlocks.TERRAFORMER.get(), "worlds/titan/terraform"))),
+            // ---- Solar System, appended. Each ore is Neroland Core's (1.29.0); the step shows its raw drop.
+            worlds("mercury", "mercury", coreItem("raw_cinnabar"), "scorched_bricks", "sunbaked_regolith"),
+            worlds("venus", "venus", coreItem("raw_tesserite"), "pyrite_bricks", "acid_crust"),
+            worlds("jupiter", "jupiter", coreItem("raw_jovium"), "band_bricks", "ammonia_cloudstone"),
+            worlds("saturn", "saturn", coreItem("raw_cronium"), "ring_bricks", "ring_dust_stone"),
+            worlds("uranus", "uranus", coreItem("raw_caelite"), "cyan_bricks", "methane_slate"),
+            worlds("neptune", "neptune", coreItem("raw_abyssite"), "storm_bricks", "wind_ridge_stone"),
+            worlds("pluto", "pluto", coreItem("raw_charonite"), "nitrogen_bricks", "nitrogen_ice"),
+            worlds("ganymede", "ganymede", coreItem("raw_ganymedite"), "groove_bricks", "grooved_terrain"),
+            worlds("callisto", "callisto", coreItem("raw_callistite"), "crater_bricks", "crater_regolith"));
 
     public static final int CHAPTER_COUNT = CHAPTERS.size();
 

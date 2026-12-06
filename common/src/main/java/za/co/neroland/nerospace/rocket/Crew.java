@@ -222,10 +222,18 @@ public final class Crew {
 
     // --- Entity helpers ----------------------------------------------------------------------------------
 
-    /** The pilot: the first passenger when it is a player, else {@code null}. */
+    /**
+     * The pilot: the first seated player, else {@code null}. Living passengers (a leashed villager or sheep) can sit
+     * ahead of the crew in the passenger list; they never fly the rocket.
+     */
     @Nullable
     public static Player pilot(Entity vehicle) {
-        return vehicle.getFirstPassenger() instanceof Player player ? player : null;
+        for (Entity passenger : vehicle.getPassengers()) {
+            if (passenger instanceof Player player) {
+                return player;
+            }
+        }
+        return null;
     }
 
     /** Every seated player, pilot first. */
@@ -268,9 +276,10 @@ public final class Crew {
 
     /**
      * Whether {@code player} may command the rocket (launch, destination, dock, pad): the pilot, or anyone while
-     * nobody is aboard ({@link LaunchSeat#mayLaunch}). A {@code null} player is an API caller and always may.
+     * no player is aboard; living passengers do not count ({@link LaunchSeat#mayLaunch}). A {@code null} player is
+     * an API caller and always may.
      */
     public static boolean mayCommand(Entity vehicle, @Nullable Player player) {
-        return player == null || LaunchSeat.mayLaunch(vehicle.getPassengers().isEmpty(), isPilot(vehicle, player));
+        return player == null || LaunchSeat.mayLaunch(count(vehicle) == 0, isPilot(vehicle, player));
     }
 }

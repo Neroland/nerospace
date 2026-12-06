@@ -35,8 +35,8 @@ class StarGuideSnapshotCountTest {
      */
     @Test
     void totalsIncludeEuropa() {
-        assertEquals(18, StarGuide.CHAPTER_COUNT);
-        assertEquals(88, StarGuide.totalSteps());
+        assertEquals(27, StarGuide.CHAPTER_COUNT);
+        assertEquals(133, StarGuide.totalSteps());
     }
 
     /**
@@ -45,7 +45,7 @@ class StarGuideSnapshotCountTest {
      */
     @Test
     void planetsSectionPicksUpEuropa() {
-        assertEquals(9, za.co.neroland.nerospace.api.NerospacePlanets.all().size());
+        assertEquals(18, za.co.neroland.nerospace.api.NerospacePlanets.all().size());
         assertEquals(za.co.neroland.nerospace.api.NerospacePlanets.EUROPA,
                 za.co.neroland.nerospace.api.NerospacePlanets.all().get(7));
         assertEquals(za.co.neroland.nerospace.api.NerospacePlanets.TITAN,
