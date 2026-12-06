@@ -1,13 +1,11 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_item": {
+    "has_ingredient": {
       "conditions": {
         "items": [
           {
-            "items": [
-              "nerospace:cindrite"
-            ]
+            "items": "nerospace:nerosteel_ingot"
           }
         ]
       },
@@ -16,7 +14,7 @@
   },
   "requirements": [
     [
-      "has_item"
+      "has_ingredient"
     ]
   ],
   "rewards": {

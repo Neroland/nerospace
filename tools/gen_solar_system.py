@@ -17,6 +17,8 @@ import json
 import os
 import random
 import shutil
+import sys
+import zlib
 from pathlib import Path
 
 try:
@@ -27,8 +29,6 @@ except ModuleNotFoundError:
 REPO = Path(__file__).resolve().parent.parent
 COMMON = REPO / "common" / "src" / "main"
 RES = COMMON / "resources"
-RES263 = COMMON / "src" / "main"  # placeholder, replaced below
-RES263 = COMMON.parent / "main"  # wrong
 # common/src/main/resources-26.3 sits next to resources
 RES263 = COMMON / "resources-26.3"
 JAVA = COMMON / "java" / "za" / "co" / "neroland" / "nerospace"
@@ -130,10 +130,30 @@ def rewrite(text: str, w: dict) -> str:
     text = text.replace("tholin_sand", w["surface"])
     text = text.replace("methane_frost", w["surface"])
     text = text.replace("cryolava_rock", w["accent"])
-    text = text.replace("nerospace:liquid_methane", "minecraft:water")
+    text = text.replace("nerospace:liquid_methane", SEA_FLUID)
     text = text.replace("titan", w["id"])
     text = text.replace('"sea_level": 58', '"sea_level": %d' % w["sea"])
     return text
+
+
+# Placeholder for the sea block, swapped by sea_fluid() once the settings are parsed.
+SEA_FLUID = "nerospace:__sea__"
+HOT_SEAS = ("mercury", "venus")
+
+
+def sea_fluid(text: str, w: dict) -> str:
+    """Molten rock pools on the hot worlds, packed ice (it never melts) on the cold ones. Never water."""
+    data = json.loads(text)
+    hot = w["id"] in HOT_SEAS
+    if isinstance(data.get("default_fluid"), dict):
+        data["default_fluid"] = ({"Name": "minecraft:lava", "Properties": {"level": "0"}} if hot
+                                 else {"Name": "minecraft:packed_ice"})
+    else:
+        data["default_fluid"] = "minecraft:lava" if hot else "minecraft:packed_ice"
+    out = json.dumps(data, indent=2) + "\n"
+    if SEA_FLUID in out:
+        raise SystemExit("sea placeholder left in noise settings for " + w["id"])
+    return out
 
 
 def copy_tree(src: Path, dst: Path, w: dict) -> None:
@@ -147,7 +167,11 @@ def copy_tree(src: Path, dst: Path, w: dict) -> None:
             raw = (Path(dirpath) / name).read_text(encoding="utf-8")
             text = rewrite(raw, w)
             if name == "continentalness.json":
+                # Pre-26.3 noise uses firstOctave; the 26.3 overlay uses base_octave.
                 text = text.replace('"firstOctave": -9', '"firstOctave": %d' % w["octave"])
+                text = text.replace('"base_octave": -9', '"base_octave": %d' % w["octave"])
+                if ('"firstOctave": %d' % w["octave"]) not in text and ('"base_octave": %d' % w["octave"]) not in text:
+                    raise SystemExit("continentalness octave not applied for " + w["id"])
             (out_dir / name).write_text(text, encoding="utf-8")
 
 
@@ -385,6 +409,11 @@ def item_model_block(block: str) -> dict:
     return {"parent": "nerospace:block/" + block}
 
 
+def item_def(model: str) -> dict:
+    """1.21.4+ item model definition (assets/<ns>/items/<id>.json)."""
+    return {"model": {"type": "minecraft:model", "model": "nerospace:" + model}}
+
+
 def item_model_flat(item: str) -> dict:
     return {"parent": "minecraft:item/generated", "textures": {"layer0": "nerospace:item/" + item}}
 
@@ -399,16 +428,17 @@ def recipe_bricks(w) -> dict:
     }
 
 
-def recipe_unlock(recipe: str, item: str) -> dict:
+def recipe_unlock(recipe: str, ingredient: str) -> dict:
+    """Same shape tools/gen_recipe_unlocks.py writes. `ingredient` is a full id, a #tag, or a list of ids."""
     return {
         "parent": "minecraft:recipes/root",
         "criteria": {
-            "has_item": {
-                "conditions": {"items": [{"items": ["nerospace:" + item]}]},
+            "has_ingredient": {
+                "conditions": {"items": [{"items": ingredient}]},
                 "trigger": "minecraft:inventory_changed",
             }
         },
-        "requirements": [["has_item"]],
+        "requirements": [["has_ingredient"]],
         "rewards": {"recipes": ["nerospace:" + recipe]},
     }
 
@@ -578,6 +608,7 @@ def java_content(rows) -> str:
     items.append(
         '    public static final RegistryEntry<Item> PRESSURE_LINING = ModItems.ITEMS.register("pressure_lining",\n'
         '            key -> new SuitModuleItem(new Item.Properties().setId(key), SuitIds.PRESSURE_LINING));')
+    compass_join = ", ".join(w["id"].upper() + "_COMPASS.get()" for w in rows)
     creative_join = ", ".join(creative)
     body_fields = "\n".join(fields)
     body_items = "\n".join(items)
@@ -618,11 +649,26 @@ public final class SolarContent {{
     private SolarContent() {{
     }}
 
+    private static <B extends Block> RegistryEntry<B> block(String name,
+            Function<BlockBehaviour.Properties, B> factory, UnaryOperator<BlockBehaviour.Properties> props) {{
+        return ModBlocks.BLOCKS.register(name, (ResourceKey<Block> key) ->
+                factory.apply(props.apply(BlockBehaviour.Properties.of().setId(key))));
+    }}
+
+    private static RegistryEntry<BlockItem> blockItem(String name, RegistryEntry<? extends Block> block) {{
+        return ModItems.ITEMS.register(name, key -> new BlockItem(block.get(), new Item.Properties().setId(key)));
+    }}
+
     public static void init() {{
     }}
 
     public static List<Supplier<? extends ItemLike>> creativeContents() {{
         return List.of({creative_join});
+    }}
+
+    /** The nine destination compasses (the gallery shelves them with the creative-only items). */
+    public static List<Item> compasses() {{
+        return List.of({compass_join});
     }}
 }}
 '''
@@ -637,7 +683,17 @@ def mix(a, b, t):
     return tuple(int(a[i] + (b[i] - a[i]) * t) for i in range(3))
 
 
+FORCE = False
+
+
+def seed_of(text: str) -> int:
+    """Stable across runs (str hash is salted per process)."""
+    return zlib.crc32(text.encode("utf-8"))
+
+
 def paint_block(path: Path, colors, seed: int, ore=False) -> None:
+    if path.exists() and not FORCE:
+        return  # additive: never repaint existing art
     if path.exists() and "--force" not in os.sys.argv:
         return
     rng = random.Random(seed)
@@ -663,6 +719,8 @@ def paint_block(path: Path, colors, seed: int, ore=False) -> None:
 
 
 def paint_disc(path: Path, colors, size: int, seed: int, rings=False) -> None:
+    if path.exists() and not FORCE:
+        return  # additive: never repaint existing art
     if path.exists() and "--force" not in os.sys.argv:
         return
     rng = random.Random(seed)
@@ -693,6 +751,8 @@ def paint_disc(path: Path, colors, size: int, seed: int, rings=False) -> None:
 
 
 def paint_item(path: Path, colors) -> None:
+    if path.exists() and not FORCE:
+        return  # additive: never repaint existing art
     if path.exists() and "--force" not in os.sys.argv:
         return
     img = Image.new("RGBA", (16, 16), (0, 0, 0, 0))
@@ -723,7 +783,7 @@ def append_lang(keys: dict) -> None:
 
 def append_values(path: Path, values: list) -> None:
     data = json.loads(path.read_text(encoding="utf-8"))
-    have = set(data["values"])
+    have = {v["id"] if isinstance(v, dict) else v for v in data["values"]}
     for v in values:
         if v not in have:
             data["values"].append(v)
@@ -756,7 +816,7 @@ def generate() -> None:
         for w in rows:
             copy_tree(src_den, root / "data/nerospace/worldgen/density_function" / w["id"], w)
             copy_tree(src_noise, root / "data/nerospace/worldgen/noise" / w["id"], w)
-            settings = rewrite(src_settings.read_text(encoding="utf-8"), w)
+            settings = sea_fluid(rewrite(src_settings.read_text(encoding="utf-8"), w), w)
             write(root / "data/nerospace/worldgen/noise_settings" / f"{w['id']}.json", settings)
             if tree_name == "resources":
                 write(root / "data/nerospace/dimension" / f"{w['id']}.json", rewrite(titan_dim, w))
@@ -772,13 +832,6 @@ def generate() -> None:
     # Biomes, once, then a 26.3 copy without spawners.
     for w in rows:
         ore = ["nerospace:" + w["id"] + "_ore_placed"]
-        specs = [
-            ("lowlands", 0.1, 0.0, w["fog"], w["horizon"], w["fog"], ore),
-            ("highlands", 0.8, 0.0, w["horizon"], w["zenith"], w["fog"], ore),
-            ("plains", 0.4, 0.0, w["night_h"], w["horizon"], w["fog"], ore),
-            ("rifts", 1.4 if w["hazard"] == "HEAT" else 0.0, 0.0, w["fog"], w["accent_argb"], w["fog"], ore),
-        ]
-        # grass colors are hex; accent_argb is 0xFF.. so use horizon
         specs = [
             ("lowlands", 0.05, 0.0, w["fog"], w["horizon"], w["fog"], ore),
             ("highlands", 0.9, 0.0, w["horizon"], w["zenith"], w["fog"], ore),
@@ -811,16 +864,19 @@ def generate() -> None:
             write(ASSETS / "models/block" / f"{block}.json", json.dumps(cube(block), indent=2) + "\n")
             write(ASSETS / "blockstates" / f"{block}.json", json.dumps(blockstate(block), indent=2) + "\n")
             write(ASSETS / "models/item" / f"{block}.json", json.dumps(item_model_block(block), indent=2) + "\n")
+            write(ASSETS / "items" / f"{block}.json", json.dumps(item_def("block/" + block), indent=2) + "\n")
             write(RES / "data/nerospace/loot_table/blocks" / f"{block}.json",
                   json.dumps(loot(block, False), indent=2) + "\n")
             write(RES263 / "data/nerospace/loot_table/blocks" / f"{block}.json",
                   json.dumps(loot(block, True), indent=2) + "\n")
         write(ASSETS / "models/item" / f"{w['id']}_compass.json",
               json.dumps(item_model_flat(w["id"] + "_compass"), indent=2) + "\n")
+        write(ASSETS / "items" / f"{w['id']}_compass.json",
+              json.dumps(item_def("item/" + w["id"] + "_compass"), indent=2) + "\n")
         write(RES / "data/nerospace/recipe" / f"{w['bricks']}.json",
               json.dumps(recipe_bricks(w), indent=2) + "\n")
         write(RES / "data/nerospace/advancement/recipes/building" / f"{w['bricks']}.json",
-              json.dumps(recipe_unlock(w["bricks"], w["crust"]), indent=2) + "\n")
+              json.dumps(recipe_unlock(w["bricks"], "nerospace:" + w["crust"]), indent=2) + "\n")
 
         # Arrive + star-guide advancements.
         arrive = {
@@ -896,19 +952,19 @@ def generate() -> None:
 
         # Textures.
         cols = (hex_rgb(w["zenith"]), hex_rgb(w["horizon"]), hex_rgb(w["fog"]))
-        paint_block(ASSETS / "textures/block" / f"{w['crust']}.png", cols, hash(w["crust"]) & 0xFFFFFFFF)
+        paint_block(ASSETS / "textures/block" / f"{w['crust']}.png", cols, seed_of(w["crust"]) & 0xFFFFFFFF)
         paint_block(ASSETS / "textures/block" / f"{w['surface']}.png",
-                    (hex_rgb(w["horizon"]), hex_rgb(w["fog"]), hex_rgb(w["zenith"])), hash(w["surface"]) & 0xFFFFFFFF)
+                    (hex_rgb(w["horizon"]), hex_rgb(w["fog"]), hex_rgb(w["zenith"])), seed_of(w["surface"]) & 0xFFFFFFFF)
         paint_block(ASSETS / "textures/block" / f"{w['accent']}.png",
-                    (hex_rgb(w["fog"]), hex_rgb(w["horizon"]), hex_rgb(w["night_h"])), hash(w["accent"]) & 0xFFFFFFFF, ore=False)
-        paint_block(ASSETS / "textures/block" / f"{w['ore']}.png", cols, hash(w["ore"]) & 0xFFFFFFFF, ore=True)
+                    (hex_rgb(w["fog"]), hex_rgb(w["horizon"]), hex_rgb(w["night_h"])), seed_of(w["accent"]) & 0xFFFFFFFF, ore=False)
+        paint_block(ASSETS / "textures/block" / f"{w['ore']}.png", cols, seed_of(w["ore"]) & 0xFFFFFFFF, ore=True)
         paint_block(ASSETS / "textures/block" / f"{w['bricks']}.png",
-                    (hex_rgb(w["horizon"]), hex_rgb(w["zenith"]), hex_rgb(w["fog"])), hash(w["bricks"]) & 0xFFFFFFFF)
-        paint_disc(ASSETS / "textures/sky" / f"solar_{w['id']}.png", cols, 64, hash("sky" + w["id"]) & 0xFFFFFFFF,
+                    (hex_rgb(w["horizon"]), hex_rgb(w["zenith"]), hex_rgb(w["fog"])), seed_of(w["bricks"]) & 0xFFFFFFFF)
+        paint_disc(ASSETS / "textures/sky" / f"solar_{w['id']}.png", cols, 64, seed_of("sky" + w["id"]) & 0xFFFFFFFF,
                    rings=(w["id"] == "saturn"))
         paint_disc(ASSETS / "textures/sky/square" / f"solar_{w['id']}.png", cols, 64,
-                   hash("sq" + w["id"]) & 0xFFFFFFFF, rings=(w["id"] == "saturn"))
-        paint_disc(ASSETS / "textures/gui/planet" / f"{w['id']}.png", cols, 32, hash("gui" + w["id"]) & 0xFFFFFFFF,
+                   seed_of("sq" + w["id"]) & 0xFFFFFFFF, rings=(w["id"] == "saturn"))
+        paint_disc(ASSETS / "textures/gui/planet" / f"{w['id']}.png", cols, 32, seed_of("gui" + w["id"]) & 0xFFFFFFFF,
                    rings=(w["id"] == "saturn"))
         paint_item(ASSETS / "textures/item" / f"{w['id']}_compass.png", cols)
 
@@ -917,11 +973,13 @@ def generate() -> None:
     paint_item(ASSETS / "textures/item/pressure_lining.png", (hex_rgb("#2060E0"), hex_rgb("#C0C8D0"), hex_rgb("#E8D090")))
     write(ASSETS / "models/item/acid_lining.json", json.dumps(item_model_flat("acid_lining"), indent=2) + "\n")
     write(ASSETS / "models/item/pressure_lining.json", json.dumps(item_model_flat("pressure_lining"), indent=2) + "\n")
+    for lining in ("acid_lining", "pressure_lining"):
+        write(ASSETS / "items" / f"{lining}.json", json.dumps(item_def("item/" + lining), indent=2) + "\n")
 
     acid_recipe = {
         "type": "minecraft:crafting_shaped",
         "category": "equipment",
-        "key": {"C": "nerospace:cindrite", "N": "nerospace:nerosteel_ingot"},
+        "key": {"C": "#c:gems/cindrite", "N": "nerospace:nerosteel_ingot"},
         "pattern": ["CNC", "NCN", "CNC"],
         "result": {"id": "nerospace:acid_lining"},
     }
@@ -935,9 +993,9 @@ def generate() -> None:
     write(RES / "data/nerospace/recipe/acid_lining.json", json.dumps(acid_recipe, indent=2) + "\n")
     write(RES / "data/nerospace/recipe/pressure_lining.json", json.dumps(pressure_recipe, indent=2) + "\n")
     write(RES / "data/nerospace/advancement/recipes/equipment/acid_lining.json",
-          json.dumps(recipe_unlock("acid_lining", "cindrite"), indent=2) + "\n")
+          json.dumps(recipe_unlock("acid_lining", "nerospace:nerosteel_ingot"), indent=2) + "\n")
     write(RES / "data/nerospace/advancement/recipes/equipment/pressure_lining.json",
-          json.dumps(recipe_unlock("pressure_lining", "meteor_core"), indent=2) + "\n")
+          json.dumps(recipe_unlock("pressure_lining", ["nerospace:meteor_core", "nerospace:nerosteel_ingot"]), indent=2) + "\n")
 
     # Chapter layout: append quests under Titan (y = 7).
     chapter_path = RES / "data/nerospace/neroquests/chapters/worlds_apart.json"
@@ -957,6 +1015,21 @@ def generate() -> None:
         blocks.extend("nerospace:" + b for b in (w["crust"], w["surface"], w["accent"], w["ore"], w["bricks"]))
     append_values(RES / "data/minecraft/tags/block/mineable/pickaxe.json", blocks)
     append_values(RES / "data/minecraft/tags/block/needs_stone_tool.json", blocks)
+    # Carvers (caves, canyons) only cut the overworld replaceables; Titan's crust is listed there too.
+    append_values(RES / "data/minecraft/tags/block/overworld_carver_replaceables.json",
+                  [b for w in rows for b in ("nerospace:" + w["crust"], "nerospace:" + w["surface"],
+                                             "nerospace:" + w["accent"], "nerospace:" + w["ore"])])
+    motion = RES263 / "data/minecraft/tags/block/blocks_motion_no_leaves.json"
+    if motion.exists():
+        append_values(motion, blocks)
+    ores = ["nerospace:" + w["ore"] for w in rows]
+    append_values(RES / "data/c/tags/block/ores.json", ores)
+    append_values(RES / "data/c/tags/item/ores.json", ores)
+    ices = ["nerospace:" + w["crust"] for w in rows if w["crust"].endswith("_ice")]
+    append_values(RES / "data/nerospace/tags/block/planet_ices.json", ices)
+    append_values(RES / "data/nerospace/tags/item/planet_ices.json", ices)
+    append_values(RES / "data/neroland/tags/item/highlight/tools.json",
+                  ["nerospace:" + w["id"] + "_compass" for w in rows])
 
     heat, cold, rad = [], [], []
     for w in rows:
@@ -1018,6 +1091,17 @@ def generate() -> None:
         lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_block"] = "Lay " + w["name"] + " bricks"
         lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_weather"] = "Weather " + w["name"]
         lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_terraform"] = "Root " + w["name"]
+        lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_arrive.text"] = (
+            "Set foot on " + w["name"] + ". " + w["blurb"])
+        lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_ore.text"] = (
+            "Dig into the " + w["name"] + " crust and carry home a block of " + w["name"] + " ore.")
+        lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_block.text"] = (
+            "Build with something only " + w["name"] + " gives you: place " + w["name"] + " Bricks.")
+        lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_weather.text"] = (
+            "Stay out under the open sky for two minutes through "
+            + w["weather"].replace("_", " ").lower() + " and live.")
+        lang[f"gui.nerospace.star_guide.step.worlds_{w['id']}_terraform.text"] = (
+            "Stand on ground your Terraformer has settled on " + w["name"] + ".")
         lang[f"advancements.nerospace.{w['id']}.title"] = w["name"]
         lang[f"advancements.nerospace.{w['id']}.description"] = w["blurb"]
         lang[f"quest.nerospace.worlds_apart.{w['id']}_landfall.title"] = w["name"] + " landfall"
@@ -1045,6 +1129,7 @@ def generate() -> None:
     lang["gui.nerospace.rocket.passengers"] = "Passengers aboard"
     lang["entity.nerospace.rocket.passengers_boarded"] = "Living passengers seated: %s"
     lang["entity.nerospace.rocket.passengers_full"] = "No free seat for a passenger"
+    lang["entity.nerospace.rocket.passengers_unloaded"] = "Living passengers set down: %s"
     lang["message.nerospace.venus.acid"] = "The acid rain is eating through your suit"
     lang["message.nerospace.crust.pressure"] = "The crust pressure is crushing an unlined suit"
     append_lang(lang)
@@ -1077,4 +1162,5 @@ Config: `weather.{w['id']}.enabled` (default on).
 
 
 if __name__ == "__main__":
+    FORCE = "--force" in sys.argv[1:]
     generate()

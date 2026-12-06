@@ -44,7 +44,7 @@
     "surface_level": "nerospace:jupiter/overworld/preliminary_surface_level"
   },
   "default_block": "nerospace:metallic_hydrogen",
-  "default_fluid": "minecraft:water",
+  "default_fluid": "minecraft:packed_ice",
   "disable_mob_generation": false,
   "legacy_random_source": false,
   "material_rule": {

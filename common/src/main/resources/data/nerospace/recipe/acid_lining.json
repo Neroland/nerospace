@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "equipment",
   "key": {
-    "C": "nerospace:cindrite",
+    "C": "#c:gems/cindrite",
     "N": "nerospace:nerosteel_ingot"
   },
   "pattern": [

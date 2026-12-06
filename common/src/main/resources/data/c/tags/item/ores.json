@@ -4,6 +4,15 @@
     "nerospace:helium3_pocket",
     "nerospace:methane_ice",
     "nerospace:deuterium_ice",
-    "nerospace:oxidant_ice"
+    "nerospace:oxidant_ice",
+    "nerospace:mercury_ore",
+    "nerospace:venus_ore",
+    "nerospace:jupiter_ore",
+    "nerospace:saturn_ore",
+    "nerospace:uranus_ore",
+    "nerospace:neptune_ore",
+    "nerospace:pluto_ore",
+    "nerospace:ganymede_ore",
+    "nerospace:callisto_ore"
   ]
 }

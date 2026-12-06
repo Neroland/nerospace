@@ -1,12 +1,13 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
-    "has_item": {
+    "has_ingredient": {
       "conditions": {
         "items": [
           {
             "items": [
-              "nerospace:meteor_core"
+              "nerospace:meteor_core",
+              "nerospace:nerosteel_ingot"
             ]
           }
         ]
@@ -16,7 +17,7 @@
   },
   "requirements": [
     [
-      "has_item"
+      "has_ingredient"
     ]
   ],
   "rewards": {

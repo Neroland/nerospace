@@ -1126,8 +1126,9 @@ public class RocketEntity extends Entity implements MenuProvider {
         if (level().isClientSide() || isLaunching()) {
             return false;
         }
-        // 2.1: the pilot is the first aboard; a seated crew member or a bystander cannot launch it.
-        boolean empty = getPassengers().isEmpty();
+        // 2.1: the pilot is the first player aboard; a seated crew member or a bystander cannot launch it. Living
+        // passengers (leashed mobs) do not count, so a rocket carrying only animals still boards its presser.
+        boolean empty = Crew.count(this) == 0;
         if (!LaunchSeat.mayLaunch(empty, Crew.isPilot(this, player))) {
             if (player.getVehicle() == this) {
                 player.sendSystemMessage(Component.translatable("entity.nerospace.rocket.pilot_only"));
@@ -1139,8 +1140,10 @@ public class RocketEntity extends Entity implements MenuProvider {
             }
             return false;
         }
-        if (empty) {
-            player.startRiding(this);
+        if (empty && !player.startRiding(this) && !getPassengers().isEmpty()) {
+            // Living passengers hold every seat: nobody could fly it. (A hull that seats nobody launches as before.)
+            player.sendOverlayMessage(Component.translatable("entity.nerospace.rocket.crew_full", Crew.maxCrew()));
+            return false;
         }
         startLaunch();
         return isLaunching();
@@ -1625,12 +1628,31 @@ public class RocketEntity extends Entity implements MenuProvider {
                     za.co.neroland.nerospace.world.OxygenManager.grantArrivalReserve(rider, reserve[i]);
                 }
                 arriving.rememberLiving(LivingPassengers.rideAcross(this, arriving, destination,
-                        spawn.x, spawn.y + DescentMath.DESCENT_HEIGHT + 1.0D, spawn.z));
+                        spawn.x, spawn.y + DescentMath.DESCENT_HEIGHT + 1.0D, spawn.z, livingHome(current)));
+        } else {
+            // No pilot reached the top (everyone disconnected): nothing carries the animals on, so they go back to
+            // the pad rather than falling from the top of the climb when the hull is spent.
+            LivingPassengers.setDown(this, livingHome(current));
         }
 
         // The in-flight rocket is expended; the arriving rocket carries the fuel left over.
         dropFuelInput();
         this.discard();
+    }
+
+    /**
+     * Where living passengers are set down in the origin level when they cannot travel on: beside the pad the rocket
+     * left, else on the ground under the hull.
+     */
+    private Vec3 livingHome(ServerLevel level) {
+        BlockPos pad = this.launchOriginPad;
+        if (pad != null && (this.launchOriginDim == null || this.launchOriginDim.equals(level.dimension()))) {
+            Vec3 stand = LaunchFailureRules.padStand(pad.getX(), pad.getY(), pad.getZ());
+            return new Vec3(stand.x + 1.0D, stand.y + 0.5D, stand.z);
+        }
+        BlockPos ground = level.getHeightmapPos(net.minecraft.world.level.levelgen.Heightmap.Types.MOTION_BLOCKING,
+                blockPosition());
+        return Vec3.atBottomCenterOf(ground);
     }
 
     /**

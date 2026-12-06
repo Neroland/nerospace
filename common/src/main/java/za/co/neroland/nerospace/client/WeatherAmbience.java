@@ -253,8 +253,9 @@ public final class WeatherAmbience {
             case SPORE_BLOOM -> "greenxertz".equals(planet) ? ModSounds.AMBIENT_GREENXERTZ_BLOOM : null;
             case FLARE -> "nyxara".equals(planet) ? ModSounds.AMBIENT_NYXARA_FLARE
                     : "europa".equals(planet) ? ModSounds.AMBIENT_EUROPA_STORM : null;
-            // Titan's methane rain has no loop of its own yet.
-            case METHANE_RAIN, NONE -> null;
+            // Titan's methane rain and the solar-system weather have no loop of their own yet.
+            case METHANE_RAIN, SOLAR_SCORCH, ACID_RAIN, BAND_STORM, RING_SNOW, ICE_SQUALL, DARK_STORM, NITROGEN_SNOW,
+                    RAD_BELT, CRATER_DUST, NONE -> null;
         };
         if (event == WeatherEvent.FLARE && lastEvent != WeatherEvent.FLARE && "nyxara".equals(planet)
                 && ModSounds.AMBIENT_NYXARA_FLARE_ONSET.isPresent()) {

@@ -62,6 +62,8 @@ public class LaunchControllerMenu extends AbstractContainerMenu {
     private final LaunchControllerBlockEntity controller;
     /** This viewer's Core-gate mask (bit per destination index still closed for them), so the screen predicts steps. */
     private final DataSlot gateMask;
+    /** High 15 bits of the same mask ({@link za.co.neroland.nerospace.rocket.MaskBits}); appended after the others. */
+    private final DataSlot gateMaskHigh;
     /** This viewer's last destination answer from the server ({@link DestinationSelection#encodeOutcome}). */
     private final DataSlot lastOutcome = DataSlot.standalone();
     private int outcomeSequence;
@@ -96,33 +98,52 @@ public class LaunchControllerMenu extends AbstractContainerMenu {
             this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 186));
         }
         this.addDataSlots(data);
-        this.gateMask = controller != null ? viewerGateSlot(playerInventory.player) : DataSlot.standalone();
+        ViewerGate gate = controller != null ? new ViewerGate(playerInventory.player) : null;
+        this.gateMask = gate != null ? gate.slot(false) : DataSlot.standalone();
         this.addDataSlot(this.gateMask);
         this.addDataSlot(this.lastOutcome);
         this.addDataSlot(this.lastPickOutcome);
+        this.gateMaskHigh = gate != null ? gate.slot(true) : DataSlot.standalone();
+        this.addDataSlot(this.gateMaskHigh);
     }
 
-    /** The server side of the per-viewer gate mask, recomputed at most once a second. */
-    private static DataSlot viewerGateSlot(Player player) {
-        return new DataSlot() {
-            private long refreshedAt = DestinationSelection.NEVER;
-            private int mask;
+    /**
+     * The server side of the per-viewer gate mask, recomputed at most once a second. A data slot syncs as a signed
+     * short, so the mask goes out as two 15-bit halves.
+     */
+    private static final class ViewerGate {
+        private final Player player;
+        private long refreshedAt = DestinationSelection.NEVER;
+        private int mask;
 
-            @Override
-            public int get() {
-                long now = player.level().getGameTime();
-                if (DestinationSelection.refreshDue(now, this.refreshedAt, RocketEntity.VIEWER_DATA_REFRESH_TICKS)) {
-                    this.refreshedAt = now;
-                    this.mask = RocketEntity.gateMask(player);
+        ViewerGate(Player player) {
+            this.player = player;
+        }
+
+        int mask() {
+            long now = this.player.level().getGameTime();
+            if (DestinationSelection.refreshDue(now, this.refreshedAt, RocketEntity.VIEWER_DATA_REFRESH_TICKS)) {
+                this.refreshedAt = now;
+                this.mask = RocketEntity.gateMask(this.player);
+            }
+            return this.mask;
+        }
+
+        DataSlot slot(boolean high) {
+            return new DataSlot() {
+                @Override
+                public int get() {
+                    int m = mask();
+                    return high ? za.co.neroland.nerospace.rocket.MaskBits.high(m)
+                            : za.co.neroland.nerospace.rocket.MaskBits.low(m);
                 }
-                return this.mask;
-            }
 
-            @Override
-            public void set(int value) {
-                // Server-computed; read-only from the client.
-            }
-        };
+                @Override
+                public void set(int value) {
+                    // Server-computed; read-only from the client.
+                }
+            };
+        }
     }
 
     /** Records the server's answer to a pick so the next broadcast carries it to this viewer's screen. */
@@ -144,7 +165,7 @@ public class LaunchControllerMenu extends AbstractContainerMenu {
 
     /** Bit per destination index whose Core gate is still closed for this viewer (0 for a creative player). */
     public int gateMask() {
-        return this.gateMask.get();
+        return za.co.neroland.nerospace.rocket.MaskBits.join(this.gateMask.get(), this.gateMaskHigh.get());
     }
 
     /** The server's last answer to this viewer's pick ({@link DestinationSelection#encodeOutcome}); 0 = none yet. */

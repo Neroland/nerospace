@@ -54,8 +54,11 @@ have four seats; bigger tiers go further, not fuller.
 - **Living passengers.** Lead a villager, a sheep or any other living mob up to the hull and right-click
   the rocket with them still on the lead. Each one takes a free seat (the same four seats the crew uses),
   the lead drops, and they fly with you. They step off beside the hull on landing. A sheep does not count
-  as crew for the oxygen check or the pilot's seat: a player still has to fly the rocket. Cargo rockets
-  stay empty.
+  as crew for the oxygen check or the pilot's seat: a player still has to fly the rocket, so while no
+  player is aboard one seat always stays free for the pilot, and pressing **Launch** still boards you.
+  Sneak and right-click the hull with nothing on a lead to set every animal back down beside it. An
+  animal that cannot make the trip (on Minecraft 1.21.1 and older, a flight to another world) is set
+  down beside the pad it left. Cargo rockets stay empty.
 - **Oxygen is shared.** With two or more aboard, the rocket needs enough onboard oxygen for every seat
   for the whole flight: the climb, the descent and the landing. A taller climb (see
   [Ascent height](#ascent-height)) needs a little more per seat. The consoles show **CREW n/4 · O₂ FOR n**:
