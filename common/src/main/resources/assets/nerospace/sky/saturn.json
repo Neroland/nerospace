@@ -40,12 +40,22 @@
   
   "bodies": [
     {
-      "id": "rings",
-      "texture": "nerospace:textures/sky/solar_saturn.png",
-      "size": 36.0,
-      "color": "#FFFFFF",
-      "glow": 0.05,
-      "fixedAngle": { "yaw": -30.0, "pitch": 18.0 },
+      "id": "titan",
+      "texture": "nerospace:textures/sky/moon_small.png",
+      "size": 6.0,
+      "color": "#E8A050",
+      "glow": 0.0,
+      "fixedAngle": { "yaw": -30.0, "pitch": 24.0 },
+      "phases": false,
+      "earthshine": 0.0
+    },
+    {
+      "id": "rhea",
+      "texture": "nerospace:textures/sky/moon_small.png",
+      "size": 3.5,
+      "color": "#D8D4CC",
+      "glow": 0.0,
+      "fixedAngle": { "yaw": 70.0, "pitch": 38.0 },
       "phases": false,
       "earthshine": 0.0
     }

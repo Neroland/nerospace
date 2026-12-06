@@ -247,6 +247,19 @@ def dim_type(w: dict) -> str:
 """ % (w["fog"], w["horizon"], w["night_h"])
 
 
+# Moons seen from each giant's sky (id, sky texture, size, tint, yaw, pitch). Never the world's own disc.
+MOONS_SEEN = {
+    "jupiter": [("io", "io", 7.0, "#FFFFFF", 40.0, 22.0),
+                ("ganymede", "solar_ganymede", 6.0, "#FFFFFF", -55.0, 34.0),
+                ("callisto", "solar_callisto", 4.0, "#FFFFFF", 120.0, 16.0)],
+    "saturn": [("titan", "moon_small", 6.0, "#E8A050", -30.0, 24.0),
+               ("rhea", "moon_small", 3.5, "#D8D4CC", 70.0, 38.0)],
+    "uranus": [("titania", "moon_small", 4.0, "#C8C4C0", 35.0, 30.0),
+               ("miranda", "moon_small", 3.0, "#B8B8B8", -80.0, 18.0)],
+    "neptune": [("triton", "moon_small", 5.0, "#E8C8C0", -40.0, 28.0)],
+}
+
+
 def sky_json(w: dict) -> str:
     body = ""
     if w["parent"] == "jupiter":
@@ -263,34 +276,24 @@ def sky_json(w: dict) -> str:
       "earthshine": 0.0
     }
   ],"""
-    elif w["id"] == "saturn":
-        body = """
-  "bodies": [
-    {
-      "id": "rings",
-      "texture": "nerospace:textures/sky/solar_saturn.png",
-      "size": 36.0,
-      "color": "#FFFFFF",
-      "glow": 0.05,
-      "fixedAngle": { "yaw": -30.0, "pitch": 18.0 },
-      "phases": false,
-      "earthshine": 0.0
-    }
-  ],"""
-    elif w["id"] in ("jupiter", "uranus", "neptune"):
-        body = """
-  "bodies": [
-    {
-      "id": "deck",
-      "texture": "nerospace:textures/sky/solar_%s.png",
-      "size": 8.0,
-      "color": "#FFFFFF",
+    elif w["id"] in MOONS_SEEN:
+        # A world never shows its own disc: the giants see their moons instead (fixed, tinted small discs).
+        rows = []
+        for mid, tex, size, color, yaw, pitch in MOONS_SEEN[w["id"]]:
+            rows.append("""    {
+      "id": "%s",
+      "texture": "nerospace:textures/sky/%s.png",
+      "size": %.1f,
+      "color": "%s",
       "glow": 0.0,
-      "fixedAngle": { "yaw": 40.0, "pitch": 12.0 },
+      "fixedAngle": { "yaw": %.1f, "pitch": %.1f },
       "phases": false,
       "earthshine": 0.0
-    }
-  ],""" % w["id"]
+    }""" % (mid, tex, size, color, yaw, pitch))
+        body = """
+  "bodies": [
+""" + ",\n".join(rows) + """
+  ],"""
     else:
         body = """
   "bodies": [],"""

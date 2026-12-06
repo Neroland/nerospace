@@ -40,12 +40,12 @@
   
   "bodies": [
     {
-      "id": "deck",
-      "texture": "nerospace:textures/sky/solar_neptune.png",
-      "size": 8.0,
-      "color": "#FFFFFF",
+      "id": "triton",
+      "texture": "nerospace:textures/sky/moon_small.png",
+      "size": 5.0,
+      "color": "#E8C8C0",
       "glow": 0.0,
-      "fixedAngle": { "yaw": 40.0, "pitch": 12.0 },
+      "fixedAngle": { "yaw": -40.0, "pitch": 28.0 },
       "phases": false,
       "earthshine": 0.0
     }

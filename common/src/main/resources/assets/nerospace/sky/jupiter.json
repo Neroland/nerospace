@@ -40,12 +40,32 @@
   
   "bodies": [
     {
-      "id": "deck",
-      "texture": "nerospace:textures/sky/solar_jupiter.png",
-      "size": 8.0,
+      "id": "io",
+      "texture": "nerospace:textures/sky/io.png",
+      "size": 7.0,
       "color": "#FFFFFF",
       "glow": 0.0,
-      "fixedAngle": { "yaw": 40.0, "pitch": 12.0 },
+      "fixedAngle": { "yaw": 40.0, "pitch": 22.0 },
+      "phases": false,
+      "earthshine": 0.0
+    },
+    {
+      "id": "ganymede",
+      "texture": "nerospace:textures/sky/solar_ganymede.png",
+      "size": 6.0,
+      "color": "#FFFFFF",
+      "glow": 0.0,
+      "fixedAngle": { "yaw": -55.0, "pitch": 34.0 },
+      "phases": false,
+      "earthshine": 0.0
+    },
+    {
+      "id": "callisto",
+      "texture": "nerospace:textures/sky/solar_callisto.png",
+      "size": 4.0,
+      "color": "#FFFFFF",
+      "glow": 0.0,
+      "fixedAngle": { "yaw": 120.0, "pitch": 16.0 },
       "phases": false,
       "earthshine": 0.0
     }
