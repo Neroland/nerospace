@@ -186,10 +186,10 @@ public final class LivingPassengers {
     }
 
     private static void dropLeash(LivingEntity mob) {
-        // 1.21.11 replaced dropLeash(boolean, boolean) with removeLeash() (no item) and dropLeash() (drops the lead).
+        // 1.21.4 replaced dropLeash(boolean, boolean) with removeLeash() (no item) and dropLeash() (drops the lead).
         // The two-boolean overload is private there. Before 1.21 the leash lived on Mob. The player already holds
         // the lead, so never drop another.
-        //? if >=1.21.11 {
+        //? if >=1.21.4 {
         if (mob instanceof Leashable leash && leash.isLeashed()) {
             leash.removeLeash();
         }
