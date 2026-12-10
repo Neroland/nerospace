@@ -57,7 +57,10 @@ public final class ForgeClientSetup {
 
     public static void init(BusGroup modBusGroup) {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
+        // 26.4: no renderer or particle-provider events; both go into the client registries from client setup.
+        //? if <26.4 {
         EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::onRegisterEntityRenderers);
+        //?}
         // Pathfinder Suit keys (Suit Panel, Suit Brake), polled in the client tick below.
         //? if >=1.21.9 {
         net.minecraftforge.client.event.RegisterKeyMappingsEvent.BUS.addListener(ForgeClientSetup::onRegisterKeys);
@@ -73,9 +76,11 @@ public final class ForgeClientSetup {
         /*modBusGroup.addListener(ForgeClientSetup::onAddGuiLayers);
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(ForgeClientSetup::onRenderGuiOverlay);
         *///?}
+        //? if <26.4 {
         net.minecraftforge.client.event.RegisterParticleProvidersEvent.BUS.addListener(event ->
                 za.co.neroland.nerospace.client.particle.ClientParticles.registerAll((type, factory) ->
                         event.registerSpriteSet(type, factory::apply)));
+        //?}
         // Planet sky profiles (client resources, reload with F3+T). Forge has no sky hook yet: data-only sky, but the
         // profile drives the world fog (below).
         net.minecraftforge.client.event.RegisterClientReloadListenersEvent.BUS.addListener(event ->
@@ -126,6 +131,9 @@ public final class ForgeClientSetup {
 
     private static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(ForgeClientSetup::registerScreens);
+        //? if >=26.4 {
+        /*event.enqueueWork(ForgeClientSetup::registerRenderersAndParticles);
+        *///?}
         //? if <1.21.6 {
         /*// Methane's sprites are part-transparent: before 1.21.6 a fluid draws on the solid layer unless told.
         event.enqueueWork(() -> {
@@ -159,6 +167,78 @@ public final class ForgeClientSetup {
     }
     *///?}
 
+    //? if >=26.4 {
+    /*private static void registerRenderersAndParticles() {
+        ClientEntityRenderers.registerAll(new ClientEntityRenderers.Sink() {
+            @Override
+            public <E extends Entity> void register(EntityType<? extends E> type, EntityRendererProvider<E> provider) {
+                registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER,
+                        net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
+            }
+        });
+        ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
+            @Override
+            public <T extends BlockEntity, S extends BlockEntityRenderState> void register(
+                    BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
+                registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                        net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
+            }
+        });
+        za.co.neroland.nerospace.client.particle.ClientParticles.registerAll(ForgeClientSetup::registerParticle);
+    }
+
+    // A sprite-backed particle provider must also get its sprite set into ParticleResources (refilled on every
+    // resource reload). Vanilla's private register(registry, type, SpriteParticleRegistration) does both, and Forge
+    // has no public route to it on 26.4, so it is called by name with the registry opened briefly.
+    private static void registerParticle(net.minecraft.core.particles.SimpleParticleType type,
+            java.util.function.Function<net.minecraft.client.particle.SpriteSet, net.minecraft.client.particle
+                    .ParticleProvider<net.minecraft.core.particles.SimpleParticleType>> factory) {
+        net.minecraft.client.particle.ParticleResources.SpriteParticleRegistration<
+                net.minecraft.core.particles.SimpleParticleType> registration = factory::apply;
+        @SuppressWarnings("unchecked")
+        net.minecraft.core.MappedRegistry<net.minecraft.client.particle.ParticleProvider<?>> mapped =
+                (net.minecraft.core.MappedRegistry<net.minecraft.client.particle.ParticleProvider<?>>)
+                        net.minecraft.client.core.registries.BuiltInClientRegistries.PARTICLE_PROVIDER;
+        synchronized (mapped) {
+            mapped.unfreeze();
+            try {
+                java.lang.reflect.Method register = net.minecraft.client.particle.ParticleResources.class
+                        .getDeclaredMethod("register", net.minecraft.core.WritableRegistry.class,
+                                net.minecraft.core.particles.ParticleType.class,
+                                net.minecraft.client.particle.ParticleResources.SpriteParticleRegistration.class);
+                register.setAccessible(true);
+                register.invoke(null, mapped, type, registration);
+            } catch (ReflectiveOperationException | RuntimeException e) {
+                NerospaceCommon.LOGGER.warn("Could not register a Nerospace particle provider", e);
+            } finally {
+                mapped.freeze();
+            }
+        }
+    }
+
+    // 26.4 keeps screens/renderers in client registries. Forge 26.4 freezes them before mods load and fires no
+    // register event for them, so each registry is opened just long enough to add this mod's entries.
+    @SuppressWarnings("unchecked")
+    private static <T> void registerClient(net.minecraft.core.Registry<T> registry,
+            net.minecraft.resources.Identifier id, T value) {
+        net.minecraft.core.MappedRegistry<T> mapped = (net.minecraft.core.MappedRegistry<T>) registry;
+        synchronized (mapped) {
+            mapped.unfreeze();
+            try {
+                net.minecraft.core.Registry.register(mapped, id, value);
+            } finally {
+                mapped.freeze();
+            }
+        }
+    }
+
+    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+            void screen(net.minecraft.world.inventory.MenuType<? extends M> type, MenuScreens.ScreenConstructor<M, U> ctor) {
+        registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), ctor);
+    }
+    *///?} else {
     private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ClientEntityRenderers.registerAll(new ClientEntityRenderers.Sink() {
             @Override
@@ -180,7 +260,30 @@ public final class ForgeClientSetup {
         });
     }
 
+    //?}
+
     private static void registerScreens() {
+        //? if >=26.4 {
+        /*screen(ModMenuTypes.COMBUSTION_GENERATOR.get(), CombustionGeneratorScreen::new);
+        screen(ModMenuTypes.OXYGEN_GENERATOR.get(), OxygenGeneratorScreen::new);
+        screen(ModMenuTypes.NEROSIUM_GRINDER.get(), NerosiumGrinderScreen::new);
+        screen(ModMenuTypes.PASSIVE_GENERATOR.get(), PassiveGeneratorScreen::new);
+        screen(ModMenuTypes.PIPE_CONFIG.get(), PipeConfigScreen::new);
+        screen(ModMenuTypes.ADVANCED_FILTER.get(), za.co.neroland.nerospace.client.AdvancedFilterScreen::new);
+        screen(ModMenuTypes.ROCKET.get(), RocketScreen::new);
+        screen(ModMenuTypes.FUEL_TANK.get(), FuelTankScreen::new);
+        screen(ModMenuTypes.FUEL_REFINERY.get(), FuelRefineryScreen::new);
+        screen(ModMenuTypes.QUARRY_CONTROLLER.get(), QuarryScreen::new);
+        screen(ModMenuTypes.TERRAFORMER.get(), TerraformerScreen::new);
+        screen(ModMenuTypes.HYDRATION_MODULE.get(), HydrationModuleScreen::new);
+        screen(ModMenuTypes.TERRAFORM_MONITOR.get(), TerraformMonitorScreen::new);
+        screen(ModMenuTypes.STAR_GUIDE.get(), StarGuideScreen::new);
+        screen(ModMenuTypes.LAUNCH_CONTROLLER.get(), za.co.neroland.nerospace.client.LaunchControllerScreen::new);
+        screen(ModMenuTypes.STATION_CHARTER.get(), za.co.neroland.nerospace.client.StationCharterScreen::new);
+        screen(ModMenuTypes.STATION_CONSOLE.get(), za.co.neroland.nerospace.client.StationConsoleScreen::new);
+        screen(ModMenuTypes.CARGO_PAD.get(), za.co.neroland.nerospace.client.CargoPadScreen::new);
+        screen(ModMenuTypes.SUIT_FABRICATOR.get(), za.co.neroland.nerospace.client.SuitFabricatorScreen::new);
+        *///?} else {
         MenuScreens.register(ModMenuTypes.COMBUSTION_GENERATOR.get(), CombustionGeneratorScreen::new);
         MenuScreens.register(ModMenuTypes.OXYGEN_GENERATOR.get(), OxygenGeneratorScreen::new);
         MenuScreens.register(ModMenuTypes.NEROSIUM_GRINDER.get(), NerosiumGrinderScreen::new);
@@ -200,6 +303,7 @@ public final class ForgeClientSetup {
         MenuScreens.register(ModMenuTypes.STATION_CONSOLE.get(), za.co.neroland.nerospace.client.StationConsoleScreen::new);
         MenuScreens.register(ModMenuTypes.CARGO_PAD.get(), za.co.neroland.nerospace.client.CargoPadScreen::new);
         MenuScreens.register(ModMenuTypes.SUIT_FABRICATOR.get(), za.co.neroland.nerospace.client.SuitFabricatorScreen::new);
+        //?}
     }
 
     //? if >=26.1 {

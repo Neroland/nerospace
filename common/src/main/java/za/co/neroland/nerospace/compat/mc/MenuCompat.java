@@ -19,11 +19,19 @@ public final class MenuCompat {
     public static void addStandardInventorySlots(Consumer<Slot> addSlot, Container inventory, int left, int top) {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
+                //? if >=26.4 {
+                /*addSlot.accept(new Slot(inventory, col + (row + 1) * 9, left + col * 18, top + row * 18, Slot.Section.INVENTORY));
+                *///?} else {
                 addSlot.accept(new Slot(inventory, col + (row + 1) * 9, left + col * 18, top + row * 18));
+                //?}
             }
         }
         for (int col = 0; col < 9; col++) {
+            //? if >=26.4 {
+            /*addSlot.accept(new Slot(inventory, col, left + col * 18, top + 58, Slot.Section.HOTBAR));
+            *///?} else {
             addSlot.accept(new Slot(inventory, col, left + col * 18, top + 58));
+            //?}
         }
     }
 }

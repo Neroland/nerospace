@@ -201,7 +201,11 @@ public final class PlanetSkyRenderer {
     public static int fogRgb(Camera camera, float partialTick) {
         Minecraft mc = Minecraft.getInstance();
         ClientLevel level = mc.level;
+        //? if >=26.4 {
+        /*FogType fluid = camera.getFogType();
+        *///?} else {
         FogType fluid = camera.getFluidInCamera();
+        //?}
         if (fluid == FogType.WATER || fluid == FogType.LAVA || fluid == FogType.POWDER_SNOW) {
             return -1;
         }

@@ -64,7 +64,12 @@ public class MeteorCoreBlockEntity extends BlockEntity {
             }
         }
         if (!this.loot.isEmpty()) {
+            //? if >=26.4 {
+            /*serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK.breakSound().orElseThrow().value(),
+                    SoundSource.BLOCKS, 1.0F, 0.7F);
+            *///?} else {
             serverLevel.playSound(null, pos, SoundEvents.AMETHYST_BLOCK_BREAK, SoundSource.BLOCKS, 1.0F, 0.7F);
+            //?}
         }
         this.loot.clear();
     }

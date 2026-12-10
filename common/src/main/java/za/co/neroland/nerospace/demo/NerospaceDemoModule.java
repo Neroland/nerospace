@@ -366,7 +366,11 @@ public final class NerospaceDemoModule implements DemoModule {
         }
         float yaw = !Float.isNaN(outpost.yaw()) ? outpost.yaw()
                 : state == null || Float.isNaN(state.yaw()) ? -90.0F : state.yaw();
+        //? if >=26.4 {
+        /*float pitch = state == null || Float.isNaN(state.pitch()) ? 0.0F : Math.clamp(state.pitch(), -30.0F, 30.0F);
+        *///?} else {
         float pitch = state == null || Float.isNaN(state.pitch()) ? 0.0F : Mth.clamp(state.pitch(), -30.0F, 30.0F);
+        //?}
 
         // A small observation deck a few blocks above the ground, so nearby slopes do not block the view, on four
         // Station Wall legs.

@@ -647,6 +647,10 @@ subprojects {
     if (name == "1.21.3") {
         sourceSets["main"].java.exclude("**/compat/jei/**")
     }
+    // JEI publishes nothing for Minecraft 26.4 yet (no jei_version_26.4), so that cell skips compat/jei too.
+    if (name == "26.4") {
+        sourceSets["main"].java.exclude("**/compat/jei/**")
+    }
     // 1.20-1.20.4 (Java 17): the radiation-lining mixin that replaces the missing data component.
     val isNode = parent?.parent != null
     if (isNode && (name == "1.20" || name.startsWith("1.20.")) && extra["javaRelease"] == 17) {

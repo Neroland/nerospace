@@ -73,7 +73,11 @@ public class PipeConfigMenu extends AbstractContainerMenu {
     /** A face's filter containment: one Pipe Filter / Advanced Pipe Filter item, nothing else. */
     private static final class FilterSlot extends Slot {
         FilterSlot(Container container, int index, int x, int y) {
+            //? if >=26.4 {
+            /*super(container, index, x, y, Slot.Section.CONTAINER);
+            *///?} else {
             super(container, index, x, y);
+            //?}
         }
 
         @Override

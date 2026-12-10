@@ -117,7 +117,11 @@ public class LaunchGantryRenderer
         }
 
         float swing = gantry.getSwing() + (target - gantry.getSwing()) * EASE;
+        //? if >=26.4 {
+        /*swing = Math.clamp(swing, 0.0F, 1.0F);
+        *///?} else {
         swing = Mth.clamp(swing, 0.0F, 1.0F);
+        //?}
         gantry.setSwing(swing);
 
         state.armDx = adx;
