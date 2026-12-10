@@ -105,12 +105,12 @@ public final class SuitItems {
     }
 
     public static List<ItemLike> creative() {
-        return List.of(HELMET.get(), CHESTPLATE.get(), LEGGINGS.get(), BOOTS.get(), PLATING_MK2.get(),
-                PLATING_MK3.get(), PLATING_MK4.get(), THERMAL_WEAVE.get(), CRYO_WEAVE.get(), ADAPTIVE_WEAVE.get(),
-                LIFE_SUPPORT_TANK.get(), O2_RECLAIMER.get(), POWER_CELL.get(), SOLAR_SKIN.get(), KINETIC_SHIELD.get(),
-                JUMP_JET.get(), FLIGHT_HARNESS.get(), NIGHT_VISOR.get(), SURVEY_SCANNER.get(), SPORE_FILTER.get(),
-                STRIDE_SERVOS.get(), LEAP_SERVOS.get(), SHOCK_ABSORBERS.get(), GLIDE_FINS.get(),
-                FABRICATOR.get(), DOCK.get());
+        return za.co.neroland.nerospace.registry.ModItems.present(HELMET, CHESTPLATE, LEGGINGS, BOOTS, PLATING_MK2,
+                PLATING_MK3, PLATING_MK4, THERMAL_WEAVE, CRYO_WEAVE, ADAPTIVE_WEAVE,
+                LIFE_SUPPORT_TANK, O2_RECLAIMER, POWER_CELL, SOLAR_SKIN, KINETIC_SHIELD,
+                JUMP_JET, FLIGHT_HARNESS, NIGHT_VISOR, SURVEY_SCANNER, SPORE_FILTER,
+                STRIDE_SERVOS, LEAP_SERVOS, SHOCK_ABSORBERS, GLIDE_FINS,
+                FABRICATOR, DOCK);
     }
 
     public static Item pieceItem(SuitPiece piece) {
