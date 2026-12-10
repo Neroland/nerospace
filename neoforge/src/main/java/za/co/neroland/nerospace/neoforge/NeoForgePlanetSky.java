@@ -5,7 +5,7 @@ package za.co.neroland.nerospace.neoforge;
 // (tools/gen_sky_overlays.py). A thin adapter: the drawing is the shared client.sky.PlanetSkyDraw, which returns
 // false (vanilla sky) for a level without a planet profile. NeoForge 26.1 and 26.2 use the shared sky mixin
 // (mixin.sky.SkyRendererPlanetMixin) like Fabric and Forge, so this class only exists on 26.3 and later.
-//? if >=26.3 {
+//? if >=26.3 <26.4 {
 /*import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 
 import net.minecraft.client.renderer.state.level.CameraRenderState;

@@ -5,7 +5,11 @@ import java.util.Locale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else {
 import net.minecraft.client.renderer.RenderPipelines;
+//?}
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
@@ -152,7 +156,10 @@ final class SuitHud {
     /** Blits the module's 8x8 icon scaled to {@code size}, tinted with {@code argb} (the glyph sheet's blit). */
     private static void icon(GuiGraphicsExtractor g, String id, int x, int y, int size, int argb) {
         int u = iconIndex(id) * ICON_CELL;
-        //? if >=1.21.2 {
+        //? if >=26.4 {
+        /*g.blit(GuiPipeline.TEXTURED, ICONS, x, y, u, 0, size, size, ICON_CELL, ICON_CELL, ICON_SHEET_W,
+                ICON_CELL, argb);
+        *///?} else if >=1.21.2 {
         g.blit(RenderPipelines.GUI_TEXTURED, ICONS, x, y, u, 0, size, size, ICON_CELL, ICON_CELL, ICON_SHEET_W,
                 ICON_CELL, argb);
         //?} else {

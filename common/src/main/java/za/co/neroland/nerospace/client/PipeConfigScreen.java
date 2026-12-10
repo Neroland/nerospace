@@ -55,7 +55,14 @@ public class PipeConfigScreen extends AbstractContainerScreen<PipeConfigMenu> {
         }
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor extractor) {
+        drawBackdrop(extractor);
+        super.extractContents(extractor);
+        drawOverlay(extractor);
+    }
+    *///?} else if >=26.1 {
     @Override
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
         drawBackdrop(extractor);
@@ -121,8 +128,13 @@ public class PipeConfigScreen extends AbstractContainerScreen<PipeConfigMenu> {
         extractor.fill(x, y, x + 16, y + 16, SOCKET);
     }
 
+    //? if >=26.4 {
+    /*@Override
+    protected void extractLabels(GuiGraphicsExtractor extractor) {
+    *///?} else {
     @Override
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
+    //?}
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
         extractor.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, SUBTLE, false);
     }

@@ -552,7 +552,11 @@ public final class LandingResolverLevelAdapter {
                     site.offset(-2, 2, 2) };
             for (BlockPos p : probes) {
                 for (var structure : manager.getAllStructuresAt(p).keySet()) {
+                    //? if >=26.4 {
+                    /*if (manager.getStructureAt(p, structure) != null) {
+                    *///?} else {
                     if (manager.getStructureAt(p, structure).isValid()) {
+                    //?}
                         return true;
                     }
                 }

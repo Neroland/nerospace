@@ -54,7 +54,12 @@ public class SporeBombItem extends Item {
         }
         server.setBlock(target, GreenxertzContent.SPORE_POD.get().defaultBlockState(), 2);
         SporeBurstBlock.burst(server, target);
+        //? if >=26.4 {
+        /*server.playSound(null, target, SoundEvents.SPORE_BLOSSOM.breakSound().orElseThrow().value(),
+                SoundSource.PLAYERS, 1.0F, 0.8F);
+        *///?} else {
         server.playSound(null, target, SoundEvents.SPORE_BLOSSOM_BREAK, SoundSource.PLAYERS, 1.0F, 0.8F);
+        //?}
         if (!player.getAbilities().instabuild) {
             stack.shrink(1);
         }

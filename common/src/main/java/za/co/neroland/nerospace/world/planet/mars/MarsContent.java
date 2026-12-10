@@ -12,7 +12,11 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -44,26 +48,46 @@ public final class MarsContent {
     // --- Blocks (creative-tab order) ---------------------------------------------------------------------------
     public static final RegistryEntry<DriftingBlock> RED_REGOLITH = ModBlocks.BLOCKS.register("red_regolith",
             key -> new DriftingBlock(props(key).mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.5F, 0.5F)
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.SAND)));
+                    *///?} else {
                     .sound(SoundType.SAND)));
+                    //?}
 
     public static final RegistryEntry<Block> MARTIAN_SANDSTONE = ModBlocks.BLOCKS.register("martian_sandstone",
             key -> new Block(props(key).mapColor(MapColor.COLOR_ORANGE).strength(0.8F, 0.8F)
+                    //? if >=26.4 {
+                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
+                    *///?} else {
                     .requiresCorrectToolForDrops().sound(SoundType.STONE)));
+                    //?}
 
     /** {@code martian_sandstone_strata_1..4}, named by {@link StrataRules#variantFor(int)}. */
     public static final List<RegistryEntry<StrataBlock>> STRATA = strata();
 
     public static final RegistryEntry<PillarGrowthBlock> BASALT_COLUMN = ModBlocks.BLOCKS.register("basalt_column",
             key -> new PillarGrowthBlock(props(key).mapColor(MapColor.TERRACOTTA_BROWN).strength(1.5F, 6.0F)
+                    //? if >=26.4 {
+                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE)));
+                    *///?} else {
                     .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+                    //?}
 
     public static final RegistryEntry<Block> DUST_DEVIL_PIT = ModBlocks.BLOCKS.register("dust_devil_pit",
             key -> new Block(props(key).mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.5F, 0.5F)
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.SAND)));
+                    *///?} else {
                     .sound(SoundType.SAND)));
+                    //?}
 
     public static final RegistryEntry<DryIceBlock> DRY_ICE = ModBlocks.BLOCKS.register("dry_ice",
             key -> new DryIceBlock(props(key).mapColor(MapColor.ICE).strength(0.5F, 0.5F).randomTicks()
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.GLASS).noOcclusion()));
+                    *///?} else {
                     .sound(SoundType.GLASS).noOcclusion()));
+                    //?}
 
     /** Moved to Neroland Core 1.25.0 ({@code nerolandcore:hematite_ore}). */
     public static final RegistryEntry<Block> HEMATITE_ORE =
@@ -71,7 +95,11 @@ public final class MarsContent {
 
     public static final RegistryEntry<ContactHazardBlock> PERCHLORATE_CRUST = ModBlocks.BLOCKS.register("perchlorate_crust",
             key -> new ContactHazardBlock(props(key).mapColor(MapColor.TERRACOTTA_WHITE).strength(0.7F, 0.7F)
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.SAND), ContactHazardBlock.Hazard.POISON));
+                    *///?} else {
                     .sound(SoundType.SAND), ContactHazardBlock.Hazard.POISON));
+                    //?}
 
     // --- Block items ---------------------------------------------------------------------------------------
     public static final RegistryEntry<BlockItem> RED_REGOLITH_ITEM = blockItem("red_regolith", RED_REGOLITH);
@@ -157,7 +185,11 @@ public final class MarsContent {
         for (int i = 0; i < StrataRules.COUNT; i++) {
             out.add(ModBlocks.BLOCKS.register(StrataRules.variantFor(i),
                     key -> new StrataBlock(props(key).mapColor(MapColor.COLOR_ORANGE).strength(0.8F, 0.8F)
+                            //? if >=26.4 {
+                            /*.requiresCorrectToolForDrops().sound(BlockSoundSets.STONE))));
+                            *///?} else {
                             .requiresCorrectToolForDrops().sound(SoundType.STONE))));
+                            //?}
         }
         return Collections.unmodifiableList(out);
     }

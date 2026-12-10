@@ -397,7 +397,11 @@ public class RocketEntity extends Entity implements MenuProvider {
 
     /** Ascent progress 0..1 as this client has seen it (the server's counter is not synced). */
     public float launchProgress(float partialTick) {
+        //? if >=26.4 {
+        /*return Math.clamp(Mth.lerp(partialTick, this.launchAnimPrev, this.launchAnim) / ascentDuration(), 0.0F, 1.0F);
+        *///?} else {
         return Mth.clamp(Mth.lerp(partialTick, this.launchAnimPrev, this.launchAnim) / ascentDuration(), 0.0F, 1.0F);
+        //?}
     }
 
     /** Ticks this rocket's ascent lasts, as the server set it at lift-off (synced); never below the baseline. */
@@ -407,7 +411,11 @@ public class RocketEntity extends Entity implements MenuProvider {
 
     /** Ignition ramp 0..1 over the first {@link #IGNITION_TICKS} of the ascent. */
     public float ignition(float partialTick) {
+        //? if >=26.4 {
+        /*return Math.clamp(Mth.lerp(partialTick, this.launchAnimPrev, this.launchAnim) / IGNITION_TICKS, 0.0F, 1.0F);
+        *///?} else {
         return Mth.clamp(Mth.lerp(partialTick, this.launchAnimPrev, this.launchAnim) / IGNITION_TICKS, 0.0F, 1.0F);
+        //?}
     }
 
     /** Hatch opening 0 (sealed) .. 1 (open). */

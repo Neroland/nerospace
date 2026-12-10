@@ -1,7 +1,11 @@
 package za.co.neroland.nerospace.client.ui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else {
 import net.minecraft.client.renderer.RenderPipelines;
+//?}
 import net.minecraft.resources.Identifier;
 
 import za.co.neroland.nerospace.NerospaceCommon;
@@ -66,7 +70,10 @@ public final class Glyphs {
     /** Blits {@code glyph} at {@code (x, y)}, {@code size} 8 or 16 px, tinted with {@code argb}. */
     public static void draw(GuiGraphicsExtractor g, Glyph glyph, int x, int y, int size, int argb) {
         int s = size >= 16 ? 16 : CELL;
-        //? if >=1.21.2 {
+        //? if >=26.4 {
+        /*g.blit(GuiPipeline.TEXTURED, SHEET, x, y, glyph.u(), glyph.v(), s, s, CELL, CELL, SHEET_W, SHEET_H,
+                argb);
+        *///?} else if >=1.21.2 {
         g.blit(RenderPipelines.GUI_TEXTURED, SHEET, x, y, glyph.u(), glyph.v(), s, s, CELL, CELL, SHEET_W, SHEET_H,
                 argb);
         //?} else {

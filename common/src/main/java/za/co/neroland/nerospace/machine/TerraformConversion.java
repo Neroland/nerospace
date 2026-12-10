@@ -677,7 +677,12 @@ public final class TerraformConversion {
         }
         if (rnd.nextFloat() < 0.02F) {
             level.playSound(null, x + 0.5D, surfaceY, z + 0.5D,
+                    //? if >=26.4 {
+                    /*SoundEvents.GRASS.placeSound().orElseThrow().value(),
+                            SoundSource.BLOCKS, 0.3F, 0.8F + rnd.nextFloat() * 0.3F);
+                    *///?} else {
                     SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 0.3F, 0.8F + rnd.nextFloat() * 0.3F);
+                    //?}
         }
     }
 

@@ -20,7 +20,13 @@ public class IconButton extends SpaceButton {
         this.glyph = glyph;
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    protected void extractContents(GuiGraphicsExtractor extractor) {
+        int mouseX = extractor.mouseX();
+        int mouseY = extractor.mouseY();
+        float partialTick = extractor.partialTicks();
+    *///?} else if >=26.1 {
     @Override
     protected void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
     //?} else if >=1.21.11 {

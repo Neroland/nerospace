@@ -1,5 +1,7 @@
 package za.co.neroland.nerospace.fluid;
 
+// 26.4 has one fluid per liquid; there the common fluid.NerospaceLiquidFluid replaces this class.
+//? if <26.4 {
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
@@ -122,3 +124,4 @@ public abstract class RocketFuelFluid extends FlowingFluid {
         }
     }
 }
+//?}
