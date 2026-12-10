@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+
+- Store page: the NeroLink app is out of beta, so the description now links to the app instead of the beta sign-up.
+
 ## [2.15.0] - 2026-12-10
 
 ### Added
@@ -19,7 +23,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Builds on the 2.14.1 dependency set (Neroland Core 1.31.0, NeroEconomy 0.12.0).
+- Builds on the 2.14.2 dependency set (Neroland Core 1.31.1, NeroEconomy 0.12.0).
+
+## [2.14.2] - 2026-12-10
+
+### Fixed
+
+- Crash reporting could crash the game: when another mod logged an error whose exception chain loops back on
+  itself, the log listener followed the loop until the stack overflowed and the log call threw. It now walks each
+  chain once, stops after 64 exceptions, and never lets its own failure reach the code that was logging.
+- The check that skips other mods' mixin failures stops after 32 causes, so a looping cause chain cannot hang it.
+- Forge: joining a server that does not run Nerospace or Neroland Core could crash the game when you landed from a
+  fall or when the creative inventory refreshed, because that server has none of their items. Grav Striders now
+  simply do nothing there, and the Nerospace creative tabs leave out the items the server does not have.
+
+### Changed
+
+- Dependencies: Neroland Core 1.31.1.
 
 ## [2.14.1] - 2026-12-10
 
