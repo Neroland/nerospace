@@ -135,7 +135,11 @@ public class AdvancedFilterMenu extends AbstractContainerMenu {
     /** Ghost slots never move real items; all interaction goes through {@link #clicked}. */
     private static final class GhostSlot extends Slot {
         GhostSlot(SimpleContainer container, int index, int x, int y) {
+            //? if >=26.4 {
+            /*super(container, index, x, y, Slot.Section.CONTAINER);
+            *///?} else {
             super(container, index, x, y);
+            //?}
         }
 
         @Override

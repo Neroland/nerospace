@@ -98,7 +98,11 @@ public class HydrationModuleMenu extends AbstractContainerMenu {
 
     private static class InputSlot extends Slot {
         InputSlot(Container container, int slot, int x, int y) {
+            //? if >=26.4 {
+            /*super(container, slot, x, y, Slot.Section.INPUT);
+            *///?} else {
             super(container, slot, x, y);
+            //?}
         }
 
         @Override

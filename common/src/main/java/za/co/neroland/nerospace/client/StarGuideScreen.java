@@ -403,7 +403,13 @@ public class StarGuideScreen extends TexturedContainerScreen<StarGuideMenu> {
             setTooltip(Tooltip.create(Component.translatable(StarGuide.CHAPTERS.get(chapter).titleKey())));
         }
 
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*@Override
+        protected void extractContents(GuiGraphicsExtractor g) {
+            int mouseX = g.mouseX();
+            int mouseY = g.mouseY();
+            float partialTick = g.partialTicks();
+        *///?} else if >=26.1 {
         @Override
         protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         //?} else if >=1.21.11 {
@@ -442,7 +448,13 @@ public class StarGuideScreen extends TexturedContainerScreen<StarGuideMenu> {
             setDotted(bonus);
         }
 
-        //? if >=26.1 {
+        //? if >=26.4 {
+        /*@Override
+        protected void extractContents(GuiGraphicsExtractor g) {
+            int mouseX = g.mouseX();
+            int mouseY = g.mouseY();
+            float partialTick = g.partialTicks();
+        *///?} else if >=26.1 {
         @Override
         protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
         //?} else if >=1.21.11 {

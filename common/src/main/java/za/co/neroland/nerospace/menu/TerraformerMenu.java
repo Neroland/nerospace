@@ -137,7 +137,11 @@ public class TerraformerMenu extends AbstractContainerMenu {
 
     private static class UpgradeSlot extends Slot {
         UpgradeSlot(Container container, int slot, int x, int y) {
+            //? if >=26.4 {
+            /*super(container, slot, x, y, Slot.Section.CONTAINER);
+            *///?} else {
             super(container, slot, x, y);
+            //?}
         }
 
         @Override

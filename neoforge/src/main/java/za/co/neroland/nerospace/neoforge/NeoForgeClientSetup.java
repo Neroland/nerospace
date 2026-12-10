@@ -19,7 +19,9 @@ import net.neoforged.bus.api.IEventBus;
 //? if >=1.20.5 {
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 //?}
+//? if <26.4 {
 import net.neoforged.neoforge.client.event.EntityRenderersEvent;
+//?}
 import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 //? if >=26.1 {
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
@@ -27,7 +29,7 @@ import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
 //? if >=1.20.5 {
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 //?}
-//? if >=1.20.4 {
+//? if >=1.20.4 <26.4 {
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 //?}
 //? if >=1.20.5 {
@@ -72,7 +74,11 @@ public final class NeoForgeClientSetup {
     }
 
     public static void init(IEventBus modEventBus) {
-        //? if >=1.20.4 {
+        //? if >=26.4 {
+        /*// 26.4 keeps menu screens, entity and block-entity renderers and particle providers in client registries,
+        // filled through RegisterEvent.
+        modEventBus.addListener(NeoForgeClientSetup::onRegisterClientRegistries);
+        *///?} else if >=1.20.4 {
         modEventBus.addListener(NeoForgeClientSetup::onRegisterScreens);
         //?} else {
         /*modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) ->
@@ -83,7 +89,9 @@ public final class NeoForgeClientSetup {
         //?} else if >=1.21 {
         /*modEventBus.addListener(NeoForgeClientSetup::onRegisterClientExtensions);
         *///?}
+        //? if <26.4 {
         modEventBus.addListener(NeoForgeClientSetup::onRegisterEntityRenderers);
+        //?}
         //? if <1.21.6 {
         /*// Methane's sprites are part-transparent: before 1.21.6 a fluid draws on the solid layer unless told.
         modEventBus.addListener((net.neoforged.fml.event.lifecycle.FMLClientSetupEvent event) -> event.enqueueWork(() -> {
@@ -100,10 +108,12 @@ public final class NeoForgeClientSetup {
                 event.register(key);
             }
         });
+        //? if <26.4 {
         modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterParticleProvidersEvent event) ->
                 za.co.neroland.nerospace.client.particle.ClientParticles.registerAll((type, factory) ->
                         event.registerSpriteSet(type, factory::apply)));
-        // Planet sky: profile reload listener + (26.3) the custom skybox hook.
+        //?}
+        // Planet sky: profile reload listener + (26.3) the custom skybox hook (not on 26.4 yet: vanilla sky there).
         NeoForgeSky.init(modEventBus);
         // Suppress the vanilla air-bubble row on airless dimensions (the bespoke gauge is the readout there).
         NeoForge.EVENT_BUS.addListener(NeoForgeClientSetup::onRenderGuiLayer);
@@ -146,7 +156,11 @@ public final class NeoForgeClientSetup {
     private static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAboveAll(
                 Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "oxygen_hud"),
+                //? if >=26.4 {
+                /*g -> OxygenHud.render(g));
+                *///?} else {
                 (g, delta) -> OxygenHud.render(g));
+                //?}
     }
 
     /**
@@ -180,6 +194,38 @@ public final class NeoForgeClientSetup {
     }
     *///?}
 
+    //? if >=26.4 {
+    /*private static void onRegisterClientRegistries(net.neoforged.neoforge.registries.RegisterEvent event) {
+        event.register(net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN,
+                helper -> onRegisterScreens(new ScreenSink(helper)));
+        event.register(net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER, helper ->
+                ClientEntityRenderers.registerAll(new ClientEntityRenderers.Sink() {
+                    @Override
+                    public <E extends Entity> void register(EntityType<? extends E> type,
+                            EntityRendererProvider<E> provider) {
+                        helper.register(net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type),
+                                provider);
+                    }
+                }));
+        event.register(net.minecraft.client.core.registries.ClientRegistries.BLOCK_ENTITY_RENDERER, helper ->
+                ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
+                    @Override
+                    public <T extends BlockEntity, S extends BlockEntityRenderState> void register(
+                            BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
+                        helper.register(
+                                net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type),
+                                provider);
+                    }
+                }));
+        // Sprite-backed providers go through NeoForge's ParticleResources.instantiateSpriteParticleRegistration
+        // (what DeferredClientRegister.ParticleProviders uses).
+        event.register(net.minecraft.client.core.registries.ClientRegistries.PARTICLE_PROVIDER, helper ->
+                za.co.neroland.nerospace.client.particle.ClientParticles.registerAll((type, factory) ->
+                        helper.register(net.minecraft.core.registries.BuiltInRegistries.PARTICLE_TYPE.getKey(type),
+                                net.minecraft.client.particle.ParticleResources.instantiateSpriteParticleRegistration(
+                                        type, factory::apply))));
+    }
+    *///?} else {
     private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ClientEntityRenderers.registerAll(new ClientEntityRenderers.Sink() {
             @Override
@@ -200,8 +246,29 @@ public final class NeoForgeClientSetup {
             }
         });
     }
+    //?}
 
-    //? if <1.20.4 {
+    //? if >=26.4 {
+    /*// 26.4: the menu screen registry's RegisterEvent helper, shaped like RegisterMenuScreensEvent for the list below.
+    private static final class ScreenSink {
+        private final net.neoforged.neoforge.registries.RegisterEvent.RegisterHelper<
+                net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<?, ?>> helper;
+
+        ScreenSink(net.neoforged.neoforge.registries.RegisterEvent.RegisterHelper<
+                net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<?, ?>> helper) {
+            this.helper = helper;
+        }
+
+        <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+                U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+                void register(net.minecraft.world.inventory.MenuType<? extends M> type,
+                        net.minecraft.client.gui.screens.MenuScreens.ScreenConstructor<M, U> factory) {
+            this.helper.register(net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), factory);
+        }
+    }
+
+    private static void onRegisterScreens(ScreenSink event) {
+    *///?} else if <1.20.4 {
     /*// NeoForge 20.2 / 20.3 have no RegisterMenuScreensEvent: screens go straight to MenuScreens during client setup.
     private static final class LegacyScreens {
         <M extends net.minecraft.world.inventory.AbstractContainerMenu,
@@ -242,15 +309,25 @@ public final class NeoForgeClientSetup {
     private static void onRegisterFluidModels(RegisterFluidModelsEvent event) {
         Material still = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/rocket_fuel_still"));
         Material flow = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/rocket_fuel_flow"));
+        //? if >=26.4 {
+        /*event.register(ModFluids.ROCKET_FUEL,
+                new FluidModel.Unbaked(still, flow, still, FluidTintSources.constant(0xFFFFFFFF)));
+        *///?} else {
         event.register(
                 new FluidModel.Unbaked(still, flow, still, FluidTintSources.constant(0xFFFFFFFF)),
                 ModFluids.ROCKET_FUEL, ModFluids.ROCKET_FUEL_FLOWING);
+        //?}
         // 2.7.0: Titan's methane, its own still/flow sprites, untinted.
         Material methaneStill = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_still"));
         Material methaneFlow = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_flow"));
+        //? if >=26.4 {
+        /*event.register(ModFluids.METHANE,
+                new FluidModel.Unbaked(methaneStill, methaneFlow, methaneStill, FluidTintSources.constant(0xFFFFFFFF)));
+        *///?} else {
         event.register(
                 new FluidModel.Unbaked(methaneStill, methaneFlow, methaneStill, FluidTintSources.constant(0xFFFFFFFF)),
                 ModFluids.METHANE, ModFluids.METHANE_FLOWING);
+        //?}
     }
     //?} else if >=1.21 {
     /*// Before 26.1: the same still/flow sprites through the fluid type's client extension.

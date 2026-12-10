@@ -11,7 +11,11 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.RotatedPillarBlock;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 //? if <26.3 {
@@ -42,38 +46,70 @@ public final class GreenxertzContent {
 
     // --- Blocks (creative-tab order) ---------------------------------------------------------------------------
     public static final RegistryEntry<Block> XERTZ_SOIL = ModBlocks.BLOCKS.register("xertz_soil",
+            //? if >=26.4 {
+            /*key -> new Block(props(key).mapColor(MapColor.DIRT).strength(0.5F, 0.5F).sound(BlockSoundSets.ROOTED_DIRT)));
+            *///?} else {
             key -> new Block(props(key).mapColor(MapColor.DIRT).strength(0.5F, 0.5F).sound(SoundType.ROOTED_DIRT)));
+            //?}
 
     public static final RegistryEntry<BioBarkLogBlock> BIO_BARK_LOG = ModBlocks.BLOCKS.register("bio_bark_log",
             key -> new BioBarkLogBlock(props(key).mapColor(MapColor.COLOR_BROWN).strength(2.0F, 2.0F)
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.WOOD)));
+                    *///?} else {
                     .sound(SoundType.WOOD)));
+                    //?}
 
     /** Carries the heal-on-wake behaviour ({@link BioBarkHeal}); the block itself is a plain log. */
     public static final RegistryEntry<RotatedPillarBlock> STRIPPED_BIO_BARK_LOG = ModBlocks.BLOCKS.register(
             "stripped_bio_bark_log",
             key -> new RotatedPillarBlock(props(key).mapColor(MapColor.WOOD).strength(2.0F, 2.0F)
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.WOOD)));
+                    *///?} else {
                     .sound(SoundType.WOOD)));
+                    //?}
 
     public static final RegistryEntry<XertzVineBlock> XERTZ_VINE = ModBlocks.BLOCKS.register("xertz_vine",
             key -> new XertzVineBlock(props(key).mapColor(MapColor.COLOR_GREEN).strength(0.2F, 0.2F)
+                    //? if >=26.4 {
+                    /*.noCollision().noOcclusion().randomTicks().sound(BlockSoundSets.WEEPING_VINES)));
+                    *///?} else {
                     .noCollision().noOcclusion().randomTicks().sound(SoundType.WEEPING_VINES)));
+                    //?}
 
     public static final RegistryEntry<CappedSpreadBlock> SPORE_MOSS = ModBlocks.BLOCKS.register("spore_moss",
             key -> new CappedSpreadBlock(props(key).mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.1F, 0.1F)
+                    //? if >=26.4 {
+                    /*.randomTicks().sound(BlockSoundSets.MOSS_CARPET).lightLevel(s -> SporeSpreadRules.LIGHT)));
+                    *///?} else {
                     .randomTicks().sound(SoundType.MOSS_CARPET).lightLevel(s -> SporeSpreadRules.LIGHT)));
+                    //?}
 
     public static final RegistryEntry<GlowcapFungusBlock> GLOWCAP_FUNGUS = ModBlocks.BLOCKS.register(
             "glowcap_fungus",
             key -> new GlowcapFungusBlock(props(key).mapColor(MapColor.COLOR_LIGHT_GREEN).instabreak()
+                    //? if >=26.4 {
+                    /*.noCollision().noOcclusion().sound(BlockSoundSets.FUNGUS).lightLevel(s -> 12)));
+                    *///?} else {
                     .noCollision().noOcclusion().sound(SoundType.FUNGUS).lightLevel(s -> 12)));
+                    //?}
 
     public static final RegistryEntry<Block> GLOWCAP_BLOCK = ModBlocks.BLOCKS.register("glowcap_block",
             key -> new Block(props(key).mapColor(MapColor.COLOR_LIGHT_GREEN).strength(0.3F, 0.3F)
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.FUNGUS).lightLevel(s -> 10)));
+                    *///?} else {
                     .sound(SoundType.FUNGUS).lightLevel(s -> 10)));
+                    //?}
 
     public static final RegistryEntry<SporePodBlock> SPORE_POD = ModBlocks.BLOCKS.register("spore_pod",
             key -> new SporePodBlock(props(key).mapColor(MapColor.COLOR_PINK).strength(0.3F, 0.3F)
+                    //? if >=26.4 {
+                    /*.noCollision().noOcclusion().sound(BlockSoundSets.FUNGUS)));
+                    *///?} else {
                     .noCollision().noOcclusion().sound(SoundType.FUNGUS)));
+                    //?}
 
     /** Moved to Neroland Core 1.25.0 ({@code nerolandcore:amber_sap_ore}). */
     public static final RegistryEntry<Block> AMBER_SAP_ORE =

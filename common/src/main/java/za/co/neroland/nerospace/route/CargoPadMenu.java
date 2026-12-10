@@ -462,7 +462,11 @@ public class CargoPadMenu extends AbstractContainerMenu {
     /** Hold slots beyond the server cap are visible but locked. */
     private final class HoldSlot extends Slot {
         HoldSlot(Container container, int slot, int x, int y) {
+            //? if >=26.4 {
+            /*super(container, slot, x, y, Slot.Section.CONTAINER);
+            *///?} else {
             super(container, slot, x, y);
+            //?}
         }
 
         @Override

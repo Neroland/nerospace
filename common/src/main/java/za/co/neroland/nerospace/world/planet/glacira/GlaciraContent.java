@@ -10,7 +10,11 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -41,31 +45,55 @@ public final class GlaciraContent {
     // --- Blocks (creative-tab order) ---------------------------------------------------------------------------
     public static final RegistryEntry<Block> PERMAFROST = ModBlocks.BLOCKS.register("permafrost",
             key -> new Block(props(key).mapColor(MapColor.COLOR_LIGHT_BLUE).strength(2.0F, 6.0F)
+                    //? if >=26.4 {
+                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE)));
+                    *///?} else {
                     .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+                    //?}
 
     /** Friction 0.989 (blue ice); no random tick, so light never melts it. */
     public static final RegistryEntry<Block> PACKED_CRYO_ICE = ModBlocks.BLOCKS.register("packed_cryo_ice",
             key -> new Block(props(key).mapColor(MapColor.ICE).strength(2.8F, 2.8F)
+                    //? if >=26.4 {
+                    /*.friction(CryoIceRules.friction()).sound(BlockSoundSets.GLASS)));
+                    *///?} else {
                     .friction(CryoIceRules.friction()).sound(SoundType.GLASS)));
+                    //?}
 
     public static final RegistryEntry<AuroraStoneBlock> AURORA_STONE = ModBlocks.BLOCKS.register("aurora_stone",
             key -> new AuroraStoneBlock(props(key).mapColor(MapColor.COLOR_CYAN).strength(1.5F, 6.0F)
+                    //? if >=26.4 {
+                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.STONE).randomTicks()
+                    *///?} else {
                     .requiresCorrectToolForDrops().sound(SoundType.STONE).randomTicks()
+                    //?}
                     .lightLevel(s -> s.getValue(ClockLitBlock.LIT) ? AuroraRules.LIGHT : 0)));
 
     public static final RegistryEntry<FrozenGeyserBlock> FROZEN_GEYSER = ModBlocks.BLOCKS.register("frozen_geyser",
             key -> new FrozenGeyserBlock(props(key).mapColor(MapColor.COLOR_BLUE).strength(1.5F, 6.0F)
+                    //? if >=26.4 {
+                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.STONE).randomTicks()));
+                    *///?} else {
                     .requiresCorrectToolForDrops().sound(SoundType.STONE).randomTicks()));
+                    //?}
 
     public static final RegistryEntry<FrostCrystalClusterBlock> FROST_CRYSTAL_CLUSTER = ModBlocks.BLOCKS.register(
             "frost_crystal_cluster",
             key -> new FrostCrystalClusterBlock(props(key).mapColor(MapColor.ICE).strength(1.5F, 1.5F)
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.AMETHYST_CLUSTER).noOcclusion()
+                    *///?} else {
                     .sound(SoundType.AMETHYST_CLUSTER).noOcclusion()
+                    //?}
                     .lightLevel(s -> CrystalStageRules.light(s.getValue(CrystalStageBlock.STAGE)))));
 
     public static final RegistryEntry<MethaneIceBlock> METHANE_ICE = ModBlocks.BLOCKS.register("methane_ice",
             key -> new MethaneIceBlock(props(key).mapColor(MapColor.COLOR_PURPLE).strength(3.0F, 1.0F)
+                    //? if >=26.4 {
+                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.GLASS)));
+                    *///?} else {
                     .requiresCorrectToolForDrops().sound(SoundType.GLASS)));
+                    //?}
 
     // --- Block items ---------------------------------------------------------------------------------------
     public static final RegistryEntry<BlockItem> PERMAFROST_ITEM = blockItem("permafrost", PERMAFROST);

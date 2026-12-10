@@ -8,7 +8,11 @@ import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.StringWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.gui.screens.Screen;
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else {
 import net.minecraft.client.renderer.RenderPipelines;
+//?}
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.TextColor;
@@ -86,7 +90,11 @@ public class SuitPanelScreen extends Screen {
         }
         int y = Math.max(8, (this.height - rows * ROW) / 2);
         // The backdrop first, so every label and button draws over it.
+        //? if >=26.4 {
+        /*addRenderableWidget(new Backdrop(left - PANEL_PAD, y - PANEL_PAD, PANEL_W, rows * ROW + 2 * PANEL_PAD));
+        *///?} else {
         addRenderableOnly(new Backdrop(left - PANEL_PAD, y - PANEL_PAD, PANEL_W, rows * ROW + 2 * PANEL_PAD));
+        //?}
         addRenderableWidget(label(left, y, W, 12, this.title, ACCENT));
         y += ROW;
         boolean any = false;
@@ -173,14 +181,26 @@ public class SuitPanelScreen extends Screen {
             int x = getX();
             int top = getY();
             int bottom = top + getHeight() - PANEL_BOTTOM_H;
+            //? if >=26.4 {
+            /*extractor.blit(GuiPipeline.TEXTURED, PANEL, x, top,
+            *///?} else {
             extractor.blit(RenderPipelines.GUI_TEXTURED, PANEL, x, top,
+            //?}
                     0.0F, 0.0F, PANEL_W, PANEL_TOP_H, 256, 64);
             for (int y = top + PANEL_TOP_H; y < bottom; y += PANEL_MID_H) {
                 int h = Math.min(PANEL_MID_H, bottom - y);
+                //? if >=26.4 {
+                /*extractor.blit(GuiPipeline.TEXTURED, PANEL, x, y,
+                *///?} else {
                 extractor.blit(RenderPipelines.GUI_TEXTURED, PANEL, x, y,
+                //?}
                         0.0F, (float) PANEL_MID_V, PANEL_W, h, 256, 64);
             }
+            //? if >=26.4 {
+            /*extractor.blit(GuiPipeline.TEXTURED, PANEL, x, bottom,
+            *///?} else {
             extractor.blit(RenderPipelines.GUI_TEXTURED, PANEL, x, bottom,
+            //?}
                     0.0F, (float) PANEL_BOTTOM_V, PANEL_W, PANEL_BOTTOM_H, 256, 64);
             return 0xFFFFFFFF;
         }

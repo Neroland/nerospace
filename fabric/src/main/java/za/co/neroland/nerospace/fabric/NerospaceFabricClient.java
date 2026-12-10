@@ -6,8 +6,10 @@ import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
 //? if >=26.1 {
 import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderingRegistry;
 //?}
+//? if <26.4 {
 import net.fabricmc.fabric.api.client.rendering.v1.BlockEntityRendererRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.EntityRendererRegistry;
+//?}
 //? if >=1.21.6 {
 import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
 import net.fabricmc.fabric.api.client.rendering.v1.hud.VanillaHudElements;
@@ -63,6 +65,27 @@ public final class NerospaceFabricClient implements ClientModInitializer {
     public void onInitializeClient() {
         NerospaceCommon.LOGGER.info("[Nerospace] Fabric client bootstrap");
         FabricNetwork.registerClient();
+        //? if >=26.4 {
+        /*menuScreen(ModMenuTypes.COMBUSTION_GENERATOR.get(), CombustionGeneratorScreen::new);
+        menuScreen(ModMenuTypes.OXYGEN_GENERATOR.get(), OxygenGeneratorScreen::new);
+        menuScreen(ModMenuTypes.NEROSIUM_GRINDER.get(), NerosiumGrinderScreen::new);
+        menuScreen(ModMenuTypes.PASSIVE_GENERATOR.get(), PassiveGeneratorScreen::new);
+        menuScreen(ModMenuTypes.PIPE_CONFIG.get(), PipeConfigScreen::new);
+        menuScreen(ModMenuTypes.ADVANCED_FILTER.get(), za.co.neroland.nerospace.client.AdvancedFilterScreen::new);
+        menuScreen(ModMenuTypes.ROCKET.get(), RocketScreen::new);
+        menuScreen(ModMenuTypes.FUEL_TANK.get(), FuelTankScreen::new);
+        menuScreen(ModMenuTypes.FUEL_REFINERY.get(), FuelRefineryScreen::new);
+        menuScreen(ModMenuTypes.QUARRY_CONTROLLER.get(), QuarryScreen::new);
+        menuScreen(ModMenuTypes.TERRAFORMER.get(), TerraformerScreen::new);
+        menuScreen(ModMenuTypes.HYDRATION_MODULE.get(), HydrationModuleScreen::new);
+        menuScreen(ModMenuTypes.TERRAFORM_MONITOR.get(), TerraformMonitorScreen::new);
+        menuScreen(ModMenuTypes.STAR_GUIDE.get(), StarGuideScreen::new);
+        menuScreen(ModMenuTypes.LAUNCH_CONTROLLER.get(), za.co.neroland.nerospace.client.LaunchControllerScreen::new);
+        menuScreen(ModMenuTypes.STATION_CHARTER.get(), za.co.neroland.nerospace.client.StationCharterScreen::new);
+        menuScreen(ModMenuTypes.STATION_CONSOLE.get(), za.co.neroland.nerospace.client.StationConsoleScreen::new);
+        menuScreen(ModMenuTypes.CARGO_PAD.get(), za.co.neroland.nerospace.client.CargoPadScreen::new);
+        menuScreen(ModMenuTypes.SUIT_FABRICATOR.get(), za.co.neroland.nerospace.client.SuitFabricatorScreen::new);
+        *///?} else {
         MenuScreens.register(ModMenuTypes.COMBUSTION_GENERATOR.get(), CombustionGeneratorScreen::new);
         MenuScreens.register(ModMenuTypes.OXYGEN_GENERATOR.get(), OxygenGeneratorScreen::new);
         MenuScreens.register(ModMenuTypes.NEROSIUM_GRINDER.get(), NerosiumGrinderScreen::new);
@@ -82,11 +105,18 @@ public final class NerospaceFabricClient implements ClientModInitializer {
         MenuScreens.register(ModMenuTypes.STATION_CONSOLE.get(), za.co.neroland.nerospace.client.StationConsoleScreen::new);
         MenuScreens.register(ModMenuTypes.CARGO_PAD.get(), za.co.neroland.nerospace.client.CargoPadScreen::new);
         MenuScreens.register(ModMenuTypes.SUIT_FABRICATOR.get(), za.co.neroland.nerospace.client.SuitFabricatorScreen::new);
+        //?}
 
         ClientEntityRenderers.registerAll(new ClientEntityRenderers.Sink() {
             @Override
             public <E extends Entity> void register(EntityType<? extends E> type, EntityRendererProvider<E> provider) {
+                //? if >=26.4 {
+                /*clientRegister(net.minecraft.client.core.registries.BuiltInClientRegistries.ENTITY_RENDERER,
+                        net.minecraft.client.core.registries.ClientRegistries.ENTITY_RENDERER,
+                        net.minecraft.core.registries.BuiltInRegistries.ENTITY_TYPE.getKey(type), provider);
+                *///?} else {
                 EntityRendererRegistry.register(type, provider);
+                //?}
             }
         });
         ClientBlockEntityRenderers.registerAll(new ClientBlockEntityRenderers.Sink() {
@@ -98,7 +128,13 @@ public final class NerospaceFabricClient implements ClientModInitializer {
             /*public <T extends BlockEntity> void register(BlockEntityType<? extends T> type,
                     BlockEntityRendererProvider<T> provider) {
             *///?}
+                //? if >=26.4 {
+                /*clientRegister(net.minecraft.client.core.registries.BuiltInClientRegistries.BLOCK_ENTITY_RENDERER,
+                        net.minecraft.client.core.registries.ClientRegistries.BLOCK_ENTITY_RENDERER,
+                        net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
+                *///?} else {
                 BlockEntityRendererRegistry.register(type, provider);
+                //?}
             }
         });
 
@@ -157,6 +193,25 @@ public final class NerospaceFabricClient implements ClientModInitializer {
                 GalleryCaptureHarness.registerClientCommands(dispatcher));
     }
 
+    //? if >=26.4 {
+    /*// 26.4 keeps menu screens and entity / block-entity renderers in client registries; Fabric leaves them open
+    // until mod initialisation ends.
+    private static <M extends net.minecraft.world.inventory.AbstractContainerMenu,
+            U extends net.minecraft.client.gui.screens.Screen & net.minecraft.client.gui.screens.inventory.MenuAccess<M>>
+            void menuScreen(net.minecraft.world.inventory.MenuType<M> type, MenuScreens.ScreenConstructor<M, U> ctor) {
+        clientRegister(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
+                net.minecraft.client.core.registries.ClientRegistries.MENU_SCREEN,
+                net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), ctor);
+    }
+
+    private static <R, V extends R> void clientRegister(net.minecraft.core.Registry<R> registry,
+            net.minecraft.resources.ResourceKey<? extends net.minecraft.core.Registry<R>> registryKey, Identifier id,
+            V value) {
+        net.minecraft.core.Registry.register(registry, net.minecraft.resources.ResourceKey.create(registryKey, id),
+                value);
+    }
+
+    *///?}
     /**
      * Bespoke oxygen/hazard HUD gauge — Fabric counterpart to NeoForge's {@code RegisterGuiLayersEvent}
      * in {@code NeoForgeClientSetup}. Draws the shared {@link OxygenHud} on top of the vanilla HUD, and
@@ -172,14 +227,26 @@ public final class NerospaceFabricClient implements ClientModInitializer {
         *///?} else {
         HudElementRegistry.addLast(
                 Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "oxygen_hud"),
+                //? if >=26.4 {
+                /*graphics -> OxygenHud.render(graphics));
+                *///?} else {
                 (graphics, delta) -> OxygenHud.render(graphics));
+                //?}
+        //? if >=26.4 {
+        /*HudElementRegistry.replaceElement(VanillaHudElements.AIR_BAR, original -> graphics -> {
+        *///?} else {
         HudElementRegistry.replaceElement(VanillaHudElements.AIR_BAR, original -> (graphics, delta) -> {
+        //?}
             Minecraft mc = Minecraft.getInstance();
             if (mc.player != null
                     && OxygenFieldEvents.isFieldDimension(mc.player.level().dimension())) {
                 return; // suppress vanilla air bubbles on airless dims
             }
+            //? if >=26.4 {
+            /*original.extractRenderState(graphics);
+            *///?} else {
             original.extractRenderState(graphics, delta);
+            //?}
         });
         //?}
     }
@@ -196,12 +263,21 @@ public final class NerospaceFabricClient implements ClientModInitializer {
         Material still = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/rocket_fuel_still"));
         Material flow = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/rocket_fuel_flow"));
         FluidModel.Unbaked model = new FluidModel.Unbaked(still, flow, still, BlockTintSources.constant(0xFFFFFFFF));
+        //? if >=26.4 {
+        /*FluidRenderingRegistry.register(ModFluids.ROCKET_FUEL.get(), model);
+        *///?} else {
         FluidRenderingRegistry.register(ModFluids.ROCKET_FUEL.get(), ModFluids.ROCKET_FUEL_FLOWING.get(), model);
+        //?}
         // 2.7.0: Titan's methane, its own still/flow sprites, untinted.
         Material methaneStill = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_still"));
         Material methaneFlow = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_flow"));
+        //? if >=26.4 {
+        /*FluidRenderingRegistry.register(ModFluids.METHANE.get(),
+                new FluidModel.Unbaked(methaneStill, methaneFlow, methaneStill, BlockTintSources.constant(0xFFFFFFFF)));
+        *///?} else {
         FluidRenderingRegistry.register(ModFluids.METHANE.get(), ModFluids.METHANE_FLOWING.get(),
                 new FluidModel.Unbaked(methaneStill, methaneFlow, methaneStill, BlockTintSources.constant(0xFFFFFFFF)));
+        //?}
         //?} else {
         /*// Before 26.1: Fabric API's FluidRenderHandlerRegistry with the same still/flow sprites, untinted.
         net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry.INSTANCE.register(

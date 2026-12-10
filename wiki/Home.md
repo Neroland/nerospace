@@ -1,7 +1,7 @@
 # Nerospace Wiki
 
 **Nerospace** is a space-exploration / tech-progression mod for Minecraft (Java Edition), for
-**NeoForge, Fabric and Forge** on **Minecraft 1.20 to 26.3**. Mine alien materials, build machines, craft rockets, travel to other
+**NeoForge, Fabric and Forge** on **Minecraft 1.20 to 26.4**. Mine alien materials, build machines, craft rockets, travel to other
 worlds, survive their airless atmospheres with oxygen gear, found your own orbital stations, and
 eventually **terraform** a dead planet into livable, rained-on ground.
 
@@ -150,7 +150,7 @@ land centred on a pad, or on an automatic Landing Pod: see **[Landing Pads](Land
 | **[Ganymede](Ganymede)** | Tier 4 rocket | Jupiter fixed overhead | `0.15×` | Grooved ice, inside Jupiter's radiation belt. **Frigid cold** and **radiation** (Cryo Weave + Rad Lining). |
 | **[Callisto](Callisto)** | Tier 3 rocket | cratered dark ice | `0.13×` | Ancient craters outside the worst of the belt. **Mild cold** (any Tier 2 suit). |
 
-Full skies are drawn on Minecraft 26.1, 26.1.1, 26.1.2, 26.2 and 26.3 (NeoForge, Fabric and Forge); the 1.21 versions show each world's sky colours.
+Full skies are drawn on Minecraft 26.1, 26.1.1, 26.1.2, 26.2 and 26.3 (NeoForge, Fabric and Forge) and 26.4 (NeoForge and Fabric); the 1.21 versions show each world's sky colours.
 
 All Nerospace dimensions are **airless** — without a breathable zone (an Oxygen Generator, a Launch
 Pad, terraformed ground (except on Europa, Titan, Venus and the gas-giant crusts), or a full Oxygen Suit) you will run out of oxygen and suffocate. They also

@@ -3,11 +3,12 @@
   "category": "equipment",
   "key": {
     "N": "#c:ingots/nerosteel",
-    "C": "#c:glass_blocks/colorless"
+    "C": "#c:glass_blocks/colorless",
+    "T": "minecraft:crafting_table"
   },
   "pattern": [
-    "NNN",
     "NCN",
+    "NTN",
     "NNN"
   ],
   "result": {

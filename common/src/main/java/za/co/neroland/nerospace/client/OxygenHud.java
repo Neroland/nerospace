@@ -7,7 +7,11 @@ import java.util.Locale;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.player.LocalPlayer;
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else {
 import net.minecraft.client.renderer.RenderPipelines;
+//?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -108,7 +112,11 @@ public final class OxygenHud {
         int barY = HudLayout.barY(y);   // bar vertically centred on the icon
 
         // Icon (16x16 GUI texture).
+        //? if >=26.4 {
+        /*g.blit(GuiPipeline.TEXTURED, ICON, x, y, 0.0F, 0.0F, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
+        *///?} else {
         g.blit(RenderPipelines.GUI_TEXTURED, ICON, x, y, 0.0F, 0.0F, ICON_SIZE, ICON_SIZE, ICON_SIZE, ICON_SIZE);
+        //?}
 
         // Gauge: inked border, dark trough, cyan fill (red when low), top sheen.
         g.fill(barX - 1, barY - 1, barX + BAR_W + 1, barY + BAR_H + 1, INK);
