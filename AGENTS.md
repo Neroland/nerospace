@@ -14,7 +14,7 @@
 - Mod id: **`nerospace`** (matches the registry namespace + every loader manifest). Package root:
   `za.co.neroland.nerospace`.
 - Targets **MC 1.20 – 26.4** (`mc_versions` in `gradle.properties`: 1.20–1.20.6, 1.21.1, 1.21.3, 1.21.4, 1.21.5, 1.21.8, 1.21.10, 1.21.11, 26.1, 26.1.1, 26.1.2, 26.2, 26.3, 26.4)
-  on **NeoForge, MinecraftForge/Forge, and Fabric** → **56 cells** (Fabric 20, NeoForge 18 from 1.20.2, Forge 18 without 1.20.5 and 26.4, which have no Forge release).
+  on **NeoForge, MinecraftForge/Forge, and Fabric** → **57 cells** (Fabric 20, NeoForge 18 from 1.20.2, Forge 19 without 1.20.5, which has no Forge release).
   **Java 17** for 1.20–1.20.4, **Java 21** for 1.20.5–1.21.11, **Java 25** for 26.x.
   Mappings = official Mojang names (26.x ships de-obfuscated; no Parchment).
 
