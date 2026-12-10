@@ -138,8 +138,16 @@ public class CargoPadScreen extends TexturedContainerScreen<CargoPadMenu> {
         boolean interval = mode == ScheduleMode.EVERY_INTERVAL;
         this.intervalDown.active = manage && interval;
         this.intervalUp.active = manage && interval;
+        //? if >=26.4 {
+        /*this.intervalDown.setVisible(interval);
+        *///?} else {
         this.intervalDown.visible = interval;
+        //?}
+        //? if >=26.4 {
+        /*this.intervalUp.setVisible(interval);
+        *///?} else {
         this.intervalUp.visible = interval;
+        //?}
         if (interval) {
             labelCentered(g, Component.translatable("gui.nerospace.cargo_pad.interval", this.menu.intervalMinutes()), 128, 28, ROW_SCHEDULE + 2, SUBTLE);
         }

@@ -609,9 +609,17 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
         boolean padDest = this.menu.isPadDestination();
         boolean listOpen = this.picker.isOpen();
         boolean shown = !listOpen && !previewShown;
+        //? if >=26.4 {
+        /*this.stationButton.setVisible(stationDest && shown);
+        *///?} else {
         this.stationButton.visible = stationDest && shown;
+        //?}
         this.stationButton.active = stationDest;
+        //? if >=26.4 {
+        /*this.stationCycleButton.setVisible(stationDest && shown);
+        *///?} else {
         this.stationCycleButton.visible = stationDest && shown;
+        //?}
         this.stationCycleButton.active = stationDest;
         if (stationDest) {
             Component name = ClientStations.label(shownDock());
@@ -623,9 +631,17 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
                 this.stationButton.setTooltip(Tooltip.create(sentence));
             }
         }
+        //? if >=26.4 {
+        /*this.padButton.setVisible(padDest && shown);
+        *///?} else {
         this.padButton.visible = padDest && shown;
+        //?}
         this.padButton.active = padDest;
+        //? if >=26.4 {
+        /*this.padCycleButton.setVisible(padDest && shown);
+        *///?} else {
         this.padCycleButton.visible = padDest && shown;
+        //?}
         this.padCycleButton.active = padDest;
         if (padDest) {
             Component name = LandingLists.padLabel(Destinations.byIndex(selected), shownPad());
