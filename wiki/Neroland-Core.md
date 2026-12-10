@@ -69,6 +69,21 @@ Finally, Nerospace's signature materials and key items also appear in Core's sha
 tab, so a pack with several Neroland mods shows one organised tab — while Nerospace's full catalogue still
 lives in its own dedicated Nerospace tab.
 
+## Shared space biome tags
+
+Neroland Core keeps two biome tags that other mods use to find off-Earth ground: `neroland:space/planet_biomes`
+(every off-Earth surface, moons included) and `neroland:space/moon_biomes`. Nerospace adds its own worlds to both,
+so a mod that places structures or creatures "on any planet" also finds Nerospace's newer worlds:
+
+| Tag | Nerospace biomes added |
+| --- | --- |
+| `neroland:space/moon_biomes` | every biome of [Luna](Luna), [Europa](Europa), [Titan](Titan), [Ganymede](Ganymede) and [Callisto](Callisto) |
+| `neroland:space/planet_biomes` | every biome of [Mars](Mars), [Cindara](Cindara), [Glacira](Glacira), [Greenxertz](Greenxertz), [Nyxara](Nyxara), [Mercury](Mercury), [Venus](Venus), [Jupiter](Jupiter), [Saturn](Saturn), [Uranus](Uranus), [Neptune](Neptune) and [Pluto](Pluto) (Core's planet tag already includes the moon tag) |
+
+The gas giants are flown as a solid crust, so their biomes count as ground like any other planet's. Terraformed
+biomes and the [Orbital Station](Orbital-Stations) void are not added. The entries are optional, so the tags stay
+valid with any Core version.
+
 ## Nero Mods Demo exhibit
 
 Neroland Core 1.20.0 can create a **Nero Mods Demo** world from the singleplayer world list (Minecraft 26.3).

@@ -1,0 +1,177 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nerospace:cindara",
+      "required": false
+    },
+    {
+      "id": "nerospace:cindara_ember_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:cindara_sulfur_vents",
+      "required": false
+    },
+    {
+      "id": "nerospace:glacira",
+      "required": false
+    },
+    {
+      "id": "nerospace:glacira_methane_shore",
+      "required": false
+    },
+    {
+      "id": "nerospace:glacira_spires",
+      "required": false
+    },
+    {
+      "id": "nerospace:greenxertz",
+      "required": false
+    },
+    {
+      "id": "nerospace:greenxertz_fungal_depths",
+      "required": false
+    },
+    {
+      "id": "nerospace:greenxertz_spore_marsh",
+      "required": false
+    },
+    {
+      "id": "nerospace:jupiter_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:jupiter_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:jupiter_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:jupiter_rifts",
+      "required": false
+    },
+    {
+      "id": "nerospace:mars_canyons",
+      "required": false
+    },
+    {
+      "id": "nerospace:mars_dunes",
+      "required": false
+    },
+    {
+      "id": "nerospace:mars_polar",
+      "required": false
+    },
+    {
+      "id": "nerospace:mercury_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:mercury_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:mercury_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:mercury_rifts",
+      "required": false
+    },
+    {
+      "id": "nerospace:neptune_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:neptune_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:neptune_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:neptune_rifts",
+      "required": false
+    },
+    {
+      "id": "nerospace:nyxara_dayside",
+      "required": false
+    },
+    {
+      "id": "nerospace:nyxara_nightside",
+      "required": false
+    },
+    {
+      "id": "nerospace:nyxara_twilight_band",
+      "required": false
+    },
+    {
+      "id": "nerospace:pluto_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:pluto_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:pluto_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:pluto_rifts",
+      "required": false
+    },
+    {
+      "id": "nerospace:saturn_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:saturn_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:saturn_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:saturn_rifts",
+      "required": false
+    },
+    {
+      "id": "nerospace:uranus_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:uranus_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:uranus_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:uranus_rifts",
+      "required": false
+    },
+    {
+      "id": "nerospace:venus_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:venus_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:venus_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:venus_rifts",
+      "required": false
+    }
+  ]
+}

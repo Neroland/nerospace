@@ -55,6 +55,12 @@ public class StarGuideScreen extends TexturedContainerScreen<StarGuideMenu> {
     /** Real step indices of the nodes shown for the selected chapter (hidden incomplete steps left out). */
     private final List<Integer> shownSteps = new ArrayList<>();
     private int shownMask = -1;
+    /**
+     * The chapter indices on the rail (rail position → chapter index): every chapter, minus the mod-gated ones the
+     * server reports unavailable. {@link #railScroll} counts rail positions; {@link #selectedChapter} is a chapter index.
+     */
+    private List<Integer> railChapters = StarGuide.visibleChapters(0);
+    private int railMask = 0;
 
     public StarGuideScreen(StarGuideMenu menu, Inventory playerInventory, Component title) {
         super(menu, playerInventory, title, TEXTURE, ACCENT, StarGuideLayout.PANEL_W, StarGuideLayout.PANEL_H);
@@ -66,7 +72,10 @@ public class StarGuideScreen extends TexturedContainerScreen<StarGuideMenu> {
     protected void init() {
         this.cachedLines = null;
         super.init();
-        this.railScroll = StarGuideLayout.scrollToShow(this.selectedChapter, this.railScroll, StarGuide.CHAPTER_COUNT);
+        this.railMask = this.menu.availableMask();
+        this.railChapters = StarGuide.visibleChapters(this.railMask);
+        this.railScroll = StarGuideLayout.scrollToShow(railPos(this.selectedChapter), this.railScroll,
+                this.railChapters.size());
         rebuildWidgets(null);
     }
 
@@ -77,10 +86,12 @@ public class StarGuideScreen extends TexturedContainerScreen<StarGuideMenu> {
     private void rebuildWidgets(@Nullable Integer focusChapter) {
         clearWidgets();
         this.railButtons.clear();
-        int last = Math.min(StarGuide.CHAPTER_COUNT, this.railScroll + StarGuideLayout.RAIL_VISIBLE);
+        int railCount = this.railChapters.size();
+        int last = Math.min(railCount, this.railScroll + StarGuideLayout.RAIL_VISIBLE);
         RailEntry focus = null;
-        for (int chapter = this.railScroll; chapter < last; chapter++) {
-            int[] r = StarGuideLayout.railEntry(chapter - this.railScroll);
+        for (int pos = this.railScroll; pos < last; pos++) {
+            int chapter = this.railChapters.get(pos);
+            int[] r = StarGuideLayout.railEntry(pos - this.railScroll);
             final int c = chapter;
             RailEntry entry = new RailEntry(this.leftPos + r[0], this.topPos + r[1], r[2], r[3], chapter,
                     b -> selectChapter(c, false));
@@ -90,8 +101,8 @@ public class StarGuideScreen extends TexturedContainerScreen<StarGuideMenu> {
                 focus = entry;
             }
         }
-        if (StarGuide.CHAPTER_COUNT > StarGuideLayout.RAIL_VISIBLE) {
-            int max = StarGuideLayout.maxRailScroll(StarGuide.CHAPTER_COUNT);
+        if (railCount > StarGuideLayout.RAIL_VISIBLE) {
+            int max = StarGuideLayout.maxRailScroll(railCount);
             Component narration = Component.translatable("gui.nerospace.star_guide.scroll_chapters");
             IconButton up = new IconButton(this.leftPos + StarGuideLayout.CHEV_UP[0],
                     this.topPos + StarGuideLayout.CHEV_UP[1], StarGuideLayout.CHEV_UP[2], StarGuideLayout.CHEV_UP[3],
@@ -111,7 +122,7 @@ public class StarGuideScreen extends TexturedContainerScreen<StarGuideMenu> {
     }
 
     private void scrollRail(int delta) {
-        int next = Math.max(0, Math.min(StarGuideLayout.maxRailScroll(StarGuide.CHAPTER_COUNT), this.railScroll + delta));
+        int next = Math.max(0, Math.min(StarGuideLayout.maxRailScroll(this.railChapters.size()), this.railScroll + delta));
         if (next != this.railScroll) {
             this.railScroll = next;
             rebuildWidgets(null);
@@ -123,8 +134,40 @@ public class StarGuideScreen extends TexturedContainerScreen<StarGuideMenu> {
         this.selectedStep = 0;
         this.textScroll = 0;
         this.shownMask = -1;
-        this.railScroll = StarGuideLayout.scrollToShow(this.selectedChapter, this.railScroll, StarGuide.CHAPTER_COUNT);
+        this.railScroll = StarGuideLayout.scrollToShow(railPos(this.selectedChapter), this.railScroll,
+                this.railChapters.size());
         rebuildWidgets(keyboard ? this.selectedChapter : null);
+    }
+
+    @Override
+    protected void containerTick() {
+        super.containerTick();
+        refreshRail();
+    }
+
+    /** The rail position of {@code chapter}, or 0 when it is not on the rail. */
+    private int railPos(int chapter) {
+        int pos = this.railChapters.indexOf(chapter);
+        return Math.max(0, pos);
+    }
+
+    /**
+     * The server's availability mask arrives just after the screen opens (and could in principle change): rebuild
+     * the rail when it differs, and move off a chapter that is no longer shown.
+     */
+    private void refreshRail() {
+        int mask = this.menu.availableMask();
+        if (mask == this.railMask) {
+            return;
+        }
+        this.railMask = mask;
+        this.railChapters = StarGuide.visibleChapters(mask);
+        if (!this.railChapters.contains(this.selectedChapter)) {
+            selectChapter(this.railChapters.get(0), false);
+            return;
+        }
+        this.railScroll = Math.min(this.railScroll, StarGuideLayout.maxRailScroll(this.railChapters.size()));
+        rebuildWidgets(null);
     }
 
     /**
@@ -256,7 +299,7 @@ public class StarGuideScreen extends TexturedContainerScreen<StarGuideMenu> {
             entry.complete = allDone;
             entry.setSelected(entry.chapter == this.selectedChapter || allDone);
         }
-        int[] thumb = StarGuideLayout.railThumb(this.railScroll, StarGuide.CHAPTER_COUNT);
+        int[] thumb = StarGuideLayout.railThumb(this.railScroll, this.railChapters.size());
         if (thumb != null) {
             int[] bar = StarGuideLayout.RAIL_BAR;
             g.fill(this.leftPos + bar[0], this.topPos + bar[1], this.leftPos + bar[0] + bar[2],
@@ -358,9 +401,9 @@ public class StarGuideScreen extends TexturedContainerScreen<StarGuideMenu> {
     *///?}
         GuiEventListener focused = getFocused();
         if (focused instanceof RailEntry && (event.isUp() || event.isDown())) {
-            int next = this.selectedChapter + (event.isUp() ? -1 : 1);
-            if (next >= 0 && next < StarGuide.CHAPTER_COUNT) {
-                selectChapter(next, true);
+            int next = railPos(this.selectedChapter) + (event.isUp() ? -1 : 1);
+            if (next >= 0 && next < this.railChapters.size()) {
+                selectChapter(this.railChapters.get(next), true);
             }
             return true;
         }

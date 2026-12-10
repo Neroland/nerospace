@@ -18,12 +18,15 @@ import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
 //?}
 
+import za.co.neroland.nerospace.compat.neroruins.NeroRuinsCompat;
 import za.co.neroland.nerospace.registry.ModBlocks;
 import za.co.neroland.nerospace.registry.ModItems;
 
 /**
  * Ancient Ruin — a derelict, half-buried alien hall of cracked alien brick with collapsed walls and a
- * dead crystal core, holding a loot vault of rare alien goods. Spaced + capped by {@link StructureSpacing}.
+ * dead crystal core, holding a loot vault of rare alien goods. Spaced + capped by {@link StructureSpacing}. With
+ * NeroRuins installed (and {@code precursorShards} on) the vault also holds one {@code neroruins:starlog_shard}, a
+ * Precursor Trail waypoint; see {@link NeroRuinsCompat}.
  */
 //? if >=26.3 {
 /*public class RuinFeature implements Feature {
@@ -81,6 +84,11 @@ public class RuinFeature extends Feature<NoneFeatureConfiguration> {
             chest.setItem(10, new ItemStack(ModItems.ALIEN_FRAGMENT.get(), 3 + rand.nextInt(5)));
             chest.setItem(13, new ItemStack(ModItems.NEROSIUM_INGOT.get(), 2 + rand.nextInt(4)));
             chest.setItem(22, new ItemStack(Items.EMERALD, 4 + rand.nextInt(8)));
+            // With NeroRuins: one Starlog Shard, a Precursor Trail waypoint (by id; nothing without it).
+            ItemStack shard = NeroRuinsCompat.starlogShard();
+            if (!shard.isEmpty()) {
+                chest.setItem(16, shard);
+            }
         }
         return true;
     }

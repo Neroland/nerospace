@@ -447,8 +447,10 @@ public final class NerospaceLinkSnapshots implements LinkSnapshotProvider {
 
     private static JsonObject starGuide(MinecraftServer server, UUID playerId) {
         JsonObject root = envelope(server, playerId);
-        root.addProperty("chapters_total", StarGuide.CHAPTER_COUNT);
-        root.addProperty("steps_total", StarGuide.totalSteps());
+        // Mod-gated chapters (Precursors, with NeroRuins) count only when their mod is loaded here.
+        int available = StarGuide.availableMask();
+        root.addProperty("chapters_total", StarGuide.visibleChapters(available).size());
+        root.addProperty("steps_total", StarGuide.totalSteps(available));
 
         ServerPlayer player = NerospaceLinkAccess.online(server, playerId);
         if (player == null) {
@@ -460,6 +462,9 @@ public final class NerospaceLinkSnapshots implements LinkSnapshotProvider {
         String nextStep = null;
         String nextChapter = null;
         for (int index = 0; index < StarGuide.CHAPTER_COUNT; index++) {
+            if (!StarGuide.isAvailable(index, available)) {
+                continue;
+            }
             StarGuide.Chapter chapter = StarGuide.CHAPTERS.get(index);
             int mask = StarGuideProgress.chapterMask(player, index);
             // Hidden steps are left out of the counts until done, so the companion never spoils them.
