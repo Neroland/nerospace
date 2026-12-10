@@ -19,6 +19,7 @@ import net.minecraft.client.Screenshot;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.phys.Vec3;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * CLIENT, creative-debug: an automated, fully-reproducible screenshot pass over the
@@ -147,16 +148,16 @@ public final class GalleryCaptureHarness {
                                 .executes(ctx -> startCapture("noon"))
                                 .then(LiteralArgumentBuilder.<S>literal("planets")
                                         .executes(ctx -> startPlanets("noon"))
-                                        .then(RequiredArgumentBuilder.<S, String>argument("time", StringArgumentType.word())
+                                        .then(RequiredArgumentBuilder.<S, String>argument("time", CommandArguments.word())
                                                 .executes(ctx -> startPlanets(StringArgumentType.getString(ctx, "time")))))
                                 .then(LiteralArgumentBuilder.<S>literal("all")
                                         .executes(ctx -> startAll("noon"))
-                                        .then(RequiredArgumentBuilder.<S, String>argument("time", StringArgumentType.word())
+                                        .then(RequiredArgumentBuilder.<S, String>argument("time", CommandArguments.word())
                                                 .executes(ctx -> startAll(StringArgumentType.getString(ctx, "time")))))
                                 .then(LiteralArgumentBuilder.<S>literal("shot")
-                                        .then(RequiredArgumentBuilder.<S, String>argument("name", StringArgumentType.word())
+                                        .then(RequiredArgumentBuilder.<S, String>argument("name", CommandArguments.word())
                                                 .executes(ctx -> shotHere(StringArgumentType.getString(ctx, "name")))))
-                                .then(RequiredArgumentBuilder.<S, String>argument("time", StringArgumentType.word())
+                                .then(RequiredArgumentBuilder.<S, String>argument("time", CommandArguments.word())
                                         .executes(ctx -> startCapture(StringArgumentType.getString(ctx, "time"))))));
     }
 

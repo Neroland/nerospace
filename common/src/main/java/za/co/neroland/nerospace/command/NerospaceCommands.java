@@ -66,6 +66,7 @@ import za.co.neroland.nerospace.rocket.StationRegistry;
 import za.co.neroland.nerospace.rocket.StationStructure;
 import za.co.neroland.nerolandcore.storage.CreativeItemStoreBlockEntity;
 import za.co.neroland.nerospace.telemetry.NerospaceTelemetry;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * Creative-only debug commands (cheats / op level 2). {@code /nerospace gallery} builds a showcase
@@ -119,7 +120,7 @@ public final class NerospaceCommands {
                                 .then(Commands.literal("remove")
                                         .executes(ctx -> runSafely(ctx.getSource(), "station remove",
                                                 () -> removeStation(ctx.getSource(), -1)))
-                                        .then(Commands.argument("slot", IntegerArgumentType.integer(0))
+                                        .then(Commands.argument("slot", CommandArguments.integer(0))
                                                 .executes(ctx -> runSafely(ctx.getSource(), "station remove",
                                                         () -> removeStation(ctx.getSource(),
                                                                 IntegerArgumentType.getInteger(ctx, "slot")))))))

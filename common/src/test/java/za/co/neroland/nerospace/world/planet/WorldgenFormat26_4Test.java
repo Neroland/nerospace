@@ -137,6 +137,31 @@ class WorldgenFormat26_4Test {
     }
 
     @Test
+    @DisplayName("no 26.4 fluid tag names a flowing fluid (26.4 has none, and one missing entry drops the whole tag)")
+    void fluidTagsNameNoFlowingFluid() throws IOException {
+        Path main = PlanetNoiseTest.main();
+        Assumptions.assumeTrue(main != null, "common sources not found");
+        Map<String, Path> tags = new TreeMap<>();
+        for (String tree : TREES_26_4) {
+            Path data = main.resolve(tree).resolve("data");
+            if (!Files.isDirectory(data)) {
+                continue;
+            }
+            try (Stream<Path> files = Files.walk(data)) {
+                files.filter(p -> p.toString().replace('\\', '/').contains("/tags/fluid/") && p.toString().endsWith(".json"))
+                        .forEach(p -> tags.put(data.relativize(p).toString().replace('\\', '/'), p));
+            }
+        }
+        assertTrue(tags.containsKey("c/tags/fluid/rocket_fuel.json"), "rocket fuel tag found");
+        for (Map.Entry<String, Path> tag : tags.entrySet()) {
+            for (JsonElement value : json(tag.getValue()).getAsJsonObject().getAsJsonArray("values")) {
+                String id = value.isJsonObject() ? value.getAsJsonObject().get("id").getAsString() : value.getAsString();
+                assertFalse(id.contains(":flowing_"), tag.getKey() + " names " + id);
+            }
+        }
+    }
+
+    @Test
     @DisplayName("every 26.4 noise setting drops default_block and ends its material rule in that block")
     void materialRuleEndsInDefaultBlock() throws IOException {
         Map<String, Path> before = effective(List.of("resources", "resources-26.1", "resources-26.3"));

@@ -42,6 +42,7 @@ import za.co.neroland.nerospace.world.planet.Planets;
 import za.co.neroland.nerospace.world.planet.WeatherEvent;
 import za.co.neroland.nerospace.world.planet.WeatherMachine;
 import za.co.neroland.nerospace.world.planet.nyxara.worldgen.NyxaraBand;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * {@code /nerospace clock <planet> [get | set <phase> | freeze | thaw]} and
@@ -64,13 +65,13 @@ public final class PlanetCommands {
                         *///?} else {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         //?}
-                        .then(Commands.argument("planet", StringArgumentType.word())
+                        .then(Commands.argument("planet", CommandArguments.word())
                                 .suggests(PlanetCommands::suggestPlanets)
                                 .executes(ctx -> run(ctx, "clock get", () -> clockGet(ctx)))
                                 .then(Commands.literal("get")
                                         .executes(ctx -> run(ctx, "clock get", () -> clockGet(ctx))))
                                 .then(Commands.literal("set")
-                                        .then(Commands.argument("phase", DoubleArgumentType.doubleArg(0.0, 1.0))
+                                        .then(Commands.argument("phase", CommandArguments.doubleArg(0.0, 1.0))
                                                 .executes(ctx -> run(ctx, "clock set", () -> clockSet(ctx)))))
                                 .then(Commands.literal("freeze")
                                         .executes(ctx -> run(ctx, "clock freeze", () -> clockFreeze(ctx, true))))
@@ -83,14 +84,14 @@ public final class PlanetCommands {
                         *///?} else {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         //?}
-                        .then(Commands.argument("planet", StringArgumentType.word())
+                        .then(Commands.argument("planet", CommandArguments.word())
                                 .suggests(PlanetCommands::suggestPlanets)
                                 .executes(ctx -> run(ctx, "weather get", () -> weatherGet(ctx)))
                                 .then(Commands.literal("get")
                                         .executes(ctx -> run(ctx, "weather get", () -> weatherGet(ctx))))
                                 .then(Commands.literal("start")
                                         .executes(ctx -> run(ctx, "weather start", () -> weatherStart(ctx, 1.0F)))
-                                        .then(Commands.argument("intensity", FloatArgumentType.floatArg(
+                                        .then(Commands.argument("intensity", CommandArguments.floatArg(
                                                         WeatherMachine.MIN_TARGET, WeatherMachine.MAX_TARGET))
                                                 .executes(ctx -> run(ctx, "weather start", () -> weatherStart(ctx,
                                                         FloatArgumentType.getFloat(ctx, "intensity"))))))
@@ -244,12 +245,12 @@ public final class PlanetCommands {
                 .executes(ctx -> run(ctx, "gallery sky", () -> skyList(ctx)))
                 .then(Commands.literal("reset")
                         .executes(ctx -> run(ctx, "gallery sky reset", () -> skyReset(ctx, false)))
-                        .then(Commands.argument("planet", StringArgumentType.word())
+                        .then(Commands.argument("planet", CommandArguments.word())
                                 .suggests(PlanetCommands::suggestPlanets)
                                 .executes(ctx -> run(ctx, "gallery sky reset", () -> skyReset(ctx, true)))))
-                .then(Commands.argument("planet", StringArgumentType.word())
+                .then(Commands.argument("planet", CommandArguments.word())
                         .suggests(PlanetCommands::suggestPlanets)
-                        .then(Commands.argument("state", StringArgumentType.word())
+                        .then(Commands.argument("state", CommandArguments.word())
                                 .suggests(PlanetCommands::suggestSkyStates)
                                 .executes(ctx -> run(ctx, "gallery sky", () -> skyState(ctx, false)))
                                 .then(Commands.literal("here")

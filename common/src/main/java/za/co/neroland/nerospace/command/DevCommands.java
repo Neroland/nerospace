@@ -12,6 +12,7 @@ import net.minecraft.world.level.ChunkPos;
 import za.co.neroland.nerospace.block.light.LightAbsorbing;
 import za.co.neroland.nerospace.block.light.RelightBench;
 import za.co.neroland.nerospace.platform.Services;
+import za.co.neroland.nerolandcore.command.CommandArguments;
 
 /**
  * {@code /nerospace dev relightbench <count>} — development-environment, operator-only timing of a 16-chunk block
@@ -32,7 +33,7 @@ public final class DevCommands {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         //?}
                         .then(Commands.literal("relightbench")
-                                .then(Commands.argument("count", IntegerArgumentType.integer(0, 4096))
+                                .then(Commands.argument("count", CommandArguments.integer(0, 4096))
                                         .executes(ctx -> relightBench(ctx.getSource(),
                                                 IntegerArgumentType.getInteger(ctx, "count"))))));
     }
