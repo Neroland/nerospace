@@ -2,11 +2,13 @@ package za.co.neroland.nerospace.platform;
 
 import net.minecraft.world.level.material.Fluid;
 import net.neoforged.bus.api.IEventBus;
+//? if <26.4 {
 import net.neoforged.neoforge.fluids.BaseFlowingFluid;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.registries.DeferredHolder;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
+//?}
 
 import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.fluid.ModFluids;
@@ -23,6 +25,8 @@ import za.co.neroland.nerospace.registry.ModItems;
  */
 public final class NeoForgeFluidFactory implements FluidFactory {
 
+    // 26.4 has no FluidType: a liquid is one fluid, and NeoForge's extended traits ride on Fluid.Properties.
+    //? if <26.4 {
     private static final DeferredRegister<FluidType> FLUID_TYPES =
             DeferredRegister.create(NeoForgeRegistries.Keys.FLUID_TYPES, NerospaceCommon.MOD_ID);
 
@@ -95,29 +99,51 @@ public final class NeoForgeFluidFactory implements FluidFactory {
             .block(ModBlocks.ROCKET_FUEL_BLOCK)
             .slopeFindDistance(2)
             .levelDecreasePerBlock(2);
+    //?}
 
     /** Attach the FluidType DeferredRegister to the mod event bus (call from the entry point). */
     public static void registerFluidTypes(IEventBus modEventBus) {
+        //? if <26.4 {
         FLUID_TYPES.register(modEventBus);
+        //?}
     }
 
     @Override
     public Fluid createSource() {
+        //? if >=26.4 {
+        /*return new za.co.neroland.nerospace.fluid.NerospaceLiquidFluid(za.co.neroland.nerospace.fluid.NerospaceLiquidFluid.properties("rocket_fuel_bucket")
+                .descriptionId("fluid_type.nerospace.rocket_fuel"), ModBlocks.ROCKET_FUEL_BLOCK, 2, 2, 5);
+        *///?} else {
         return new BaseFlowingFluid.Source(PROPERTIES);
+        //?}
     }
 
     @Override
     public Fluid createFlowing() {
+        //? if >=26.4 {
+        /*throw new UnsupportedOperationException("26.4 has no flowing fluid");
+        *///?} else {
         return new BaseFlowingFluid.Flowing(PROPERTIES);
+        //?}
     }
 
     @Override
     public Fluid createMethaneSource() {
+        //? if >=26.4 {
+        /*return new za.co.neroland.nerospace.fluid.NerospaceLiquidFluid(za.co.neroland.nerospace.fluid.NerospaceLiquidFluid.properties("methane_bucket")
+                .descriptionId("fluid_type.nerospace.methane").canExtinguish(true),
+                za.co.neroland.nerospace.world.planet.titan.TitanContent.LIQUID_METHANE, 4, 1, 5);
+        *///?} else {
         return new BaseFlowingFluid.Source(METHANE_PROPERTIES);
+        //?}
     }
 
     @Override
     public Fluid createMethaneFlowing() {
+        //? if >=26.4 {
+        /*throw new UnsupportedOperationException("26.4 has no flowing fluid");
+        *///?} else {
         return new BaseFlowingFluid.Flowing(METHANE_PROPERTIES);
+        //?}
     }
 }

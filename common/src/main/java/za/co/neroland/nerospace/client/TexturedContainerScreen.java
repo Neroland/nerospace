@@ -7,7 +7,11 @@ import java.util.function.Consumer;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+//? if >=26.4 {
+/*import net.minecraft.client.gui.GuiPipeline;
+*///?} else {
 import net.minecraft.client.renderer.RenderPipelines;
+//?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -50,7 +54,21 @@ public abstract class TexturedContainerScreen<T extends AbstractContainerMenu> e
         this.accent = accent;
     }
 
-    //? if >=26.1 {
+    //? if >=26.4 {
+    /*@Override
+    public void extractContents(GuiGraphicsExtractor extractor) {
+        extractContents(extractor, extractor.mouseX(), extractor.mouseY(), extractor.partialTicks());
+    }
+
+    // 26.4 passes only the extractor; subclasses keep overriding this four-argument form.
+    public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
+        drawPanel(extractor);
+        super.extractContents(extractor);
+        beginGauges(mouseX, mouseY);
+        extractForeground(extractor);
+        emitGaugeTooltip(extractor);
+    }
+    *///?} else if >=26.1 {
     @Override
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
         drawPanel(extractor);
@@ -88,7 +106,11 @@ public abstract class TexturedContainerScreen<T extends AbstractContainerMenu> e
      * (no texture asset) override this and paint with {@code fill}s.
      */
     protected void drawPanel(GuiGraphicsExtractor extractor) {
+        //? if >=26.4 {
+        /*extractor.blit(GuiPipeline.TEXTURED, this.background, this.leftPos, this.topPos,
+        *///?} else {
         extractor.blit(RenderPipelines.GUI_TEXTURED, this.background, this.leftPos, this.topPos,
+        //?}
                 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
     }
 
@@ -136,8 +158,17 @@ public abstract class TexturedContainerScreen<T extends AbstractContainerMenu> e
         return mc.level == null ? 0L : mc.level.getGameTime();
     }
 
+    //? if >=26.4 {
+    /*@Override
+    protected void extractLabels(GuiGraphicsExtractor extractor) {
+        extractLabels(extractor, extractor.mouseX(), extractor.mouseY());
+    }
+
+    protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
+    *///?} else {
     @Override
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
+    //?}
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
         extractor.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, SUBTLE, false);
     }

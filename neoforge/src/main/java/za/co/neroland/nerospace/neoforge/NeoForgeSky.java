@@ -34,7 +34,7 @@ public final class NeoForgeSky {
         modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterClientReloadListenersEvent event) ->
                 event.registerReloadListener(SkyProfiles.INSTANCE));
         *///?}
-        //? if >=26.3 {
+        //? if >=26.3 <26.4 {
         /*modEventBus.addListener((net.neoforged.neoforge.client.event.RegisterCustomEnvironmentEffectRendererEvent event) -> {
             event.registerSkyboxRenderer(SKY_ID, new NeoForgePlanetSky());
             za.co.neroland.nerospace.client.sky.PlanetSkyDraw.claimLoaderHook();

@@ -10,7 +10,11 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -28,42 +32,186 @@ import za.co.neroland.nerospace.suit.SuitModuleItem;
  */
 public final class SolarContent {
 
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> SCORCHED_BASALT = block("scorched_basalt", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.BASALT));
+    *///?} else {
     public static final RegistryEntry<Block> SCORCHED_BASALT = block("scorched_basalt", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.BASALT));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> SUNBAKED_REGOLITH = block("sunbaked_regolith", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.6F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> SUNBAKED_REGOLITH = block("sunbaked_regolith", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.6F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> CALORIS_GLASS = block("caloris_glass", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.BASALT));
+    *///?} else {
     public static final RegistryEntry<Block> CALORIS_GLASS = block("caloris_glass", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.BASALT));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> SCORCHED_BRICKS = block("scorched_bricks", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> SCORCHED_BRICKS = block("scorched_bricks", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> VENUS_BASALT = block("venus_basalt", Block::new, p -> p.mapColor(MapColor.COLOR_YELLOW).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> VENUS_BASALT = block("venus_basalt", Block::new, p -> p.mapColor(MapColor.COLOR_YELLOW).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> ACID_CRUST = block("acid_crust", Block::new, p -> p.mapColor(MapColor.COLOR_YELLOW).strength(0.6F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> ACID_CRUST = block("acid_crust", Block::new, p -> p.mapColor(MapColor.COLOR_YELLOW).strength(0.6F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> PYRITE_SAND = block("pyrite_sand", Block::new, p -> p.mapColor(MapColor.COLOR_YELLOW).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> PYRITE_SAND = block("pyrite_sand", Block::new, p -> p.mapColor(MapColor.COLOR_YELLOW).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> PYRITE_BRICKS = block("pyrite_bricks", Block::new, p -> p.mapColor(MapColor.COLOR_YELLOW).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> PYRITE_BRICKS = block("pyrite_bricks", Block::new, p -> p.mapColor(MapColor.COLOR_YELLOW).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> METALLIC_HYDROGEN = block("metallic_hydrogen", Block::new, p -> p.mapColor(MapColor.COLOR_ORANGE).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL));
+    *///?} else {
     public static final RegistryEntry<Block> METALLIC_HYDROGEN = block("metallic_hydrogen", Block::new, p -> p.mapColor(MapColor.COLOR_ORANGE).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> AMMONIA_CLOUDSTONE = block("ammonia_cloudstone", Block::new, p -> p.mapColor(MapColor.COLOR_ORANGE).strength(0.6F).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL));
+    *///?} else {
     public static final RegistryEntry<Block> AMMONIA_CLOUDSTONE = block("ammonia_cloudstone", Block::new, p -> p.mapColor(MapColor.COLOR_ORANGE).strength(0.6F).requiresCorrectToolForDrops().sound(SoundType.METAL));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> RED_SPOT_STONE = block("red_spot_stone", Block::new, p -> p.mapColor(MapColor.COLOR_ORANGE).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.METAL));
+    *///?} else {
     public static final RegistryEntry<Block> RED_SPOT_STONE = block("red_spot_stone", Block::new, p -> p.mapColor(MapColor.COLOR_ORANGE).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.METAL));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> BAND_BRICKS = block("band_bricks", Block::new, p -> p.mapColor(MapColor.COLOR_ORANGE).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> BAND_BRICKS = block("band_bricks", Block::new, p -> p.mapColor(MapColor.COLOR_ORANGE).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> SATURN_ICE = block("saturn_ice", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> SATURN_ICE = block("saturn_ice", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> RING_DUST_STONE = block("ring_dust_stone", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).strength(0.6F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> RING_DUST_STONE = block("ring_dust_stone", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).strength(0.6F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> GOLD_HAZE_ROCK = block("gold_haze_rock", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> GOLD_HAZE_ROCK = block("gold_haze_rock", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> RING_BRICKS = block("ring_bricks", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> RING_BRICKS = block("ring_bricks", Block::new, p -> p.mapColor(MapColor.TERRACOTTA_YELLOW).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> URANUS_ICE = block("uranus_ice", Block::new, p -> p.mapColor(MapColor.COLOR_CYAN).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.GLASS));
+    *///?} else {
     public static final RegistryEntry<Block> URANUS_ICE = block("uranus_ice", Block::new, p -> p.mapColor(MapColor.COLOR_CYAN).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.GLASS));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> METHANE_SLATE = block("methane_slate", Block::new, p -> p.mapColor(MapColor.COLOR_CYAN).strength(0.6F).requiresCorrectToolForDrops().sound(BlockSoundSets.GLASS));
+    *///?} else {
     public static final RegistryEntry<Block> METHANE_SLATE = block("methane_slate", Block::new, p -> p.mapColor(MapColor.COLOR_CYAN).strength(0.6F).requiresCorrectToolForDrops().sound(SoundType.GLASS));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> CYAN_CLOUDSTONE = block("cyan_cloudstone", Block::new, p -> p.mapColor(MapColor.COLOR_CYAN).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.GLASS));
+    *///?} else {
     public static final RegistryEntry<Block> CYAN_CLOUDSTONE = block("cyan_cloudstone", Block::new, p -> p.mapColor(MapColor.COLOR_CYAN).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.GLASS));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> CYAN_BRICKS = block("cyan_bricks", Block::new, p -> p.mapColor(MapColor.COLOR_CYAN).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> CYAN_BRICKS = block("cyan_bricks", Block::new, p -> p.mapColor(MapColor.COLOR_CYAN).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> NEPTUNE_ICE = block("neptune_ice", Block::new, p -> p.mapColor(MapColor.COLOR_BLUE).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE));
+    *///?} else {
     public static final RegistryEntry<Block> NEPTUNE_ICE = block("neptune_ice", Block::new, p -> p.mapColor(MapColor.COLOR_BLUE).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> WIND_RIDGE_STONE = block("wind_ridge_stone", Block::new, p -> p.mapColor(MapColor.COLOR_BLUE).strength(0.6F).requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE));
+    *///?} else {
     public static final RegistryEntry<Block> WIND_RIDGE_STONE = block("wind_ridge_stone", Block::new, p -> p.mapColor(MapColor.COLOR_BLUE).strength(0.6F).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> DARK_STORM_BASALT = block("dark_storm_basalt", Block::new, p -> p.mapColor(MapColor.COLOR_BLUE).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE));
+    *///?} else {
     public static final RegistryEntry<Block> DARK_STORM_BASALT = block("dark_storm_basalt", Block::new, p -> p.mapColor(MapColor.COLOR_BLUE).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> STORM_BRICKS = block("storm_bricks", Block::new, p -> p.mapColor(MapColor.COLOR_BLUE).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> STORM_BRICKS = block("storm_bricks", Block::new, p -> p.mapColor(MapColor.COLOR_BLUE).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> NITROGEN_ICE = block("nitrogen_ice", Block::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.GLASS));
+    *///?} else {
     public static final RegistryEntry<Block> NITROGEN_ICE = block("nitrogen_ice", Block::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.GLASS));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> THOLIN_FROST = block("tholin_frost", Block::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.6F).requiresCorrectToolForDrops().sound(BlockSoundSets.GLASS));
+    *///?} else {
     public static final RegistryEntry<Block> THOLIN_FROST = block("tholin_frost", Block::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(0.6F).requiresCorrectToolForDrops().sound(SoundType.GLASS));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> PLUTO_ROCK = block("pluto_rock", Block::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.GLASS));
+    *///?} else {
     public static final RegistryEntry<Block> PLUTO_ROCK = block("pluto_rock", Block::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.GLASS));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> NITROGEN_BRICKS = block("nitrogen_bricks", Block::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> NITROGEN_BRICKS = block("nitrogen_bricks", Block::new, p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> GANYMEDE_ICE = block("ganymede_ice", Block::new, p -> p.mapColor(MapColor.COLOR_GRAY).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> GANYMEDE_ICE = block("ganymede_ice", Block::new, p -> p.mapColor(MapColor.COLOR_GRAY).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> GROOVED_TERRAIN = block("grooved_terrain", Block::new, p -> p.mapColor(MapColor.COLOR_GRAY).strength(0.6F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> GROOVED_TERRAIN = block("grooved_terrain", Block::new, p -> p.mapColor(MapColor.COLOR_GRAY).strength(0.6F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> GANYMEDE_ROCK = block("ganymede_rock", Block::new, p -> p.mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> GANYMEDE_ROCK = block("ganymede_rock", Block::new, p -> p.mapColor(MapColor.COLOR_GRAY).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> GROOVE_BRICKS = block("groove_bricks", Block::new, p -> p.mapColor(MapColor.COLOR_GRAY).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> GROOVE_BRICKS = block("groove_bricks", Block::new, p -> p.mapColor(MapColor.COLOR_GRAY).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> CALLISTO_ICE = block("callisto_ice", Block::new, p -> p.mapColor(MapColor.COLOR_BROWN).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> CALLISTO_ICE = block("callisto_ice", Block::new, p -> p.mapColor(MapColor.COLOR_BROWN).strength(1.8F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> CRATER_REGOLITH = block("crater_regolith", Block::new, p -> p.mapColor(MapColor.COLOR_BROWN).strength(0.6F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> CRATER_REGOLITH = block("crater_regolith", Block::new, p -> p.mapColor(MapColor.COLOR_BROWN).strength(0.6F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> CALLISTO_ROCK = block("callisto_rock", Block::new, p -> p.mapColor(MapColor.COLOR_BROWN).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> CALLISTO_ROCK = block("callisto_rock", Block::new, p -> p.mapColor(MapColor.COLOR_BROWN).strength(1.5F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
+    //? if >=26.4 {
+    /*public static final RegistryEntry<Block> CRATER_BRICKS = block("crater_bricks", Block::new, p -> p.mapColor(MapColor.COLOR_BROWN).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(BlockSoundSets.STONE));
+    *///?} else {
     public static final RegistryEntry<Block> CRATER_BRICKS = block("crater_bricks", Block::new, p -> p.mapColor(MapColor.COLOR_BROWN).strength(1.6F, 6.0F).requiresCorrectToolForDrops().sound(SoundType.STONE));
+    //?}
 
     public static final RegistryEntry<BlockItem> SCORCHED_BASALT_ITEM = blockItem("scorched_basalt", SCORCHED_BASALT);
     public static final RegistryEntry<BlockItem> SUNBAKED_REGOLITH_ITEM = blockItem("sunbaked_regolith", SUNBAKED_REGOLITH);

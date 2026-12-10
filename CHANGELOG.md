@@ -19,7 +19,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Neroland Core 1.30.1, NeroEconomy 0.11.0, Neroland Gradle settings plugin 0.3.0.
+- Builds on the 2.14.0 dependency set (Neroland Core 1.31.0).
+
+## [2.14.0] - 2026-12-08
+
+### Added
+
+- Minecraft 26.4 on NeoForge, Fabric and Forge.
+- The code is updated for the Minecraft 26.4 API (block sound sets, menu slot sections, the new screen, command permission and client registry calls). On 26.4 the planets use the vanilla sky for now; the custom planet skies return in a later release.
+
+### Changed
+
+- Dependencies: Forge 26.4-67.0.0, NeoForge 26.4.0.4-beta, Fabric API 0.169.3+26.4, Neroland Core 1.31.0, Forge 26.2-65.1.7, Forge 26.3-66.1.11, JEI 19.76.1.484 (1.21.1), JEI 27.55.0.122
+  (1.21.11), JEI 29.54.0.123 (26.1.2), JEI 31.25.0.136 (26.3), NeroEconomy 0.11.0, the Neroland convention plugins
+  0.3.0.
 
 ## [2.13.0] - 2026-12-06
 

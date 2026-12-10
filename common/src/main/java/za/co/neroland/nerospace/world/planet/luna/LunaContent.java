@@ -21,7 +21,11 @@ import net.minecraft.world.item.consume_effects.ApplyStatusEffectsConsumeEffect;
 //?}
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
+//? if >=26.4 {
+/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
+*///?} else {
 import net.minecraft.world.level.block.SoundType;
+//?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -49,23 +53,43 @@ public final class LunaContent {
 
     // --- blocks ---------------------------------------------------------------------------------
     public static final RegistryEntry<FootprintBlock> REGOLITH = block("regolith", FootprintBlock::new,
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.STONE).strength(0.6F, 0.6F).sound(BlockSoundSets.GRAVEL));
+            *///?} else {
             p -> p.mapColor(MapColor.STONE).strength(0.6F, 0.6F).sound(SoundType.GRAVEL));
+            //?}
 
     public static final RegistryEntry<Block> POLISHED_LUNAR_BASALT = block("polished_lunar_basalt", Block::new,
             p -> p.mapColor(MapColor.DEEPSLATE).strength(2.0F, 9.0F).requiresCorrectToolForDrops()
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.DEEPSLATE));
+                    *///?} else {
                     .sound(SoundType.DEEPSLATE));
+                    //?}
 
     public static final RegistryEntry<SolarSinterBlock> LUNAR_BASALT = block("lunar_basalt",
             p -> new SolarSinterBlock(p, () -> POLISHED_LUNAR_BASALT.get().defaultBlockState()),
             p -> p.mapColor(MapColor.DEEPSLATE).strength(2.0F, 9.0F).requiresCorrectToolForDrops()
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.DEEPSLATE).randomTicks());
+                    *///?} else {
                     .sound(SoundType.DEEPSLATE).randomTicks());
+                    //?}
 
     public static final RegistryEntry<Block> ANORTHOSITE = block("anorthosite", Block::new,
             p -> p.mapColor(MapColor.QUARTZ).strength(1.5F, 6.0F).requiresCorrectToolForDrops()
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.CALCITE));
+                    *///?} else {
                     .sound(SoundType.CALCITE));
+                    //?}
 
     public static final RegistryEntry<LightLensBlock> CRATER_GLASS = block("crater_glass", LightLensBlock::new,
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.SAND).strength(0.3F, 0.3F).sound(BlockSoundSets.GLASS).noOcclusion()
+            *///?} else {
             p -> p.mapColor(MapColor.SAND).strength(0.3F, 0.3F).sound(SoundType.GLASS).noOcclusion()
+            //?}
                     .lightLevel(s -> s.getValue(LightLensBlock.LENS))
                     .isRedstoneConductor((s, l, pos) -> false));
 
@@ -76,14 +100,22 @@ public final class LunaContent {
     public static final RegistryEntry<Helium3PocketBlock> HELIUM3_POCKET = block("helium3_pocket",
             Helium3PocketBlock::new,
             p -> p.mapColor(MapColor.STONE).strength(3.0F, 3.0F).requiresCorrectToolForDrops()
+                    //? if >=26.4 {
+                    /*.sound(BlockSoundSets.NETHER_ORE).lightLevel(s -> 2));
+                    *///?} else {
                     .sound(SoundType.NETHER_ORE).lightLevel(s -> 2));
+                    //?}
 
     /** Moved to Neroland Core 1.25.0 ({@code nerolandcore:cheese_ore}). */
     public static final RegistryEntry<Block> CHEESE_ORE =
             za.co.neroland.nerospace.registry.RegistrationProvider.alias(za.co.neroland.nerolandcore.ore.CoreOres.CHEESE_ORE);
 
     public static final RegistryEntry<CheeseWheelBlock> CHEESE_WHEEL = block("cheese_wheel", CheeseWheelBlock::new,
+            //? if >=26.4 {
+            /*p -> p.mapColor(MapColor.GOLD).strength(0.5F, 0.5F).sound(BlockSoundSets.WOOL).forceSolidOn());
+            *///?} else {
             p -> p.mapColor(MapColor.GOLD).strength(0.5F, 0.5F).sound(SoundType.WOOL).forceSolidOn());
+            //?}
 
     // --- block items ----------------------------------------------------------------------------
     public static final RegistryEntry<BlockItem> REGOLITH_ITEM = blockItem("regolith", REGOLITH);

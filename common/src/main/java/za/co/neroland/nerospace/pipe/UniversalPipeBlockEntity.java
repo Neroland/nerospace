@@ -643,7 +643,12 @@ public class UniversalPipeBlockEntity extends BlockEntity implements WorldlyCont
         return ClientboundBlockEntityDataPacket.create(this);
     }
 
-    //? if >=1.20.5 {
+    //? if >=26.4 {
+    /*@Override
+    public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
+        return saveCustomOnly(registries);
+    }
+    *///?} else if >=1.20.5 {
     @Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         return saveCustomOnly(registries);
