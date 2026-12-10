@@ -116,7 +116,12 @@ public final class QuestHooks {
      * hint: no advancement is awarded, so progression is never skipped.
      */
     private static void revealNextStep(ServerPlayer player) {
-        for (Chapter chapter : StarGuide.CHAPTERS) {
+        int available = StarGuide.availableMask();
+        for (int c = 0; c < StarGuide.CHAPTER_COUNT; c++) {
+            if (!StarGuide.isAvailable(c, available)) {
+                continue; // a mod-gated chapter whose mod is absent is never hinted
+            }
+            Chapter chapter = StarGuide.CHAPTERS.get(c);
             for (Step step : chapter.steps()) {
                 if (step.hidden() || StarGuideProgress.isComplete(player, step)) {
                     continue; // a hidden step is never hinted

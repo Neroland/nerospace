@@ -7,7 +7,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
-## [2.14.3] - 2026-12-10
+## [2.15.1] - 2026-12-10
 
 ### Fixed
 
@@ -27,6 +27,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Dependencies: Neroland Core 1.32.0.
+- Store page: the NeroLink app is out of beta, so the description now links to the app instead of the beta sign-up.
+
+## [2.15.0] - 2026-12-10
+
+### Added
+
+- **Precursors chapter** in the Star Guide, shown when NeroRuins is installed. It follows NeroRuins' Precursor Trail
+  across Luna, Mars, Cindara, Nyxara, Europa, Titan and Pluto, reading the trail's record gates.
+- Ancient Ruins hold a NeroRuins Starlog Shard when NeroRuins is installed (config `precursorShards`, on by default).
+- Every Nerospace planet and moon biome joins Neroland Core's shared `neroland:space/planet_biomes` and
+  `neroland:space/moon_biomes` tags, so other mods' space content reaches the whole solar system.
+
+### Changed
+
+- Builds on the 2.14.2 dependency set (Neroland Core 1.31.1, NeroEconomy 0.12.0).
 
 ## [2.14.2] - 2026-12-10
 

@@ -43,6 +43,9 @@ A large, half-buried, weathered alien hall — uncommon.
 
   Ingots and emeralds.
 
+- With **NeroRuins** installed, the vault also holds one **Starlog Shard**, a waypoint on the Precursor Trail
+  (see [NeroRuins](NeroRuins)). The `precursorShards` setting turns this off.
+
 ## Mega-City
 
 The massive end-state alien settlement — very rare, and a real expedition.

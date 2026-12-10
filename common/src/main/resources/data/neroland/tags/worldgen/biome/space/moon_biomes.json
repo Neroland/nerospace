@@ -1,0 +1,93 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nerospace:callisto_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:callisto_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:callisto_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:callisto_rifts",
+      "required": false
+    },
+    {
+      "id": "nerospace:europa_abyss",
+      "required": false
+    },
+    {
+      "id": "nerospace:europa_chaos",
+      "required": false
+    },
+    {
+      "id": "nerospace:europa_ice_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:europa_lineae",
+      "required": false
+    },
+    {
+      "id": "nerospace:europa_penitentes",
+      "required": false
+    },
+    {
+      "id": "nerospace:europa_shell",
+      "required": false
+    },
+    {
+      "id": "nerospace:europa_vent_fields",
+      "required": false
+    },
+    {
+      "id": "nerospace:ganymede_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:ganymede_lowlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:ganymede_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:ganymede_rifts",
+      "required": false
+    },
+    {
+      "id": "nerospace:luna_crater_field",
+      "required": false
+    },
+    {
+      "id": "nerospace:luna_highlands",
+      "required": false
+    },
+    {
+      "id": "nerospace:luna_maria",
+      "required": false
+    },
+    {
+      "id": "nerospace:titan_cryovolcanic_fields",
+      "required": false
+    },
+    {
+      "id": "nerospace:titan_dunes",
+      "required": false
+    },
+    {
+      "id": "nerospace:titan_ice_plains",
+      "required": false
+    },
+    {
+      "id": "nerospace:titan_methane_seas",
+      "required": false
+    }
+  ]
+}

@@ -35,8 +35,11 @@ class StarGuideSnapshotCountTest {
      */
     @Test
     void totalsIncludeEuropa() {
-        assertEquals(27, StarGuide.CHAPTER_COUNT);
+        // 2.15: the Precursors chapter (index 27) exists but counts only when NeroRuins is loaded.
+        assertEquals(28, StarGuide.CHAPTER_COUNT);
         assertEquals(133, StarGuide.totalSteps());
+        assertEquals(133, StarGuide.totalSteps(0));
+        assertEquals(141, StarGuide.totalSteps(1));
     }
 
     /**

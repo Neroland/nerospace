@@ -20,7 +20,9 @@ import za.co.neroland.nerospace.registry.ModMenuTypes;
  * "seen" masks from the {@code STAR_GUIDE_SEEN} player attachment (a completed-but-unseen step pulses
  * in the GUI until clicked). Clicking a step sends a menu button ({@code chapter * 16 + step}) that
  * marks it seen server-side. Data slots sync as shorts, so masks are safe while chapters stay ≤ 16
- * steps (enforced by {@link StarGuide}'s table shape).
+ * steps (enforced by {@link StarGuide}'s table shape). The last slot ({@link #AVAILABILITY_SLOT}) is the server's
+ * availability mask for mod-gated chapters (the Precursors chapter with NeroRuins), so the client shows a chapter
+ * only when the server has its mod; it fits a short while there are at most 15 mod-gated chapters.
  *
  * <p>Cross-loader port: the "seen" attachment is reached through the {@link Services#PLATFORM} seam
  * (NeoForge {@code player.getData}/Fabric {@code getAttachedOrCreate}) instead of the root's direct
@@ -28,7 +30,10 @@ import za.co.neroland.nerospace.registry.ModMenuTypes;
  */
 public class StarGuideMenu extends AbstractContainerMenu {
 
-    public static final int DATA_COUNT = StarGuide.CHAPTER_COUNT * 2;
+    /** Slot {@code [2N]}: the server's chapter availability mask (bit k = the k-th mod-gated chapter's mod loaded). */
+    public static final int AVAILABILITY_SLOT = StarGuide.CHAPTER_COUNT * 2;
+
+    public static final int DATA_COUNT = StarGuide.CHAPTER_COUNT * 2 + 1;
 
     private final ContainerData data;
 
@@ -64,7 +69,8 @@ public class StarGuideMenu extends AbstractContainerMenu {
         int chapter = id / 16;
         int step = id % 16;
         if (chapter < 0 || chapter >= StarGuide.CHAPTER_COUNT
-                || step >= StarGuide.CHAPTERS.get(chapter).steps().size()) {
+                || step >= StarGuide.CHAPTERS.get(chapter).steps().size()
+                || !StarGuide.isAvailable(chapter, StarGuide.availableMask())) {
             return false;
         }
         List<Integer> seen = new ArrayList<>(Services.PLATFORM.getStarGuideSeen(player));
@@ -94,6 +100,11 @@ public class StarGuideMenu extends AbstractContainerMenu {
         return (seenMask(chapter) & (1 << step)) != 0;
     }
 
+    /** The server's availability mask for mod-gated chapters (see {@link StarGuide#availabilityMask}). */
+    public int availableMask() {
+        return this.data.get(AVAILABILITY_SLOT) & 0x7FFF;
+    }
+
     /** Live server-side view: advancements (completion) + the seen attachment. */
     private static final class ProgressData implements ContainerData {
 
@@ -105,6 +116,9 @@ public class StarGuideMenu extends AbstractContainerMenu {
 
         @Override
         public int get(int index) {
+            if (index == AVAILABILITY_SLOT) {
+                return StarGuide.availableMask();
+            }
             if (index < StarGuide.CHAPTER_COUNT) {
                 return StarGuideProgress.chapterMask(this.player, index);
             }
