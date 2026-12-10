@@ -12,6 +12,9 @@ It also:
 
 Every face accepts Core energy (the input preset). The charge rate is `suit.fabricatorChargeRate` (default 2,000 FE per tick).
 
+Recipe: Nerosteel Ingot, glass, Nerosteel Ingot on the top row; Nerosteel Ingot, Crafting Table, Nerosteel Ingot in the
+middle; three Nerosteel Ingots on the bottom.
+
 ## Suit Dock
 
 The Suit Dock (`nerospace:suit_dock`) is a charging plinth. A player standing on it charges the suit chest they are wearing, from the dock's own energy buffer. Every face accepts Core energy. The rate is `suit.dockChargeRate` (default 500 FE per tick).
