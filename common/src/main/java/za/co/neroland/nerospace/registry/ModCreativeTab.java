@@ -28,11 +28,11 @@ public final class ModCreativeTab {
     public static final RegistryEntry<CreativeModeTab> NEROSPACE = TABS.register("nerospace",
             key -> CreativeModeTab.builder(CreativeModeTab.Row.TOP, 0)
                     .title(Component.translatable("itemGroup.nerospace"))
-                    .icon(() -> new ItemStack(ModItems.NEROSIUM_INGOT.get()))
+                    .icon(() -> icon(ModItems.NEROSIUM_INGOT))
                     .displayItems((params, output) -> {
                         ModItems.creativeContents().forEach(output::accept);
                         za.co.neroland.nerospace.suit.SuitItems.creative().forEach(output::accept);
-                        output.accept(za.co.neroland.nerospace.rocket.DockingContent.DOCKING_RING_ITEM.get());
+                        ModItems.present(za.co.neroland.nerospace.rocket.DockingContent.DOCKING_RING_ITEM).forEach(output::accept);
                     })
                     .build());
 
@@ -43,30 +43,38 @@ public final class ModCreativeTab {
     public static final RegistryEntry<CreativeModeTab> PLANETS = TABS.register("planets",
             key -> CreativeModeTab.builder(CreativeModeTab.Row.TOP, 1)
                     .title(Component.translatable("itemGroup.nerospace.planets"))
-                    .icon(() -> new ItemStack(za.co.neroland.nerospace.world.planet.luna.LunaContent.REGOLITH_ITEM.get()))
+                    .icon(() -> icon(za.co.neroland.nerospace.world.planet.luna.LunaContent.REGOLITH_ITEM))
                     .displayItems((params, output) -> {
-                        za.co.neroland.nerospace.world.planet.luna.LunaContent.creativeContents()
-                                .forEach(s -> output.accept(s.get()));
-                        za.co.neroland.nerospace.world.planet.mars.MarsContent.creativeContents()
-                                .forEach(s -> output.accept(s.get()));
-                        za.co.neroland.nerospace.world.planet.cindara.CindaraContent.creativeContents()
-                                .forEach(s -> output.accept(s.get()));
-                        za.co.neroland.nerospace.world.planet.glacira.GlaciraContent.creativeContents()
-                                .forEach(s -> output.accept(s.get()));
-                        za.co.neroland.nerospace.world.planet.greenxertz.GreenxertzContent.creativeContents()
-                                .forEach(s -> output.accept(s.get()));
-                        za.co.neroland.nerospace.world.planet.nyxara.NyxaraContent.creativeContents()
-                                .forEach(s -> output.accept(s.get()));
-                        za.co.neroland.nerospace.world.station.StationContent.creativeContents()
-                                .forEach(s -> output.accept(s.get()));
-                        za.co.neroland.nerospace.world.planet.europa.EuropaContent.creativeContents()
-                                .forEach(s -> output.accept(s.get()));
-                        za.co.neroland.nerospace.world.planet.titan.TitanContent.creativeContents()
-                                .forEach(s -> output.accept(s.get()));
-                        za.co.neroland.nerospace.world.planet.solar.SolarContent.creativeContents()
-                                .forEach(s -> output.accept(s.get()));
+                        acceptPresent(output, za.co.neroland.nerospace.world.planet.luna.LunaContent.creativeContents());
+                        acceptPresent(output, za.co.neroland.nerospace.world.planet.mars.MarsContent.creativeContents());
+                        acceptPresent(output, za.co.neroland.nerospace.world.planet.cindara.CindaraContent.creativeContents());
+                        acceptPresent(output, za.co.neroland.nerospace.world.planet.glacira.GlaciraContent.creativeContents());
+                        acceptPresent(output, za.co.neroland.nerospace.world.planet.greenxertz.GreenxertzContent.creativeContents());
+                        acceptPresent(output, za.co.neroland.nerospace.world.planet.nyxara.NyxaraContent.creativeContents());
+                        acceptPresent(output, za.co.neroland.nerospace.world.station.StationContent.creativeContents());
+                        acceptPresent(output, za.co.neroland.nerospace.world.planet.europa.EuropaContent.creativeContents());
+                        acceptPresent(output, za.co.neroland.nerospace.world.planet.titan.TitanContent.creativeContents());
+                        acceptPresent(output, za.co.neroland.nerospace.world.planet.solar.SolarContent.creativeContents());
                     })
                     .build());
+
+    /**
+     * The tab icon, or an empty stack while the item is absent: a Forge client that joined a server without
+     * Nerospace or Neroland Core loses those mods' items to the server's registry snapshot (MC-NEROSPACE-17).
+     */
+    private static ItemStack icon(java.util.function.Supplier<? extends net.minecraft.world.level.ItemLike> item) {
+        return RegistrationProvider.isPresent(item) ? new ItemStack(item.get()) : ItemStack.EMPTY;
+    }
+
+    /** Adds the items that are present, in order (see {@link #icon}). */
+    private static void acceptPresent(CreativeModeTab.Output output,
+            java.util.List<? extends java.util.function.Supplier<? extends net.minecraft.world.level.ItemLike>> items) {
+        for (java.util.function.Supplier<? extends net.minecraft.world.level.ItemLike> item : items) {
+            if (RegistrationProvider.isPresent(item)) {
+                output.accept(item.get());
+            }
+        }
+    }
 
     private ModCreativeTab() {
     }

@@ -527,70 +527,86 @@ public final class ModItems {
     }
     *///?}
 
-    /** Items grouped by the vanilla creative tab they should appear in. */
+    /** Items grouped by the vanilla creative tab they should appear in (entries that are absent left out). */
     public static Map<ResourceKey<CreativeModeTab>, List<ItemLike>> creativeTabItems() {
         return Map.of(
                 CreativeModeTabs.NATURAL_BLOCKS,
-                List.<ItemLike>of(NEROSIUM_ORE_ITEM.get(), DEEPSLATE_NEROSIUM_ORE_ITEM.get(),
-                        NEROSTEEL_ORE_ITEM.get(), XERTZ_QUARTZ_ORE_ITEM.get(),
-                        CINDRITE_ORE_ITEM.get(), GLACITE_ORE_ITEM.get(), METEOR_ROCK_ITEM.get(),
-                        METEOR_CORE_ITEM.get()),
+                present(NEROSIUM_ORE_ITEM, DEEPSLATE_NEROSIUM_ORE_ITEM,
+                        NEROSTEEL_ORE_ITEM, XERTZ_QUARTZ_ORE_ITEM,
+                        CINDRITE_ORE_ITEM, GLACITE_ORE_ITEM, METEOR_ROCK_ITEM,
+                        METEOR_CORE_ITEM),
                 CreativeModeTabs.BUILDING_BLOCKS,
-                List.<ItemLike>of(NEROSIUM_BLOCK_ITEM.get(), RAW_NEROSIUM_BLOCK_ITEM.get(),
-                        NEROSTEEL_BLOCK_ITEM.get(), CINDRITE_BLOCK_ITEM.get(), GLACITE_BLOCK_ITEM.get(),
-                        STATION_FLOOR_ITEM.get(), STATION_WALL_ITEM.get(),
-                        ALIEN_BRICKS_ITEM.get(), CRACKED_ALIEN_BRICKS_ITEM.get(), ALIEN_TILE_ITEM.get(),
-                        ALIEN_PILLAR_ITEM.get(), ALIEN_LAMP_ITEM.get(), ALIEN_CRYSTAL_BLOCK_ITEM.get(),
-                        VILLAGE_CORE_ITEM.get()),
+                present(NEROSIUM_BLOCK_ITEM, RAW_NEROSIUM_BLOCK_ITEM,
+                        NEROSTEEL_BLOCK_ITEM, CINDRITE_BLOCK_ITEM, GLACITE_BLOCK_ITEM,
+                        STATION_FLOOR_ITEM, STATION_WALL_ITEM,
+                        ALIEN_BRICKS_ITEM, CRACKED_ALIEN_BRICKS_ITEM, ALIEN_TILE_ITEM,
+                        ALIEN_PILLAR_ITEM, ALIEN_LAMP_ITEM, ALIEN_CRYSTAL_BLOCK_ITEM,
+                        VILLAGE_CORE_ITEM),
                 CreativeModeTabs.INGREDIENTS,
-                List.<ItemLike>of(RAW_NEROSIUM.get(), NEROSIUM_INGOT.get(),
-                        RAW_NEROSTEEL.get(), NEROSTEEL_INGOT.get(),
-                        XERTZ_QUARTZ.get(), CINDRITE.get(), GLACITE.get(),
-                        NEROSIUM_DUST.get(), ALIEN_FRAGMENT.get(), ALIEN_TECH_SCRAP.get(), ALIEN_CORE.get(),
-                        ROCKET_FUEL_CANISTER.get(), CARGO_HULL.get(), FRAME_CASING.get(), GRAV_STRIDERS.get(), DRIFT_FLEECE.get(),
-                        LOPER_HAUNCH.get(), STRUTTER_DRUMSTICK.get()),
+                present(RAW_NEROSIUM, NEROSIUM_INGOT,
+                        RAW_NEROSTEEL, NEROSTEEL_INGOT,
+                        XERTZ_QUARTZ, CINDRITE, GLACITE,
+                        NEROSIUM_DUST, ALIEN_FRAGMENT, ALIEN_TECH_SCRAP, ALIEN_CORE,
+                        ROCKET_FUEL_CANISTER, CARGO_HULL, FRAME_CASING, GRAV_STRIDERS, DRIFT_FLEECE,
+                        LOPER_HAUNCH, STRUTTER_DRUMSTICK),
                 CreativeModeTabs.TOOLS_AND_UTILITIES,
-                List.<ItemLike>of(NEROSIUM_PICKAXE.get(), ROCKET_FUEL_BUCKET.get(), XERTZ_RESONATOR.get(),
-                        ROCKET_TIER_1.get(), ROCKET_TIER_2.get(), ROCKET_TIER_3.get(), ROCKET_TIER_4.get(),
-                        CARGO_ROCKET.get(),
-                        STATION_COMPASS.get(), GREENXERTZ_COMPASS.get(), CINDARA_COMPASS.get(),
-                        GLACIRA_COMPASS.get(), LUNA_COMPASS.get(), MARS_COMPASS.get(), NYXARA_COMPASS.get(),
-                        EUROPA_COMPASS.get(), za.co.neroland.nerospace.world.planet.titan.TitanContent.TITAN_COMPASS.get(),
-                        za.co.neroland.nerospace.world.planet.solar.SolarContent.MERCURY_COMPASS.get(),
-                        za.co.neroland.nerospace.world.planet.solar.SolarContent.VENUS_COMPASS.get(),
-                        za.co.neroland.nerospace.world.planet.solar.SolarContent.JUPITER_COMPASS.get(),
-                        za.co.neroland.nerospace.world.planet.solar.SolarContent.SATURN_COMPASS.get(),
-                        za.co.neroland.nerospace.world.planet.solar.SolarContent.URANUS_COMPASS.get(),
-                        za.co.neroland.nerospace.world.planet.solar.SolarContent.NEPTUNE_COMPASS.get(),
-                        za.co.neroland.nerospace.world.planet.solar.SolarContent.PLUTO_COMPASS.get(),
-                        za.co.neroland.nerospace.world.planet.solar.SolarContent.GANYMEDE_COMPASS.get(),
-                        za.co.neroland.nerospace.world.planet.solar.SolarContent.CALLISTO_COMPASS.get(),
-                        METEOR_CALLER.get(), METEOR_TRACKER.get(),
-                        CONFIGURATOR.get(), PIPE_FILTER.get(), ADVANCED_PIPE_FILTER.get(),
-                        SPEED_UPGRADE.get(), CAPACITY_UPGRADE.get(),
-                        STAR_GUIDE_BOOK.get(), STATION_CHARTER.get()),
+                present(NEROSIUM_PICKAXE, ROCKET_FUEL_BUCKET, XERTZ_RESONATOR,
+                        ROCKET_TIER_1, ROCKET_TIER_2, ROCKET_TIER_3, ROCKET_TIER_4,
+                        CARGO_ROCKET,
+                        STATION_COMPASS, GREENXERTZ_COMPASS, CINDARA_COMPASS,
+                        GLACIRA_COMPASS, LUNA_COMPASS, MARS_COMPASS, NYXARA_COMPASS,
+                        EUROPA_COMPASS, za.co.neroland.nerospace.world.planet.titan.TitanContent.TITAN_COMPASS,
+                        za.co.neroland.nerospace.world.planet.solar.SolarContent.MERCURY_COMPASS,
+                        za.co.neroland.nerospace.world.planet.solar.SolarContent.VENUS_COMPASS,
+                        za.co.neroland.nerospace.world.planet.solar.SolarContent.JUPITER_COMPASS,
+                        za.co.neroland.nerospace.world.planet.solar.SolarContent.SATURN_COMPASS,
+                        za.co.neroland.nerospace.world.planet.solar.SolarContent.URANUS_COMPASS,
+                        za.co.neroland.nerospace.world.planet.solar.SolarContent.NEPTUNE_COMPASS,
+                        za.co.neroland.nerospace.world.planet.solar.SolarContent.PLUTO_COMPASS,
+                        za.co.neroland.nerospace.world.planet.solar.SolarContent.GANYMEDE_COMPASS,
+                        za.co.neroland.nerospace.world.planet.solar.SolarContent.CALLISTO_COMPASS,
+                        METEOR_CALLER, METEOR_TRACKER,
+                        CONFIGURATOR, PIPE_FILTER, ADVANCED_PIPE_FILTER,
+                        SPEED_UPGRADE, CAPACITY_UPGRADE,
+                        STAR_GUIDE_BOOK, STATION_CHARTER),
                 CreativeModeTabs.SPAWN_EGGS,
-                List.<ItemLike>of(XERTZ_STALKER_SPAWN_EGG.get(), QUARTZ_CRAWLER_SPAWN_EGG.get(),
-                        GREENLING_SPAWN_EGG.get(), ALIEN_VILLAGER_SPAWN_EGG.get(), CINDER_STALKER_SPAWN_EGG.get(),
-                        FROST_STRIDER_SPAWN_EGG.get(), MEADOW_LOPER_SPAWN_EGG.get(), EMBER_STRUTTER_SPAWN_EGG.get(),
-                        WOOLLY_DRIFT_SPAWN_EGG.get(),
-                        za.co.neroland.nerospace.world.planet.luna.LunaContent.MOON_HOPPER_SPAWN_EGG.get(),
-                        za.co.neroland.nerospace.world.planet.mars.MarsContent.DUST_STRIDER_SPAWN_EGG.get(),
-                        za.co.neroland.nerospace.world.planet.nyxara.NyxaraContent.DUSK_MOTH_SPAWN_EGG.get(),
-                        za.co.neroland.nerospace.world.planet.europa.EuropaContent.LANTERN_DRIFTER_SPAWN_EGG.get(),
-                        za.co.neroland.nerospace.world.planet.europa.EuropaContent.VENT_RAY_SPAWN_EGG.get(),
-                        za.co.neroland.nerospace.world.planet.europa.EuropaContent.SHELL_SKATER_SPAWN_EGG.get(),
-                        za.co.neroland.nerospace.world.planet.titan.TitanContent.METHANE_SKIMMER_SPAWN_EGG.get(),
-                        za.co.neroland.nerospace.world.planet.titan.TitanContent.DUNE_DRIFTER_SPAWN_EGG.get()),
+                present(XERTZ_STALKER_SPAWN_EGG, QUARTZ_CRAWLER_SPAWN_EGG,
+                        GREENLING_SPAWN_EGG, ALIEN_VILLAGER_SPAWN_EGG, CINDER_STALKER_SPAWN_EGG,
+                        FROST_STRIDER_SPAWN_EGG, MEADOW_LOPER_SPAWN_EGG, EMBER_STRUTTER_SPAWN_EGG,
+                        WOOLLY_DRIFT_SPAWN_EGG,
+                        za.co.neroland.nerospace.world.planet.luna.LunaContent.MOON_HOPPER_SPAWN_EGG,
+                        za.co.neroland.nerospace.world.planet.mars.MarsContent.DUST_STRIDER_SPAWN_EGG,
+                        za.co.neroland.nerospace.world.planet.nyxara.NyxaraContent.DUSK_MOTH_SPAWN_EGG,
+                        za.co.neroland.nerospace.world.planet.europa.EuropaContent.LANTERN_DRIFTER_SPAWN_EGG,
+                        za.co.neroland.nerospace.world.planet.europa.EuropaContent.VENT_RAY_SPAWN_EGG,
+                        za.co.neroland.nerospace.world.planet.europa.EuropaContent.SHELL_SKATER_SPAWN_EGG,
+                        za.co.neroland.nerospace.world.planet.titan.TitanContent.METHANE_SKIMMER_SPAWN_EGG,
+                        za.co.neroland.nerospace.world.planet.titan.TitanContent.DUNE_DRIFTER_SPAWN_EGG),
                 CreativeModeTabs.COMBAT,
-                List.<ItemLike>of(RAD_LINING.get(),
-                        za.co.neroland.nerospace.world.planet.solar.SolarContent.ACID_LINING.get(),
-                        za.co.neroland.nerospace.world.planet.solar.SolarContent.PRESSURE_LINING.get()),
+                present(RAD_LINING,
+                        za.co.neroland.nerospace.world.planet.solar.SolarContent.ACID_LINING,
+                        za.co.neroland.nerospace.world.planet.solar.SolarContent.PRESSURE_LINING),
                 CreativeModeTabs.FUNCTIONAL_BLOCKS,
-                List.<ItemLike>of(COMBUSTION_GENERATOR_ITEM.get(), NEROSIUM_GRINDER_ITEM.get(), PASSIVE_GENERATOR_ITEM.get(), UNIVERSAL_PIPE_ITEM.get(), OXYGEN_GENERATOR_ITEM.get(), SOLAR_PANEL_ITEM.get(), SOLAR_PANEL_T2_ITEM.get(), SOLAR_PANEL_T3_ITEM.get(), ROCKET_LAUNCH_PAD_ITEM.get(), CARGO_PAD_ITEM.get(), LAUNCH_GANTRY_ITEM.get(), LAUNCH_CONTROLLER_ITEM.get(), FUEL_TANK_ITEM.get(), FUEL_REFINERY_ITEM.get(), QUARRY_CONTROLLER_ITEM.get(), QUARRY_LANDMARK_ITEM.get(), TERRAFORMER_ITEM.get(), HYDRATION_MODULE_ITEM.get(), TERRAFORM_MONITOR_ITEM.get(),
-                        LANDING_POD_ITEM.get(), DOCKING_PORT_ITEM.get(),
-                        SPEED_MODULE.get(), EFFICIENCY_MODULE.get(), FORTUNE_MODULE.get(), SILK_TOUCH_MODULE.get(), EVAPORATOR_MODULE.get(),
-                        STAR_GUIDE_ITEM.get()));
+                present(COMBUSTION_GENERATOR_ITEM, NEROSIUM_GRINDER_ITEM, PASSIVE_GENERATOR_ITEM, UNIVERSAL_PIPE_ITEM, OXYGEN_GENERATOR_ITEM, SOLAR_PANEL_ITEM, SOLAR_PANEL_T2_ITEM, SOLAR_PANEL_T3_ITEM, ROCKET_LAUNCH_PAD_ITEM, CARGO_PAD_ITEM, LAUNCH_GANTRY_ITEM, LAUNCH_CONTROLLER_ITEM, FUEL_TANK_ITEM, FUEL_REFINERY_ITEM, QUARRY_CONTROLLER_ITEM, QUARRY_LANDMARK_ITEM, TERRAFORMER_ITEM, HYDRATION_MODULE_ITEM, TERRAFORM_MONITOR_ITEM,
+                        LANDING_POD_ITEM, DOCKING_PORT_ITEM,
+                        SPEED_MODULE, EFFICIENCY_MODULE, FORTUNE_MODULE, SILK_TOUCH_MODULE, EVAPORATOR_MODULE,
+                        STAR_GUIDE_ITEM));
+    }
+
+    /**
+     * The values of the entries that are present, in order. On a Forge client that joined a server without
+     * Nerospace or Neroland Core, the server's registry snapshot drops those mods' items and {@code get()} would
+     * throw (MC-NEROSPACE-17); such entries are left out of the creative tabs instead.
+     */
+    @SafeVarargs
+    public static List<ItemLike> present(java.util.function.Supplier<? extends ItemLike>... entries) {
+        List<ItemLike> out = new ArrayList<>(entries.length);
+        for (java.util.function.Supplier<? extends ItemLike> entry : entries) {
+            if (RegistrationProvider.isPresent(entry)) {
+                out.add(entry.get());
+            }
+        }
+        return out;
     }
 
     /**
