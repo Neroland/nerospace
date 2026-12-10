@@ -7,6 +7,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.14.2] - 2026-12-10
+
+### Fixed
+
+- Minecraft 26.4: creating a world no longer hangs on "Preparing for world creation". Minecraft 26.4 replaced the
+  `interpolated` density function with `upscale` and dropped the noise settings' `default_block`, so 44 planet
+  density functions failed to load and took world creation down with them. The 26.4 build now ships its own
+  copies: `upscale` with the same cell sizes and linear interpolation, and each planet's material rule ending in
+  the block that used to be its default. Older Minecraft versions are unchanged.
+
+### Changed
+
+- Dependencies: Neroland Core 1.31.1.
+
 ## [2.14.1] - 2026-12-10
 
 ### Fixed

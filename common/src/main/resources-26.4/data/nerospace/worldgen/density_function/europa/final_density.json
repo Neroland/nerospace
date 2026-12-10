@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:upscale",
+  "input": {
+    "type": "minecraft:max",
+    "left": "nerospace:europa/seabed",
+    "right": {
+      "type": "minecraft:min",
+      "left": "nerospace:europa/underside",
+      "right": "nerospace:europa/topside"
+    }
+  },
+  "x": {
+    "cell_size": 4,
+    "mode": "interpolate_linear"
+  },
+  "y": {
+    "cell_size": 8,
+    "mode": "interpolate_linear"
+  },
+  "z": {
+    "cell_size": 4,
+    "mode": "interpolate_linear"
+  }
+}
