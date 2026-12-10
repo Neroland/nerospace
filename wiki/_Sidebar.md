@@ -28,6 +28,7 @@
 - [Landing Pads](Landing-Pads)
 - [Shaders](Shaders)
 - [Neroland Core](Neroland-Core)
+- [NeroRuins](NeroRuins)
 
 **Blocks — Ores**
 

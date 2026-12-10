@@ -52,6 +52,8 @@ public final class NerospaceCommon {
         // Optional NeroEconomy fees/rewards: claims its caller handle here (it must happen at common init).
         // Inert without NeroEconomy, and every amount defaults to 0 = off.
         za.co.neroland.nerospace.compat.neroeconomy.NerospaceEconomy.init();
+        // Optional NeroRuins hand-off (Precursors Star Guide chapter, Ancient Ruin starlog): ids only, no dependency.
+        za.co.neroland.nerospace.compat.neroruins.NeroRuinsCompat.init();
         installMeteorPlanetProvider();
         // Hook gates (Star Guide hint, oxygen top-up): listens on Core's gate bus; no quest mod is imported.
         za.co.neroland.nerospace.progression.QuestHooks.init();

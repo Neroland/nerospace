@@ -145,6 +145,12 @@ Fees go to NeroEconomy's Reserve. Without NeroEconomy these keys do nothing.
 | --- | --- | --- |
 | `alienRaidsEnabled` | `true` | Hostile mobs raid claimed alien villages at night. Set `false` to turn raids off. Applies on config reload. |
 
+### NeroRuins
+
+| Key | Default | Meaning |
+| --- | --- | --- |
+| `precursorShards` | `true` | With [NeroRuins](NeroRuins) installed, each newly generated Ancient Ruin's vault also holds one Starlog Shard. Set `false` to keep the usual loot only. Does nothing without NeroRuins. The server decides. |
+
 ### Chat
 
 | Key | Default | Meaning |

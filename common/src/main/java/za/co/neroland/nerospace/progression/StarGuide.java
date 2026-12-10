@@ -1,7 +1,11 @@
 package za.co.neroland.nerospace.progression;
 
+import java.util.ArrayList;
 import java.util.List;
+import java.util.function.Predicate;
 import java.util.function.Supplier;
+
+import org.jetbrains.annotations.Nullable;
 
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -28,10 +32,23 @@ public final class StarGuide {
      * One step of a chapter: icon + lang keys + the advancement that completes it. A {@code hidden} step is not
      * shown, hinted or counted toward the chapter until it is complete (the Luna cheese step).
      */
-    public record Step(String id, Supplier<? extends ItemLike> icon, Identifier advancement, boolean hidden) {
+    public record Step(String id, Supplier<? extends ItemLike> icon, @Nullable Identifier advancement, boolean hidden,
+            @Nullable Identifier gate) {
+
+        public Step(String id, Supplier<? extends ItemLike> icon, Identifier advancement, boolean hidden) {
+            this(id, icon, advancement, hidden, null);
+        }
 
         public Step(String id, Supplier<? extends ItemLike> icon, Identifier advancement) {
-            this(id, icon, advancement, false);
+            this(id, icon, advancement, false, null);
+        }
+
+        /**
+         * A step completed by a Neroland Core player-scope record gate instead of an advancement (the Precursors
+         * chapter reads NeroRuins' trail gates by id). Such a step has no advancement.
+         */
+        public static Step ofGate(String id, Supplier<? extends ItemLike> icon, Identifier gate) {
+            return new Step(id, icon, null, false, gate);
         }
 
         public String titleKey() {
@@ -47,8 +64,16 @@ public final class StarGuide {
         }
     }
 
-    /** A chapter: lang key + ordered steps (≤ 16 so the completion bitmask fits a data slot). */
-    public record Chapter(String id, List<Step> steps) {
+    /**
+     * A chapter: lang key + ordered steps (≤ 16 so the completion bitmask fits a data slot). A chapter with a
+     * {@code requiresMod} is shown only when that mod is loaded on the server (see {@link #availabilityMask}); such
+     * chapters are appended after every unconditional one so the indices of the others never move.
+     */
+    public record Chapter(String id, List<Step> steps, @Nullable String requiresMod) {
+
+        public Chapter(String id, List<Step> steps) {
+            this(id, steps, null);
+        }
 
         public String titleKey() {
             return "gui.nerospace.star_guide.chapter." + this.id;
@@ -129,6 +154,16 @@ public final class StarGuide {
 
     /** The planet langIds of the Worlds chapters, by chapter id ({@code worlds_<planet>}). */
     public static final String WORLDS_PREFIX = "worlds_";
+
+    /** The mod whose trail gates the Precursors chapter reads. Nerospace has no dependency on it of any kind. */
+    public static final String NERORUINS = "neroruins";
+
+    /**
+     * The Precursor Trail worlds, in trail order; each has a gate {@code neroruins:trail/<world>}. Declared before
+     * {@link #CHAPTERS}, whose initialiser reads it.
+     */
+    public static final List<String> PRECURSOR_TRAIL = List.of("luna", "mars", "cindara", "nyxara", "europa", "titan",
+            "pluto");
 
     /** The chapters (order = chapter index used by menu completion bitmasks). */
     public static final List<Chapter> CHAPTERS = List.of(
@@ -238,15 +273,122 @@ public final class StarGuide {
             worlds("neptune", "neptune", coreItem("raw_abyssite"), "storm_bricks", "wind_ridge_stone"),
             worlds("pluto", "pluto", coreItem("raw_charonite"), "nitrogen_bricks", "nitrogen_ice"),
             worlds("ganymede", "ganymede", coreItem("raw_ganymedite"), "groove_bricks", "grooved_terrain"),
-            worlds("callisto", "callisto", coreItem("raw_callistite"), "crater_bricks", "crater_regolith"));
+            worlds("callisto", "callisto", coreItem("raw_callistite"), "crater_bricks", "crater_regolith"),
+            // ---- 2.15 Precursors (chapter 27): shown only with NeroRuins. Mod-gated chapters go after every
+            // unconditional one. Each step reads one of NeroRuins' player-scope record gates by id through Core;
+            // Nerospace never opens them and never checks them for access to anything.
+            precursors());
+
+    /** The Precursors chapter: one step per trail world, then the finale ({@code neroruins:trail/complete}). */
+    private static Chapter precursors() {
+        List<Step> steps = new ArrayList<>();
+        List<String> icons = List.of("lunar_basalt", "martian_sandstone", "magma_glass", "dawnband_stone",
+                "cut_europa_ice", "tholin_bricks", "nitrogen_bricks");
+        for (int i = 0; i < PRECURSOR_TRAIL.size(); i++) {
+            String world = PRECURSOR_TRAIL.get(i);
+            steps.add(Step.ofGate("precursors_" + world, item(icons.get(i)), trailGate(world)));
+        }
+        steps.add(Step.ofGate("precursors_complete", starlogShard(), trailGate("complete")));
+        return new Chapter("precursors", List.copyOf(steps), NERORUINS);
+    }
+
+    /** NeroRuins' trail record gate {@code neroruins:trail/<path>}, named by id only. */
+    public static Identifier trailGate(String path) {
+        return Identifier.fromNamespaceAndPath(NERORUINS, "trail/" + path);
+    }
+
+    /** NeroRuins' Starlog Shard by id, or the Alien Core when it is not registered. */
+    private static Supplier<ItemLike> starlogShard() {
+        Identifier id = Identifier.fromNamespaceAndPath(NERORUINS, "starlog_shard");
+        return () -> net.minecraft.core.registries.BuiltInRegistries.ITEM.getOptional(id)
+                .<ItemLike>map(item -> item).orElseGet(() -> ModItems.ALIEN_CORE.get());
+    }
 
     public static final int CHAPTER_COUNT = CHAPTERS.size();
 
     private StarGuide() {
     }
 
-    /** Total step count across all chapters, hidden steps excluded (they are bonuses, never required). */
+    /** Total step count across the unconditional chapters, hidden steps excluded (they are bonuses, never required). */
     public static int totalSteps() {
-        return CHAPTERS.stream().mapToInt(c -> Integer.bitCount(c.requiredMask())).sum();
+        return totalSteps(0);
+    }
+
+    /** Total required steps across the chapters available under {@code availableMask} (see {@link #availabilityMask}). */
+    public static int totalSteps(int availableMask) {
+        int total = 0;
+        for (int i = 0; i < CHAPTER_COUNT; i++) {
+            if (isAvailable(i, availableMask)) {
+                total += Integer.bitCount(CHAPTERS.get(i).requiredMask());
+            }
+        }
+        return total;
+    }
+
+    // --- mod-gated chapters ---------------------------------------------------------------------------------
+
+    /**
+     * The bit a mod-gated chapter takes in an availability mask: its position among the mod-gated chapters, in table
+     * order. -1 for an unconditional chapter.
+     */
+    public static int conditionalBit(int chapterIndex) {
+        if (CHAPTERS.get(chapterIndex).requiresMod() == null) {
+            return -1;
+        }
+        int bit = 0;
+        for (int i = 0; i < chapterIndex; i++) {
+            if (CHAPTERS.get(i).requiresMod() != null) {
+                bit++;
+            }
+        }
+        return bit;
+    }
+
+    /** Bit k set = the k-th mod-gated chapter's mod is loaded. Pure: {@code modLoaded} answers per mod id. */
+    public static int availabilityMask(Predicate<String> modLoaded) {
+        int mask = 0;
+        int bit = 0;
+        for (Chapter chapter : CHAPTERS) {
+            if (chapter.requiresMod() != null) {
+                if (modLoaded.test(chapter.requiresMod())) {
+                    mask |= 1 << bit;
+                }
+                bit++;
+            }
+        }
+        return mask;
+    }
+
+    /** Whether chapter {@code chapterIndex} is shown under {@code availableMask}: always, or when its mod is loaded. */
+    public static boolean isAvailable(int chapterIndex, int availableMask) {
+        int bit = conditionalBit(chapterIndex);
+        return bit < 0 || (availableMask & (1 << bit)) != 0;
+    }
+
+    /** The chapter indices shown under {@code availableMask}, in table order (the Star Guide rail). */
+    public static List<Integer> visibleChapters(int availableMask) {
+        List<Integer> out = new ArrayList<>();
+        for (int i = 0; i < CHAPTER_COUNT; i++) {
+            if (isAvailable(i, availableMask)) {
+                out.add(i);
+            }
+        }
+        return out;
+    }
+
+    private static volatile int serverMask = -1;
+
+    /**
+     * This side's availability mask, from the platform's loaded-mod list (resolved once; the mod list never changes
+     * after loading). Server code uses it directly; the client screen uses the mask the server syncs through the
+     * menu, so a chapter is shown only when the server has the mod.
+     */
+    public static int availableMask() {
+        int mask = serverMask;
+        if (mask < 0) {
+            mask = availabilityMask(za.co.neroland.nerospace.platform.Services.PLATFORM::isModLoaded);
+            serverMask = mask;
+        }
+        return mask;
     }
 }

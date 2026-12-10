@@ -127,6 +127,8 @@ class GuiAssetsTest {
             "gui.nerospace.star_guide.chapter.worlds_europa", "gui.nerospace.star_guide.rail.worlds_europa",
             // 2.7.0 Titan, English only as well.
             "gui.nerospace.star_guide.chapter.worlds_titan", "gui.nerospace.star_guide.rail.worlds_titan",
+            // 2.15.0 Precursors chapter (NeroRuins), English only as well.
+            "gui.nerospace.star_guide.chapter.precursors",
             "hud.nerospace.weather.methane_rain",
             "gui.nerospace.star_guide.chapter.worlds_mercury", "gui.nerospace.star_guide.rail.worlds_mercury",
             "gui.nerospace.star_guide.chapter.worlds_venus", "gui.nerospace.star_guide.rail.worlds_venus",

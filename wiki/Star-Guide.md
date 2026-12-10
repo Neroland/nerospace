@@ -72,3 +72,25 @@ settled. See [Titan](Titan).
 
 With NeroQuests installed, the **Worlds Apart** quest chapter follows the same journey with a four-quest line
 for each world.
+
+## Precursors chapter (with NeroRuins)
+
+When the server also runs **NeroRuins**, one more chapter appears at the end of the rail: **Precursors**. It follows
+the Precursor Trail, the path the Halcyon expedition left across the solar system, one step per world in the order
+the trail leads you:
+
+| Step | Where to look |
+| --- | --- |
+| The Severed Hull | Luna: the torn section of the Halcyon Ark |
+| Distress on Mars | Mars: the wreck behind the old distress signal |
+| Ash over the Meridian | Cindara: the crashed *Meridian* |
+| The Lattice Citadel | Nyxara: the citadel of latticework |
+| Under the Ice | Europa: the lost colony's citadel |
+| Haze over Titan | Titan: the Survey lab above the dunes |
+| The Edge of the Charts | Pluto: the vault where the expedition began |
+| Origin | Open the origin vault and claim its relic |
+
+A step lights up when NeroRuins records that you reached that point of the trail, so the chapter always matches your
+NeroRuins progress. The chapter only reads that progress: it never locks a rocket, planet or recipe, and the rest of
+the Star Guide is unchanged. Without NeroRuins the chapter is not shown and does not count toward your totals. See
+[NeroRuins](NeroRuins) for the rest of the integration.

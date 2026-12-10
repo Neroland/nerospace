@@ -291,6 +291,11 @@ public final class NerospaceConfig {
     private static final ConfigValue<Boolean> SHADERS_DRAW_PLANET_SKY = SCHEMA.bool("shaders.drawPlanetSky",
             true, false, "with a shader pack: draw the Nerospace planets, moons and stars through the pack's sky; "
             + "false leaves the sky to the pack. Client-side only");
+    // --- NeroRuins hand-off (2.15) — server-authoritative ----------------------------------------
+    private static final ConfigValue<Boolean> PRECURSOR_SHARDS = SCHEMA.bool("precursorShards", true, true,
+            "with NeroRuins installed, each new Ancient Ruin's loot vault also holds one Starlog Shard (a Precursor "
+            + "Trail waypoint). true by default; false = Ancient Ruins keep their usual loot only. Has no effect "
+            + "without NeroRuins");
 
     private static ConfigValue<Double> particleRate(String type, double def, String what) {
         return SCHEMA.doubleRange("particles." + type + ".perPlayerPerTick", def, 0.0D, 8.0D, false,
@@ -716,6 +721,11 @@ public final class NerospaceConfig {
     }
 
     /** Whether config-gated night raids on alien villages are enabled (default true; opt-out). */
+    /** Whether a new Ancient Ruin adds one NeroRuins Starlog Shard to its vault when NeroRuins is loaded (default true). */
+    public static boolean precursorShards() {
+        return PRECURSOR_SHARDS.get();
+    }
+
     public static boolean alienRaidsEnabled() {
         return ALIEN_RAIDS.get();
     }

@@ -110,6 +110,8 @@ land centred on a pad, or on an automatic Landing Pod: see **[Landing Pads](Land
   routes, the oxygen Lifeline, the Star Chart and the terraform field, each only for the player looking.
 - **[Create Compatibility](Create-Compatibility)** — optional Crushing Wheel and Millstone recipes and the blocks a
   Create contraption leaves in place; loads only when Create is installed.
+- **[NeroRuins](NeroRuins)** — with NeroRuins installed: the Star Guide's Precursors chapter and a Starlog Shard
+  in every new Ancient Ruin, so the two mods share one Precursor Trail.
 - **[Colony Buildings](Colony-Buildings)** — planetary homes, works, farms and landmarks that NeroColonies
   colonies build from each planet's own blocks, the Terraforming Spire wonder and the Spaceport.
 - **[Planet Gravity](Planet-Gravity)** — each world's own gravity, biome variation, and how
