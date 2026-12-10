@@ -21,9 +21,14 @@ public final class AlienGearAbilities {
     private AlienGearAbilities() {
     }
 
-    /** Grav Striders: while carried anywhere in the inventory, alien grav-tech cushions the wearer's fall. */
+    /**
+     * Grav Striders: while carried anywhere in the inventory, alien grav-tech cushions the wearer's fall. False
+     * while the item is absent: a Forge client that joined a server without Nerospace loses it to the server's
+     * registry snapshot, and nobody can carry it then (MC-NEROSPACE-18).
+     */
     public static boolean negatesFall(Entity entity) {
         return entity instanceof Player player
+                && ModItems.GRAV_STRIDERS.isPresent()
                 && player.getInventory().hasAnyMatching((ItemStack s) -> s.is(ModItems.GRAV_STRIDERS.get()));
     }
 }

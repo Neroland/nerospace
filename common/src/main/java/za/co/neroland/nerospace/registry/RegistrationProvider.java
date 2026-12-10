@@ -65,7 +65,31 @@ public interface RegistrationProvider<T> {
             public Identifier id() {
                 return entry.id();
             }
+
+            @Override
+            public boolean isPresent() {
+                // Core's entry has no presence check; on a Forge client that joined a server without Neroland
+                // Core the server's registry snapshot drops the id and get() throws (MC-NEROSPACE-17).
+                return RegistrationProvider.isPresent(entry);
+            }
         };
+    }
+
+    /**
+     * Whether {@code entry.get()} can return a value right now, without throwing. A Nerospace
+     * {@link RegistryEntry} answers through {@link RegistryEntry#isPresent()}; any other supplier (another mod's
+     * entry) is asked once and counts as absent if it throws or returns null. Use it wherever an item is looked
+     * up on a path that a server without Nerospace or Neroland Core can reach (ticks, creative tabs).
+     */
+    static boolean isPresent(Supplier<?> entry) {
+        if (entry instanceof RegistryEntry<?> own) {
+            return own.isPresent();
+        }
+        try {
+            return entry.get() != null;
+        } catch (RuntimeException e) {
+            return false;
+        }
     }
 
     /** Loader-provided bridge to the platform registry. */
