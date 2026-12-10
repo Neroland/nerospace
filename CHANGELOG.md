@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.14.1] - 2026-12-10
+
+### Fixed
+
+- Universal Pipes can be crafted again. The Suit Fabricator used the same recipe (eight Nerosteel Ingots around one
+  glass), so that grid always gave a Suit Fabricator. The pipe recipe is unchanged; the Suit Fabricator now takes a
+  crafting table in the centre and the glass on the top row (Nerosteel, glass, Nerosteel / Nerosteel, crafting table,
+  Nerosteel / three Nerosteel). A new test fails the build if two crafting recipes ever share a grid again.
+
+### Changed
+
+- Dependencies: NeoForge 26.4.0.9-beta, NeroEconomy 0.12.0 (optional).
+
 ## [2.14.0] - 2026-12-08
 
 ### Added
