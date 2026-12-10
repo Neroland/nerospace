@@ -27,6 +27,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Minecraft 26.4 on NeoForge, Fabric and Forge.
 - The code is updated for the Minecraft 26.4 API (block sound sets, menu slot sections, the new screen, command permission and client registry calls). On 26.4 the planets use the vanilla sky for now; the custom planet skies return in a later release.
+- On 26.4 Greenxertz keeps the vanilla overworld's new sky occluder setting, so it still matches the overworld exactly apart from its colours.
 
 ### Changed
 
