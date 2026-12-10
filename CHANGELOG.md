@@ -18,7 +18,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Changed
 
-- Dependencies: NeoForge 26.4.0.9-beta, NeroEconomy 0.12.0 (optional).
+- Dependencies: NeroEconomy 0.12.0 (optional).
 
 ## [2.14.0] - 2026-12-08
 
