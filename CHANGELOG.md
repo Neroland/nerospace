@@ -7,8 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.15.1] - 2026-12-10
+
+### Fixed
+
+- Minecraft 26.4: creating a world no longer hangs on "Preparing for world creation". Minecraft 26.4 replaced the
+  `interpolated` density function with `upscale` and dropped the noise settings' `default_block`, so 44 planet
+  density functions failed to load and took world creation down with them. The 26.4 build now ships its own
+  copies: `upscale` with the same cell sizes and linear interpolation, and each planet's material rule ending in
+  the block that used to be its default. Older Minecraft versions are unchanged.
+- Minecraft 26.4: commands no longer crash command setup, which also stopped world creation. Minecraft 26.4
+  accepts only its own command argument types; NeroSpace's commands now use Neroland Core's `CommandArguments`,
+  which picks the right type for each Minecraft version.
+  Tab completion goes through `CommandArguments.suggest` too, since 26.4 also rejects Brigadier's own suggestion
+  providers.
+- Minecraft 26.4: the `c:rocket_fuel` fluid tag no longer names the flowing fluid, which 26.4 folded into the
+  source fluid, so the tag loads again.
+
 ### Changed
 
+- Dependencies: Neroland Core 1.32.0.
 - Store page: the NeroLink app is out of beta, so the description now links to the app instead of the beta sign-up.
 
 ## [2.15.0] - 2026-12-10
