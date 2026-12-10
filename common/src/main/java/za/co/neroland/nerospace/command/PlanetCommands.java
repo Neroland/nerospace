@@ -66,7 +66,7 @@ public final class PlanetCommands {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         //?}
                         .then(Commands.argument("planet", CommandArguments.word())
-                                .suggests(PlanetCommands::suggestPlanets)
+                                .suggests(CommandArguments.suggest(PlanetCommands::suggestPlanets))
                                 .executes(ctx -> run(ctx, "clock get", () -> clockGet(ctx)))
                                 .then(Commands.literal("get")
                                         .executes(ctx -> run(ctx, "clock get", () -> clockGet(ctx))))
@@ -85,7 +85,7 @@ public final class PlanetCommands {
                         .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
                         //?}
                         .then(Commands.argument("planet", CommandArguments.word())
-                                .suggests(PlanetCommands::suggestPlanets)
+                                .suggests(CommandArguments.suggest(PlanetCommands::suggestPlanets))
                                 .executes(ctx -> run(ctx, "weather get", () -> weatherGet(ctx)))
                                 .then(Commands.literal("get")
                                         .executes(ctx -> run(ctx, "weather get", () -> weatherGet(ctx))))
@@ -246,12 +246,12 @@ public final class PlanetCommands {
                 .then(Commands.literal("reset")
                         .executes(ctx -> run(ctx, "gallery sky reset", () -> skyReset(ctx, false)))
                         .then(Commands.argument("planet", CommandArguments.word())
-                                .suggests(PlanetCommands::suggestPlanets)
+                                .suggests(CommandArguments.suggest(PlanetCommands::suggestPlanets))
                                 .executes(ctx -> run(ctx, "gallery sky reset", () -> skyReset(ctx, true)))))
                 .then(Commands.argument("planet", CommandArguments.word())
-                        .suggests(PlanetCommands::suggestPlanets)
+                        .suggests(CommandArguments.suggest(PlanetCommands::suggestPlanets))
                         .then(Commands.argument("state", CommandArguments.word())
-                                .suggests(PlanetCommands::suggestSkyStates)
+                                .suggests(CommandArguments.suggest(PlanetCommands::suggestSkyStates))
                                 .executes(ctx -> run(ctx, "gallery sky", () -> skyState(ctx, false)))
                                 .then(Commands.literal("here")
                                         .executes(ctx -> run(ctx, "gallery sky here", () -> skyState(ctx, true))))));

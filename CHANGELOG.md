@@ -19,6 +19,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Minecraft 26.4: commands no longer crash command setup, which also stopped world creation. Minecraft 26.4
   accepts only its own command argument types; NeroSpace's commands now use Neroland Core's `CommandArguments`,
   which picks the right type for each Minecraft version.
+  Tab completion goes through `CommandArguments.suggest` too, since 26.4 also rejects Brigadier's own suggestion
+  providers.
 - Minecraft 26.4: the `c:rocket_fuel` fluid tag no longer names the flowing fluid, which 26.4 folded into the
   source fluid, so the tag loads again.
 
