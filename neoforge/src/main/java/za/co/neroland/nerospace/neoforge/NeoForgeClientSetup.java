@@ -26,19 +26,19 @@ import net.neoforged.neoforge.client.event.RegisterClientCommandsEvent;
 //? if >=26.1 {
 import net.neoforged.neoforge.client.event.RegisterFluidModelsEvent;
 //?}
-//? if >=1.20.5 {
+//? if >=1.20.5 <26.4 {
 import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 //?}
 //? if >=1.20.4 <26.4 {
 import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
 //?}
-//? if >=1.20.5 {
+//? if >=1.20.5 <26.4 {
 import net.neoforged.neoforge.client.event.RenderGuiLayerEvent;
 //?}
 //? if >=26.1 {
 import net.neoforged.neoforge.client.fluid.FluidTintSources;
 //?}
-//? if >=1.20.5 {
+//? if >=1.20.5 <26.4 {
 import net.neoforged.neoforge.client.gui.VanillaGuiLayers;
 //?}
 import net.neoforged.neoforge.common.NeoForge;
@@ -152,15 +152,31 @@ public final class NeoForgeClientSetup {
     }
 
     /** Register the bespoke oxygen/hazard HUD gauge on top of the vanilla HUD (shared draw in {@code common}). */
-    //? if >=1.20.5 {
+    //? if >=26.4 {
+    /*// NeoForge renamed gui layers to hud layers during the 26.4 beta (RegisterHudLayersEvent, VanillaHudLayers).
+    private static void onRegisterGuiLayers(net.neoforged.neoforge.client.event.RegisterHudLayersEvent event) {
+        event.registerAboveAll(
+                Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "oxygen_hud"),
+                g -> OxygenHud.render(g));
+    }
+
+    // Hide the vanilla air-bubble row on airless Nerospace dimensions (see the 1.20.5-26.3 variant below).
+    private static void onRenderGuiLayer(net.neoforged.neoforge.client.event.RenderHudLayerEvent.Pre event) {
+        if (!event.getName().equals(net.neoforged.neoforge.client.gui.VanillaHudLayers.AIR_LEVEL)) {
+            return;
+        }
+        Minecraft mc = Minecraft.getInstance();
+        if (mc.player != null
+                && OxygenFieldEvents.isFieldDimension(mc.player.level().dimension())) {
+            event.setCanceled(true);
+        }
+    }
+
+    *///?} else if >=1.20.5 {
     private static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
         event.registerAboveAll(
                 Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "oxygen_hud"),
-                //? if >=26.4 {
-                /*g -> OxygenHud.render(g));
-                *///?} else {
                 (g, delta) -> OxygenHud.render(g));
-                //?}
     }
 
     /**
