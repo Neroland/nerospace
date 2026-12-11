@@ -202,10 +202,10 @@ public final class PlanetSkyRenderer {
         Minecraft mc = Minecraft.getInstance();
         ClientLevel level = mc.level;
         //? if >=26.4 {
-        /*FogType fluid = camera.getFogType();
-        *///?} else {
-        FogType fluid = camera.getFluidInCamera();
-        //?}
+        FogType fluid = camera.getFogType();
+        //?} else {
+        /*FogType fluid = camera.getFluidInCamera();
+        *///?}
         if (fluid == FogType.WATER || fluid == FogType.LAVA || fluid == FogType.POWDER_SNOW) {
             return -1;
         }

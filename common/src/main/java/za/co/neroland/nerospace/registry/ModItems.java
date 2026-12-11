@@ -36,7 +36,6 @@ import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.fluid.ModFluids;
 import za.co.neroland.nerospace.gear.XertzResonatorItem;
 import za.co.neroland.nerospace.item.AdvancedPipeFilterItem;
-import za.co.neroland.nerospace.item.ConfiguratorItem;
 import za.co.neroland.nerospace.item.DestinationCompassItem;
 import za.co.neroland.nerospace.item.NerospaceSpawnEggItem;
 import za.co.neroland.nerospace.item.PipeFilterItem;
@@ -95,8 +94,6 @@ public final class ModItems {
     public static final RegistryEntry<BlockItem> ALIEN_PILLAR_ITEM = blockItem("alien_pillar", ModBlocks.ALIEN_PILLAR);
     public static final RegistryEntry<BlockItem> ALIEN_LAMP_ITEM = blockItem("alien_lamp", ModBlocks.ALIEN_LAMP);
     public static final RegistryEntry<BlockItem> ALIEN_CRYSTAL_BLOCK_ITEM = blockItem("alien_crystal_block", ModBlocks.ALIEN_CRYSTAL_BLOCK);
-    /** Give-only Sentry test block item — intentionally NOT added to creativeTabItems() (obtain via /give). */
-    public static final RegistryEntry<BlockItem> SENTRY_TEST_ITEM = blockItem("sentry_test", ModBlocks.SENTRY_TEST);
     public static final RegistryEntry<BlockItem> VILLAGE_CORE_ITEM = blockItem("village_core", ModBlocks.VILLAGE_CORE);
     public static final RegistryEntry<BlockItem> METEOR_ROCK_ITEM = blockItem("meteor_rock", ModBlocks.METEOR_ROCK);
     public static final RegistryEntry<BlockItem> METEOR_CORE_ITEM = blockItem("meteor_core", ModBlocks.METEOR_CORE);
@@ -165,9 +162,9 @@ public final class ModItems {
     public static final RegistryEntry<Item> XERTZ_RESONATOR = ITEMS.register("xertz_resonator",
             key -> new XertzResonatorItem(new Item.Properties().setId(key)));
 
-    // --- Universal Pipe tools (per-face I/O modes, item filters, throughput upgrades) ----
-    public static final RegistryEntry<Item> CONFIGURATOR = ITEMS.register("configurator",
-            key -> new ConfiguratorItem(new Item.Properties().stacksTo(1).setId(key)));
+    // --- Universal Pipe tools (item filters, throughput upgrades) ----
+    // Per-face I/O modes are set with Neroland Core's Configurator (nerolandcore:configurator), which
+    // UniversalPipeBlockEntity answers as a ConfiguratorTool.Target.
     public static final RegistryEntry<Item> PIPE_FILTER = ITEMS.register("pipe_filter",
             key -> new PipeFilterItem(new Item.Properties().stacksTo(16).setId(key)));
     /** Higher-tier filter (issue #25): up to 9 item/tag entries, whitelist/blacklist, GUI-configured. */
@@ -184,8 +181,8 @@ public final class ModItems {
             key -> new StarGuideBookItem(new Item.Properties().stacksTo(1).setId(key)));
 
     // --- Machine upgrade modules (the quarry is the first consumer) ----------
-    public static final RegistryEntry<Item> SPEED_MODULE = module("speed_module", ModuleType.SPEED);
-    public static final RegistryEntry<Item> EFFICIENCY_MODULE = module("efficiency_module", ModuleType.EFFICIENCY);
+    // Speed and Efficiency are Neroland Core's shared modules (nerolandcore:speed_module /
+    // nerolandcore:efficiency_module); only the Nerospace-only module types are registered here.
     public static final RegistryEntry<Item> FORTUNE_MODULE = module("fortune_module", ModuleType.FORTUNE);
     public static final RegistryEntry<Item> SILK_TOUCH_MODULE = module("silk_touch_module", ModuleType.SILK_TOUCH);
     public static final RegistryEntry<Item> EVAPORATOR_MODULE = module("evaporator_module", ModuleType.EVAPORATOR);
@@ -566,7 +563,7 @@ public final class ModItems {
                         za.co.neroland.nerospace.world.planet.solar.SolarContent.GANYMEDE_COMPASS,
                         za.co.neroland.nerospace.world.planet.solar.SolarContent.CALLISTO_COMPASS,
                         METEOR_CALLER, METEOR_TRACKER,
-                        CONFIGURATOR, PIPE_FILTER, ADVANCED_PIPE_FILTER,
+                        PIPE_FILTER, ADVANCED_PIPE_FILTER,
                         SPEED_UPGRADE, CAPACITY_UPGRADE,
                         STAR_GUIDE_BOOK, STATION_CHARTER),
                 CreativeModeTabs.SPAWN_EGGS,
@@ -589,7 +586,7 @@ public final class ModItems {
                 CreativeModeTabs.FUNCTIONAL_BLOCKS,
                 present(COMBUSTION_GENERATOR_ITEM, NEROSIUM_GRINDER_ITEM, PASSIVE_GENERATOR_ITEM, UNIVERSAL_PIPE_ITEM, OXYGEN_GENERATOR_ITEM, SOLAR_PANEL_ITEM, SOLAR_PANEL_T2_ITEM, SOLAR_PANEL_T3_ITEM, ROCKET_LAUNCH_PAD_ITEM, CARGO_PAD_ITEM, LAUNCH_GANTRY_ITEM, LAUNCH_CONTROLLER_ITEM, FUEL_TANK_ITEM, FUEL_REFINERY_ITEM, QUARRY_CONTROLLER_ITEM, QUARRY_LANDMARK_ITEM, TERRAFORMER_ITEM, HYDRATION_MODULE_ITEM, TERRAFORM_MONITOR_ITEM,
                         LANDING_POD_ITEM, DOCKING_PORT_ITEM,
-                        SPEED_MODULE, EFFICIENCY_MODULE, FORTUNE_MODULE, SILK_TOUCH_MODULE, EVAPORATOR_MODULE,
+                        FORTUNE_MODULE, SILK_TOUCH_MODULE, EVAPORATOR_MODULE,
                         STAR_GUIDE_ITEM));
     }
 

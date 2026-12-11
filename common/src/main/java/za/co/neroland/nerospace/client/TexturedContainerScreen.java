@@ -8,10 +8,10 @@ import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 //? if >=26.4 {
-/*import net.minecraft.client.gui.GuiPipeline;
-*///?} else {
-import net.minecraft.client.renderer.RenderPipelines;
-//?}
+import net.minecraft.client.gui.GuiPipeline;
+//?} else {
+/*import net.minecraft.client.renderer.RenderPipelines;
+*///?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
@@ -55,7 +55,7 @@ public abstract class TexturedContainerScreen<T extends AbstractContainerMenu> e
     }
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     public void extractContents(GuiGraphicsExtractor extractor) {
         extractContents(extractor, extractor.mouseX(), extractor.mouseY(), extractor.partialTicks());
     }
@@ -68,8 +68,8 @@ public abstract class TexturedContainerScreen<T extends AbstractContainerMenu> e
         extractForeground(extractor);
         emitGaugeTooltip(extractor);
     }
-    *///?} else if >=26.1 {
-    @Override
+    //?} else if >=26.1 {
+    /*@Override
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
         drawPanel(extractor);
         super.extractContents(extractor, mouseX, mouseY, partialTick);
@@ -77,7 +77,7 @@ public abstract class TexturedContainerScreen<T extends AbstractContainerMenu> e
         extractForeground(extractor);
         emitGaugeTooltip(extractor);
     }
-    //?} else {
+    *///?} else {
     /*// Before 26.1: the panel is the container background (renderBg) and render() does not draw the hovered-slot
     // tooltip by itself. extractContents keeps the 26.x contract (everything but the tooltip) so subclasses
     // override it unchanged.
@@ -107,10 +107,10 @@ public abstract class TexturedContainerScreen<T extends AbstractContainerMenu> e
      */
     protected void drawPanel(GuiGraphicsExtractor extractor) {
         //? if >=26.4 {
-        /*extractor.blit(GuiPipeline.TEXTURED, this.background, this.leftPos, this.topPos,
-        *///?} else {
-        extractor.blit(RenderPipelines.GUI_TEXTURED, this.background, this.leftPos, this.topPos,
-        //?}
+        extractor.blit(GuiPipeline.TEXTURED, this.background, this.leftPos, this.topPos,
+        //?} else {
+        /*extractor.blit(RenderPipelines.GUI_TEXTURED, this.background, this.leftPos, this.topPos,
+        *///?}
                 0.0F, 0.0F, this.imageWidth, this.imageHeight, 256, 256);
     }
 
@@ -159,16 +159,16 @@ public abstract class TexturedContainerScreen<T extends AbstractContainerMenu> e
     }
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     protected void extractLabels(GuiGraphicsExtractor extractor) {
         extractLabels(extractor, extractor.mouseX(), extractor.mouseY());
     }
 
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
-    //?}
+    *///?}
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
         extractor.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, SUBTLE, false);
     }

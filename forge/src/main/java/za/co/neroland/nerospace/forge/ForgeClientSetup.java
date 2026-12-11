@@ -59,8 +59,8 @@ public final class ForgeClientSetup {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
         // 26.4: no renderer or particle-provider events; both go into the client registries from client setup.
         //? if <26.4 {
-        EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::onRegisterEntityRenderers);
-        //?}
+        /*EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::onRegisterEntityRenderers);
+        *///?}
         // Pathfinder Suit keys (Suit Panel, Suit Brake), polled in the client tick below.
         //? if >=1.21.9 {
         net.minecraftforge.client.event.RegisterKeyMappingsEvent.BUS.addListener(ForgeClientSetup::onRegisterKeys);
@@ -77,10 +77,10 @@ public final class ForgeClientSetup {
         net.minecraftforge.common.MinecraftForge.EVENT_BUS.addListener(ForgeClientSetup::onRenderGuiOverlay);
         *///?}
         //? if <26.4 {
-        net.minecraftforge.client.event.RegisterParticleProvidersEvent.BUS.addListener(event ->
+        /*net.minecraftforge.client.event.RegisterParticleProvidersEvent.BUS.addListener(event ->
                 za.co.neroland.nerospace.client.particle.ClientParticles.registerAll((type, factory) ->
                         event.registerSpriteSet(type, factory::apply)));
-        //?}
+        *///?}
         // Planet sky profiles (client resources, reload with F3+T). Forge has no sky hook yet: data-only sky, but the
         // profile drives the world fog (below).
         net.minecraftforge.client.event.RegisterClientReloadListenersEvent.BUS.addListener(event ->
@@ -132,8 +132,8 @@ public final class ForgeClientSetup {
     private static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(ForgeClientSetup::registerScreens);
         //? if >=26.4 {
-        /*event.enqueueWork(ForgeClientSetup::registerRenderersAndParticles);
-        *///?}
+        event.enqueueWork(ForgeClientSetup::registerRenderersAndParticles);
+        //?}
         //? if <1.21.6 {
         /*// Methane's sprites are part-transparent: before 1.21.6 a fluid draws on the solid layer unless told.
         event.enqueueWork(() -> {
@@ -168,7 +168,7 @@ public final class ForgeClientSetup {
     *///?}
 
     //? if >=26.4 {
-    /*private static void registerRenderersAndParticles() {
+    private static void registerRenderersAndParticles() {
         ClientEntityRenderers.registerAll(new ClientEntityRenderers.Sink() {
             @Override
             public <E extends Entity> void register(EntityType<? extends E> type, EntityRendererProvider<E> provider) {
@@ -238,8 +238,8 @@ public final class ForgeClientSetup {
         registerClient(net.minecraft.client.core.registries.BuiltInClientRegistries.MENU_SCREEN,
                 net.minecraft.core.registries.BuiltInRegistries.MENU.getKey(type), ctor);
     }
-    *///?} else {
-    private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
+    //?} else {
+    /*private static void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
         ClientEntityRenderers.registerAll(new ClientEntityRenderers.Sink() {
             @Override
             public <E extends Entity> void register(EntityType<? extends E> type, EntityRendererProvider<E> provider) {
@@ -252,19 +252,19 @@ public final class ForgeClientSetup {
             public <T extends BlockEntity, S extends BlockEntityRenderState> void register(
                     BlockEntityType<? extends T> type, BlockEntityRendererProvider<T, S> provider) {
             //?} else {
-            /*public <T extends BlockEntity> void register(BlockEntityType<? extends T> type,
+            /^public <T extends BlockEntity> void register(BlockEntityType<? extends T> type,
                     BlockEntityRendererProvider<T> provider) {
-            *///?}
+            ^///?}
                 event.registerBlockEntityRenderer(type, provider);
             }
         });
     }
 
-    //?}
+    *///?}
 
     private static void registerScreens() {
         //? if >=26.4 {
-        /*screen(ModMenuTypes.COMBUSTION_GENERATOR.get(), CombustionGeneratorScreen::new);
+        screen(ModMenuTypes.COMBUSTION_GENERATOR.get(), CombustionGeneratorScreen::new);
         screen(ModMenuTypes.OXYGEN_GENERATOR.get(), OxygenGeneratorScreen::new);
         screen(ModMenuTypes.NEROSIUM_GRINDER.get(), NerosiumGrinderScreen::new);
         screen(ModMenuTypes.PASSIVE_GENERATOR.get(), PassiveGeneratorScreen::new);
@@ -283,8 +283,8 @@ public final class ForgeClientSetup {
         screen(ModMenuTypes.STATION_CONSOLE.get(), za.co.neroland.nerospace.client.StationConsoleScreen::new);
         screen(ModMenuTypes.CARGO_PAD.get(), za.co.neroland.nerospace.client.CargoPadScreen::new);
         screen(ModMenuTypes.SUIT_FABRICATOR.get(), za.co.neroland.nerospace.client.SuitFabricatorScreen::new);
-        *///?} else {
-        MenuScreens.register(ModMenuTypes.COMBUSTION_GENERATOR.get(), CombustionGeneratorScreen::new);
+        //?} else {
+        /*MenuScreens.register(ModMenuTypes.COMBUSTION_GENERATOR.get(), CombustionGeneratorScreen::new);
         MenuScreens.register(ModMenuTypes.OXYGEN_GENERATOR.get(), OxygenGeneratorScreen::new);
         MenuScreens.register(ModMenuTypes.NEROSIUM_GRINDER.get(), NerosiumGrinderScreen::new);
         MenuScreens.register(ModMenuTypes.PASSIVE_GENERATOR.get(), PassiveGeneratorScreen::new);
@@ -303,7 +303,7 @@ public final class ForgeClientSetup {
         MenuScreens.register(ModMenuTypes.STATION_CONSOLE.get(), za.co.neroland.nerospace.client.StationConsoleScreen::new);
         MenuScreens.register(ModMenuTypes.CARGO_PAD.get(), za.co.neroland.nerospace.client.CargoPadScreen::new);
         MenuScreens.register(ModMenuTypes.SUIT_FABRICATOR.get(), za.co.neroland.nerospace.client.SuitFabricatorScreen::new);
-        //?}
+        *///?}
     }
 
     //? if >=26.1 {

@@ -147,10 +147,10 @@ public class FuelRefineryMenu extends AbstractContainerMenu {
     private static class OutputSlot extends Slot {
         OutputSlot(Container container, int slot, int x, int y) {
             //? if >=26.4 {
-            /*super(container, slot, x, y, Slot.Section.RESULT);
-            *///?} else {
-            super(container, slot, x, y);
-            //?}
+            super(container, slot, x, y, Slot.Section.RESULT);
+            //?} else {
+            /*super(container, slot, x, y);
+            *///?}
         }
 
         @Override
@@ -162,10 +162,10 @@ public class FuelRefineryMenu extends AbstractContainerMenu {
     private static class FilterSlot extends Slot {
         FilterSlot(Container container, int slot, int x, int y) {
             //? if >=26.4 {
-            /*super(container, slot, x, y, Slot.Section.CONTAINER);
-            *///?} else {
-            super(container, slot, x, y);
-            //?}
+            super(container, slot, x, y, Slot.Section.CONTAINER);
+            //?} else {
+            /*super(container, slot, x, y);
+            *///?}
         }
 
         @Override

@@ -179,7 +179,7 @@ public final class StarGuide {
                     step("universal_pipe", () -> ModBlocks.UNIVERSAL_PIPE.get(), "guide/universal_pipe"),
                     step("battery", () -> za.co.neroland.nerolandcore.registry.ModBlocks.BATTERY.get(), "guide/battery"),
                     step("passive_generator", () -> ModBlocks.PASSIVE_GENERATOR.get(), "guide/passive_generator"),
-                    step("configurator", () -> ModItems.CONFIGURATOR.get(), "guide/configurator"))),
+                    step("configurator", coreItem("configurator"), "guide/configurator"))),
             new Chapter("rocketry", List.of(
                     step("rocket_fuel_canister", () -> ModItems.ROCKET_FUEL_CANISTER.get(), "guide/rocket_fuel_canister"),
                     step("rocket_launch_pad", () -> ModBlocks.ROCKET_LAUNCH_PAD.get(), "guide/rocket_launch_pad"),
@@ -200,7 +200,7 @@ public final class StarGuide {
                     step("quarry_landmark", () -> ModBlocks.QUARRY_LANDMARK.get(), "guide/quarry_landmark"),
                     step("frame_casing", () -> ModItems.FRAME_CASING.get(), "guide/frame_casing"),
                     step("quarry_controller", () -> ModBlocks.QUARRY_CONTROLLER.get(), "guide/quarry_controller"),
-                    step("upgrade_module", () -> ModItems.SPEED_MODULE.get(), "guide/upgrade_module"))),
+                    step("upgrade_module", coreItem("speed_module"), "guide/upgrade_module"))),
             new Chapter("vacuum", List.of(
                     step("oxygen_generator", () -> ModBlocks.OXYGEN_GENERATOR.get(), "guide/oxygen_generator"),
                     step("gas_tank", () -> za.co.neroland.nerolandcore.registry.ModBlocks.GAS_TANK.get(), "guide/gas_tank"),

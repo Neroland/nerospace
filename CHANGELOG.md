@@ -7,6 +7,31 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.16.0] - 2026-12-11
+
+### Changed
+
+- The Configurator is now Neroland Core's (`nerolandcore:configurator`), the one wrench every Neroland mod shares.
+  Universal Pipes answer it directly: right-click a pipe face cycles its I/O mode for the layer selected on the
+  Configurator, and sneak-right-click opens the pipe's configuration panel, as before. Right-click in the air cycles
+  the selected layer (Automatic, Items, Fluids, Gas, Power); Automatic edits a pipe's energy layer, the old
+  Nerospace Configurator's default. Nerospace's own Configurator, its recipe and its recipe unlock are gone.
+- The Speed and Efficiency upgrade modules are now Neroland Core's (`nerolandcore:speed_module`,
+  `nerolandcore:efficiency_module`). Every Nerospace module slot (the Quarry Controller's) takes them, and anything
+  in the `neroland:upgrades/speed` or `neroland:upgrades/efficiency` tags, with the same effects. Core's Range and
+  Capacity modules do nothing in a Nerospace machine, so the slots do not take them. Fortune, Silk Touch and
+  Evaporator stay Nerospace's.
+- Nerospace's hidden `nerospace:sentry_test` block is gone; Neroland Core's `nerolandcore:sentry_test` replaces it.
+- Existing worlds convert automatically: Neroland Core turns `nerospace:configurator`, `nerospace:speed_module`,
+  `nerospace:efficiency_module` and `nerospace:sentry_test` into their `nerolandcore:` counterparts when a world
+  loads. The old Configurator's `nerospace:selected_pipe_type` component is still registered so old stacks load.
+- Renamed (ids unchanged): the Survey Scanner suit module is now the **Ore Scanner**, Sulfur is **Sulfur Dust**
+  (still in `c:dusts/sulfur`), the Cargo Crate item is the **Cargo Parcel**, and the Void Crystal block is the
+  **Void Crystal Cluster**.
+- The `/nerospace gallery` item wall shows Core's Configurator and Speed and Efficiency modules among the tools.
+- Dependencies: Neroland Core 1.33.0 (required; was 1.32.0).
+- Build: the main development target is now Minecraft 26.4 (settings plugin 0.4.0); older lines are backports.
+
 ## [2.15.2] - 2026-12-11
 
 ### Fixed

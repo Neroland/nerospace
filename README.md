@@ -42,7 +42,7 @@ Nerospace 2.0 is currently an **alpha**: the planets and stations update is avai
 | --- | --- | --- |
 | [Luna](https://github.com/Neroland/nerospace/wiki/Luna) | Tier 1 | grey airless moon; titanium, Helium-3, Crater Glass; a 28-day lunar day |
 | [Mars](https://github.com/Neroland/nerospace/wiki/Mars) | Tier 2 | rust dunes, canyons and a Dry Ice cap; Hematite; dust storms; rover wrecks and salvage drones |
-| [Cindara](https://github.com/Neroland/nerospace/wiki/Cindara) | Tier 3+ | ash wastes under a red giant; Sulfur; ash fall and an eclipse; the Ember-kin |
+| [Cindara](https://github.com/Neroland/nerospace/wiki/Cindara) | Tier 3+ | ash wastes under a red giant; Sulfur Dust; ash fall and an eclipse; the Ember-kin |
 | [Glacira](https://github.com/Neroland/nerospace/wiki/Glacira) | Tier 4 | ice plains, methane shores and spires; diamond dust and auroras; the Frostbound |
 | [Greenxertz](https://github.com/Neroland/nerospace/wiki/Greenxertz) | Tier 2+ | bioluminescent jungle under twin suns; spore blooms; the Xertz |
 | [Nyxara](https://github.com/Neroland/nerospace/wiki/Nyxara) | Tier 4 | tidally locked: Dayside, Twilight Band and Nightside; solar flares; the Duskborn |

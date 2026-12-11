@@ -200,23 +200,23 @@ public class LaunchControllerScreen extends TexturedContainerScreen<LaunchContro
         for (int i = 0; i < this.tierButtons.size(); i++) {
             SpaceButton b = this.tierButtons.get(i);
             //? if >=26.4 {
-            /*b.setVisible(!launch);
-            *///?} else {
-            b.visible = !launch;
-            //?}
+            b.setVisible(!launch);
+            //?} else {
+            /*b.visible = !launch;
+            *///?}
             b.setSelected(i + 1 == tier);
         }
         //? if >=26.4 {
-        /*this.previewButton.setVisible(!launch);
-        *///?} else {
-        this.previewButton.visible = !launch;
-        //?}
+        this.previewButton.setVisible(!launch);
+        //?} else {
+        /*this.previewButton.visible = !launch;
+        *///?}
         this.previewButton.setSelected(this.menu.isHologram());
         //? if >=26.4 {
-        /*this.buildButton.setVisible(!launch);
-        *///?} else {
-        this.buildButton.visible = !launch;
-        //?}
+        this.buildButton.setVisible(!launch);
+        //?} else {
+        /*this.buildButton.visible = !launch;
+        *///?}
         boolean canBuild = this.menu.canBuild();
         this.buildButton.active = canBuild;
         String buildTip = canBuild + "," + this.menu.neededPads() + "," + this.menu.neededWall() + ","
@@ -234,35 +234,35 @@ public class LaunchControllerScreen extends TexturedContainerScreen<LaunchContro
         }
         boolean live = launch && rocket && !this.picker.isOpen();
         //? if >=26.4 {
-        /*this.destButton.setVisible(live);
-        *///?} else {
-        this.destButton.visible = live;
-        //?}
+        this.destButton.setVisible(live);
+        //?} else {
+        /*this.destButton.visible = live;
+        *///?}
         //? if >=26.4 {
-        /*this.prevDestButton.setVisible(live);
-        *///?} else {
-        this.prevDestButton.visible = live;
-        //?}
+        this.prevDestButton.setVisible(live);
+        //?} else {
+        /*this.prevDestButton.visible = live;
+        *///?}
         //? if >=26.4 {
-        /*this.nextDestButton.setVisible(live);
-        *///?} else {
-        this.nextDestButton.visible = live;
-        //?}
+        this.nextDestButton.setVisible(live);
+        //?} else {
+        /*this.nextDestButton.visible = live;
+        *///?}
         //? if >=26.4 {
-        /*this.launchButton.setVisible(live);
-        *///?} else {
-        this.launchButton.visible = live;
-        //?}
+        this.launchButton.setVisible(live);
+        //?} else {
+        /*this.launchButton.visible = live;
+        *///?}
         //? if >=26.4 {
-        /*this.landingButton.setVisible(live);
-        *///?} else {
-        this.landingButton.visible = live;
-        //?}
+        this.landingButton.setVisible(live);
+        //?} else {
+        /*this.landingButton.visible = live;
+        *///?}
         //? if >=26.4 {
-        /*this.landingCycleButton.setVisible(live);
-        *///?} else {
-        this.landingCycleButton.visible = live;
-        //?}
+        this.landingCycleButton.setVisible(live);
+        //?} else {
+        /*this.landingCycleButton.visible = live;
+        *///?}
 
         if (!launch) {
             drawBuildMode(g);

@@ -50,7 +50,7 @@ R S R
 
 ## Dettagli
 
-- ID: `nerospace:frame_casing`, `nerospace:speed_module`, `nerospace:efficiency_module`,
+- ID: `nerospace:frame_casing`, `nerolandcore:speed_module`, `nerolandcore:efficiency_module`,
 
   `nerospace:fortune_module`, `nerospace:silk_touch_module`, `nerospace:evaporator_module`
 

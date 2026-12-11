@@ -19,8 +19,8 @@ public final class UseCompat {
 
     *///?}
     //? if >=1.20.5 && <1.21.2 {
-    /*
-    // A 26.x-style useItemOn result as the 1.21.1 ItemInteractionResult.
+    
+    /*// A 26.x-style useItemOn result as the 1.21.1 ItemInteractionResult.
     public static net.minecraft.world.ItemInteractionResult toItem(net.minecraft.world.InteractionResult result) {
         if (result == null) {
             return net.minecraft.world.ItemInteractionResult.PASS_TO_DEFAULT_BLOCK_INTERACTION;

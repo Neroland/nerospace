@@ -5,7 +5,7 @@
       "conditions": {
         "items": [
           {
-            "items": "nerospace:configurator"
+            "items": "nerolandcore:configurator"
           }
         ]
       },
@@ -13,9 +13,9 @@
     }
   },
   "display": {
-    "description": "Craft a Configurator",
+    "description": "Craft a Configurator from Neroland Core",
     "icon": {
-      "id": "nerospace:configurator"
+      "id": "nerolandcore:configurator"
     },
     "title": "Fine Tuning"
   },

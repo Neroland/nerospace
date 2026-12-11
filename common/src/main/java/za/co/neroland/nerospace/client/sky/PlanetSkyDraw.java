@@ -12,7 +12,7 @@ package za.co.neroland.nerospace.client.sky;
 // renderer's reused instance. GPU meshes are released on a sky-profile reload and when the sky disables itself.
 // The GPU API moved between 26.1, 26.2 and 26.3: everything version-specific is in the "GPU seam" at the end.
 //? if >=26.1 <26.4 {
-import java.nio.ByteBuffer;
+/*import java.nio.ByteBuffer;
 import java.nio.ByteOrder;
 import java.util.HashMap;
 import java.util.List;
@@ -47,7 +47,7 @@ import org.joml.Vector4f;
 import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.client.shader.ShaderCompat;
 import za.co.neroland.nerospace.config.NerospaceConfig;
-//?}
+*///?}
 //? if >=26.3 <26.4 {
 /*import java.util.Optional;
 
@@ -62,7 +62,7 @@ import com.mojang.renderpearl.api.textures.GpuSampler;
 import com.mojang.renderpearl.api.textures.GpuTextureView;
 import com.mojang.renderpearl.api.vertex.VertexFormat;
 *///?} else if >=26.2 <26.3 {
-import java.util.Optional;
+/*import java.util.Optional;
 import java.util.OptionalDouble;
 
 import com.mojang.blaze3d.PrimitiveTopology;
@@ -75,7 +75,7 @@ import com.mojang.blaze3d.textures.FilterMode;
 import com.mojang.blaze3d.textures.GpuSampler;
 import com.mojang.blaze3d.textures.GpuTextureView;
 import com.mojang.blaze3d.vertex.VertexFormat;
-//?} else if >=26.1 <26.3 {
+*///?} else if >=26.1 <26.3 {
 /*import java.util.OptionalDouble;
 import java.util.OptionalInt;
 
@@ -93,7 +93,7 @@ import com.mojang.blaze3d.vertex.VertexFormat;
 *///?}
 
 //? if >=26.1 <26.4 {
-public final class PlanetSkyDraw {
+/*public final class PlanetSkyDraw {
 
     // The one drawing path every loader hook delegates to (client render thread only).
     public static final PlanetSkyDraw INSTANCE = new PlanetSkyDraw();
@@ -831,7 +831,7 @@ public final class PlanetSkyDraw {
 
     // ---------------------------------------------------------------------------------------------- GPU seam
     // Everything below differs between Minecraft 26.1, 26.2 and 26.3; the drawing above is the same on all three.
-//?}
+*///?}
 //? if >=26.3 <26.4 {
     /*private static LevelRenderState levelState(Minecraft mc) {
         return mc.gameRenderer.gameRenderState().levelRenderState;
@@ -879,7 +879,7 @@ public final class PlanetSkyDraw {
         return RenderSystem.getDynamicUniforms().writeTransform(matrix, color);
     }
     *///?} else if >=26.2 <26.3 {
-    private static LevelRenderState levelState(Minecraft mc) {
+    /*private static LevelRenderState levelState(Minecraft mc) {
         return mc.gameRenderer.gameRenderState().levelRenderState;
     }
 
@@ -925,7 +925,7 @@ public final class PlanetSkyDraw {
     private static GpuBufferSlice writeTransform(Matrix4f matrix, Vector4f color) {
         return RenderSystem.getDynamicUniforms().writeTransform(matrix, color);
     }
-    //?} else if >=26.1 <26.3 {
+    *///?} else if >=26.1 <26.3 {
     /*private static final Vector3f NO_OFFSET = new Vector3f();
     private static final Matrix4f NO_TEXTURE_MATRIX = new Matrix4f();
 
@@ -977,5 +977,5 @@ public final class PlanetSkyDraw {
     }
     *///?}
 //? if >=26.1 <26.4 {
-}
-//?}
+/*}
+*///?}

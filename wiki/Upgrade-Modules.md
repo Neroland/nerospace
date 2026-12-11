@@ -24,18 +24,23 @@ I I I
 ## Upgrade Modules
 
 Slot module cards into a machine's module slots to change how it works. A machine counts the modules
-across its slots and sums their effects (you can stack several). The [Quarry Controller](Quarry-Controller)
+across its slots and sums their effects (you can stack several). The **Speed** and **Efficiency** modules
+are **Neroland Core's** shared cards (`nerolandcore:speed_module`, `nerolandcore:efficiency_module`, and
+anything in the `neroland:upgrades/speed` or `neroland:upgrades/efficiency` tags), the same ones every
+Neroland mod's machines take. Fortune, Silk Touch and Evaporator are Nerospace's own. Core's Range and
+Capacity modules do nothing in a Nerospace machine, so its module slots do not take them. The [Quarry Controller](Quarry-Controller)
 has **1 module slot at Tier 1** (more at higher tiers).
 
 | Module | Effect | Notes |
 | --- | --- | --- |
-| **Speed Module** | +50% work speed per module | Capped at ×8. Power alone never speeds a machine up — only Speed modules do (and they don't change the energy cost per block). |
-| **Efficiency Module** | −15% energy cost per module | Floors at 25% of the base cost. |
+| **Speed Module** (Neroland Core) | +50% work speed per module | Capped at ×8. Power alone never speeds a machine up — only Speed modules do (and they don't change the energy cost per block). |
+| **Efficiency Module** (Neroland Core) | −15% energy cost per module | Floors at 25% of the base cost. |
 | **Fortune Module** | Applies Fortune to mined blocks | Stacks up to Fortune III. |
 | **Silk Touch Module** | Mines blocks with Silk Touch | **Overrides** Fortune when present. |
 | **Evaporator Module** | Destroys liquids instead of buffering them | Keeps the quarry's fluid buffer empty — nothing to pipe away. |
 
-**Craft** — every module shares one frame with a signature centre item:
+**Craft** — Speed and Efficiency come from Neroland Core's recipes. Nerospace's modules share one
+frame with a signature centre item:
 
 ```text
  N
@@ -47,16 +52,16 @@ R S R
 
 | Module | Signature `S` |
 | --- | --- |
-| Speed | Sugar |
-| Efficiency | Lapis Lazuli |
 | Fortune | Diamond |
 | Silk Touch | Amethyst Shard |
 | Evaporator | Blaze Powder |
 
 ## Details
 
-- IDs: `nerospace:frame_casing`, `nerospace:speed_module`, `nerospace:efficiency_module`,
+- IDs: `nerospace:frame_casing`, `nerospace:fortune_module`, `nerospace:silk_touch_module`,
 
-  `nerospace:fortune_module`, `nerospace:silk_touch_module`, `nerospace:evaporator_module`
+  `nerospace:evaporator_module`; Speed and Efficiency are `nerolandcore:speed_module` and
+  `nerolandcore:efficiency_module`. Old `nerospace:speed_module` and `nerospace:efficiency_module` cards
+  become Core's when a world loads.
 
 - Used by: [Quarry Controller](Quarry-Controller) (more machines planned)

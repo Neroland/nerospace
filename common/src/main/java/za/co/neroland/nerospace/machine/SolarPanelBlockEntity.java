@@ -287,10 +287,10 @@ public class SolarPanelBlockEntity extends BlockEntity implements SideConfigured
         }
         int darken = level.getSkyDarken();
         //? if >=26.4 {
-        /*return Math.clamp((10 - darken) / 10.0F, 0.0F, 1.0F);
-        *///?} else {
-        return Mth.clamp((10 - darken) / 10.0F, 0.0F, 1.0F);
-        //?}
+        return Math.clamp((10 - darken) / 10.0F, 0.0F, 1.0F);
+        //?} else {
+        /*return Mth.clamp((10 - darken) / 10.0F, 0.0F, 1.0F);
+        *///?}
     }
 
     //? if >=1.21.6 {

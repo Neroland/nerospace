@@ -20,7 +20,7 @@ plugins {
 // The version checked out in the IDE / used by a plain `build`. This is the committed source state: it matches
 // vcsVersion in settings.gradle.kts and minecraft_version in gradle.properties. A string LITERAL: Stonecutter
 // rewrites it in place on switch.
-stonecutter active "26.2"
+stonecutter active "26.4"
 
 neroland {
     dependsOnCore = true

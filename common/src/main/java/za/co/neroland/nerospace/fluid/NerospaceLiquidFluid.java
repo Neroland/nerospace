@@ -1,7 +1,7 @@
 package za.co.neroland.nerospace.fluid;
 
 //? if >=26.4 {
-/*import java.util.function.Supplier;
+import java.util.function.Supplier;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -84,4 +84,4 @@ public class NerospaceLiquidFluid extends FlowingFluid {
         return this.block.get().defaultBlockState().setValue(LiquidBlock.LEVEL, getLegacyLevel(state));
     }
 }
-*///?}
+//?}

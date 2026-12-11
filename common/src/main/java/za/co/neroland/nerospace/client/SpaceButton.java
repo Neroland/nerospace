@@ -61,15 +61,15 @@ public class SpaceButton extends Button {
     }
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     protected void extractContents(GuiGraphicsExtractor extractor) {
         int mouseX = extractor.mouseX();
         int mouseY = extractor.mouseY();
         float partialTick = extractor.partialTicks();
-    *///?} else if >=26.1 {
-    @Override
+    //?} else if >=26.1 {
+    /*@Override
     protected void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
-    //?} else if >=1.21.11 {
+    *///?} else if >=1.21.11 {
     /*@Override
     protected void renderContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
     *///?} else {
@@ -128,10 +128,10 @@ public class SpaceButton extends Button {
         int w = getWidth();
         int h = getHeight();
         //? if >=26.4 {
-        /*boolean hovered = (isHovered() || isFocused()) && this.active;
-        *///?} else {
-        boolean hovered = isHoveredOrFocused() && this.active;
-        //?}
+        boolean hovered = (isHovered() || isFocused()) && this.active;
+        //?} else {
+        /*boolean hovered = isHoveredOrFocused() && this.active;
+        *///?}
 
         int border = !this.active ? 0xFF262B33 : (this.selected || hovered ? this.accent : 0xFF2E4A5A);
         int body = !this.active ? 0xFF12161F : (this.selected ? 0xFF123042 : (hovered ? 0xFF16344A : 0xFF0C1E2B));

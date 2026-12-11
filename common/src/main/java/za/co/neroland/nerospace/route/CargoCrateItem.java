@@ -75,10 +75,10 @@ public class CargoCrateItem extends Item {
         for (ItemStack stack : contents) {
             if (!player.getInventory().add(stack) && !stack.isEmpty()) {
                 //? if >=26.3 {
-                /*player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
-                *///?} else {
-                player.drop(stack, false);
-                //?}
+                player.drop(stack, false, net.minecraft.util.Prediction.SERVER_ONLY);
+                //?} else {
+                /*player.drop(stack, false);
+                *///?}
             }
         }
         crate.shrink(1);

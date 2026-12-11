@@ -104,10 +104,10 @@ public class StationCharterScreen extends TexturedContainerScreen<StationCharter
         this.laidOutHere = Boolean.valueOf(here);
         if (this.starterButton != null) {
             //? if >=26.4 {
-            /*this.starterButton.setVisible(here);
-            *///?} else {
-            this.starterButton.visible = here;
-            //?}
+            this.starterButton.setVisible(here);
+            //?} else {
+            /*this.starterButton.visible = here;
+            *///?}
             this.starterButton.active = here;
         }
         if (this.confirmButton != null) {

@@ -66,10 +66,10 @@ public class BioBarkLogBlock extends RotatedPillarBlock {
             return super.useItemOn(stack, state, level, pos, player, hand, hit);
         }
         //? if >=26.3 {
-        /*level.playSound(player, pos, SoundEvents.AXE_STRIP.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
-        *///?} else {
-        level.playSound(player, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1.0F, 1.0F);
-        //?}
+        level.playSound(player, pos, SoundEvents.AXE_STRIP.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
+        //?} else {
+        /*level.playSound(player, pos, SoundEvents.AXE_STRIP, SoundSource.BLOCKS, 1.0F, 1.0F);
+        *///?}
         if (!level.isClientSide()) {
             BlockState stripped = GreenxertzContent.STRIPPED_BIO_BARK_LOG.get().defaultBlockState()
                     .setValue(AXIS, state.getValue(AXIS));

@@ -130,9 +130,9 @@ public class RoverEntity extends Entity {
 
     /** Client-side position interpolation so the server-driven motion is smooth (the rocket's pattern). */
     //? if <26.3 {
-    private final net.minecraft.world.entity.InterpolationHandler interpolation =
+    /*private final net.minecraft.world.entity.InterpolationHandler interpolation =
             new net.minecraft.world.entity.InterpolationHandler(this);
-    //?}
+    *///?}
 
     @SuppressWarnings("this-escape") // idiomatic Minecraft constructor wiring
     public RoverEntity(EntityType<? extends RoverEntity> type, Level level) {
@@ -141,16 +141,16 @@ public class RoverEntity extends Entity {
     }
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     protected net.minecraft.world.entity.InterpolationHandler createInterpolationHandler() {
         return net.minecraft.world.entity.LinearInterpolationHandler.create(this);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public net.minecraft.world.entity.InterpolationHandler getInterpolation() {
         return this.interpolation;
     }
-    //?}
+    *///?}
 
     @Override
     //? if >=1.20.5 {
@@ -234,10 +234,10 @@ public class RoverEntity extends Entity {
     public void tick() {
         super.tick();
         //? if <26.3 {
-        if (level().isClientSide() && this.interpolation.hasActiveInterpolation()) {
+        /*if (level().isClientSide() && this.interpolation.hasActiveInterpolation()) {
             this.interpolation.interpolate();
         }
-        //?}
+        *///?}
         if (level().isClientSide()) {
             tickWheels();
             return;

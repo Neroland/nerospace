@@ -125,10 +125,10 @@ public class StarGuideBlock extends BaseEntityBlock {
             ItemStack book = guide.removeBook();
             if (!book.isEmpty() && !player.addItem(book)) {
                 //? if >=26.3 {
-                /*player.drop(book, false, net.minecraft.util.Prediction.SERVER_ONLY);
-                *///?} else {
-                player.drop(book, false);
-                //?}
+                player.drop(book, false, net.minecraft.util.Prediction.SERVER_ONLY);
+                //?} else {
+                /*player.drop(book, false);
+                *///?}
             }
             level.playSound(null, pos, SoundEvents.BOOK_PUT, SoundSource.BLOCKS, 1.0F, 0.8F);
             return InteractionResult.SUCCESS;

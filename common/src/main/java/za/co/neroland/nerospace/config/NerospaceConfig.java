@@ -155,9 +155,9 @@ public final class NerospaceConfig {
     private static final ConfigValue<Double> SUIT_SHIELD_CAP = SCHEMA.doubleRange("suit.kineticShield.maxAbsorbPerHit",
             4.0D, 0.0D, 20.0D, true, "damage the Kinetic Shield can absorb from one hit");
     private static final ConfigValue<Integer> SUIT_SCANNER_RADIUS = SCHEMA.intRange("suit.scanner.radius",
-            32, 8, 64, true, "Survey Scanner radius in blocks");
+            32, 8, 64, true, "Ore Scanner radius in blocks");
     private static final ConfigValue<Integer> SUIT_SCANNER_COOLDOWN = SCHEMA.intRange("suit.scanner.cooldownTicks",
-            100, 20, 1200, true, "ticks between Survey Scanner pulses");
+            100, 20, 1200, true, "ticks between Ore Scanner pulses");
     private static final ConfigValue<Integer> SUIT_SOLAR_RATE = SCHEMA.intRange("suit.solarSkinRate",
             2, 0, 100, true, "FE per tick the Solar Skin adds at solar factor 1");
     private static final ConfigValue<Integer> SUIT_FABRICATOR_RATE = SCHEMA.intRange("suit.fabricatorChargeRate",
@@ -175,7 +175,7 @@ public final class NerospaceConfig {
     private static final ConfigValue<Double> HUD_SUIT_SCALE = SCHEMA.doubleRange("hud.suitScale",
             1.0D, 0.5D, 2.0D, false, "scale of the suit HUD block");
     private static final ConfigValue<Boolean> SUIT_SCANNER_OUTLINE = SCHEMA.bool("suit.scanner.outline", true, false,
-            "outline the ores a Survey Scanner pulse marks, visible through terrain. false = glowing sparks "
+            "outline the ores an Ore Scanner pulse marks, visible through terrain. false = glowing sparks "
             + "instead. Client-side only");
     private static final ConfigValue<Boolean> WEATHER_ENABLED = SCHEMA.bool("weather.enabled", true, true,
             "planet weather (dust storms, ash fall, diamond dust, spore blooms, flares). false = clear skies everywhere");

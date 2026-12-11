@@ -56,12 +56,12 @@ following a fracture down. The ocean does not reach the surface anywhere until y
 | Deuterium Ice | Iron pickaxe | Faintly glowing ice in the shell. Drops one or two Deuterium Shards (Fortune applies), but **nothing** if a hot block is within four blocks: keep campfires and vents away while you mine. |
 | Oxidant Ice | Iron pickaxe | Charges up under the open, irradiated sky. Drops one Oxidant Crystal plus one per charge (up to four). |
 | Brine Salt Ore | Stone pickaxe | In the shell and in the Lineae. Drops two or three Brine Salt, twice as much with Brine touching it. |
-| Vent Sulfide Ore | Iron pickaxe | In the Vent Fields. Mined wet (in or next to water or Brine) it drops Raw Vent Sulfide; mined dry it has oxidised and drops one Sulfur instead. |
+| Vent Sulfide Ore | Iron pickaxe | In the Vent Fields. Mined wet (in or next to water or Brine) it drops Raw Vent Sulfide; mined dry it has oxidised and drops one Sulfur Dust instead. |
 | Deuterium Shard | | Four around a Titanium Ingot craft two Deuterium Cells. |
 | Deuterium Cell | | A strong fuel: 8 000 ticks in the [Combustion Generator](Combustion-Generator). Two cells, blaze powder and an iron ingot craft two Rocket Fuel Canisters. |
 | Oxidant Crystal | | The [Fuel Refinery](Fuel-Refinery) turns one into 400 mB of oxygen. |
-| Brine Salt | | Four Brine Salt and one Sulfur craft two Perchlorate Oxidiser: a second oxidiser source besides Mars. Shell Skaters breed with it, and the Brinekin buy it. |
-| Raw Vent Sulfide | | Smelts or blasts into copper; the grinder turns it into two Sulfur. |
+| Brine Salt | | Four Brine Salt and one Sulfur Dust craft two Perchlorate Oxidiser: a second oxidiser source besides Mars. Shell Skaters breed with it, and the Brinekin buy it. |
+| Raw Vent Sulfide | | Smelts or blasts into copper; the grinder turns it into two Sulfur Dust. |
 | Brine Bucket | | Places Brine. Crafts into three Brine Salt and gives the bucket back. |
 
 All of the ices and basalts mine with Silk Touch to keep the block. The vent fields are said to hide one more
@@ -188,6 +188,6 @@ stand on ice your Terraformer has softened. See [Star Guide](Star-Guide).
 - Warm a base with a Hydrothermal Vent: put Brine (at the surface) or water (under the ice) on top of it.
 - Mine Deuterium Ice away from your vents and campfires, or it gives nothing.
 - Leave Oxidant Ice under the open sky for a while: a fully charged block gives four crystals.
-- Mine Vent Sulfide Ore under water, or you only get Sulfur.
+- Mine Vent Sulfide Ore under water, or you only get Sulfur Dust.
 - Listen for the cracking of Shell Ice: it warns you before you dig into a Brine pocket or the ocean.
 - Solar power is weak and dies at night: bring Deuterium Cells for the Combustion Generator.

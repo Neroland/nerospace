@@ -57,16 +57,16 @@ public class RoverRenderer extends EntityRenderer<RoverEntity, RoverRenderState>
     }
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     protected AABB getBoundingBoxForCulling(RoverEntity rover, float partialTick) {
         return rover.visualBounds();
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     protected AABB getBoundingBoxForCulling(RoverEntity rover) {
         return rover.visualBounds();
     }
-    //?}
+    *///?}
 
     @Override
     public void submit(RoverRenderState state, PoseStack poseStack, SubmitNodeCollector collector,
@@ -74,10 +74,10 @@ public class RoverRenderer extends EntityRenderer<RoverEntity, RoverRenderState>
         poseStack.pushPose();
         // The standard living-entity transform (model spec): face the heading, flip into model space, plant y 24.
         //? if >=26.3 {
-        /*poseStack.rotate(Axis.YP.rotationDegrees(180.0F - state.yRot));
-        *///?} else {
-        poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - state.yRot));
-        //?}
+        poseStack.rotate(Axis.YP.rotationDegrees(180.0F - state.yRot));
+        //?} else {
+        /*poseStack.mulPose(Axis.YP.rotationDegrees(180.0F - state.yRot));
+        *///?}
         poseStack.scale(-1.0F, -1.0F, 1.0F);
         poseStack.translate(0.0F, -1.501F, 0.0F);
 
@@ -88,19 +88,19 @@ public class RoverRenderer extends EntityRenderer<RoverEntity, RoverRenderState>
         /*int light = this.light();
         *///?}
         //? if >=26.3 {
-        /*collector.order(0).submitModel(this.hull, state, poseStack, this.hull.renderType(TEXTURE), light, OverlayTexture.NO_OVERLAY, -1);
-        *///?} else {
-        collector.order(0).submitModel(this.hull, state, poseStack, this.hull.renderType(TEXTURE),
+        collector.order(0).submitModel(this.hull, state, poseStack, this.hull.renderType(TEXTURE), light, OverlayTexture.NO_OVERLAY, -1);
+        //?} else {
+        /*collector.order(0).submitModel(this.hull, state, poseStack, this.hull.renderType(TEXTURE),
                 light, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
-        //?}
+        *///?}
         if (state.lit) {
             this.glow.setupAnim(state);
             //? if >=26.3 {
-            /*collector.order(1).submitModel(this.glow, state, poseStack, this.glow.renderType(GLOW), FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
-            *///?} else {
-            collector.order(1).submitModel(this.glow, state, poseStack, this.glow.renderType(GLOW),
+            collector.order(1).submitModel(this.glow, state, poseStack, this.glow.renderType(GLOW), FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            //?} else {
+            /*collector.order(1).submitModel(this.glow, state, poseStack, this.glow.renderType(GLOW),
                     FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
-            //?}
+            *///?}
         }
 
         poseStack.popPose();

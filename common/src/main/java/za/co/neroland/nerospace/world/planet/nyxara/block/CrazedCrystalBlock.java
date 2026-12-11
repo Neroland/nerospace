@@ -57,11 +57,11 @@ public class CrazedCrystalBlock extends PlacedFlagBlock {
         server.sendParticles(new BlockParticleOption(ParticleTypes.BLOCK, state), pos.getX() + 0.5, pos.getY() + 1.0,
                 pos.getZ() + 0.5, ShatterRules.PARTICLES, 0.4, 0.1, 0.4, 0.05);
         //? if >=26.4 {
-        /*server.playSound(null, pos, SoundEvents.GLASS.breakSound().orElseThrow().value(),
+        server.playSound(null, pos, SoundEvents.GLASS.breakSound().orElseThrow().value(),
                 SoundSource.BLOCKS, 1.0F, 0.8F);
-        *///?} else {
-        server.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.0F, 0.8F);
-        //?}
+        //?} else {
+        /*server.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.0F, 0.8F);
+        *///?}
         for (BlockPos p : cascade(server, pos)) {
             server.destroyBlock(p, true, entity);
         }

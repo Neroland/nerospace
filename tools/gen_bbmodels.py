@@ -51,7 +51,7 @@ BLOCKS = ["nerosium_ore", "deepslate_nerosium_ore", "nerosium_block",
           "battery", "creative_battery", "fluid_tank", "creative_fluid_tank",
           "gas_tank", "creative_gas_tank", "item_store", "creative_item_store",
           "docking_port", "landing_pod",
-          "star_guide", "launch_gantry", "sentry_test",
+          "star_guide", "launch_gantry",
           "quarry_controller", "quarry_landmark", "quarry_frame", "trash_can",
           "solar_panel_t1", "solar_panel_t1_base",
           "solar_panel_t2", "solar_panel_t2_base",
@@ -66,7 +66,7 @@ ITEMS = ["nerosium_ingot", "nerosium_dust", "raw_nerosium", "nerosium_pickaxe",
          "station_compass", "greenxertz_compass", "cindara_compass", "glacira_compass",
          "luna_compass", "mars_compass", "nyxara_compass", "europa_compass", "titan_compass",
          "star_guide_book", "station_charter",
-         "frame_casing", "speed_module", "efficiency_module", "fortune_module", "silk_touch_module",
+         "frame_casing", "fortune_module", "silk_touch_module",
          "alien_fragment", "alien_tech_scrap", "alien_core", "meteor_tracker", "meteor_caller"]
 
 # Entity bbmodels are NOT generated here any more (art overhaul A3): `tools/model_sync.py` owns

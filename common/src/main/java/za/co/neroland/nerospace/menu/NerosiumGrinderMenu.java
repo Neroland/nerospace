@@ -31,10 +31,10 @@ public class NerosiumGrinderMenu extends AbstractContainerMenu {
         this.data = data;
 
         //? if >=26.4 {
-        /*this.addSlot(new Slot(container, NerosiumGrinderBlockEntity.INPUT_SLOT, 56, 35, Slot.Section.INPUT) {
-        *///?} else {
-        this.addSlot(new Slot(container, NerosiumGrinderBlockEntity.INPUT_SLOT, 56, 35) {
-        //?}
+        this.addSlot(new Slot(container, NerosiumGrinderBlockEntity.INPUT_SLOT, 56, 35, Slot.Section.INPUT) {
+        //?} else {
+        /*this.addSlot(new Slot(container, NerosiumGrinderBlockEntity.INPUT_SLOT, 56, 35) {
+        *///?}
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return NerosiumGrinderBlockEntity.isGrindableInput(stack);
@@ -44,10 +44,10 @@ public class NerosiumGrinderMenu extends AbstractContainerMenu {
         int[][] outputXY = { { 116, 35 }, { 134, 35 }, { 116, 53 }, { 134, 53 } };
         for (int i = 0; i < NerosiumGrinderBlockEntity.OUTPUT_COUNT; i++) {
             //? if >=26.4 {
-            /*this.addSlot(new Slot(container, NerosiumGrinderBlockEntity.OUTPUT_START + i, outputXY[i][0], outputXY[i][1], Slot.Section.RESULT) {
-            *///?} else {
-            this.addSlot(new Slot(container, NerosiumGrinderBlockEntity.OUTPUT_START + i, outputXY[i][0], outputXY[i][1]) {
-            //?}
+            this.addSlot(new Slot(container, NerosiumGrinderBlockEntity.OUTPUT_START + i, outputXY[i][0], outputXY[i][1], Slot.Section.RESULT) {
+            //?} else {
+            /*this.addSlot(new Slot(container, NerosiumGrinderBlockEntity.OUTPUT_START + i, outputXY[i][0], outputXY[i][1]) {
+            *///?}
                 @Override
                 public boolean mayPlace(ItemStack stack) {
                     return false;
@@ -57,18 +57,18 @@ public class NerosiumGrinderMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 //? if >=26.4 {
-                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
-                *///?} else {
-                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
-                //?}
+                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
+                //?} else {
+                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                *///?}
             }
         }
         for (int col = 0; col < 9; col++) {
             //? if >=26.4 {
-            /*this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 142, Slot.Section.HOTBAR));
-            *///?} else {
-            this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 142));
-            //?}
+            this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 142, Slot.Section.HOTBAR));
+            //?} else {
+            /*this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 142));
+            *///?}
         }
         this.addDataSlots(data);
     }

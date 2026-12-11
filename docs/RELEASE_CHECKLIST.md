@@ -102,11 +102,12 @@ Project: <https://www.curseforge.com/minecraft/mc-mods/nerospace>
 On the **final release candidate jar** (not a dev run):
 
 1. Launch a normal client with the jar in `mods/`, create/join a world.
-2. `/give @s nerospace:sentry_test`, place it. Chat should confirm the event was sent.
-3. Check the Sentry dashboard (environment **production**, release `nerospace@1.0.0`) for the
-   synthetic "Sentry test block" event — confirm **no IP, no username, no home-dir paths**.
-4. Set `telemetryEnabled = false` in `config/nerospace-common.toml`, reload/restart, place the block
-   again — chat must say telemetry is disabled and **nothing** must arrive in Sentry.
+2. `/give @s nerolandcore:sentry_test` (Neroland Core's diagnostic block; Nerospace no longer has its
+   own), place it. Chat should confirm the event was sent.
+3. Check Neroland Core's Sentry project for the synthetic test-block event — confirm **no IP, no
+   username, no home-dir paths**.
+4. Set `telemetryEnabled = false` in Core's config, restart, place the block again — chat must say
+   telemetry is disabled and **nothing** must arrive in Sentry.
 5. Re-enable telemetry, delete the block. Done — tick the §6 release-jar Sentry test box.
 
 ### 9.3 Go-live order (the push that publishes)

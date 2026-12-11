@@ -56,20 +56,20 @@ public class PipeConfigScreen extends AbstractContainerScreen<PipeConfigMenu> {
     }
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     public void extractContents(GuiGraphicsExtractor extractor) {
         drawBackdrop(extractor);
         super.extractContents(extractor);
         drawOverlay(extractor);
     }
-    *///?} else if >=26.1 {
-    @Override
+    //?} else if >=26.1 {
+    /*@Override
     public void extractContents(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
         drawBackdrop(extractor);
         super.extractContents(extractor, mouseX, mouseY, partialTick);
         drawOverlay(extractor);
     }
-    //?} else {
+    *///?} else {
     /*// Before 26.1: backdrop as the container background, overlay on top of slots/labels, tooltip drawn here.
     @Override
     public void render(GuiGraphicsExtractor extractor, int mouseX, int mouseY, float partialTick) {
@@ -129,12 +129,12 @@ public class PipeConfigScreen extends AbstractContainerScreen<PipeConfigMenu> {
     }
 
     //? if >=26.4 {
-    /*@Override
-    protected void extractLabels(GuiGraphicsExtractor extractor) {
-    *///?} else {
     @Override
+    protected void extractLabels(GuiGraphicsExtractor extractor) {
+    //?} else {
+    /*@Override
     protected void extractLabels(GuiGraphicsExtractor extractor, int mouseX, int mouseY) {
-    //?}
+    *///?}
         extractor.text(this.font, this.title, this.titleLabelX, this.titleLabelY, TITLE, false);
         extractor.text(this.font, this.playerInventoryTitle, this.inventoryLabelX, this.inventoryLabelY, SUBTLE, false);
     }

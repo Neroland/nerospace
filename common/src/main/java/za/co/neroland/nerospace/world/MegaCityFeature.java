@@ -1,8 +1,8 @@
 package za.co.neroland.nerospace.world;
 
 //? if <26.3 {
-import com.mojang.serialization.Codec;
-//?}
+/*import com.mojang.serialization.Codec;
+*///?}
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -16,9 +16,9 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.level.levelgen.feature.Feature;
 //? if <26.3 {
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+/*import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-//?}
+*///?}
 
 import za.co.neroland.nerospace.registry.ModBlocks;
 import za.co.neroland.nerospace.registry.ModEntities;
@@ -32,10 +32,10 @@ import za.co.neroland.nerospace.registry.ModItems;
  * the feature's 3×3-chunk region.
  */
 //? if >=26.3 {
-/*public class MegaCityFeature implements Feature {
-*///?} else {
-public class MegaCityFeature extends Feature<NoneFeatureConfiguration> {
-//?}
+public class MegaCityFeature implements Feature {
+//?} else {
+/*public class MegaCityFeature extends Feature<NoneFeatureConfiguration> {
+*///?}
 
     private static final int WALL_R = MegaCityLayout.WALL_R;   // 41x41 footprint
     private static final int WALL_H = 6;
@@ -44,7 +44,7 @@ public class MegaCityFeature extends Feature<NoneFeatureConfiguration> {
     private static final int KEEP_R = MegaCityLayout.KEEP_R;
 
     //? if >=26.3 {
-    /*// Minecraft 26.3+: features are data-driven values; this configuration-free type has one instance.
+    // Minecraft 26.3+: features are data-driven values; this configuration-free type has one instance.
     public static final MegaCityFeature INSTANCE = new MegaCityFeature();
     public static final com.mojang.serialization.MapCodec<MegaCityFeature> CODEC = com.mojang.serialization.MapCodec.unit(INSTANCE);
 
@@ -52,25 +52,25 @@ public class MegaCityFeature extends Feature<NoneFeatureConfiguration> {
     public com.mojang.serialization.MapCodec<? extends Feature> codec() {
         return CODEC;
     }
-    *///?}
+    //?}
     //? if <26.3 {
-    public MegaCityFeature(Codec<NoneFeatureConfiguration> codec) {
+    /*public MegaCityFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
     }
-    //?}
+    *///?}
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     public boolean place(WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, RandomSource rand,
             BlockPos o) {
         return generate(level, rand, o);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
         return generate(ctx.level(), ctx.random(), ctx.origin());
     }
-    //?}
+    *///?}
 
     /** Version-neutral body shared by both feature APIs. */
     private boolean generate(WorldGenLevel level, RandomSource rand, BlockPos origin) {

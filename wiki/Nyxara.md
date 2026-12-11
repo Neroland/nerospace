@@ -28,7 +28,7 @@ The planet is divided by **east–west position** (block X), not by climate:
 | Region | Where | What you find |
 |---|---|---|
 | **Dayside** | west of the band (−X) | sun-bleached crystal plains: Sunglass Crystal, patches of Crazed Crystal, drifts of loose shards, Dawnband; hot and irradiated |
-| **Twilight Band** | centred on the landing point (X = 0) | the habitable strip: violet Twilight Crystal fields with rose patches, Crystal Spire forests (some tipped with a Nyx Prism), crystal clusters, geode hollows, Void Crystal outcrops, Dawnband Stone, the Duskborn |
+| **Twilight Band** | centred on the landing point (X = 0) | the habitable strip: violet Twilight Crystal fields with rose patches, Crystal Spire forests (some tipped with a Nyx Prism), crystal clusters, geode hollows, Void Crystal Cluster outcrops, Dawnband Stone, the Duskborn |
 | **Nightside** | east of the band (+X) | frozen dark: Smoke Crystal ground, flat Mirror Crystal lakes, Shadow Lichen in caves, Voidglass Ore, deep Gravity Shard deposits |
 
 Nyxara reads as crystal, not stone. The ground of every region is a few blocks of glassy crystal; Nyx Stone lies
@@ -48,9 +48,9 @@ shape: its hills and valleys do not line up with the Overworld's.
 - **Shadow Lichen**: spreads across nearby surfaces, but only where the light level is 3 or lower. A torch stops it.
   It is capped per chunk. During a flare it withers away and drops nothing. Shear it for **Night Fibre** (three
   Night Fibre make a string).
-- **Void Crystal**: purple crystal that glows at light 10. It bends beams: it is in the block tag
+- **Void Crystal Cluster**: purple crystal that glows at light 10. It bends beams: it is in the block tag
   `#nerospace:beam_refractors`, which other mods can read. Mine it with Silk Touch to keep it. Otherwise it drops a
-  **Void Shard**. Four shards craft a crystal. Void Crystals above a station [Telescope](Orbital-Stations) extend its view.
+  **Void Shard**. Four shards craft a crystal. Void Crystal Clusters above a station [Telescope](Orbital-Stations) extend its view.
 - **Voidglass Ore**: drops **Voidglass** (Fortune helps). Four Voidglass around a glass pane make a **Voidglass Lens**.
 - **Gravity Shard Block**: makes entities in the 3×5×3 column above it weightless with a slow upward drift (about
   Levitation I), whether you placed it or found it in the wild. Leave the column to come down. Nine **Gravity
@@ -58,7 +58,7 @@ shape: its hills and valleys do not line up with the Overworld's.
 
 ### Crystal blocks
 
-The crystal blocks have translucent surfaces. Void Crystal pulses gently, while Smoke and Mirror Crystal have animated highlights.
+The crystal blocks have translucent surfaces. Void Crystal Cluster pulses gently, while Smoke and Mirror Crystal have animated highlights.
 
 Most crystal drops itself. The glassy pieces (Crazed Crystal, Mirror Crystal, the Nyx Prism, full clusters, Shard
 Drift) break into **Crystal Shards** unless you use Silk Touch. Four Crystal Shards craft a Twilight Crystal, so the
@@ -72,7 +72,7 @@ ground is buildable without Silk Touch.
 | **Twilight Crystal** | Twilight Band ground | Glows with the sky light it soaks up: light up to 7 under the open sky, dark underground. It re-reads the sky only when it is placed or something next to it changes, so a freshly generated shallow cave floor can still glow until you disturb it |
 | **Rose Crystal** | Twilight Band patches, geodes | Lights up (light 9) for three seconds where a player steps on it, so your trail glows behind you. Idle light 2 |
 | **Crystal Spire** | Twilight Band forests | Translucent crystal columns, 4 to 10 blocks tall. Strike one, or hit it with an arrow, and it chimes: the higher up the column, the higher the note |
-| **Nyx Prism** | Tips of some spires; craftable | Glows 6. During a flare it blazes (light 12) and throws a ray of light 6 blocks east, away from the sun. **Stand in a prism beam during a flare at your own risk:** inside the beam the flare raises radiation by two levels instead of one. Counts as a beam refractor, like Void Crystal |
+| **Nyx Prism** | Tips of some spires; craftable | Glows 6. During a flare it blazes (light 12) and throws a ray of light 6 blocks east, away from the sun. **Stand in a prism beam during a flare at your own risk:** inside the beam the flare raises radiation by two levels instead of one. Counts as a beam refractor, like Void Crystal Cluster |
 | **Budding Nyx Crystal** | Geode cores | Grows Nyx Crystal Clusters on its free faces, much faster during a flare. Breaks if a piston pushes it; Silk Touch keeps it, otherwise it drops nothing |
 | **Nyx Crystal Cluster** | Geodes, band ground | Grows in four stages. A full cluster drops two shards to a pickaxe (Fortune adds more) and one to anything else; smaller stages drop nothing |
 | **Smoke Crystal** | Nightside ground, lake shores | Hushed crystal: nothing makes a sound walking or landing on it, and it muffles sculk vibrations. Faint inner glow (light 1) |

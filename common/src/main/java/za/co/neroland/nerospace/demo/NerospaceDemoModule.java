@@ -234,10 +234,10 @@ public final class NerospaceDemoModule implements DemoModule {
         net.minecraft.world.entity.decoration.ArmorStand stand = new net.minecraft.world.entity.decoration.ArmorStand(
                 level, at.getX() + 0.5D, at.getY(), at.getZ() + 0.5D);
         //? if >=26.3 {
-        /*stand.setPermanentlyInvulnerable(true);
-        *///?} else {
-        stand.setInvulnerable(true);
-        //?}
+        stand.setPermanentlyInvulnerable(true);
+        //?} else {
+        /*stand.setInvulnerable(true);
+        *///?}
         stand.setYRot(180.0F); // face north, across the row towards the machine line
         SuitDisplay.dress(stand, frame);
         level.addFreshEntity(stand);
@@ -367,10 +367,10 @@ public final class NerospaceDemoModule implements DemoModule {
         float yaw = !Float.isNaN(outpost.yaw()) ? outpost.yaw()
                 : state == null || Float.isNaN(state.yaw()) ? -90.0F : state.yaw();
         //? if >=26.4 {
-        /*float pitch = state == null || Float.isNaN(state.pitch()) ? 0.0F : Math.clamp(state.pitch(), -30.0F, 30.0F);
-        *///?} else {
-        float pitch = state == null || Float.isNaN(state.pitch()) ? 0.0F : Mth.clamp(state.pitch(), -30.0F, 30.0F);
-        //?}
+        float pitch = state == null || Float.isNaN(state.pitch()) ? 0.0F : Math.clamp(state.pitch(), -30.0F, 30.0F);
+        //?} else {
+        /*float pitch = state == null || Float.isNaN(state.pitch()) ? 0.0F : Mth.clamp(state.pitch(), -30.0F, 30.0F);
+        *///?}
 
         // A small observation deck a few blocks above the ground, so nearby slopes do not block the view, on four
         // Station Wall legs.

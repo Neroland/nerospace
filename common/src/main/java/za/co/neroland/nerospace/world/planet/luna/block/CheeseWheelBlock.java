@@ -101,11 +101,11 @@ public class CheeseWheelBlock extends Block {
                 level.setBlock(pos, state.setValue(BITES, next), Block.UPDATE_ALL);
             }
             //? if >=26.4 {
-            /*level.playSound(null, pos, SoundEvents.WOOL.breakSound().orElseThrow().value(),
+            level.playSound(null, pos, SoundEvents.WOOL.breakSound().orElseThrow().value(),
                     SoundSource.BLOCKS, 0.8F, 1.2F);
-            *///?} else {
-            level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 0.8F, 1.2F);
-            //?}
+            //?} else {
+            /*level.playSound(null, pos, SoundEvents.WOOL_BREAK, SoundSource.BLOCKS, 0.8F, 1.2F);
+            *///?}
         }
         return InteractionResult.SUCCESS;
     }

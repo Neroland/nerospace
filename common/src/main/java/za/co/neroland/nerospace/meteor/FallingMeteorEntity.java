@@ -48,8 +48,8 @@ public class FallingMeteorEntity extends Entity {
     private boolean frozen;
 
     //? if <26.3 {
-    private final InterpolationHandler interpolation = new InterpolationHandler(this);
-    //?}
+    /*private final InterpolationHandler interpolation = new InterpolationHandler(this);
+    *///?}
 
     @SuppressWarnings("this-escape")
     public FallingMeteorEntity(EntityType<? extends FallingMeteorEntity> type, Level level) {
@@ -104,16 +104,16 @@ public class FallingMeteorEntity extends Entity {
     }
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     protected InterpolationHandler createInterpolationHandler() {
         return net.minecraft.world.entity.LinearInterpolationHandler.create(this);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public InterpolationHandler getInterpolation() {
         return this.interpolation;
     }
-    //?}
+    *///?}
     //? if <1.21.5 {
     /*@Override
     public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
@@ -131,10 +131,10 @@ public class FallingMeteorEntity extends Entity {
 
         if (level().isClientSide()) {
             //? if <26.3 {
-            if (this.interpolation.hasActiveInterpolation()) {
+            /*if (this.interpolation.hasActiveInterpolation()) {
                 this.interpolation.interpolate();
             }
-            //?}
+            *///?}
             spawnTrail();
             return;
         }

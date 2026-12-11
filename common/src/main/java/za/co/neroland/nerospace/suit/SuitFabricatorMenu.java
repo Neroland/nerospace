@@ -47,10 +47,10 @@ public class SuitFabricatorMenu extends AbstractContainerMenu {
             SuitFlight.flush(server, true);
         }
         //? if >=26.4 {
-        /*this.addSlot(new Slot(this.craft, 0, PIECE_X, SLOT_Y, Slot.Section.CONTAINER) {
-        *///?} else {
-        this.addSlot(new Slot(this.craft, 0, PIECE_X, SLOT_Y) {
-        //?}
+        this.addSlot(new Slot(this.craft, 0, PIECE_X, SLOT_Y, Slot.Section.CONTAINER) {
+        //?} else {
+        /*this.addSlot(new Slot(this.craft, 0, PIECE_X, SLOT_Y) {
+        *///?}
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return SuitView.isSuitStack(stack) || LegacySuitConversion.isLegacyId(
@@ -63,25 +63,25 @@ public class SuitFabricatorMenu extends AbstractContainerMenu {
             }
         });
         //? if >=26.4 {
-        /*this.addSlot(new Slot(this.craft, 1, MODULE_X, SLOT_Y, Slot.Section.CONTAINER));
-        *///?} else {
-        this.addSlot(new Slot(this.craft, 1, MODULE_X, SLOT_Y));
-        //?}
+        this.addSlot(new Slot(this.craft, 1, MODULE_X, SLOT_Y, Slot.Section.CONTAINER));
+        //?} else {
+        /*this.addSlot(new Slot(this.craft, 1, MODULE_X, SLOT_Y));
+        *///?}
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 //? if >=26.4 {
-                /*this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
-                *///?} else {
-                this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
-                //?}
+                this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
+                //?} else {
+                /*this.addSlot(new Slot(inventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                *///?}
             }
         }
         for (int col = 0; col < 9; col++) {
             //? if >=26.4 {
-            /*this.addSlot(new Slot(inventory, col, 8 + col * 18, 142, Slot.Section.HOTBAR));
-            *///?} else {
-            this.addSlot(new Slot(inventory, col, 8 + col * 18, 142));
-            //?}
+            this.addSlot(new Slot(inventory, col, 8 + col * 18, 142, Slot.Section.HOTBAR));
+            //?} else {
+            /*this.addSlot(new Slot(inventory, col, 8 + col * 18, 142));
+            *///?}
         }
         this.addDataSlots(this.data);
     }
@@ -171,10 +171,10 @@ public class SuitFabricatorMenu extends AbstractContainerMenu {
                                 id.substring(colon + 1)));
         item.ifPresent(value -> {
             //? if >=26.3 {
-            /*player.getInventory().placeItemBackInInventory(new ItemStack(value), net.minecraft.util.Prediction.SERVER_ONLY);
-            *///?} else {
-            player.getInventory().placeItemBackInInventory(new ItemStack(value));
-            //?}
+            player.getInventory().placeItemBackInInventory(new ItemStack(value), net.minecraft.util.Prediction.SERVER_ONLY);
+            //?} else {
+            /*player.getInventory().placeItemBackInInventory(new ItemStack(value));
+            *///?}
         });
     }
 

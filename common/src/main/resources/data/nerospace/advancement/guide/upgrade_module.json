@@ -15,7 +15,7 @@
       "conditions": {
         "items": [
           {
-            "items": "nerospace:efficiency_module"
+            "items": "nerolandcore:efficiency_module"
           }
         ]
       },
@@ -45,7 +45,7 @@
       "conditions": {
         "items": [
           {
-            "items": "nerospace:speed_module"
+            "items": "nerolandcore:speed_module"
           }
         ]
       },
@@ -55,7 +55,7 @@
   "display": {
     "description": "Craft an upgrade module — speed, efficiency, fortune, silk touch or evaporator",
     "icon": {
-      "id": "nerospace:speed_module"
+      "id": "nerolandcore:speed_module"
     },
     "title": "Tune It Up"
   },

@@ -9,10 +9,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 
@@ -42,53 +42,53 @@ public final class CindaraContent {
     public static final RegistryEntry<SoftStoneBlock> ASHSTONE = ModBlocks.BLOCKS.register("ashstone",
             key -> new SoftStoneBlock(props(key).mapColor(MapColor.TERRACOTTA_BLACK).strength(1.2F, 3.0F)
                     //? if >=26.4 {
-                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
-                    *///?} else {
-                    .requiresCorrectToolForDrops().sound(SoundType.STONE)));
-                    //?}
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)));
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.STONE)));
+                    *///?}
 
     public static final RegistryEntry<QuenchableHazardBlock> EMBER_CRACKED_ASHSTONE = ModBlocks.BLOCKS.register(
             "ember_cracked_ashstone",
             key -> new QuenchableHazardBlock(props(key).mapColor(MapColor.TERRACOTTA_BLACK).strength(1.5F, 3.0F)
                     //? if >=26.4 {
-                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.STONE).lightLevel(s -> 3),
-                    *///?} else {
-                    .requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(s -> 3),
-                    //?}
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.STONE).lightLevel(s -> 3),
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.STONE).lightLevel(s -> 3),
+                    *///?}
                     () -> ASHSTONE.get().defaultBlockState()));
 
     public static final RegistryEntry<Block> BASALT_SPIRE = ModBlocks.BLOCKS.register("basalt_spire",
             key -> new Block(props(key).mapColor(MapColor.COLOR_BLACK).strength(3.0F, 9.0F)
                     //? if >=26.4 {
-                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE)));
-                    *///?} else {
-                    .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
-                    //?}
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE)));
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+                    *///?}
 
     public static final RegistryEntry<MagmaGlassBlock> MAGMA_GLASS = ModBlocks.BLOCKS.register("magma_glass",
             key -> new MagmaGlassBlock(props(key).mapColor(MapColor.COLOR_ORANGE).strength(0.4F, 1200.0F)
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS).lightLevel(s -> 7).noOcclusion()
-                    *///?} else {
-                    .sound(SoundType.GLASS).lightLevel(s -> 7).noOcclusion()
-                    //?}
+                    .sound(BlockSoundSets.GLASS).lightLevel(s -> 7).noOcclusion()
+                    //?} else {
+                    /*.sound(SoundType.GLASS).lightLevel(s -> 7).noOcclusion()
+                    *///?}
                     .isRedstoneConductor((s, l, p) -> false).isSuffocating((s, l, p) -> false)));
 
     public static final RegistryEntry<WeatherLayerBlock> ASH_LAYER = ModBlocks.BLOCKS.register("ash_layer",
             key -> new WeatherLayerBlock(props(key).mapColor(MapColor.TERRACOTTA_GRAY).replaceable().forceSolidOff()
                     //? if >=26.4 {
-                    /*.randomTicks().strength(0.1F).requiresCorrectToolForDrops().sound(BlockSoundSets.SNOW)));
-                    *///?} else {
-                    .randomTicks().strength(0.1F).requiresCorrectToolForDrops().sound(SoundType.SNOW)));
-                    //?}
+                    .randomTicks().strength(0.1F).requiresCorrectToolForDrops().sound(BlockSoundSets.SNOW)));
+                    //?} else {
+                    /*.randomTicks().strength(0.1F).requiresCorrectToolForDrops().sound(SoundType.SNOW)));
+                    *///?}
 
     public static final RegistryEntry<IgnitingCrustBlock> SULFUR_CRUST = ModBlocks.BLOCKS.register("sulfur_crust",
             key -> new IgnitingCrustBlock(props(key).mapColor(MapColor.COLOR_YELLOW).strength(0.6F, 0.6F)
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.SAND).ignitedByLava(), () -> ASHSTONE.get().defaultBlockState()));
-                    *///?} else {
-                    .sound(SoundType.SAND).ignitedByLava(), () -> ASHSTONE.get().defaultBlockState()));
-                    //?}
+                    .sound(BlockSoundSets.SAND).ignitedByLava(), () -> ASHSTONE.get().defaultBlockState()));
+                    //?} else {
+                    /*.sound(SoundType.SAND).ignitedByLava(), () -> ASHSTONE.get().defaultBlockState()));
+                    *///?}
 
     // --- Block items ---------------------------------------------------------------------------------------
     public static final RegistryEntry<BlockItem> ASHSTONE_ITEM = blockItem("ashstone", ASHSTONE);

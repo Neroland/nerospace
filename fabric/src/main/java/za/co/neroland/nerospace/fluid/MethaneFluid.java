@@ -2,7 +2,7 @@ package za.co.neroland.nerospace.fluid;
 
 // 26.4 has one fluid per liquid; there the common fluid.NerospaceLiquidFluid replaces this class.
 //? if <26.4 {
-import net.minecraft.core.BlockPos;
+/*import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.Item;
@@ -17,11 +17,11 @@ import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
 
 
-/**
+/^*
  * Fabric implementation of Titan's {@code methane} as a vanilla {@link FlowingFluid} subclass, built like
  * {@link RocketFuelFluid}. Low viscosity: it flows fast and far like water (tick delay 5, drop-off 1), never
  * makes new sources, and freezes nothing. The bucket and block resolve lazily through {@code TitanContent}.
- */
+ ^/
 public abstract class MethaneFluid extends FlowingFluid {
 
     @Override
@@ -48,9 +48,9 @@ public abstract class MethaneFluid extends FlowingFluid {
     @Override
     protected boolean canConvertToSource(ServerLevel level) {
     //?} else {
-    /*@Override
+    /^@Override
     protected boolean canConvertToSource(net.minecraft.world.level.Level level) {
-    *///?}
+    ^///?}
         return false;
     }
 
@@ -119,4 +119,4 @@ public abstract class MethaneFluid extends FlowingFluid {
         }
     }
 }
-//?}
+*///?}

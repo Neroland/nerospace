@@ -1,8 +1,8 @@
 package za.co.neroland.nerospace.world;
 
 //? if <26.3 {
-import com.mojang.serialization.Codec;
-//?}
+/*import com.mojang.serialization.Codec;
+*///?}
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -14,9 +14,9 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 //? if <26.3 {
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+/*import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-//?}
+*///?}
 
 import za.co.neroland.nerospace.compat.neroruins.NeroRuinsCompat;
 import za.co.neroland.nerospace.registry.ModBlocks;
@@ -29,13 +29,13 @@ import za.co.neroland.nerospace.registry.ModItems;
  * Precursor Trail waypoint; see {@link NeroRuinsCompat}.
  */
 //? if >=26.3 {
-/*public class RuinFeature implements Feature {
-*///?} else {
-public class RuinFeature extends Feature<NoneFeatureConfiguration> {
-//?}
+public class RuinFeature implements Feature {
+//?} else {
+/*public class RuinFeature extends Feature<NoneFeatureConfiguration> {
+*///?}
 
     //? if >=26.3 {
-    /*// Minecraft 26.3+: features are data-driven values; this configuration-free type has one instance.
+    // Minecraft 26.3+: features are data-driven values; this configuration-free type has one instance.
     public static final RuinFeature INSTANCE = new RuinFeature();
     public static final com.mojang.serialization.MapCodec<RuinFeature> CODEC = com.mojang.serialization.MapCodec.unit(INSTANCE);
 
@@ -43,25 +43,25 @@ public class RuinFeature extends Feature<NoneFeatureConfiguration> {
     public com.mojang.serialization.MapCodec<? extends Feature> codec() {
         return CODEC;
     }
-    *///?}
+    //?}
     //? if <26.3 {
-    public RuinFeature(Codec<NoneFeatureConfiguration> codec) {
+    /*public RuinFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
     }
-    //?}
+    *///?}
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     public boolean place(WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, RandomSource rand,
             BlockPos o) {
         return generate(level, rand, o);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
         return generate(ctx.level(), ctx.random(), ctx.origin());
     }
-    //?}
+    *///?}
 
     /** Version-neutral body shared by both feature APIs. */
     private boolean generate(WorldGenLevel level, RandomSource rand, BlockPos o) {

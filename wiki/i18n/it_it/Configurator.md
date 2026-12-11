@@ -34,4 +34,4 @@ Mentre hai in mano il Configuratore, ogni Tubo universale **colora le sue sei fa
 
 ## Dettagli
 
-- ID: `nerospace:configurator` · Dimensione della pila: 1
+- ID: `nerolandcore:configurator` · Dimensione della pila: 1

@@ -8,10 +8,10 @@ import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //? if >=26.4 {
-/*import net.minecraft.client.gui.GuiPipeline;
-*///?} else {
-import net.minecraft.client.renderer.RenderPipelines;
-//?}
+import net.minecraft.client.gui.GuiPipeline;
+//?} else {
+/*import net.minecraft.client.renderer.RenderPipelines;
+*///?}
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
@@ -70,12 +70,12 @@ public final class DestinationPanel {
     public static void icon(GuiGraphicsExtractor g, Identifier texture, int textureSize, int x, int y, int size,
             int argb) {
         //? if >=26.4 {
-        /*g.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, size, size, textureSize, textureSize, textureSize,
+        g.blit(GuiPipeline.TEXTURED, texture, x, y, 0, 0, size, size, textureSize, textureSize, textureSize,
                 textureSize, argb);
-        *///?} else if >=1.21.2 {
-        g.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, size, size, textureSize, textureSize, textureSize,
+        //?} else if >=1.21.2 {
+        /*g.blit(RenderPipelines.GUI_TEXTURED, texture, x, y, 0, 0, size, size, textureSize, textureSize, textureSize,
                 textureSize, argb);
-        //?} else {
+        *///?} else {
         /*// 1.21.1 blit has no tint argument: the tint is the shader colour around the draw.
         com.mojang.blaze3d.systems.RenderSystem.setShaderColor(((argb >> 16) & 0xFF) / 255.0F,
                 ((argb >> 8) & 0xFF) / 255.0F, (argb & 0xFF) / 255.0F, ((argb >>> 24) & 0xFF) / 255.0F);

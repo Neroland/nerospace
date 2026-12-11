@@ -34,4 +34,4 @@
 
 ## 详细信息
 
-- ID：`nerospace:configurator` · 堆叠上限：1
+- ID：`nerolandcore:configurator` · 堆叠上限：1

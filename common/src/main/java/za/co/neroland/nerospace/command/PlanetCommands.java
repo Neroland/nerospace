@@ -15,10 +15,10 @@ import java.util.concurrent.CompletableFuture;
 import net.minecraft.commands.CommandSourceStack;
 import net.minecraft.commands.Commands;
 //? if >=26.4 {
-/*import net.minecraft.commands.suggestions.SuggestionContext;
-*///?} else {
-import net.minecraft.commands.SharedSuggestionProvider;
-//?}
+import net.minecraft.commands.suggestions.SuggestionContext;
+//?} else {
+/*import net.minecraft.commands.SharedSuggestionProvider;
+*///?}
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
@@ -60,11 +60,11 @@ public final class PlanetCommands {
         return Commands.literal("nerospace")
                 .then(Commands.literal("clock")
                         //? if >=26.4 {
-                        /*.requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+                        .requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
                 net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
-                        *///?} else {
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        //?}
+                        //?} else {
+                        /*.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        *///?}
                         .then(Commands.argument("planet", CommandArguments.word())
                                 .suggests(CommandArguments.suggest(PlanetCommands::suggestPlanets))
                                 .executes(ctx -> run(ctx, "clock get", () -> clockGet(ctx)))
@@ -79,11 +79,11 @@ public final class PlanetCommands {
                                         .executes(ctx -> run(ctx, "clock thaw", () -> clockFreeze(ctx, false))))))
                 .then(Commands.literal("weather")
                         //? if >=26.4 {
-                        /*.requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+                        .requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
                 net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
-                        *///?} else {
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        //?}
+                        //?} else {
+                        /*.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        *///?}
                         .then(Commands.argument("planet", CommandArguments.word())
                                 .suggests(CommandArguments.suggest(PlanetCommands::suggestPlanets))
                                 .executes(ctx -> run(ctx, "weather get", () -> weatherGet(ctx)))
@@ -103,10 +103,10 @@ public final class PlanetCommands {
             SuggestionsBuilder builder) {
         var server = ctx.getSource().getServer();
         //? if >=26.4 {
-        /*return SuggestionContext.suggest(Planets.ALL.stream()
-        *///?} else {
-        return SharedSuggestionProvider.suggest(Planets.ALL.stream()
-        //?}
+        return SuggestionContext.suggest(Planets.ALL.stream()
+        //?} else {
+        /*return SharedSuggestionProvider.suggest(Planets.ALL.stream()
+        *///?}
                 .filter(p -> p.isAvailable(server)).map(PlanetDefinition::langId), builder);
     }
 
@@ -237,11 +237,11 @@ public final class PlanetCommands {
     static LiteralArgumentBuilder<CommandSourceStack> gallerySky() {
         return Commands.literal("sky")
                 //? if >=26.4 {
-                /*.requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+                .requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
                 net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
-                *///?} else {
-                .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                //?}
+                //?} else {
+                /*.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                *///?}
                 .executes(ctx -> run(ctx, "gallery sky", () -> skyList(ctx)))
                 .then(Commands.literal("reset")
                         .executes(ctx -> run(ctx, "gallery sky reset", () -> skyReset(ctx, false)))
@@ -267,10 +267,10 @@ public final class PlanetCommands {
             return builder.buildFuture();
         }
         //? if >=26.4 {
-        /*return SuggestionContext.suggest(GallerySkyStates.names(planet), builder);
-        *///?} else {
-        return SharedSuggestionProvider.suggest(GallerySkyStates.names(planet), builder);
-        //?}
+        return SuggestionContext.suggest(GallerySkyStates.names(planet), builder);
+        //?} else {
+        /*return SharedSuggestionProvider.suggest(GallerySkyStates.names(planet), builder);
+        *///?}
     }
 
     private static int skyList(CommandContext<CommandSourceStack> ctx) {

@@ -17,8 +17,8 @@ A reference for Nerospace's non-block items. (Blocks have their own pages — se
 | **Deuterium Shard** | From Deuterium Ice in [Europa](Europa)'s ice shell; four around a Titanium Ingot craft two **Deuterium Cells**. |
 | **Deuterium Cell** | Strong fuel: 8 000 ticks in the [Combustion Generator](Combustion-Generator); also crafts Rocket Fuel Canisters (2 cells + blaze powder + an iron ingot → 2). |
 | **Oxidant Crystal** | From Oxidant Ice on Europa's surface; the [Fuel Refinery](Fuel-Refinery) turns one into 400 mB of oxygen. |
-| **Brine Salt** | From Brine Salt Ore, Lineae Salt, a Brine Bucket and Europa's creatures; 4 + 1 Sulfur → 2 Perchlorate Oxidiser. |
-| **Raw Vent Sulfide** | From Vent Sulfide Ore mined wet and from Smoker Chimneys; smelts into copper, grinds into Sulfur. |
+| **Brine Salt** | From Brine Salt Ore, Lineae Salt, a Brine Bucket and Europa's creatures; 4 + 1 Sulfur Dust → 2 Perchlorate Oxidiser. |
+| **Raw Vent Sulfide** | From Vent Sulfide Ore mined wet and from Smoker Chimneys; smelts into copper, grinds into Sulfur Dust. |
 | **Brine Bucket** | Picks up and places Brine (a block, not a fluid: pipes and dispensers do not move it); crafts into 3 Brine Salt. |
 | **Alien Fragment** | Common loot from a [Meteor Core](Meteor-Core); future scanner feedstock. |
 | **Alien Tech Scrap** | Uncommon meteor loot; future upgrade crafting. |
@@ -30,7 +30,7 @@ A reference for Nerospace's non-block items. (Blocks have their own pages — se
 
   3 Nerosium Ingots over two sticks (standard pickaxe pattern).
 
-- **[Configurator](Configurator)** — the pipe-network tool: per-face × per-layer I/O modes, with a
+- **[Configurator](Configurator)** (Neroland Core) — the pipe-network tool: per-face × per-layer I/O modes, with a
 
   full configuration panel on sneak-right-click.
 
@@ -98,7 +98,7 @@ engage. See **[Oxygen Suit](Oxygen-Suit)** for the full page.
   Oxidiser, or more cheaply around a **Rover Chassis** salvaged from a Mars Rover Wreck. Right-click to get in,
   sneak and right-click for the cargo bay, sneak and punch to pack it up.
 
-- **Cargo Crate** — not craftable: the manifest of a cargo flight that could not be delivered in time,
+- **Cargo Parcel** — not craftable: the manifest of a cargo flight that could not be delivered in time,
 
   dropped at the destination so nothing is lost. Right-click to unpack.
 

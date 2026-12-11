@@ -3,23 +3,23 @@ package za.co.neroland.nerospace.mixin.sky;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Pseudo;
 //? if >=26.1 <26.4 {
-import org.spongepowered.asm.mixin.injection.At;
+/*import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 import za.co.neroland.nerospace.client.sky.PlanetSkyDraw;
-//?}
+*///?}
 //? if >=26.3 <26.4 {
 /*import com.mojang.renderpearl.api.buffers.GpuBufferSlice;
 
 import net.minecraft.client.renderer.state.level.SkyRenderState;
 *///?} else if >=26.1 <26.3 {
-import org.spongepowered.asm.mixin.Unique;
+/*import org.spongepowered.asm.mixin.Unique;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
 import net.minecraft.world.level.MoonPhase;
-//?}
+*///?}
 
 /**
  * Draws the planet sky in place of the vanilla sky on Minecraft 26.1 and later, through the shared
@@ -49,7 +49,7 @@ public abstract class SkyRendererPlanetMixin {
         }
     }
     *///?} else if >=26.1 <26.3 {
-    // Whether the planet sky replaced this frame's sky; written by the first call of every sky pass.
+    /*// Whether the planet sky replaced this frame's sky; written by the first call of every sky pass.
     @Unique
     private static boolean nerospace$handled;
 
@@ -103,5 +103,5 @@ public abstract class SkyRendererPlanetMixin {
             ci.cancel();
         }
     }
-    //?}
+    *///?}
 }

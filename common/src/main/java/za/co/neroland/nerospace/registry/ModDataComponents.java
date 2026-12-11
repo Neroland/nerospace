@@ -18,13 +18,15 @@ import za.co.neroland.nerospace.registry.RegistrationProvider.RegistryEntry;
 //
 // <p>Cross-loader port note: the root's {@code FILTER_ITEM} stored a NeoForge-transfer {@code ItemResource};
 // the multiloader uses a vanilla {@link ItemStack} (the advanced-pipe filter that consumes it is ported on
-// the cross-loader item model). These back the Configurator + Pipe Filter (advanced pipes batch).</p>
+// the cross-loader item model). These back the Pipe Filter (advanced pipes batch).</p>
 public final class ModDataComponents {
 
     public static final RegistrationProvider<DataComponentType<?>> COMPONENTS =
             RegistrationProvider.get(Registries.DATA_COMPONENT_TYPE, NerospaceCommon.MOD_ID);
 
-    // Index into the pipe resource layers — which layer the Configurator is editing.
+    // Index into the pipe resource layers — which layer the old Nerospace Configurator was editing. That item
+    // is now Neroland Core's nerolandcore:configurator and nothing reads this component any more: it stays
+    // registered only so old saves (stacks that still carry it) load without an unknown-component error.
     public static final RegistryEntry<DataComponentType<Integer>> SELECTED_PIPE_TYPE =
             COMPONENTS.register("selected_pipe_type", key -> DataComponentType.<Integer>builder()
                     .persistent(Codec.intRange(0, 3))

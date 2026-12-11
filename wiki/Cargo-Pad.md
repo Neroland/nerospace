@@ -80,7 +80,7 @@ On arrival the rocket materialises on the destination pad and unloads one stack 
 keep up. If the destination is not loaded, the flight waits — Nerospace never loads a chunk to deliver.
 If the destination pad is gone, another rocket is docked on it, or its hold is full, the flight
 **holds** and retries every 30 seconds (`cargoHoldRetrySeconds`); after 30 minutes of holding
-(`cargoHoldTimeoutMinutes`) the remaining cargo is dropped as a **Cargo Crate** item at the destination
+(`cargoHoldTimeoutMinutes`) the remaining cargo is dropped as a **Cargo Parcel** item at the destination
 position. Cargo is never deleted. Right-click a crate to unpack it.
 
 Comparator output follows the hold's fill level.
