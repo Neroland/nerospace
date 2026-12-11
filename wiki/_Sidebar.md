@@ -62,6 +62,7 @@
 - [Quarry Setup Guide](Quarry-Setup-Guide)
 - [Quarry Controller](Quarry-Controller)
 - [Quarry Landmark](Quarry-Landmark)
+- [Tunnel Bore](Tunnel-Bore)
 - [Upgrade Modules](Upgrade-Modules)
 
 **Logistics**

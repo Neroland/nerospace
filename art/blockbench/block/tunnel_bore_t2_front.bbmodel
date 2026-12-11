@@ -1,0 +1,136 @@
+{
+  "meta": {
+    "format_version": "4.10",
+    "model_format": "java_block",
+    "box_uv": false
+  },
+  "name": "tunnel_bore_t2_front",
+  "model_identifier": "",
+  "visible_box": [
+    1,
+    1,
+    0
+  ],
+  "variable_placeholders": "",
+  "variable_placeholder_buttons": [],
+  "timeline_setups": [],
+  "unhandled_root_fields": {},
+  "resolution": {
+    "width": 16,
+    "height": 16
+  },
+  "elements": [
+    {
+      "name": "tunnel_bore_t2_front",
+      "box_uv": false,
+      "rescale": false,
+      "locked": false,
+      "render_order": "default",
+      "allow_mirror_modeling": true,
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "autouv": 0,
+      "color": 0,
+      "origin": [
+        8,
+        8,
+        8
+      ],
+      "uv_offset": [
+        0,
+        0
+      ],
+      "faces": {
+        "north": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "east": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "south": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "west": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "up": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        },
+        "down": {
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "texture": 0
+        }
+      },
+      "type": "cube",
+      "uuid": "bd382a1f-402d-4d9b-988c-17005dc0d517"
+    }
+  ],
+  "outliner": [
+    "bd382a1f-402d-4d9b-988c-17005dc0d517"
+  ],
+  "textures": [
+    {
+      "path": "/home/user/nerospace/common/src/main/resources/assets/nerospace/textures/block/tunnel_bore_t2_front.png",
+      "name": "tunnel_bore_t2_front.png",
+      "folder": "block",
+      "namespace": "nerospace",
+      "id": "0",
+      "particle": true,
+      "render_mode": "default",
+      "render_sides": "auto",
+      "frame_time": 1,
+      "frame_order_type": "loop",
+      "frame_order": "",
+      "frame_interpolate": false,
+      "visible": true,
+      "mode": "bitmap",
+      "saved": true,
+      "uuid": "5f2eb87d-efb4-417b-8e4a-9a89be544211",
+      "relative_path": "../../../common/src/main/resources/assets/nerospace/textures/block/tunnel_bore_t2_front.png",
+      "source": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAYAAAAf8/9hAAABZ0lEQVR4nKWTsWvCQBTGf0pxKCGIBMlQpIMUKaWDQ/8MJ6fgX+AkmRwyZnAKmTp1cJBMHaSDf4FTxiAipUMJHQ4JoUimLnYIdya1BaXfctx73919773vKtN5tOcfuADwXBtN0wHIsp1KponA9QM816bd6bL7TADYihhN04nfX6kCtDtdzKs2WbbDdjzSRKjDzsgiTQS9/oDNKmQr4tJDVQDx8QaA7Xg4I0spWA8jrK8xgIrbjkfTbJVLAOj1B6XDf0FyWtc3pInIFRQTp8D1Ay61+kGB3JwKZ2TRMMzDBZtViOsHrIdRiXj7eA+ANRyX4kFtovpVlZLOLUHyK9N5tPdcmzQRR0Q5gaA2Ocp17h7YrMJDE10/OFkBoPxQBdA0/ewSpBeUgoZhnqRCWrukAHI7z558RYK8djkJGX95nql/A4UmAjTNFlsR0zRb6HVDuVPOvGhhvW4QLhe5D+QEfq7hcvFrvIhvkgee7bV7Q94AAAAASUVORK5CYII="
+    }
+  ]
+}

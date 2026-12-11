@@ -59,6 +59,7 @@ import za.co.neroland.nerospace.client.PassiveGeneratorScreen;
 import za.co.neroland.nerospace.client.PipeConfigScreen;
 import za.co.neroland.nerospace.client.HydrationModuleScreen;
 import za.co.neroland.nerospace.client.QuarryScreen;
+import za.co.neroland.nerospace.client.TunnelBoreScreen;
 import za.co.neroland.nerospace.client.RocketScreen;
 import za.co.neroland.nerospace.client.StarGuideScreen;
 import za.co.neroland.nerospace.client.TerraformMonitorScreen;
@@ -309,6 +310,7 @@ public final class NeoForgeClientSetup {
         event.register(ModMenuTypes.FUEL_TANK.get(), FuelTankScreen::new);
         event.register(ModMenuTypes.FUEL_REFINERY.get(), FuelRefineryScreen::new);
         event.register(ModMenuTypes.QUARRY_CONTROLLER.get(), QuarryScreen::new);
+        event.register(ModMenuTypes.TUNNEL_BORE.get(), TunnelBoreScreen::new);
         event.register(ModMenuTypes.TERRAFORMER.get(), TerraformerScreen::new);
         event.register(ModMenuTypes.HYDRATION_MODULE.get(), HydrationModuleScreen::new);
         event.register(ModMenuTypes.TERRAFORM_MONITOR.get(), TerraformMonitorScreen::new);

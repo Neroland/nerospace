@@ -52,6 +52,7 @@ import za.co.neroland.nerospace.client.PassiveGeneratorScreen;
 import za.co.neroland.nerospace.client.PipeConfigScreen;
 import za.co.neroland.nerospace.client.HydrationModuleScreen;
 import za.co.neroland.nerospace.client.QuarryScreen;
+import za.co.neroland.nerospace.client.TunnelBoreScreen;
 import za.co.neroland.nerospace.client.RocketScreen;
 import za.co.neroland.nerospace.client.StarGuideScreen;
 import za.co.neroland.nerospace.client.TerraformMonitorScreen;
@@ -76,6 +77,7 @@ public final class NerospaceFabricClient implements ClientModInitializer {
         menuScreen(ModMenuTypes.FUEL_TANK.get(), FuelTankScreen::new);
         menuScreen(ModMenuTypes.FUEL_REFINERY.get(), FuelRefineryScreen::new);
         menuScreen(ModMenuTypes.QUARRY_CONTROLLER.get(), QuarryScreen::new);
+        menuScreen(ModMenuTypes.TUNNEL_BORE.get(), TunnelBoreScreen::new);
         menuScreen(ModMenuTypes.TERRAFORMER.get(), TerraformerScreen::new);
         menuScreen(ModMenuTypes.HYDRATION_MODULE.get(), HydrationModuleScreen::new);
         menuScreen(ModMenuTypes.TERRAFORM_MONITOR.get(), TerraformMonitorScreen::new);
@@ -96,6 +98,7 @@ public final class NerospaceFabricClient implements ClientModInitializer {
         MenuScreens.register(ModMenuTypes.FUEL_TANK.get(), FuelTankScreen::new);
         MenuScreens.register(ModMenuTypes.FUEL_REFINERY.get(), FuelRefineryScreen::new);
         MenuScreens.register(ModMenuTypes.QUARRY_CONTROLLER.get(), QuarryScreen::new);
+        MenuScreens.register(ModMenuTypes.TUNNEL_BORE.get(), TunnelBoreScreen::new);
         MenuScreens.register(ModMenuTypes.TERRAFORMER.get(), TerraformerScreen::new);
         MenuScreens.register(ModMenuTypes.HYDRATION_MODULE.get(), HydrationModuleScreen::new);
         MenuScreens.register(ModMenuTypes.TERRAFORM_MONITOR.get(), TerraformMonitorScreen::new);

@@ -11,7 +11,6 @@ import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
 import net.minecraft.core.registries.BuiltInRegistries;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.Packet;
@@ -29,8 +28,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.inventory.ContainerData;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.Items;
-import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.LiquidBlock;
@@ -38,7 +35,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.Fluid;
 import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
@@ -49,7 +45,6 @@ import za.co.neroland.nerospace.energy.EnergyBuffer;
 import za.co.neroland.nerospace.energy.NerospaceEnergyStorage;
 import za.co.neroland.nerospace.fluid.FluidTank;
 import za.co.neroland.nerospace.fluid.NerospaceFluidStorage;
-import za.co.neroland.nerospace.platform.FluidLookup;
 import za.co.neroland.nerospace.module.MachineModules;
 import za.co.neroland.nerospace.module.UpgradeModuleItem;
 import za.co.neroland.nerospace.registry.ModBlockEntities;
@@ -91,7 +86,6 @@ public class QuarryControllerBlockEntity extends BlockEntity implements WorldlyC
     public static final int ENERGY_BUFFER = 200_000;
     private static final int FLUID_CAPACITY = 16_000;
     private static final int ENERGY_PER_BLOCK = 40;
-    private static final int MINE_INTERVAL = 10;
     private static final int CLAIM_SCAN_INTERVAL = 5;
     private static final int FRAME_BUILD_INTERVAL = 10;
     private static final int FRAME_BLOCKS_PER_STEP = 1;
@@ -555,10 +549,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements WorldlyC
     }
 
     private long miningInterval(ServerLevel level) {
-        double planet = PlanetMiningProfile.forDimension(level.dimension()).speedMultiplier();
-        double rate = this.tier.baseBlocksPerCycle() * this.modules.speedMultiplier() * planet
-                * NerospaceConfig.machineSpeedMultiplier();
-        return Math.max(1L, Math.round(MINE_INTERVAL / Math.max(0.01, rate)));
+        return MiningSupport.miningInterval(this.tier, this.modules, level.dimension());
     }
 
     private int quarryEnergyPerBlock() {
@@ -567,17 +558,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements WorldlyC
 
     /** Build the synthetic harvest tool reflecting the Silk-Touch / Fortune modules. */
     private ItemStack miningTool(ServerLevel level) {
-        ItemStack tool = new ItemStack(Items.NETHERITE_PICKAXE);
-        var enchantments = level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT);
-        if (this.modules.silkTouch()) {
-            tool.enchant(enchantments.getOrThrow(Enchantments.SILK_TOUCH), 1);
-        } else {
-            int fortune = this.modules.fortuneLevel();
-            if (fortune > 0) {
-                tool.enchant(enchantments.getOrThrow(Enchantments.FORTUNE), fortune);
-            }
-        }
-        return tool;
+        return MiningSupport.miningTool(level, this.modules);
     }
 
     /** Try to buffer all kept drops atomically into the output slots; filtered-out drops are voided. */
@@ -591,40 +572,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements WorldlyC
         if (kept.isEmpty()) {
             return true;
         }
-        ItemStack[] sim = new ItemStack[OUTPUT_SLOTS];
-        for (int i = 0; i < OUTPUT_SLOTS; i++) {
-            sim[i] = this.items.get(OUTPUT_START + i).copy();
-        }
-        for (ItemStack drop : kept) {
-            if (!mergeInto(sim, drop)) {
-                return false;
-            }
-        }
-        for (int i = 0; i < OUTPUT_SLOTS; i++) {
-            this.items.set(OUTPUT_START + i, sim[i]);
-        }
-        return true;
-    }
-
-    private static boolean mergeInto(ItemStack[] slots, ItemStack stack) {
-        for (int i = 0; i < slots.length && !stack.isEmpty(); i++) {
-            ItemStack slot = slots[i];
-            if (!slot.isEmpty() && ItemStack.isSameItemSameComponents(slot, stack)) {
-                int room = Math.min(slot.getMaxStackSize(), 64) - slot.getCount();
-                int moved = Math.min(room, stack.getCount());
-                if (moved > 0) {
-                    slot.grow(moved);
-                    stack.shrink(moved);
-                }
-            }
-        }
-        for (int i = 0; i < slots.length && !stack.isEmpty(); i++) {
-            if (slots[i].isEmpty()) {
-                slots[i] = stack.copy();
-                stack.setCount(0);
-            }
-        }
-        return stack.isEmpty();
+        return MiningSupport.acceptAll(this.items, OUTPUT_START, OUTPUT_SLOTS, kept);
     }
 
     private void spawnDrillFx(ServerLevel level, BlockPos target) {
@@ -651,14 +599,7 @@ public class QuarryControllerBlockEntity extends BlockEntity implements WorldlyC
      *                  all, keeping the buffer free for a fluid the player actually wants
      */
     private void takeFluid(ServerLevel level, BlockPos pos, FluidState fluidState, boolean evaporate) {
-        if (!evaporate) {
-            Fluid fluid = fluidState.getType();
-            // All-or-nothing per source block: a partial fill would leave a fraction of a bucket in the
-            // buffer that no bucket/tank round-trip can ever square up.
-            if (this.fluidBuffer.fill(fluid, 1000, true) >= 1000) {
-                this.fluidBuffer.fill(fluid, 1000, false);
-            }
-        }
+        MiningSupport.absorbSource(this.fluidBuffer, fluidState, evaporate);
         level.removeBlock(pos, false);
     }
 
@@ -682,9 +623,6 @@ public class QuarryControllerBlockEntity extends BlockEntity implements WorldlyC
 
     // --- Auto-eject (items → adjacent vanilla containers) -----------------------
 
-    /** Max mB of buffered fluid pushed to each adjacent fluid store per tick by the auto-eject. */
-    private static final long FLUID_EJECT_RATE = 500L;
-
     private void autoEject(ServerLevel level, BlockPos pos) {
         for (Direction dir : Direction.values()) {
             if (level.getBlockEntity(pos.relative(dir)) instanceof Container target && !(target instanceof QuarryControllerBlockEntity)) {
@@ -697,56 +635,16 @@ public class QuarryControllerBlockEntity extends BlockEntity implements WorldlyC
         pushFluid(level, pos);
     }
 
-    /** Pushes up to {@link #FLUID_EJECT_RATE} mB of the buffered fluid into each adjacent fluid store. */
+    /** Pushes up to {@link MiningSupport#FLUID_EJECT_RATE} mB of the buffered fluid into each adjacent fluid store. */
     private void pushFluid(ServerLevel level, BlockPos pos) {
-        Fluid fluid = this.fluidBuffer.getFluid();
-        if (this.fluidBuffer.getAmount() <= 0 || fluid == Fluids.EMPTY) {
-            return;
-        }
-        for (Direction dir : Direction.values()) {
-            if (this.fluidBuffer.getAmount() <= 0) {
-                break;
-            }
-            NerospaceFluidStorage dest = FluidLookup.INSTANCE.find(level, pos.relative(dir), dir.getOpposite());
-            if (dest == null) {
-                continue;
-            }
-            long offered = Math.min(FLUID_EJECT_RATE, this.fluidBuffer.getAmount());
-            long accepted = dest.fill(fluid, offered, false);
-            if (accepted > 0) {
-                this.fluidBuffer.drain(accepted, false);
-                setChanged();
-            }
+        if (MiningSupport.pushFluid(level, pos, this.fluidBuffer)) {
+            setChanged();
         }
     }
 
     /** Push output stacks into a neighbour container (best-effort merge). */
     private void ejectInto(Container target) {
-        for (int i = 0; i < OUTPUT_SLOTS; i++) {
-            ItemStack stack = this.items.get(OUTPUT_START + i);
-            if (stack.isEmpty()) {
-                continue;
-            }
-            for (int t = 0; t < target.getContainerSize() && !stack.isEmpty(); t++) {
-                if (!target.canPlaceItem(t, stack)) {
-                    continue;
-                }
-                ItemStack dest = target.getItem(t);
-                if (dest.isEmpty()) {
-                    target.setItem(t, stack.copy());
-                    stack.setCount(0);
-                } else if (ItemStack.isSameItemSameComponents(dest, stack)) {
-                    int room = Math.min(dest.getMaxStackSize(), target.getMaxStackSize()) - dest.getCount();
-                    int moved = Math.min(room, stack.getCount());
-                    if (moved > 0) {
-                        dest.grow(moved);
-                        stack.shrink(moved);
-                    }
-                }
-            }
-            this.items.set(OUTPUT_START + i, stack.isEmpty() ? ItemStack.EMPTY : stack);
-        }
-        target.setChanged();
+        MiningSupport.ejectInto(this.items, OUTPUT_START, OUTPUT_SLOTS, target);
         setChanged();
     }
 

@@ -42,6 +42,7 @@ import za.co.neroland.nerospace.client.OxygenHud;
 import za.co.neroland.nerospace.client.PassiveGeneratorScreen;
 import za.co.neroland.nerospace.client.PipeConfigScreen;
 import za.co.neroland.nerospace.client.QuarryScreen;
+import za.co.neroland.nerospace.client.TunnelBoreScreen;
 import za.co.neroland.nerospace.client.RocketScreen;
 import za.co.neroland.nerospace.client.StarGuideScreen;
 import za.co.neroland.nerospace.client.TerraformMonitorScreen;
@@ -274,6 +275,7 @@ public final class ForgeClientSetup {
         screen(ModMenuTypes.FUEL_TANK.get(), FuelTankScreen::new);
         screen(ModMenuTypes.FUEL_REFINERY.get(), FuelRefineryScreen::new);
         screen(ModMenuTypes.QUARRY_CONTROLLER.get(), QuarryScreen::new);
+        screen(ModMenuTypes.TUNNEL_BORE.get(), TunnelBoreScreen::new);
         screen(ModMenuTypes.TERRAFORMER.get(), TerraformerScreen::new);
         screen(ModMenuTypes.HYDRATION_MODULE.get(), HydrationModuleScreen::new);
         screen(ModMenuTypes.TERRAFORM_MONITOR.get(), TerraformMonitorScreen::new);
@@ -294,6 +296,7 @@ public final class ForgeClientSetup {
         MenuScreens.register(ModMenuTypes.FUEL_TANK.get(), FuelTankScreen::new);
         MenuScreens.register(ModMenuTypes.FUEL_REFINERY.get(), FuelRefineryScreen::new);
         MenuScreens.register(ModMenuTypes.QUARRY_CONTROLLER.get(), QuarryScreen::new);
+        MenuScreens.register(ModMenuTypes.TUNNEL_BORE.get(), TunnelBoreScreen::new);
         MenuScreens.register(ModMenuTypes.TERRAFORMER.get(), TerraformerScreen::new);
         MenuScreens.register(ModMenuTypes.HYDRATION_MODULE.get(), HydrationModuleScreen::new);
         MenuScreens.register(ModMenuTypes.TERRAFORM_MONITOR.get(), TerraformMonitorScreen::new);

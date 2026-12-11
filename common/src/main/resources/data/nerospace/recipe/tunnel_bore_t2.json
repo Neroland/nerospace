@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "nerospace:tunnel_bore",
+    "N": "nerospace:nerosium_block"
+  },
+  "pattern": [
+    " N ",
+    "NBN",
+    " N "
+  ],
+  "result": {
+    "id": "nerospace:tunnel_bore_t2"
+  }
+}

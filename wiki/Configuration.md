@@ -138,6 +138,7 @@ Fees go to NeroEconomy's Reserve. Without NeroEconomy these keys do nothing.
 | --- | --- | --- | --- |
 | `quarryMaxSide` | `64` | 4–64 | Longest side (in blocks) of a quarry's landmark area. |
 | `quarryFrameDecayTicks` | `600` | 20–24,000 | Base delay before a left-behind frame block crumbles and drops its casing. Each block waits `base + random(base × 7)` ticks, so with the default the ring falls apart over about 30 s to 4 min. |
+| `tunnelBoreMaxLength` | `128` | 8–128 | Longest tunnel a [Tunnel Bore](Tunnel-Bore) digs. Each tier's own limit (32, 64 or 128 blocks) is cut to this. |
 
 ### Alien villages
 

@@ -295,6 +295,13 @@
 - **Deferred:** a shared remote Maven (GitHub Packages) so CI + other contributors resolve Core without a local
   publish (Maven Local is dev-machine-only).
 
+- **Tunnel Bore: 2026-12-11 for 2.17.0.** Sideways mining in `machine/bore/`: `TunnelBoreBlock` (three tiers on
+  `MinerTier`), `TunnelBoreBlockEntity`, `TunnelBoreMenu`, `client/TunnelBoreScreen`; pure rules in `BoreGeometry`
+  (`BoreGeometryTest`). Shares the quarry's helpers through `machine/quarry/MiningSupport`. Never loads a chunk
+  (`hasChunk`), stops at the world border; claims: on placement it records only the claimed chunk keys on its path
+  that the placer may interact with (Core `ClaimChecks`), no player id. Config `tunnelBoreMaxLength`. Gallery:
+  `buildGalleryTunnelBores`. Wiki `Tunnel-Bore.md`.
+
 ## Wiki — keep `wiki/` updated
 
 - This mod has its own **dedicated wiki** in `wiki/` at the repo root: the player- and

@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "D": "#c:gems/diamond",
+    "F": "nerospace:frame_casing",
+    "I": "#c:ingots/nerosteel",
+    "P": "nerospace:nerosium_pickaxe",
+    "R": "minecraft:redstone_block"
+  },
+  "pattern": [
+    "IPI",
+    "FRF",
+    "IDI"
+  ],
+  "result": {
+    "id": "nerospace:tunnel_bore"
+  }
+}

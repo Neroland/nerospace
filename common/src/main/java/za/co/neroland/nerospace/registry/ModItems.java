@@ -118,6 +118,12 @@ public final class ModItems {
     public static final RegistryEntry<BlockItem> FUEL_REFINERY_ITEM = blockItem("fuel_refinery", ModBlocks.FUEL_REFINERY);
     public static final RegistryEntry<BlockItem> QUARRY_CONTROLLER_ITEM = blockItem("quarry_controller", ModBlocks.QUARRY_CONTROLLER);
     public static final RegistryEntry<BlockItem> QUARRY_LANDMARK_ITEM = blockItem("quarry_landmark", ModBlocks.QUARRY_LANDMARK);
+    public static final RegistryEntry<BlockItem> TUNNEL_BORE_ITEM = ITEMS.register("tunnel_bore",
+            key -> new za.co.neroland.nerospace.machine.bore.TunnelBoreItem(ModBlocks.TUNNEL_BORE.get(), new Item.Properties().setId(key)));
+    public static final RegistryEntry<BlockItem> TUNNEL_BORE_T2_ITEM = ITEMS.register("tunnel_bore_t2",
+            key -> new za.co.neroland.nerospace.machine.bore.TunnelBoreItem(ModBlocks.TUNNEL_BORE_T2.get(), new Item.Properties().setId(key)));
+    public static final RegistryEntry<BlockItem> TUNNEL_BORE_T3_ITEM = ITEMS.register("tunnel_bore_t3",
+            key -> new za.co.neroland.nerospace.machine.bore.TunnelBoreItem(ModBlocks.TUNNEL_BORE_T3.get(), new Item.Properties().setId(key)));
 
     // --- Materials ----------------------------------------------------------
     /** Moved to Neroland Core 1.25.0 ({@code nerolandcore:raw_nerosium}). */
@@ -584,7 +590,7 @@ public final class ModItems {
                         za.co.neroland.nerospace.world.planet.solar.SolarContent.ACID_LINING,
                         za.co.neroland.nerospace.world.planet.solar.SolarContent.PRESSURE_LINING),
                 CreativeModeTabs.FUNCTIONAL_BLOCKS,
-                present(COMBUSTION_GENERATOR_ITEM, NEROSIUM_GRINDER_ITEM, PASSIVE_GENERATOR_ITEM, UNIVERSAL_PIPE_ITEM, OXYGEN_GENERATOR_ITEM, SOLAR_PANEL_ITEM, SOLAR_PANEL_T2_ITEM, SOLAR_PANEL_T3_ITEM, ROCKET_LAUNCH_PAD_ITEM, CARGO_PAD_ITEM, LAUNCH_GANTRY_ITEM, LAUNCH_CONTROLLER_ITEM, FUEL_TANK_ITEM, FUEL_REFINERY_ITEM, QUARRY_CONTROLLER_ITEM, QUARRY_LANDMARK_ITEM, TERRAFORMER_ITEM, HYDRATION_MODULE_ITEM, TERRAFORM_MONITOR_ITEM,
+                present(COMBUSTION_GENERATOR_ITEM, NEROSIUM_GRINDER_ITEM, PASSIVE_GENERATOR_ITEM, UNIVERSAL_PIPE_ITEM, OXYGEN_GENERATOR_ITEM, SOLAR_PANEL_ITEM, SOLAR_PANEL_T2_ITEM, SOLAR_PANEL_T3_ITEM, ROCKET_LAUNCH_PAD_ITEM, CARGO_PAD_ITEM, LAUNCH_GANTRY_ITEM, LAUNCH_CONTROLLER_ITEM, FUEL_TANK_ITEM, FUEL_REFINERY_ITEM, QUARRY_CONTROLLER_ITEM, QUARRY_LANDMARK_ITEM, TUNNEL_BORE_ITEM, TUNNEL_BORE_T2_ITEM, TUNNEL_BORE_T3_ITEM, TERRAFORMER_ITEM, HYDRATION_MODULE_ITEM, TERRAFORM_MONITOR_ITEM,
                         LANDING_POD_ITEM, DOCKING_PORT_ITEM,
                         FORTUNE_MODULE, SILK_TOUCH_MODULE, EVAPORATOR_MODULE,
                         STAR_GUIDE_ITEM));

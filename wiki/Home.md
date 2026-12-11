@@ -42,6 +42,8 @@ Minecraft 1.20.5 on NeoForge requires loader 20.5.21-beta.
      landmarks (or outline it with hand-placed frame blocks) and it strip-mines the whole
      rectangle to bedrock on its own. New to it? Follow the
      **[Quarry Setup Guide](Quarry-Setup-Guide)**.
+     To dig sideways instead (a mine shaft or a road through a hill), place a
+     **[Tunnel Bore](Tunnel-Bore)**.
 
 5. Late game: build the **[Heavy Launch Complex](Launch-Gantry)**, found stations with a
 
