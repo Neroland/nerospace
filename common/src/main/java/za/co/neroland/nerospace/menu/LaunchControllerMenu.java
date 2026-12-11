@@ -92,18 +92,18 @@ public class LaunchControllerMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 //? if >=26.4 {
-                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 128 + row * 18, Slot.Section.INVENTORY));
-                *///?} else {
-                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 128 + row * 18));
-                //?}
+                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 128 + row * 18, Slot.Section.INVENTORY));
+                //?} else {
+                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 128 + row * 18));
+                *///?}
             }
         }
         for (int col = 0; col < 9; col++) {
             //? if >=26.4 {
-            /*this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 186, Slot.Section.HOTBAR));
-            *///?} else {
-            this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 186));
-            //?}
+            this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 186, Slot.Section.HOTBAR));
+            //?} else {
+            /*this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 186));
+            *///?}
         }
         this.addDataSlots(data);
         ViewerGate gate = controller != null ? new ViewerGate(playerInventory.player) : null;
@@ -459,10 +459,10 @@ public class LaunchControllerMenu extends AbstractContainerMenu {
 
         MaterialSlot(Container container, int slotIndex, int x, int y) {
             //? if >=26.4 {
-            /*super(container, slotIndex, x, y, Slot.Section.CONTAINER);
-            *///?} else {
-            super(container, slotIndex, x, y);
-            //?}
+            super(container, slotIndex, x, y, Slot.Section.CONTAINER);
+            //?} else {
+            /*super(container, slotIndex, x, y);
+            *///?}
             this.slotIndex = slotIndex;
         }
 

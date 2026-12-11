@@ -27,11 +27,11 @@ public final class DevCommands {
         return Commands.literal("nerospace")
                 .then(Commands.literal("dev")
                         //? if >=26.4 {
-                        /*.requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
+                        .requires(Commands.hasPermission(new net.minecraft.server.permissions.PermissionCheck.Require(
                 net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER)))
-                        *///?} else {
-                        .requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
-                        //?}
+                        //?} else {
+                        /*.requires(Commands.hasPermission(Commands.LEVEL_GAMEMASTERS))
+                        *///?}
                         .then(Commands.literal("relightbench")
                                 .then(Commands.argument("count", CommandArguments.integer(0, 4096))
                                         .executes(ctx -> relightBench(ctx.getSource(),

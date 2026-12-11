@@ -58,11 +58,11 @@ public abstract class ServerGamePacketListenerSuitMixin {
     }
 
     //? if >=26.3 {
-    /*@ModifyConstant(method = "handlePlayerPositionChange", constant = @Constant(floatValue = 100.0F), require = 0,
+    @ModifyConstant(method = "handlePlayerPositionChange", constant = @Constant(floatValue = 100.0F), require = 0,
             expect = 0)
-    *///?} else {
-    @ModifyConstant(method = "handleMovePlayer", constant = @Constant(floatValue = 100.0F), require = 0, expect = 0)
-    //?}
+    //?} else {
+    /*@ModifyConstant(method = "handleMovePlayer", constant = @Constant(floatValue = 100.0F), require = 0, expect = 0)
+    *///?}
     private float nerospace$suitSpeedCap(float vanilla) {
         return MovementAllowance.tooQuicklyThreshold(((ServerGamePacketListenerImpl) (Object) this).player, vanilla);
     }

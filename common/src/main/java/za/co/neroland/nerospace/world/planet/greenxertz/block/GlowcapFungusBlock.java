@@ -77,7 +77,7 @@ public class GlowcapFungusBlock extends Block implements BonemealableBlock {
     }
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state,
             net.minecraft.world.level.block.BonemealSource source) {
         return GiantGlowcap.fits(level, pos);
@@ -94,8 +94,8 @@ public class GlowcapFungusBlock extends Block implements BonemealableBlock {
             net.minecraft.world.level.block.BonemealSource source) {
         GiantGlowcap.grow(level, pos, random, false);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public boolean isValidBonemealTarget(LevelReader level, BlockPos pos, BlockState state) {
         return GiantGlowcap.fits(level, pos);
     }
@@ -109,5 +109,5 @@ public class GlowcapFungusBlock extends Block implements BonemealableBlock {
     public void performBonemeal(ServerLevel level, RandomSource random, BlockPos pos, BlockState state) {
         GiantGlowcap.grow(level, pos, random, false);
     }
-    //?}
+    *///?}
 }

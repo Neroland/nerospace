@@ -30,6 +30,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   **Void Crystal Cluster**.
 - The `/nerospace gallery` item wall shows Core's Configurator and Speed and Efficiency modules among the tools.
 - Dependencies: Neroland Core 1.33.0 (required; was 1.32.0).
+- Build: the main development target is now Minecraft 26.4 (settings plugin 0.4.0); older lines are backports.
 
 ## [2.15.2] - 2026-12-11
 

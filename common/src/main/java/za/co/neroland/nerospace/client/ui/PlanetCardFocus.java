@@ -45,15 +45,15 @@ public final class PlanetCardFocus extends Button {
     }
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     protected void extractContents(GuiGraphicsExtractor g) {
         int mouseX = g.mouseX();
         int mouseY = g.mouseY();
         float partialTick = g.partialTicks();
-    *///?} else if >=26.1 {
-    @Override
+    //?} else if >=26.1 {
+    /*@Override
     protected void extractContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
-    //?} else if >=1.21.11 {
+    *///?} else if >=1.21.11 {
     /*@Override
     protected void renderContents(GuiGraphicsExtractor g, int mouseX, int mouseY, float partialTick) {
     *///?} else {

@@ -14,10 +14,10 @@ import net.minecraft.world.item.Items;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -57,139 +57,139 @@ public final class EuropaContent {
 
     /** A piston breaks the block instead of moving it (renamed DESTROY to POPPED in 26.3). */
     //? if >=26.3 {
-    /*private static final PushReaction BREAKS_WHEN_PUSHED = PushReaction.POPPED;
-    *///?} else {
-    private static final PushReaction BREAKS_WHEN_PUSHED = PushReaction.DESTROY;
-    //?}
+    private static final PushReaction BREAKS_WHEN_PUSHED = PushReaction.POPPED;
+    //?} else {
+    /*private static final PushReaction BREAKS_WHEN_PUSHED = PushReaction.DESTROY;
+    *///?}
 
     // --- blocks ---------------------------------------------------------------------------------
     public static final RegistryEntry<MeltingIceBlock> EUROPA_ICE = block("europa_ice", MeltingIceBlock::new,
             p -> p.mapColor(MapColor.SNOW).strength(0.8F, 0.8F)
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS));
-                    *///?} else {
-                    .sound(SoundType.GLASS));
-                    //?}
+                    .sound(BlockSoundSets.GLASS));
+                    //?} else {
+                    /*.sound(SoundType.GLASS));
+                    *///?}
 
     public static final RegistryEntry<RaftIceBlock> CHAOS_ICE = block("chaos_ice", RaftIceBlock::new,
             p -> p.mapColor(MapColor.WOOL).strength(1.0F, 1.0F)
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS));
-                    *///?} else {
-                    .sound(SoundType.GLASS));
-                    //?}
+                    .sound(BlockSoundSets.GLASS));
+                    //?} else {
+                    /*.sound(SoundType.GLASS));
+                    *///?}
 
     public static final RegistryEntry<GripIceBlock> CUT_EUROPA_ICE = block("cut_europa_ice", GripIceBlock::new,
             p -> p.mapColor(MapColor.ICE).strength(1.5F, 3.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS).speedFactor(GripIceBlock.SPEED));
-                    *///?} else {
-                    .sound(SoundType.GLASS).speedFactor(GripIceBlock.SPEED));
-                    //?}
+                    .sound(BlockSoundSets.GLASS).speedFactor(GripIceBlock.SPEED));
+                    //?} else {
+                    /*.sound(SoundType.GLASS).speedFactor(GripIceBlock.SPEED));
+                    *///?}
 
     public static final RegistryEntry<Block> EUROPA_ICE_BRICKS = block("europa_ice_bricks", Block::new,
             p -> p.mapColor(MapColor.ICE).strength(1.5F, 3.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS));
-                    *///?} else {
-                    .sound(SoundType.GLASS));
-                    //?}
+                    .sound(BlockSoundSets.GLASS));
+                    //?} else {
+                    /*.sound(SoundType.GLASS));
+                    *///?}
 
     public static final RegistryEntry<SeepSaltBlock> LINEAE_SALT = block("lineae_salt", SeepSaltBlock::new,
             p -> p.mapColor(MapColor.TERRACOTTA_RED).strength(0.9F, 0.9F)
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.SAND));
-                    *///?} else {
-                    .sound(SoundType.SAND));
-                    //?}
+                    .sound(BlockSoundSets.SAND));
+                    //?} else {
+                    /*.sound(SoundType.SAND));
+                    *///?}
 
     public static final RegistryEntry<PenitenteBladeBlock> PENITENTE_BLADE = block("penitente_blade", PenitenteBladeBlock::new,
             p -> p.mapColor(MapColor.SNOW).strength(0.4F, 0.4F)
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS).noOcclusion());
-                    *///?} else {
-                    .sound(SoundType.GLASS).noOcclusion());
-                    //?}
+                    .sound(BlockSoundSets.GLASS).noOcclusion());
+                    //?} else {
+                    /*.sound(SoundType.GLASS).noOcclusion());
+                    *///?}
 
     public static final RegistryEntry<ShellIceBlock> SHELL_ICE = block("shell_ice", ShellIceBlock::new,
             p -> p.mapColor(MapColor.LAPIS).strength(2.0F, 4.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS));
-                    *///?} else {
-                    .sound(SoundType.GLASS));
-                    //?}
+                    .sound(BlockSoundSets.GLASS));
+                    //?} else {
+                    /*.sound(SoundType.GLASS));
+                    *///?}
 
     public static final RegistryEntry<CryoventBlock> CRYOVENT = block("cryovent", CryoventBlock::new,
             p -> p.mapColor(MapColor.SNOW).strength(2.5F, 6.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS));
-                    *///?} else {
-                    .sound(SoundType.GLASS));
-                    //?}
+                    .sound(BlockSoundSets.GLASS));
+                    //?} else {
+                    /*.sound(SoundType.GLASS));
+                    *///?}
 
     public static final RegistryEntry<HydrothermalVentBlock> HYDROTHERMAL_VENT = block("hydrothermal_vent", HydrothermalVentBlock::new,
             p -> p.mapColor(MapColor.COLOR_BLACK).strength(3.0F, 9.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.BASALT).lightLevel(HydrothermalVentBlock::light));
-                    *///?} else {
-                    .sound(SoundType.BASALT).lightLevel(HydrothermalVentBlock::light));
-                    //?}
+                    .sound(BlockSoundSets.BASALT).lightLevel(HydrothermalVentBlock::light));
+                    //?} else {
+                    /*.sound(SoundType.BASALT).lightLevel(HydrothermalVentBlock::light));
+                    *///?}
 
     public static final RegistryEntry<WarmBasaltBlock> VENT_BASALT = block("vent_basalt", WarmBasaltBlock::new,
             p -> p.mapColor(MapColor.COLOR_BLACK).strength(2.0F, 9.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.BASALT));
-                    *///?} else {
-                    .sound(SoundType.BASALT));
-                    //?}
+                    .sound(BlockSoundSets.BASALT));
+                    //?} else {
+                    /*.sound(SoundType.BASALT));
+                    *///?}
 
     public static final RegistryEntry<Block> POLISHED_VENT_BASALT = block("polished_vent_basalt", Block::new,
             p -> p.mapColor(MapColor.COLOR_BLACK).strength(2.0F, 9.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.BASALT));
-                    *///?} else {
-                    .sound(SoundType.BASALT));
-                    //?}
+                    .sound(BlockSoundSets.BASALT));
+                    //?} else {
+                    /*.sound(SoundType.BASALT));
+                    *///?}
 
     public static final RegistryEntry<Block> VENT_BASALT_BRICKS = block("vent_basalt_bricks", Block::new,
             p -> p.mapColor(MapColor.COLOR_BLACK).strength(2.0F, 9.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.BASALT));
-                    *///?} else {
-                    .sound(SoundType.BASALT));
-                    //?}
+                    .sound(BlockSoundSets.BASALT));
+                    //?} else {
+                    /*.sound(SoundType.BASALT));
+                    *///?}
 
     public static final RegistryEntry<TubeMatBlock> TUBE_MAT = block("tube_mat", TubeMatBlock::new,
             p -> p.mapColor(MapColor.COLOR_CYAN).strength(0.2F, 0.2F)
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.WET_GRASS).lightLevel(s -> VentBloomRules.LIGHT).noOcclusion());
-                    *///?} else {
-                    .sound(SoundType.WET_GRASS).lightLevel(s -> VentBloomRules.LIGHT).noOcclusion());
-                    //?}
+                    .sound(BlockSoundSets.WET_GRASS).lightLevel(s -> VentBloomRules.LIGHT).noOcclusion());
+                    //?} else {
+                    /*.sound(SoundType.WET_GRASS).lightLevel(s -> VentBloomRules.LIGHT).noOcclusion());
+                    *///?}
 
     public static final RegistryEntry<SmokerChimneyBlock> SMOKER_CHIMNEY = block("smoker_chimney", SmokerChimneyBlock::new,
             p -> p.mapColor(MapColor.COLOR_BLACK).strength(1.5F, 6.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.BASALT));
-                    *///?} else {
-                    .sound(SoundType.BASALT));
-                    //?}
+                    .sound(BlockSoundSets.BASALT));
+                    //?} else {
+                    /*.sound(SoundType.BASALT));
+                    *///?}
 
     public static final RegistryEntry<DeuteriumIceBlock> DEUTERIUM_ICE = block("deuterium_ice", DeuteriumIceBlock::new,
             p -> p.mapColor(MapColor.LAPIS).strength(3.0F, 3.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS).lightLevel(s -> 3));
-                    *///?} else {
-                    .sound(SoundType.GLASS).lightLevel(s -> 3));
-                    //?}
+                    .sound(BlockSoundSets.GLASS).lightLevel(s -> 3));
+                    //?} else {
+                    /*.sound(SoundType.GLASS).lightLevel(s -> 3));
+                    *///?}
 
     public static final RegistryEntry<OxidantIceBlock> OXIDANT_ICE = block("oxidant_ice", OxidantIceBlock::new,
             p -> p.mapColor(MapColor.SNOW).strength(3.0F, 3.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS));
-                    *///?} else {
-                    .sound(SoundType.GLASS));
-                    //?}
+                    .sound(BlockSoundSets.GLASS));
+                    //?} else {
+                    /*.sound(SoundType.GLASS));
+                    *///?}
 
     /** Moved to Neroland Core 1.25.0 ({@code nerolandcore:brine_salt_ore}). */
     public static final RegistryEntry<Block> BRINE_SALT_ORE =
@@ -206,19 +206,19 @@ public final class EuropaContent {
     public static final RegistryEntry<EuropiumLampBlock> EUROPIUM_LAMP = block("europium_lamp", EuropiumLampBlock::new,
             p -> p.mapColor(MapColor.COLOR_RED).strength(0.6F, 0.6F)
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS).lightLevel(EuropiumLampBlock::light));
-                    *///?} else {
-                    .sound(SoundType.GLASS).lightLevel(EuropiumLampBlock::light));
-                    //?}
+                    .sound(BlockSoundSets.GLASS).lightLevel(EuropiumLampBlock::light));
+                    //?} else {
+                    /*.sound(SoundType.GLASS).lightLevel(EuropiumLampBlock::light));
+                    *///?}
 
     /** Brine: a fluid-like block with no item form of its own (the bucket is its only item). */
     public static final RegistryEntry<BrineBlock> BRINE = blockNoItem("brine", BrineBlock::new,
             p -> p.mapColor(MapColor.WARPED_STEM).strength(100.0F, 100.0F).noCollision().replaceable().noLootTable()
                     //? if >=26.4 {
-                    /*.noOcclusion().pushReaction(BREAKS_WHEN_PUSHED).noSound());
-                    *///?} else {
-                    .noOcclusion().pushReaction(BREAKS_WHEN_PUSHED).sound(SoundType.EMPTY));
-                    //?}
+                    .noOcclusion().pushReaction(BREAKS_WHEN_PUSHED).noSound());
+                    //?} else {
+                    /*.noOcclusion().pushReaction(BREAKS_WHEN_PUSHED).sound(SoundType.EMPTY));
+                    *///?}
 
     // --- block items ----------------------------------------------------------------------------
     public static final RegistryEntry<BlockItem> EUROPA_ICE_ITEM = blockItem("europa_ice", EUROPA_ICE);

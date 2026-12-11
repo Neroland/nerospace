@@ -58,10 +58,10 @@ public class SmokerChimneyBlock extends Block implements SimpleWaterloggedBlock 
     @Override
     protected FluidState getFluidState(BlockState state) {
         //? if >=26.4 {
-        /*return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
-        *///?} else {
-        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
-        //?}
+        return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
+        //?} else {
+        /*return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+        *///?}
     }
 
     @Override
@@ -141,11 +141,11 @@ public class SmokerChimneyBlock extends Block implements SimpleWaterloggedBlock 
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (state.getValue(CAPPED) && random.nextInt(6) == 0 && onActiveVent(level, pos)) {
             //? if >=26.4 {
-            /*level.addParticle(state.getValue(WATERLOGGED)
+            level.addParticle(state.getValue(WATERLOGGED)
                     ? net.minecraft.core.particles.BubbleColumnUpParticleOptions.HALF_POP : ParticleTypes.LARGE_SMOKE,
-            *///?} else {
-            level.addParticle(state.getValue(WATERLOGGED) ? ParticleTypes.BUBBLE_COLUMN_UP : ParticleTypes.LARGE_SMOKE,
-            //?}
+            //?} else {
+            /*level.addParticle(state.getValue(WATERLOGGED) ? ParticleTypes.BUBBLE_COLUMN_UP : ParticleTypes.LARGE_SMOKE,
+            *///?}
                     pos.getX() + 0.5, pos.getY() + 1.05, pos.getZ() + 0.5, 0.0, 0.06, 0.0);
         }
     }

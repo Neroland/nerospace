@@ -1,8 +1,8 @@
 package za.co.neroland.nerospace.world;
 
 //? if <26.3 {
-import com.mojang.serialization.Codec;
-//?}
+/*import com.mojang.serialization.Codec;
+*///?}
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -10,9 +10,9 @@ import net.minecraft.world.level.WorldGenLevel;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 //? if <26.3 {
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+/*import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-//?}
+*///?}
 
 import za.co.neroland.nerospace.registry.ModBlocks;
 
@@ -21,15 +21,15 @@ import za.co.neroland.nerospace.registry.ModBlocks;
  * and two futuristic towers. Placement is gated by {@link StructureSpacing} for spacing + density cap.
  */
 //? if >=26.3 {
-/*public class HamletFeature implements Feature {
-*///?} else {
-public class HamletFeature extends Feature<NoneFeatureConfiguration> {
-//?}
+public class HamletFeature implements Feature {
+//?} else {
+/*public class HamletFeature extends Feature<NoneFeatureConfiguration> {
+*///?}
 
     private static final int PLAZA = 6; // 13x13 plaza
 
     //? if >=26.3 {
-    /*// Minecraft 26.3+: features are data-driven values; this configuration-free type has one instance.
+    // Minecraft 26.3+: features are data-driven values; this configuration-free type has one instance.
     public static final HamletFeature INSTANCE = new HamletFeature();
     public static final com.mojang.serialization.MapCodec<HamletFeature> CODEC = com.mojang.serialization.MapCodec.unit(INSTANCE);
 
@@ -37,25 +37,25 @@ public class HamletFeature extends Feature<NoneFeatureConfiguration> {
     public com.mojang.serialization.MapCodec<? extends Feature> codec() {
         return CODEC;
     }
-    *///?}
+    //?}
     //? if <26.3 {
-    public HamletFeature(Codec<NoneFeatureConfiguration> codec) {
+    /*public HamletFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
     }
-    //?}
+    *///?}
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     public boolean place(WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, RandomSource rand,
             BlockPos o) {
         return generate(level, rand, o);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
         return generate(ctx.level(), ctx.random(), ctx.origin());
     }
-    //?}
+    *///?}
 
     /** Version-neutral body shared by both feature APIs. */
     private boolean generate(WorldGenLevel level, RandomSource rand, BlockPos o) {

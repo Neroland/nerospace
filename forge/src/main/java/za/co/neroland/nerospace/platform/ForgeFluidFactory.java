@@ -91,7 +91,7 @@ public final class ForgeFluidFactory implements FluidFactory {
     // 26.4: a liquid is one fluid (source and flowing are states), so Forge's properties lose the fluid pair and
     // the bucket (the bucket rides on vanilla's Fluid.Properties); the FluidType stays.
     //? if >=26.4 {
-    /*private static final ForgeFlowingFluid.Properties METHANE_PROPERTIES = new ForgeFlowingFluid.Properties(
+    private static final ForgeFlowingFluid.Properties METHANE_PROPERTIES = new ForgeFlowingFluid.Properties(
             METHANE_TYPE)
             .block(() -> za.co.neroland.nerospace.world.planet.titan.TitanContent.LIQUID_METHANE.get())
             .slopeFindDistance(4)
@@ -103,8 +103,8 @@ public final class ForgeFluidFactory implements FluidFactory {
             .block(ModBlocks.ROCKET_FUEL_BLOCK)
             .slopeFindDistance(2)
             .levelDecreasePerBlock(2);
-    *///?} else {
-    private static final ForgeFlowingFluid.Properties METHANE_PROPERTIES = new ForgeFlowingFluid.Properties(
+    //?} else {
+    /*private static final ForgeFlowingFluid.Properties METHANE_PROPERTIES = new ForgeFlowingFluid.Properties(
             METHANE_TYPE, ModFluids.METHANE, ModFluids.METHANE_FLOWING)
             .bucket(() -> za.co.neroland.nerospace.world.planet.titan.TitanContent.METHANE_BUCKET.get())
             .block(() -> za.co.neroland.nerospace.world.planet.titan.TitanContent.LIQUID_METHANE.get())
@@ -118,7 +118,7 @@ public final class ForgeFluidFactory implements FluidFactory {
             .block(ModBlocks.ROCKET_FUEL_BLOCK)
             .slopeFindDistance(2)
             .levelDecreasePerBlock(2);
-    //?}
+    *///?}
 
     public static void registerFluidTypes(BusGroup modBusGroup) {
         FLUID_TYPES.register(modBusGroup);
@@ -127,38 +127,38 @@ public final class ForgeFluidFactory implements FluidFactory {
     @Override
     public Fluid createSource() {
         //? if >=26.4 {
-        /*return new ForgeFlowingFluid(
+        return new ForgeFlowingFluid(
                 za.co.neroland.nerospace.fluid.NerospaceLiquidFluid.properties("rocket_fuel_bucket"), PROPERTIES);
-        *///?} else {
-        return new ForgeFlowingFluid.Source(PROPERTIES);
-        //?}
+        //?} else {
+        /*return new ForgeFlowingFluid.Source(PROPERTIES);
+        *///?}
     }
 
     @Override
     public Fluid createFlowing() {
         //? if >=26.4 {
-        /*throw new UnsupportedOperationException("26.4 has no flowing fluid");
-        *///?} else {
-        return new ForgeFlowingFluid.Flowing(PROPERTIES);
-        //?}
+        throw new UnsupportedOperationException("26.4 has no flowing fluid");
+        //?} else {
+        /*return new ForgeFlowingFluid.Flowing(PROPERTIES);
+        *///?}
     }
 
     @Override
     public Fluid createMethaneSource() {
         //? if >=26.4 {
-        /*return new ForgeFlowingFluid(
+        return new ForgeFlowingFluid(
                 za.co.neroland.nerospace.fluid.NerospaceLiquidFluid.properties("methane_bucket"), METHANE_PROPERTIES);
-        *///?} else {
-        return new ForgeFlowingFluid.Source(METHANE_PROPERTIES);
-        //?}
+        //?} else {
+        /*return new ForgeFlowingFluid.Source(METHANE_PROPERTIES);
+        *///?}
     }
 
     @Override
     public Fluid createMethaneFlowing() {
         //? if >=26.4 {
-        /*throw new UnsupportedOperationException("26.4 has no flowing fluid");
-        *///?} else {
-        return new ForgeFlowingFluid.Flowing(METHANE_PROPERTIES);
-        //?}
+        throw new UnsupportedOperationException("26.4 has no flowing fluid");
+        //?} else {
+        /*return new ForgeFlowingFluid.Flowing(METHANE_PROPERTIES);
+        *///?}
     }
 }

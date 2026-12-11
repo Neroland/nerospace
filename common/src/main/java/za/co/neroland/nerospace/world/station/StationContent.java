@@ -11,10 +11,10 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.entity.BlockEntityType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -45,62 +45,62 @@ public final class StationContent {
     public static final RegistryEntry<AirtightBlock> HULL_PLATING = block("hull_plating", AirtightBlock::new,
             p -> p.mapColor(MapColor.METAL).strength(4.0F, 12.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.METAL));
-                    *///?} else {
-                    .sound(SoundType.METAL));
-                    //?}
+                    .sound(BlockSoundSets.METAL));
+                    //?} else {
+                    /*.sound(SoundType.METAL));
+                    *///?}
 
     public static final RegistryEntry<AirtightWindowBlock> HULL_WINDOW = block("hull_window",
             AirtightWindowBlock::new,
             p -> p.mapColor(MapColor.COLOR_CYAN).strength(2.0F, 12.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS).noOcclusion().isRedstoneConductor((s, l, pos) -> false)
-                    *///?} else {
-                    .sound(SoundType.GLASS).noOcclusion().isRedstoneConductor((s, l, pos) -> false)
-                    //?}
+                    .sound(BlockSoundSets.GLASS).noOcclusion().isRedstoneConductor((s, l, pos) -> false)
+                    //?} else {
+                    /*.sound(SoundType.GLASS).noOcclusion().isRedstoneConductor((s, l, pos) -> false)
+                    *///?}
                     .isSuffocating((s, l, pos) -> false));
 
     public static final RegistryEntry<TrussBlock> TRUSS = block("truss", TrussBlock::new,
             //? if >=26.4 {
-            /*p -> p.mapColor(MapColor.COLOR_GRAY).strength(1.0F, 6.0F).sound(BlockSoundSets.COPPER_GRATE).noOcclusion()
-            *///?} else {
-            p -> p.mapColor(MapColor.COLOR_GRAY).strength(1.0F, 6.0F).sound(SoundType.COPPER_GRATE).noOcclusion()
-            //?}
+            p -> p.mapColor(MapColor.COLOR_GRAY).strength(1.0F, 6.0F).sound(BlockSoundSets.COPPER_GRATE).noOcclusion()
+            //?} else {
+            /*p -> p.mapColor(MapColor.COLOR_GRAY).strength(1.0F, 6.0F).sound(SoundType.COPPER_GRATE).noOcclusion()
+            *///?}
                     .isRedstoneConductor((s, l, pos) -> false).isSuffocating((s, l, pos) -> false));
 
     public static final RegistryEntry<SolarWingBlock> SOLAR_WING = block("solar_wing", SolarWingBlock::new,
             p -> p.mapColor(MapColor.COLOR_BLUE).strength(1.5F, 6.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.METAL).noOcclusion());
-                    *///?} else {
-                    .sound(SoundType.METAL).noOcclusion());
-                    //?}
+                    .sound(BlockSoundSets.METAL).noOcclusion());
+                    //?} else {
+                    /*.sound(SoundType.METAL).noOcclusion());
+                    *///?}
 
     /** Random ticks: a plate placed without {@code onPlace} (structure, world edit) registers on its first tick. */
     public static final RegistryEntry<GravityOverrideBlock> GRAVITY_PLATE = block("gravity_plate",
             p -> new GravityOverrideBlock(p, BlockGravityRules.Kind.PLATE),
             p -> p.mapColor(MapColor.COLOR_LIGHT_BLUE).strength(2.0F, 12.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.METAL).lightLevel(s -> 3).randomTicks());
-                    *///?} else {
-                    .sound(SoundType.METAL).lightLevel(s -> 3).randomTicks());
-                    //?}
+                    .sound(BlockSoundSets.METAL).lightLevel(s -> 3).randomTicks());
+                    //?} else {
+                    /*.sound(SoundType.METAL).lightLevel(s -> 3).randomTicks());
+                    *///?}
 
     public static final RegistryEntry<HydroponicsTrayBlock> HYDROPONICS_TRAY = block("hydroponics_tray",
             HydroponicsTrayBlock::new,
             //? if >=26.4 {
-            /*p -> p.mapColor(MapColor.COLOR_GREEN).strength(1.0F, 6.0F).sound(BlockSoundSets.METAL));
-            *///?} else {
-            p -> p.mapColor(MapColor.COLOR_GREEN).strength(1.0F, 6.0F).sound(SoundType.METAL));
-            //?}
+            p -> p.mapColor(MapColor.COLOR_GREEN).strength(1.0F, 6.0F).sound(BlockSoundSets.METAL));
+            //?} else {
+            /*p -> p.mapColor(MapColor.COLOR_GREEN).strength(1.0F, 6.0F).sound(SoundType.METAL));
+            *///?}
 
     public static final RegistryEntry<TelescopeBlock> TELESCOPE = block("telescope", TelescopeBlock::new,
             p -> p.mapColor(MapColor.METAL).strength(3.0F, 12.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.METAL).noOcclusion());
-                    *///?} else {
-                    .sound(SoundType.METAL).noOcclusion());
-                    //?}
+                    .sound(BlockSoundSets.METAL).noOcclusion());
+                    //?} else {
+                    /*.sound(SoundType.METAL).noOcclusion());
+                    *///?}
 
     // --- block entities -------------------------------------------------------------------------
     public static final RegistryEntry<BlockEntityType<SolarWingBlockEntity>> SOLAR_WING_BE =

@@ -710,16 +710,16 @@ public class LaunchControllerBlockEntity extends BlockEntity implements MenuProv
     }
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     public CompoundTag getUpdateTag(net.minecraft.core.HolderGetter.Provider registries) {
         return saveCustomOnly(registries);
     }
-    *///?} else if >=1.20.5 {
-    @Override
+    //?} else if >=1.20.5 {
+    /*@Override
     public CompoundTag getUpdateTag(HolderLookup.Provider registries) {
         return saveCustomOnly(registries);
     }
-    //?} else {
+    *///?} else {
     /*@Override
     public CompoundTag getUpdateTag() {
         return saveWithoutMetadata();

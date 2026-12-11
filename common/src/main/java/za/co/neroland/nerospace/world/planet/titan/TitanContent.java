@@ -16,10 +16,10 @@ import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.SlabBlock;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.StairBlock;
 import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -53,90 +53,90 @@ public final class TitanContent {
     public static final RegistryEntry<Block> TITAN_ICE = block("titan_ice", Block::new,
             p -> p.mapColor(MapColor.ICE).strength(1.5F, 6.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS));
-                    *///?} else {
-                    .sound(SoundType.GLASS));
-                    //?}
+                    .sound(BlockSoundSets.GLASS));
+                    //?} else {
+                    /*.sound(SoundType.GLASS));
+                    *///?}
 
     public static final RegistryEntry<TholinSandBlock> THOLIN_SAND = block("tholin_sand", TholinSandBlock::new,
             //? if >=26.4 {
-            /*p -> p.mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(BlockSoundSets.SAND));
-            *///?} else {
-            p -> p.mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.SAND));
-            //?}
+            p -> p.mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(BlockSoundSets.SAND));
+            //?} else {
+            /*p -> p.mapColor(MapColor.COLOR_ORANGE).strength(0.5F).sound(SoundType.SAND));
+            *///?}
 
     public static final RegistryEntry<Block> THOLIN_SANDSTONE = block("tholin_sandstone", Block::new,
             p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(0.8F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.STONE));
-                    *///?} else {
-                    .sound(SoundType.STONE));
-                    //?}
+                    .sound(BlockSoundSets.STONE));
+                    //?} else {
+                    /*.sound(SoundType.STONE));
+                    *///?}
 
     public static final RegistryEntry<Block> METHANE_FROST = block("methane_frost", Block::new,
             p -> p.mapColor(MapColor.SNOW).strength(0.5F).friction(TitanNumbers.FROST_FRICTION)
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS));
-                    *///?} else {
-                    .sound(SoundType.GLASS));
-                    //?}
+                    .sound(BlockSoundSets.GLASS));
+                    //?} else {
+                    /*.sound(SoundType.GLASS));
+                    *///?}
 
     public static final RegistryEntry<Block> CRYOLAVA_ROCK = block("cryolava_rock", Block::new,
             p -> p.mapColor(MapColor.TERRACOTTA_GREEN).strength(2.0F, 6.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.BASALT));
-                    *///?} else {
-                    .sound(SoundType.BASALT));
-                    //?}
+                    .sound(BlockSoundSets.BASALT));
+                    //?} else {
+                    /*.sound(SoundType.BASALT));
+                    *///?}
 
     public static final RegistryEntry<Block> THOLIN_BRICKS = block("tholin_bricks", Block::new,
             p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.5F, 6.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.STONE));
-                    *///?} else {
-                    .sound(SoundType.STONE));
-                    //?}
+                    .sound(BlockSoundSets.STONE));
+                    //?} else {
+                    /*.sound(SoundType.STONE));
+                    *///?}
 
     public static final RegistryEntry<StairBlock> THOLIN_BRICK_STAIRS = block("tholin_brick_stairs",
             p -> new StairBlock(THOLIN_BRICKS.get().defaultBlockState(), p),
             p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.5F, 6.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.STONE));
-                    *///?} else {
-                    .sound(SoundType.STONE));
-                    //?}
+                    .sound(BlockSoundSets.STONE));
+                    //?} else {
+                    /*.sound(SoundType.STONE));
+                    *///?}
 
     public static final RegistryEntry<SlabBlock> THOLIN_BRICK_SLAB = block("tholin_brick_slab", SlabBlock::new,
             p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.5F, 6.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.STONE));
-                    *///?} else {
-                    .sound(SoundType.STONE));
-                    //?}
+                    .sound(BlockSoundSets.STONE));
+                    //?} else {
+                    /*.sound(SoundType.STONE));
+                    *///?}
 
     public static final RegistryEntry<WallBlock> THOLIN_BRICK_WALL = block("tholin_brick_wall", WallBlock::new,
             p -> p.mapColor(MapColor.TERRACOTTA_ORANGE).strength(1.5F, 6.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.STONE).forceSolidOn());
-                    *///?} else {
-                    .sound(SoundType.STONE).forceSolidOn());
-                    //?}
+                    .sound(BlockSoundSets.STONE).forceSolidOn());
+                    //?} else {
+                    /*.sound(SoundType.STONE).forceSolidOn());
+                    *///?}
 
     public static final RegistryEntry<Block> TITAN_ICE_BRICKS = block("titan_ice_bricks", Block::new,
             p -> p.mapColor(MapColor.ICE).strength(1.5F, 6.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS));
-                    *///?} else {
-                    .sound(SoundType.GLASS));
-                    //?}
+                    .sound(BlockSoundSets.GLASS));
+                    //?} else {
+                    /*.sound(SoundType.GLASS));
+                    *///?}
 
     public static final RegistryEntry<Block> CUT_TITAN_ICE = block("cut_titan_ice", Block::new,
             p -> p.mapColor(MapColor.ICE).strength(1.5F, 6.0F).requiresCorrectToolForDrops()
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.GLASS));
-                    *///?} else {
-                    .sound(SoundType.GLASS));
-                    //?}
+                    .sound(BlockSoundSets.GLASS));
+                    //?} else {
+                    /*.sound(SoundType.GLASS));
+                    *///?}
 
     /** The methane fluid's world block (placed by the bucket and by worldgen). No item of its own. */
     public static final RegistryEntry<MethaneLiquidBlock> LIQUID_METHANE = block("liquid_methane",

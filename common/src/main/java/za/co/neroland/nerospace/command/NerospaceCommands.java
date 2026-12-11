@@ -1324,10 +1324,10 @@ public final class NerospaceCommands {
         stand.setCustomName(name);
         stand.setCustomNameVisible(true);
         //? if >=26.3 {
-        /*stand.setPermanentlyInvulnerable(true);
-        *///?} else {
-        stand.setInvulnerable(true);
-        //?}
+        stand.setPermanentlyInvulnerable(true);
+        //?} else {
+        /*stand.setInvulnerable(true);
+        *///?}
         stand.setYRot(yaw); // uniform facing so the row reads as a clean line, angled a few degrees off straight-on
         stand.setYBodyRot(yaw);
         stand.setYHeadRot(yaw);
@@ -1342,20 +1342,20 @@ public final class NerospaceCommands {
         stand.setInvisible(true);
         stand.setNoGravity(true);
         //? if >=26.3 {
-        /*stand.setPermanentlyInvulnerable(true);
-        *///?} else {
-        stand.setInvulnerable(true);
-        //?}
+        stand.setPermanentlyInvulnerable(true);
+        //?} else {
+        /*stand.setInvulnerable(true);
+        *///?}
         level.addFreshEntity(stand);
     }
 
     /** Gallery fixtures shrug off hits (the flag was renamed in 26.3). */
     private static void makeInvulnerable(Entity entity) {
         //? if >=26.3 {
-        /*entity.setPermanentlyInvulnerable(true);
-        *///?} else {
-        entity.setInvulnerable(true);
-        //?}
+        entity.setPermanentlyInvulnerable(true);
+        //?} else {
+        /*entity.setInvulnerable(true);
+        *///?}
     }
 
     /** Set one face of the pipe at {@code pos} to {@code mode} for ALL four resource layers. */

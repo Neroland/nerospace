@@ -165,10 +165,10 @@ public class QuarryMenu extends AbstractContainerMenu {
     private static final class FrameSlot extends Slot {
         FrameSlot(Container container, int slot, int x, int y) {
             //? if >=26.4 {
-            /*super(container, slot, x, y, Slot.Section.CONTAINER);
-            *///?} else {
-            super(container, slot, x, y);
-            //?}
+            super(container, slot, x, y, Slot.Section.CONTAINER);
+            //?} else {
+            /*super(container, slot, x, y);
+            *///?}
         }
 
         @Override
@@ -180,10 +180,10 @@ public class QuarryMenu extends AbstractContainerMenu {
     private static final class ModuleSlot extends Slot {
         ModuleSlot(Container container, int slot, int x, int y) {
             //? if >=26.4 {
-            /*super(container, slot, x, y, Slot.Section.CONTAINER);
-            *///?} else {
-            super(container, slot, x, y);
-            //?}
+            super(container, slot, x, y, Slot.Section.CONTAINER);
+            //?} else {
+            /*super(container, slot, x, y);
+            *///?}
         }
 
         @Override
@@ -195,10 +195,10 @@ public class QuarryMenu extends AbstractContainerMenu {
     private static final class OutputSlot extends Slot {
         OutputSlot(Container container, int slot, int x, int y) {
             //? if >=26.4 {
-            /*super(container, slot, x, y, Slot.Section.RESULT);
-            *///?} else {
-            super(container, slot, x, y);
-            //?}
+            super(container, slot, x, y, Slot.Section.RESULT);
+            //?} else {
+            /*super(container, slot, x, y);
+            *///?}
         }
 
         @Override

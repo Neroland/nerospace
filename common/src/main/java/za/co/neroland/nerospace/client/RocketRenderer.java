@@ -82,16 +82,16 @@ public class RocketRenderer extends EntityRenderer<RocketEntity, RocketRenderSta
      * while any part of it is on screen.
      */
     //? if >=26.3 {
-    /*@Override
+    @Override
     protected AABB getBoundingBoxForCulling(RocketEntity rocket, float partialTick) {
         return rocket.visualBounds();
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     protected AABB getBoundingBoxForCulling(RocketEntity rocket) {
         return rocket.visualBounds();
     }
-    //?}
+    *///?}
 
     @Override
     public void submit(RocketRenderState state, PoseStack poseStack, SubmitNodeCollector collector,
@@ -116,11 +116,11 @@ public class RocketRenderer extends EntityRenderer<RocketEntity, RocketRenderSta
             *///?}
             int order = pass == Pass.HULL ? 0 : 1;
             //? if >=26.3 {
-            /*collector.order(order).submitModel(model, state, poseStack, renderType, light, OverlayTexture.NO_OVERLAY, -1);
-            *///?} else {
-            collector.order(order).submitModel(model, state, poseStack, renderType,
+            collector.order(order).submitModel(model, state, poseStack, renderType, light, OverlayTexture.NO_OVERLAY, -1);
+            //?} else {
+            /*collector.order(order).submitModel(model, state, poseStack, renderType,
                     light, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
-            //?}
+            *///?}
         }
 
         poseStack.popPose();

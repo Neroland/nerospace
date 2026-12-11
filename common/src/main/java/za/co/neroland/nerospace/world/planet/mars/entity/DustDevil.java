@@ -37,8 +37,8 @@ public class DustDevil extends Entity {
     private boolean frozen;
 
     //? if <26.3 {
-    private final InterpolationHandler interpolation = new InterpolationHandler(this);
-    //?}
+    /*private final InterpolationHandler interpolation = new InterpolationHandler(this);
+    *///?}
 
     @SuppressWarnings("this-escape")
     public DustDevil(EntityType<? extends DustDevil> type, Level level) {
@@ -75,16 +75,16 @@ public class DustDevil extends Entity {
     }
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     protected InterpolationHandler createInterpolationHandler() {
         return net.minecraft.world.entity.LinearInterpolationHandler.create(this);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public InterpolationHandler getInterpolation() {
         return this.interpolation;
     }
-    //?}
+    *///?}
     //? if <1.21.5 {
     /*@Override
     public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
@@ -97,10 +97,10 @@ public class DustDevil extends Entity {
         super.tick();
         if (level().isClientSide()) {
             //? if <26.3 {
-            if (this.interpolation.hasActiveInterpolation()) {
+            /*if (this.interpolation.hasActiveInterpolation()) {
                 this.interpolation.interpolate();
             }
-            //?}
+            *///?}
             swirl();
             return;
         }
@@ -146,10 +146,10 @@ public class DustDevil extends Entity {
             item.setDeltaMovement(v[0], v[1], v[2]);
             // Push the new velocity to the client (field renamed in 26.3).
             //? if >=26.3 {
-            /*item.needsSync = true;
-            *///?} else {
-            item.hurtMarked = true;
-            //?}
+            item.needsSync = true;
+            //?} else {
+            /*item.hurtMarked = true;
+            *///?}
         }
     }
 

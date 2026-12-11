@@ -3,8 +3,8 @@ package za.co.neroland.nerospace.registry;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.level.levelgen.feature.Feature;
 //? if <26.3 {
-import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-//?}
+/*import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
+*///?}
 
 import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.registry.RegistrationProvider.RegistryEntry;
@@ -24,7 +24,7 @@ import za.co.neroland.nerospace.world.planet.mars.worldgen.RoverWreckFeature;
 public final class ModFeatures {
 
     //? if >=26.3 {
-    /*// Minecraft 26.3 made features data-driven values: the registry now holds each type's MapCodec, and
+    // Minecraft 26.3 made features data-driven values: the registry now holds each type's MapCodec, and
     // the configured instances live in data/nerospace/worldgen/feature/*.json.
     public static final RegistrationProvider<com.mojang.serialization.MapCodec<? extends Feature>> FEATURE_TYPES =
             RegistrationProvider.get(Registries.FEATURE_TYPE, NerospaceCommon.MOD_ID);
@@ -47,8 +47,8 @@ public final class ModFeatures {
     public static final RegistryEntry<com.mojang.serialization.MapCodec<IceFractureFeature>> ICE_FRACTURE =
             FEATURE_TYPES.register("ice_fracture", key -> IceFractureFeature.CODEC);
 
-    *///?} else {
-    public static final RegistrationProvider<Feature<?>> FEATURES =
+    //?} else {
+    /*public static final RegistrationProvider<Feature<?>> FEATURES =
             RegistrationProvider.get(Registries.FEATURE, NerospaceCommon.MOD_ID);
 
     public static final RegistryEntry<HamletFeature> HAMLET =
@@ -68,7 +68,7 @@ public final class ModFeatures {
 
     public static final RegistryEntry<IceFractureFeature> ICE_FRACTURE =
             FEATURES.register("ice_fracture", key -> new IceFractureFeature(NoneFeatureConfiguration.CODEC));
-    //?}
+    *///?}
 
     private ModFeatures() {
     }

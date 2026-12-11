@@ -125,10 +125,10 @@ public class FuelTankBlock extends BaseEntityBlock {
                 if (!player.getAbilities().instabuild) {
                     stack.shrink(1);
                     //? if >=26.3 {
-                    /*player.getInventory().placeItemBackInInventory(filled, net.minecraft.util.Prediction.SERVER_ONLY);
-                    *///?} else {
-                    player.getInventory().placeItemBackInInventory(filled);
-                    //?}
+                    player.getInventory().placeItemBackInInventory(filled, net.minecraft.util.Prediction.SERVER_ONLY);
+                    //?} else {
+                    /*player.getInventory().placeItemBackInInventory(filled);
+                    *///?}
                 }
                 playGlug(level, pos);
             }

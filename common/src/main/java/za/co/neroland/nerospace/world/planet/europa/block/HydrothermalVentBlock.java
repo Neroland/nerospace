@@ -85,11 +85,11 @@ public class HydrothermalVentBlock extends Block {
     public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
         if (state.getValue(ACTIVE) && random.nextInt(4) == 0) {
             //? if >=26.4 {
-            /*level.addParticle(net.minecraft.core.particles.BubbleColumnUpParticleOptions.HALF_POP,
+            level.addParticle(net.minecraft.core.particles.BubbleColumnUpParticleOptions.HALF_POP,
                     pos.getX() + 0.25 + random.nextDouble() * 0.5,
-            *///?} else {
-            level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP, pos.getX() + 0.25 + random.nextDouble() * 0.5,
-            //?}
+            //?} else {
+            /*level.addParticle(ParticleTypes.BUBBLE_COLUMN_UP, pos.getX() + 0.25 + random.nextDouble() * 0.5,
+            *///?}
                     pos.getY() + 1.05, pos.getZ() + 0.25 + random.nextDouble() * 0.5, 0.0, 0.08, 0.0);
         }
     }

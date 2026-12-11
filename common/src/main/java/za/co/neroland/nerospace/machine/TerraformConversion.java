@@ -16,8 +16,8 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.level.ServerLevel;
 //? if <26.3 {
-import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
-//?}
+/*import net.minecraft.world.level.levelgen.feature.ConfiguredFeature;
+*///?}
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.RandomSource;
@@ -570,20 +570,20 @@ public final class TerraformConversion {
         PlanetDefinition planet = Planets.get(level.dimension());
         TreeStyle style = planet == null ? TreeStyle.OAK_BIRCH : planet.treeStyle();
         //? if >=26.3 {
-        /*ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> tree;
-        *///?} else {
-        ResourceKey<ConfiguredFeature<?, ?>> tree;
-        //?}
+        ResourceKey<net.minecraft.world.level.levelgen.feature.Feature> tree;
+        //?} else {
+        /*ResourceKey<ConfiguredFeature<?, ?>> tree;
+        *///?}
         tree = switch (style) {
             case ACACIA -> TreeFeatures.ACACIA;
             case SPRUCE -> TreeFeatures.SPRUCE;
             case OAK_BIRCH -> level.getRandom().nextBoolean() ? TreeFeatures.OAK : TreeFeatures.BIRCH;
         };
         //? if >=26.3 {
-        /*level.registryAccess().lookupOrThrow(Registries.FEATURE).get(tree)
-        *///?} else {
-        level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(tree)
-        //?}
+        level.registryAccess().lookupOrThrow(Registries.FEATURE).get(tree)
+        //?} else {
+        /*level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(tree)
+        *///?}
                 .ifPresent(holder -> holder.value().place(
                         level, level.getChunkSource().getGenerator(), level.getRandom(), above));
     }
@@ -591,12 +591,12 @@ public final class TerraformConversion {
     /** Places a data-driven feature by id (a planet's own tree analogue); false when it is missing or fails. */
     private static boolean placeFeature(ServerLevel level, Identifier id, BlockPos at) {
         //? if >=26.3 {
-        /*var key = ResourceKey.create(Registries.FEATURE, id);
+        var key = ResourceKey.create(Registries.FEATURE, id);
         return level.registryAccess().lookupOrThrow(Registries.FEATURE).get(key)
-        *///?} else {
-        var key = ResourceKey.create(Registries.CONFIGURED_FEATURE, id);
+        //?} else {
+        /*var key = ResourceKey.create(Registries.CONFIGURED_FEATURE, id);
         return level.registryAccess().lookupOrThrow(Registries.CONFIGURED_FEATURE).get(key)
-        //?}
+        *///?}
                 .map(holder -> holder.value().place(level, level.getChunkSource().getGenerator(), level.getRandom(), at))
                 .orElse(false);
     }
@@ -678,11 +678,11 @@ public final class TerraformConversion {
         if (rnd.nextFloat() < 0.02F) {
             level.playSound(null, x + 0.5D, surfaceY, z + 0.5D,
                     //? if >=26.4 {
-                    /*SoundEvents.GRASS.placeSound().orElseThrow().value(),
+                    SoundEvents.GRASS.placeSound().orElseThrow().value(),
                             SoundSource.BLOCKS, 0.3F, 0.8F + rnd.nextFloat() * 0.3F);
-                    *///?} else {
-                    SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 0.3F, 0.8F + rnd.nextFloat() * 0.3F);
-                    //?}
+                    //?} else {
+                    /*SoundEvents.GRASS_PLACE, SoundSource.BLOCKS, 0.3F, 0.8F + rnd.nextFloat() * 0.3F);
+                    *///?}
         }
     }
 

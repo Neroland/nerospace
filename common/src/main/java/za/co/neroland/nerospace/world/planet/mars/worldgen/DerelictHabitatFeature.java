@@ -1,8 +1,8 @@
 package za.co.neroland.nerospace.world.planet.mars.worldgen;
 
 //? if <26.3 {
-import com.mojang.serialization.Codec;
-//?}
+/*import com.mojang.serialization.Codec;
+*///?}
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.util.RandomSource;
@@ -13,9 +13,9 @@ import net.minecraft.world.level.block.entity.ChestBlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.levelgen.feature.Feature;
 //? if <26.3 {
-import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
+/*import net.minecraft.world.level.levelgen.feature.FeaturePlaceContext;
 import net.minecraft.world.level.levelgen.feature.configurations.NoneFeatureConfiguration;
-//?}
+*///?}
 
 import za.co.neroland.nerospace.registry.ModBlocks;
 import za.co.neroland.nerospace.registry.ModItems;
@@ -34,13 +34,13 @@ import za.co.neroland.nerospace.world.station.StationContent;
  * the feature's 3×3-chunk region.
  */
 //? if >=26.3 {
-/*public class DerelictHabitatFeature implements Feature {
-*///?} else {
-public class DerelictHabitatFeature extends Feature<NoneFeatureConfiguration> {
-//?}
+public class DerelictHabitatFeature implements Feature {
+//?} else {
+/*public class DerelictHabitatFeature extends Feature<NoneFeatureConfiguration> {
+*///?}
 
     //? if >=26.3 {
-    /*// Minecraft 26.3+: features are data-driven values; this configuration-free type has one instance.
+    // Minecraft 26.3+: features are data-driven values; this configuration-free type has one instance.
     public static final DerelictHabitatFeature INSTANCE = new DerelictHabitatFeature();
     public static final com.mojang.serialization.MapCodec<DerelictHabitatFeature> CODEC = com.mojang.serialization.MapCodec.unit(INSTANCE);
 
@@ -48,25 +48,25 @@ public class DerelictHabitatFeature extends Feature<NoneFeatureConfiguration> {
     public com.mojang.serialization.MapCodec<? extends Feature> codec() {
         return CODEC;
     }
-    *///?}
+    //?}
     //? if <26.3 {
-    public DerelictHabitatFeature(Codec<NoneFeatureConfiguration> codec) {
+    /*public DerelictHabitatFeature(Codec<NoneFeatureConfiguration> codec) {
         super(codec);
     }
-    //?}
+    *///?}
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     public boolean place(WorldGenLevel level, net.minecraft.world.level.chunk.ChunkGenerator generator, RandomSource rand,
             BlockPos o) {
         return generate(level, rand, o);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public boolean place(FeaturePlaceContext<NoneFeatureConfiguration> ctx) {
         return generate(ctx.level(), ctx.random(), ctx.origin());
     }
-    //?}
+    *///?}
 
     /** Hull radius; with the floor rim the habitat fits in ±{@value #FOOTPRINT_R}. */
     public static final int HULL_R = 5;

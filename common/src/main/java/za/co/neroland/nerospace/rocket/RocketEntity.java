@@ -301,9 +301,9 @@ public class RocketEntity extends Entity implements MenuProvider {
 
     /** Client-side position interpolation so the ascent (and the seated rider) moves smoothly. */
     //? if <26.3 {
-    private final net.minecraft.world.entity.InterpolationHandler interpolation =
+    /*private final net.minecraft.world.entity.InterpolationHandler interpolation =
             new net.minecraft.world.entity.InterpolationHandler(this);
-    //?}
+    *///?}
 
     @SuppressWarnings("this-escape") // idiomatic Minecraft constructor wiring
     public RocketEntity(EntityType<? extends RocketEntity> type, Level level) {
@@ -313,16 +313,16 @@ public class RocketEntity extends Entity implements MenuProvider {
     }
 
     //? if >=26.3 {
-    /*@Override
+    @Override
     protected net.minecraft.world.entity.InterpolationHandler createInterpolationHandler() {
         return net.minecraft.world.entity.LinearInterpolationHandler.create(this);
     }
-    *///?} else {
-    @Override
+    //?} else {
+    /*@Override
     public net.minecraft.world.entity.InterpolationHandler getInterpolation() {
         return this.interpolation;
     }
-    //?}
+    *///?}
     //? if <1.21.5 {
     /*@Override
     public void lerpTo(double x, double y, double z, float yRot, float xRot, int steps) {
@@ -398,10 +398,10 @@ public class RocketEntity extends Entity implements MenuProvider {
     /** Ascent progress 0..1 as this client has seen it (the server's counter is not synced). */
     public float launchProgress(float partialTick) {
         //? if >=26.4 {
-        /*return Math.clamp(Mth.lerp(partialTick, this.launchAnimPrev, this.launchAnim) / ascentDuration(), 0.0F, 1.0F);
-        *///?} else {
-        return Mth.clamp(Mth.lerp(partialTick, this.launchAnimPrev, this.launchAnim) / ascentDuration(), 0.0F, 1.0F);
-        //?}
+        return Math.clamp(Mth.lerp(partialTick, this.launchAnimPrev, this.launchAnim) / ascentDuration(), 0.0F, 1.0F);
+        //?} else {
+        /*return Mth.clamp(Mth.lerp(partialTick, this.launchAnimPrev, this.launchAnim) / ascentDuration(), 0.0F, 1.0F);
+        *///?}
     }
 
     /** Ticks this rocket's ascent lasts, as the server set it at lift-off (synced); never below the baseline. */
@@ -412,10 +412,10 @@ public class RocketEntity extends Entity implements MenuProvider {
     /** Ignition ramp 0..1 over the first {@link #IGNITION_TICKS} of the ascent. */
     public float ignition(float partialTick) {
         //? if >=26.4 {
-        /*return Math.clamp(Mth.lerp(partialTick, this.launchAnimPrev, this.launchAnim) / IGNITION_TICKS, 0.0F, 1.0F);
-        *///?} else {
-        return Mth.clamp(Mth.lerp(partialTick, this.launchAnimPrev, this.launchAnim) / IGNITION_TICKS, 0.0F, 1.0F);
-        //?}
+        return Math.clamp(Mth.lerp(partialTick, this.launchAnimPrev, this.launchAnim) / IGNITION_TICKS, 0.0F, 1.0F);
+        //?} else {
+        /*return Mth.clamp(Mth.lerp(partialTick, this.launchAnimPrev, this.launchAnim) / IGNITION_TICKS, 0.0F, 1.0F);
+        *///?}
     }
 
     /** Hatch opening 0 (sealed) .. 1 (open). */
@@ -1394,10 +1394,10 @@ public class RocketEntity extends Entity implements MenuProvider {
 
         // Advance the client-side interpolation toward the latest server position (vanilla vehicle pattern).
         //? if <26.3 {
-        if (level().isClientSide() && this.interpolation.hasActiveInterpolation()) {
+        /*if (level().isClientSide() && this.interpolation.hasActiveInterpolation()) {
             this.interpolation.interpolate();
         }
-        //?}
+        *///?}
 
         if (level().isClientSide()) {
             tickPresentation();

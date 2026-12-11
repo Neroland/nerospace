@@ -225,12 +225,12 @@ public final class StationRegistry extends SavedData {
     /** Whether {@code player} is an operator (permission level 2+), through the same predicate commands use. */
     public static boolean isOp(net.minecraft.server.level.ServerPlayer player) {
         //? if >=26.4 {
-        /*return net.minecraft.commands.Commands.hasPermission(
+        return net.minecraft.commands.Commands.hasPermission(
                 new net.minecraft.server.permissions.PermissionCheck.Require(
                         net.minecraft.server.permissions.Permissions.COMMANDS_GAMEMASTER))
-        *///?} else {
-        return net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS)
-        //?}
+        //?} else {
+        /*return net.minecraft.commands.Commands.hasPermission(net.minecraft.commands.Commands.LEVEL_GAMEMASTERS)
+        *///?}
                 .test(player.createCommandSourceStack());
     }
 

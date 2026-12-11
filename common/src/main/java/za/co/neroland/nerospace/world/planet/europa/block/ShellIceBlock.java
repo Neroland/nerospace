@@ -42,11 +42,11 @@ public class ShellIceBlock extends Block {
             int distance = BreachWarnRules.nearest(axisDistances(level, pos));
             if (BreachWarnRules.warns(distance)) {
                 //? if >=26.4 {
-                /*level.playSound(null, pos, SoundEvents.GLASS.breakSound().orElseThrow().value(),
+                level.playSound(null, pos, SoundEvents.GLASS.breakSound().orElseThrow().value(),
                         SoundSource.BLOCKS, 1.0F,
-                *///?} else {
-                level.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.0F,
-                //?}
+                //?} else {
+                /*level.playSound(null, pos, SoundEvents.GLASS_BREAK, SoundSource.BLOCKS, 1.0F,
+                *///?}
                         BreachWarnRules.pitch(distance));
                 server.sendParticles(ParticleTypes.SNOWFLAKE, pos.getX() + 0.5, pos.getY() + 0.5, pos.getZ() + 0.5,
                         BreachWarnRules.PARTICLES, 0.3, 0.3, 0.3, 0.02);

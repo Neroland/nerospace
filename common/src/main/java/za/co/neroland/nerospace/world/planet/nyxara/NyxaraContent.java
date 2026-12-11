@@ -18,10 +18,10 @@ import net.minecraft.world.level.biome.BiomeSource;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.HalfTransparentBlock;
 //? if >=26.4 {
-/*import net.minecraft.world.level.block.sounds.BlockSoundSets;
-*///?} else {
-import net.minecraft.world.level.block.SoundType;
-//?}
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?} else {
+/*import net.minecraft.world.level.block.SoundType;
+*///?}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.material.PushReaction;
@@ -86,44 +86,44 @@ public final class NyxaraContent {
 
     /** A piston breaks the block instead of moving it (renamed DESTROY to POPPED in 26.3). */
     //? if >=26.3 {
-    /*private static final PushReaction BREAKS_WHEN_PUSHED = PushReaction.POPPED;
-    *///?} else {
-    private static final PushReaction BREAKS_WHEN_PUSHED = PushReaction.DESTROY;
-    //?}
+    private static final PushReaction BREAKS_WHEN_PUSHED = PushReaction.POPPED;
+    //?} else {
+    /*private static final PushReaction BREAKS_WHEN_PUSHED = PushReaction.DESTROY;
+    *///?}
 
     // --- Blocks (creative-tab order) -------------------------------------------------------------
     public static final RegistryEntry<LightAbsorbingBlock> NYX_STONE = ModBlocks.BLOCKS.register("nyx_stone",
             key -> new LightAbsorbingBlock(props(key).mapColor(MapColor.COLOR_PURPLE).strength(2.0F, 6.0F)
                     //? if >=26.4 {
-                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE)));
-                    *///?} else {
-                    .requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
-                    //?}
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.DEEPSLATE)));
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.DEEPSLATE)));
+                    *///?}
 
     public static final RegistryEntry<WeatherFlipBlock> DAWNBAND_STONE = ModBlocks.BLOCKS.register("dawnband_stone",
             key -> new WeatherFlipBlock(props(key).mapColor(MapColor.COLOR_ORANGE).strength(2.0F, 6.0F)
                     //? if >=26.4 {
-                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)
-                    *///?} else {
-                    .requiresCorrectToolForDrops().sound(SoundType.STONE)
-                    //?}
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.STONE)
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.STONE)
+                    *///?}
                     .lightLevel(s -> WarmthRules.light(s.getValue(WeatherFlipBlock.FLARING)))));
 
     public static final RegistryEntry<ShadowLichenBlock> SHADOW_LICHEN = ModBlocks.BLOCKS.register("shadow_lichen",
             key -> new ShadowLichenBlock(props(key).mapColor(MapColor.COLOR_BLACK).replaceable().noCollision()
                     //? if >=26.4 {
-                    /*.strength(0.2F).sound(BlockSoundSets.GLOW_LICHEN).randomTicks()));
-                    *///?} else {
-                    .strength(0.2F).sound(SoundType.GLOW_LICHEN).randomTicks()));
-                    //?}
+                    .strength(0.2F).sound(BlockSoundSets.GLOW_LICHEN).randomTicks()));
+                    //?} else {
+                    /*.strength(0.2F).sound(SoundType.GLOW_LICHEN).randomTicks()));
+                    *///?}
 
     public static final RegistryEntry<VoidCrystalBlock> VOID_CRYSTAL = ModBlocks.BLOCKS.register("void_crystal",
             key -> new VoidCrystalBlock(props(key).mapColor(MapColor.COLOR_PURPLE).noOcclusion().strength(1.5F, 1.5F)
                     //? if >=26.4 {
-                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK).lightLevel(s -> VoidCrystalBlock.LIGHT)));
-                    *///?} else {
-                    .requiresCorrectToolForDrops().sound(SoundType.AMETHYST).lightLevel(s -> VoidCrystalBlock.LIGHT)));
-                    //?}
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK).lightLevel(s -> VoidCrystalBlock.LIGHT)));
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.AMETHYST).lightLevel(s -> VoidCrystalBlock.LIGHT)));
+                    *///?}
 
     /** Moved to Neroland Core 1.25.0 ({@code nerolandcore:voidglass_ore}). */
     public static final RegistryEntry<Block> VOIDGLASS_ORE =
@@ -133,10 +133,10 @@ public final class NyxaraContent {
             "gravity_shard_block",
             key -> new GravityOverrideBlock(props(key).mapColor(MapColor.COLOR_MAGENTA).noOcclusion().strength(3.0F, 6.0F)
                     //? if >=26.4 {
-                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK).lightLevel(s -> 5)
-                    *///?} else {
-                    .requiresCorrectToolForDrops().sound(SoundType.AMETHYST).lightLevel(s -> 5)
-                    //?}
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK).lightLevel(s -> 5)
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.AMETHYST).lightLevel(s -> 5)
+                    *///?}
                     .randomTicks(),
                     BlockGravityRules.Kind.SHARD));
 
@@ -144,82 +144,82 @@ public final class NyxaraContent {
     public static final RegistryEntry<Block> SUNGLASS_CRYSTAL = ModBlocks.BLOCKS.register("sunglass_crystal",
             key -> new HalfTransparentBlock(props(key).mapColor(MapColor.SAND).noOcclusion().strength(1.5F, 3.0F)
                     //? if >=26.4 {
-                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
-                    *///?} else {
-                    .requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
-                    //?}
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)));
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)));
+                    *///?}
 
     public static final RegistryEntry<CrazedCrystalBlock> CRAZED_CRYSTAL = ModBlocks.BLOCKS.register("crazed_crystal",
             key -> new CrazedCrystalBlock(props(key).mapColor(MapColor.SNOW).noOcclusion().strength(0.6F, 0.6F)
                     //? if >=26.4 {
-                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.GLASS)));
-                    *///?} else {
-                    .requiresCorrectToolForDrops().sound(SoundType.GLASS)));
-                    //?}
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.GLASS)));
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.GLASS)));
+                    *///?}
 
     public static final RegistryEntry<ShardDriftBlock> SHARD_DRIFT = ModBlocks.BLOCKS.register("shard_drift",
             key -> new ShardDriftBlock(props(key).mapColor(MapColor.SAND).replaceable().strength(0.2F, 0.2F)
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.AMETHYST_BLOCK).forceSolidOff().pushReaction(BREAKS_WHEN_PUSHED)));
-                    *///?} else {
-                    .sound(SoundType.AMETHYST).forceSolidOff().pushReaction(BREAKS_WHEN_PUSHED)));
-                    //?}
+                    .sound(BlockSoundSets.AMETHYST_BLOCK).forceSolidOff().pushReaction(BREAKS_WHEN_PUSHED)));
+                    //?} else {
+                    /*.sound(SoundType.AMETHYST).forceSolidOff().pushReaction(BREAKS_WHEN_PUSHED)));
+                    *///?}
 
     public static final RegistryEntry<TwilightCrystalBlock> TWILIGHT_CRYSTAL = ModBlocks.BLOCKS.register(
             "twilight_crystal",
             key -> new TwilightCrystalBlock(props(key).mapColor(MapColor.COLOR_PURPLE).noOcclusion().strength(1.5F, 3.0F)
                     //? if >=26.4 {
-                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)
-                    *///?} else {
-                    .requiresCorrectToolForDrops().sound(SoundType.AMETHYST)
-                    //?}
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)
+                    *///?}
                     .lightLevel(s -> SkySoakRules.light(s.getValue(TwilightCrystalBlock.GLOW)))));
 
     public static final RegistryEntry<RoseCrystalBlock> ROSE_CRYSTAL = ModBlocks.BLOCKS.register("rose_crystal",
             key -> new RoseCrystalBlock(props(key).mapColor(MapColor.COLOR_PINK).noOcclusion().strength(1.5F, 3.0F)
                     //? if >=26.4 {
-                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)
-                    *///?} else {
-                    .requiresCorrectToolForDrops().sound(SoundType.AMETHYST)
-                    //?}
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK)
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.AMETHYST)
+                    *///?}
                     .lightLevel(s -> FootglowRules.light(s.getValue(RoseCrystalBlock.LIT)))));
 
     public static final RegistryEntry<CrystalSpireBlock> CRYSTAL_SPIRE = ModBlocks.BLOCKS.register("crystal_spire",
             key -> new CrystalSpireBlock(props(key).mapColor(MapColor.COLOR_PURPLE).strength(2.0F, 6.0F)
                     //? if >=26.4 {
-                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK).noOcclusion()
-                    *///?} else {
-                    .requiresCorrectToolForDrops().sound(SoundType.AMETHYST).noOcclusion()
-                    //?}
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK).noOcclusion()
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.AMETHYST).noOcclusion()
+                    *///?}
                     .lightLevel(s -> SpireChimeRules.LIGHT)));
 
     public static final RegistryEntry<NyxPrismBlock> NYX_PRISM = ModBlocks.BLOCKS.register("nyx_prism",
             key -> new NyxPrismBlock(props(key).mapColor(MapColor.COLOR_MAGENTA).strength(1.5F, 1.5F)
                     //? if >=26.4 {
-                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK).noOcclusion()
-                    *///?} else {
-                    .requiresCorrectToolForDrops().sound(SoundType.AMETHYST).noOcclusion()
-                    //?}
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK).noOcclusion()
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.AMETHYST).noOcclusion()
+                    *///?}
                     .lightLevel(s -> PrismBeamRules.light(s.getValue(WeatherFlipBlock.FLARING)))));
 
     public static final RegistryEntry<BuddingNyxCrystalBlock> BUDDING_NYX_CRYSTAL = ModBlocks.BLOCKS.register(
             "budding_nyx_crystal",
             key -> new BuddingNyxCrystalBlock(props(key).mapColor(MapColor.COLOR_PURPLE).noOcclusion().strength(1.5F, 1.5F)
                     //? if >=26.4 {
-                    /*.requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK).randomTicks()
-                    *///?} else {
-                    .requiresCorrectToolForDrops().sound(SoundType.AMETHYST).randomTicks()
-                    //?}
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.AMETHYST_BLOCK).randomTicks()
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.AMETHYST).randomTicks()
+                    *///?}
                     .pushReaction(BREAKS_WHEN_PUSHED)));
 
     public static final RegistryEntry<NyxCrystalClusterBlock> NYX_CRYSTAL_CLUSTER = ModBlocks.BLOCKS.register(
             "nyx_crystal_cluster",
             key -> new NyxCrystalClusterBlock(props(key).mapColor(MapColor.COLOR_PURPLE).strength(1.5F, 1.5F)
                     //? if >=26.4 {
-                    /*.sound(BlockSoundSets.AMETHYST_CLUSTER).noCollision().noOcclusion()
-                    *///?} else {
-                    .sound(SoundType.AMETHYST_CLUSTER).noCollision().noOcclusion()
-                    //?}
+                    .sound(BlockSoundSets.AMETHYST_CLUSTER).noCollision().noOcclusion()
+                    //?} else {
+                    /*.sound(SoundType.AMETHYST_CLUSTER).noCollision().noOcclusion()
+                    *///?}
                     .pushReaction(BREAKS_WHEN_PUSHED)
                     .lightLevel(s -> ClusterLootRules.light(s.getValue(NyxCrystalClusterBlock.STAGE)))));
 
@@ -230,10 +230,10 @@ public final class NyxaraContent {
     public static final RegistryEntry<MirrorCrystalBlock> MIRROR_CRYSTAL = ModBlocks.BLOCKS.register("mirror_crystal",
             key -> new MirrorCrystalBlock(neverViewBlocking(props(key)).mapColor(MapColor.COLOR_BLACK)
                     //? if >=26.4 {
-                    /*.strength(0.8F, 0.8F).requiresCorrectToolForDrops().sound(BlockSoundSets.GLASS).noOcclusion()
-                    *///?} else {
-                    .strength(0.8F, 0.8F).requiresCorrectToolForDrops().sound(SoundType.GLASS).noOcclusion()
-                    //?}
+                    .strength(0.8F, 0.8F).requiresCorrectToolForDrops().sound(BlockSoundSets.GLASS).noOcclusion()
+                    //?} else {
+                    /*.strength(0.8F, 0.8F).requiresCorrectToolForDrops().sound(SoundType.GLASS).noOcclusion()
+                    *///?}
                     .isValidSpawn((s, l, p, t) -> false).isRedstoneConductor((s, l, p) -> false)
                     .isSuffocating((s, l, p) -> false)
                     .lightLevel(s -> StarlitRules.light(s.getValue(MirrorCrystalBlock.STARLIT)))));
@@ -340,10 +340,10 @@ public final class NyxaraContent {
      */
     private static BlockBehaviour.Properties neverViewBlocking(BlockBehaviour.Properties p) {
         //? if >=26.3 {
-        /*return p.isViewBlocking((s, l, pos, box) -> false);
-        *///?} else {
-        return p.isViewBlocking((s, l, pos) -> false);
-        //?}
+        return p.isViewBlocking((s, l, pos, box) -> false);
+        //?} else {
+        /*return p.isViewBlocking((s, l, pos) -> false);
+        *///?}
     }
 
     private static RegistryEntry<BlockItem> blockItem(String name, RegistryEntry<? extends Block> block) {

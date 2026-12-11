@@ -118,10 +118,10 @@ public class LaunchGantryRenderer
 
         float swing = gantry.getSwing() + (target - gantry.getSwing()) * EASE;
         //? if >=26.4 {
-        /*swing = Math.clamp(swing, 0.0F, 1.0F);
-        *///?} else {
-        swing = Mth.clamp(swing, 0.0F, 1.0F);
-        //?}
+        swing = Math.clamp(swing, 0.0F, 1.0F);
+        //?} else {
+        /*swing = Mth.clamp(swing, 0.0F, 1.0F);
+        *///?}
         gantry.setSwing(swing);
 
         state.armDx = adx;
@@ -145,10 +145,10 @@ public class LaunchGantryRenderer
         // Recline about the tower base centre.
         poseStack.translate(0.5F, 0.0F, 0.5F);
         //? if >=26.3 {
-        /*poseStack.rotate((state.axisX ? Axis.XP : Axis.ZP).rotationDegrees(state.lean));
-        *///?} else {
-        poseStack.mulPose((state.axisX ? Axis.XP : Axis.ZP).rotationDegrees(state.lean));
-        //?}
+        poseStack.rotate((state.axisX ? Axis.XP : Axis.ZP).rotationDegrees(state.lean));
+        //?} else {
+        /*poseStack.mulPose((state.axisX ? Axis.XP : Axis.ZP).rotationDegrees(state.lean));
+        *///?}
         poseStack.translate(-0.5F, 0.0F, -0.5F);
         collector.order(1).submitCustomGeometry(poseStack, rt,
                 (pose, consumer) -> drawTower(consumer, pose, state));

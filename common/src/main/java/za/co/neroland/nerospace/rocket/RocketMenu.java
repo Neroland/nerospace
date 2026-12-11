@@ -123,19 +123,19 @@ public class RocketMenu extends AbstractContainerMenu {
         for (int row = 0; row < rows; row++) {
             for (int col = 0; col < 9; col++) {
                 //? if >=26.4 {
-                /*this.addSlot(new Slot(playerInventory, 9 + row * 9 + col, INV_X + col * 18, INV_Y + row * 18, Slot.Section.INVENTORY));
-                *///?} else {
-                this.addSlot(new Slot(playerInventory, 9 + row * 9 + col, INV_X + col * 18, INV_Y + row * 18));
-                //?}
+                this.addSlot(new Slot(playerInventory, 9 + row * 9 + col, INV_X + col * 18, INV_Y + row * 18, Slot.Section.INVENTORY));
+                //?} else {
+                /*this.addSlot(new Slot(playerInventory, 9 + row * 9 + col, INV_X + col * 18, INV_Y + row * 18));
+                *///?}
             }
         }
         int hotbarY = INV_Y + rows * 18 + 4;
         for (int col = 0; col < 9; col++) {
             //? if >=26.4 {
-            /*this.addSlot(new Slot(playerInventory, col, INV_X + col * 18, hotbarY, Slot.Section.HOTBAR));
-            *///?} else {
-            this.addSlot(new Slot(playerInventory, col, INV_X + col * 18, hotbarY));
-            //?}
+            this.addSlot(new Slot(playerInventory, col, INV_X + col * 18, hotbarY, Slot.Section.HOTBAR));
+            //?} else {
+            /*this.addSlot(new Slot(playerInventory, col, INV_X + col * 18, hotbarY));
+            *///?}
         }
         this.playerInvEnd = PLAYER_INV_START + rows * 9 + 9;
 
@@ -456,10 +456,10 @@ public class RocketMenu extends AbstractContainerMenu {
     private static class FuelSlot extends Slot {
         FuelSlot(Container container, int slot, int x, int y) {
             //? if >=26.4 {
-            /*super(container, slot, x, y, Slot.Section.FUEL);
-            *///?} else {
-            super(container, slot, x, y);
-            //?}
+            super(container, slot, x, y, Slot.Section.FUEL);
+            //?} else {
+            /*super(container, slot, x, y);
+            *///?}
         }
 
         @Override

@@ -81,10 +81,10 @@ public class GeyserBlock extends Block {
                 e.resetFallDistance();
                 // Push the new velocity to the client (field renamed in 26.3).
                 //? if >=26.3 {
-                /*e.needsSync = true;
-                *///?} else {
-                e.hurtMarked = true;
-                //?}
+                e.needsSync = true;
+                //?} else {
+                /*e.hurtMarked = true;
+                *///?}
                 GRACE.put(e, level.getGameTime() + GeyserRules.FALL_GRACE_TICKS);
             }
             level.sendParticles(ParticleTypes.CLOUD, pos.getX() + 0.5, pos.getY() + 1.1, pos.getZ() + 0.5,

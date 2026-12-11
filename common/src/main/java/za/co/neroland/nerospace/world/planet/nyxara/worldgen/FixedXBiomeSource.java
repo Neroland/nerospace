@@ -126,19 +126,19 @@ public final class FixedXBiomeSource extends BiomeSource {
     }
 
     //? if >=26.4 {
-    /*@Override
+    @Override
     public net.minecraft.world.level.biome.NoiseBiomeResolver createResolver(Climate.Sampler sampler) {
         return (x, y, z) -> biomeAtQuart(x, z);
     }
-    *///?} else if >=26.3 {
+    //?} else if >=26.3 {
     /*@Override
     public net.minecraft.world.level.biome.BiomeResolver createResolver(Climate.Sampler sampler) {
         return (x, y, z) -> biomeAtQuart(x, z);
     }
     *///?} else {
-    @Override
+    /*@Override
     public Holder<Biome> getNoiseBiome(int x, int y, int z, Climate.Sampler sampler) {
         return biomeAtQuart(x, z);
     }
-    //?}
+    *///?}
 }

@@ -2,10 +2,10 @@ package za.co.neroland.nerospace.client.ui;
 
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 //? if >=26.4 {
-/*import net.minecraft.client.gui.GuiPipeline;
-*///?} else {
-import net.minecraft.client.renderer.RenderPipelines;
-//?}
+import net.minecraft.client.gui.GuiPipeline;
+//?} else {
+/*import net.minecraft.client.renderer.RenderPipelines;
+*///?}
 import net.minecraft.resources.Identifier;
 
 import za.co.neroland.nerospace.NerospaceCommon;
@@ -71,12 +71,12 @@ public final class Glyphs {
     public static void draw(GuiGraphicsExtractor g, Glyph glyph, int x, int y, int size, int argb) {
         int s = size >= 16 ? 16 : CELL;
         //? if >=26.4 {
-        /*g.blit(GuiPipeline.TEXTURED, SHEET, x, y, glyph.u(), glyph.v(), s, s, CELL, CELL, SHEET_W, SHEET_H,
+        g.blit(GuiPipeline.TEXTURED, SHEET, x, y, glyph.u(), glyph.v(), s, s, CELL, CELL, SHEET_W, SHEET_H,
                 argb);
-        *///?} else if >=1.21.2 {
-        g.blit(RenderPipelines.GUI_TEXTURED, SHEET, x, y, glyph.u(), glyph.v(), s, s, CELL, CELL, SHEET_W, SHEET_H,
+        //?} else if >=1.21.2 {
+        /*g.blit(RenderPipelines.GUI_TEXTURED, SHEET, x, y, glyph.u(), glyph.v(), s, s, CELL, CELL, SHEET_W, SHEET_H,
                 argb);
-        //?} else {
+        *///?} else {
         /*// 1.21.1 blit has no tint argument: the tint is the shader colour around the draw.
         com.mojang.blaze3d.systems.RenderSystem.setShaderColor(((argb >> 16) & 0xFF) / 255.0F,
                 ((argb >> 8) & 0xFF) / 255.0F, (argb & 0xFF) / 255.0F, ((argb >>> 24) & 0xFF) / 255.0F);

@@ -37,13 +37,13 @@ public class Helium3PocketBlock extends Block {
 
     @Override
     //? if >=26.4 {
-    /*protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropXp,
+    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropXp,
             net.minecraft.world.entity.Entity breaker) {
         super.spawnAfterBreak(state, level, pos, tool, dropXp, breaker);
-    *///?} else {
-    protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropXp) {
+    //?} else {
+    /*protected void spawnAfterBreak(BlockState state, ServerLevel level, BlockPos pos, ItemStack tool, boolean dropXp) {
         super.spawnAfterBreak(state, level, pos, tool, dropXp);
-    //?}
+    *///?}
         boolean silk = !tool.isEmpty() && EnchantmentHelper.getItemEnchantmentLevel(
                 level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.SILK_TOUCH), tool) > 0;
         boolean tank = gasTankAdjacent(level, pos);

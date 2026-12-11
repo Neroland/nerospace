@@ -32,10 +32,10 @@ public class CombustionGeneratorMenu extends AbstractContainerMenu {
         this.data = data;
 
         //? if >=26.4 {
-        /*this.addSlot(new Slot(container, CombustionGeneratorBlockEntity.FUEL_SLOT, 80, 46, Slot.Section.FUEL) {
-        *///?} else {
-        this.addSlot(new Slot(container, CombustionGeneratorBlockEntity.FUEL_SLOT, 80, 46) {
-        //?}
+        this.addSlot(new Slot(container, CombustionGeneratorBlockEntity.FUEL_SLOT, 80, 46, Slot.Section.FUEL) {
+        //?} else {
+        /*this.addSlot(new Slot(container, CombustionGeneratorBlockEntity.FUEL_SLOT, 80, 46) {
+        *///?}
             @Override
             public boolean mayPlace(ItemStack stack) {
                 return CombustionGeneratorBlockEntity.fuelValue(stack) > 0;
@@ -44,18 +44,18 @@ public class CombustionGeneratorMenu extends AbstractContainerMenu {
         for (int row = 0; row < 3; row++) {
             for (int col = 0; col < 9; col++) {
                 //? if >=26.4 {
-                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
-                *///?} else {
-                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
-                //?}
+                this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18, Slot.Section.INVENTORY));
+                //?} else {
+                /*this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
+                *///?}
             }
         }
         for (int col = 0; col < 9; col++) {
             //? if >=26.4 {
-            /*this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 142, Slot.Section.HOTBAR));
-            *///?} else {
-            this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 142));
-            //?}
+            this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 142, Slot.Section.HOTBAR));
+            //?} else {
+            /*this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 142));
+            *///?}
         }
         this.addDataSlots(data);
     }
