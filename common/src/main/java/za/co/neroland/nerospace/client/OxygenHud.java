@@ -42,8 +42,8 @@ import za.co.neroland.nerospace.world.OxygenManager;
  * <p><b>Cross-loader seam.</b> The drawing is pure vanilla ({@link GuiGraphicsExtractor}), so it lives
  * once here in {@code common} and both loaders call {@link #render(GuiGraphicsExtractor)} from their own
  * HUD-overlay hook: NeoForge via {@code RegisterGuiLayersEvent.registerAboveAll(...)} (a
- * {@code GuiLayer}), Fabric via {@code HudElementRegistry.addLast(...)} (a {@code HudElement}). Both
- * interfaces are functional and take {@code (GuiGraphicsExtractor, DeltaTracker)}, so each registers a
+ * {@code GuiLayer}; on 26.4 {@code RegisterHudLayersEvent} and a {@code HudLayer}, NeoForge's renamed
+ * classes), Fabric via {@code HudElementRegistry.addLast(...)} (a {@code HudElement}). Each registers a
  * thin lambda that delegates here.</p>
  *
  * <p><b>Sync note:</b> no bespoke payload is needed. {@link OxygenManager} mirrors the oxygen attachment
