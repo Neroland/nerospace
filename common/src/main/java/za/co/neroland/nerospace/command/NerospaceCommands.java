@@ -940,17 +940,24 @@ public final class NerospaceCommands {
                 za.co.neroland.nerospace.suit.SuitItems.CHESTPLATE.get(),
                 za.co.neroland.nerospace.suit.SuitItems.LEGGINGS.get(),
                 za.co.neroland.nerospace.suit.SuitItems.BOOTS.get());
-        java.util.Set<Item> tools = java.util.Set.of(ModItems.NEROSIUM_PICKAXE.get(), ModItems.ROCKET_FUEL_BUCKET.get(),
-                ModItems.XERTZ_RESONATOR.get(), ModItems.CONFIGURATOR.get(), ModItems.PIPE_FILTER.get(),
+        // Neroland Core's Configurator and its Speed and Efficiency modules work Nerospace's pipes and quarry, so
+        // the wall shows them among the tools.
+        java.util.Set<Item> coreTools = java.util.Set.of(
+                za.co.neroland.nerolandcore.registry.ModItems.CONFIGURATOR.get(),
+                za.co.neroland.nerolandcore.registry.ModItems.SPEED_MODULE.get(),
+                za.co.neroland.nerolandcore.registry.ModItems.EFFICIENCY_MODULE.get());
+        java.util.Set<Item> tools = new java.util.HashSet<>(coreTools);
+        tools.addAll(java.util.List.of(ModItems.NEROSIUM_PICKAXE.get(), ModItems.ROCKET_FUEL_BUCKET.get(),
+                ModItems.XERTZ_RESONATOR.get(), ModItems.PIPE_FILTER.get(),
                 ModItems.ADVANCED_PIPE_FILTER.get(), ModItems.SPEED_UPGRADE.get(), ModItems.CAPACITY_UPGRADE.get(),
-                ModItems.SPEED_MODULE.get(), ModItems.EFFICIENCY_MODULE.get(), ModItems.FORTUNE_MODULE.get(),
+                ModItems.FORTUNE_MODULE.get(),
                 ModItems.SILK_TOUCH_MODULE.get(), ModItems.EVAPORATOR_MODULE.get(), ModItems.STAR_GUIDE_BOOK.get(),
                 ModItems.STATION_CHARTER.get(), ModItems.METEOR_TRACKER.get(), ModItems.RAD_LINING.get(),
                 za.co.neroland.nerospace.world.planet.greenxertz.GreenxertzContent.SPORE_BOMB.get(),
                 za.co.neroland.nerospace.world.planet.europa.EuropaContent.BRINE_BUCKET.get(),
                 za.co.neroland.nerospace.world.planet.titan.TitanContent.METHANE_BUCKET.get(),
                 za.co.neroland.nerospace.world.planet.solar.SolarContent.ACID_LINING.get(),
-                za.co.neroland.nerospace.world.planet.solar.SolarContent.PRESSURE_LINING.get());
+                za.co.neroland.nerospace.world.planet.solar.SolarContent.PRESSURE_LINING.get()));
         java.util.Set<Item> vehicles = java.util.Set.of(ModItems.ROCKET_TIER_1.get(), ModItems.ROCKET_TIER_2.get(),
                 ModItems.ROCKET_TIER_3.get(), ModItems.ROCKET_TIER_4.get(), ModItems.CARGO_ROCKET.get(),
                 ModItems.CARGO_CRATE.get(), za.co.neroland.nerospace.world.planet.mars.MarsContent.ROVER.get());
@@ -970,7 +977,8 @@ public final class NerospaceCommands {
         List<Item> eggsGroup = new ArrayList<>();
         for (Item item : BuiltInRegistries.ITEM) {
             Identifier id = BuiltInRegistries.ITEM.getKey(item);
-            if ((!NerospaceCommon.MOD_ID.equals(id.getNamespace()) && !nerospaceCoreOre(id)) || item instanceof BlockItem
+            if ((!NerospaceCommon.MOD_ID.equals(id.getNamespace()) && !nerospaceCoreOre(id) && !coreTools.contains(item))
+                    || item instanceof BlockItem
                     || wornOnStands.contains(item)) {
                 continue;
             }

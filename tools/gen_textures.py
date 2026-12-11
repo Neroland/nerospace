@@ -2088,8 +2088,6 @@ SYM_BOLT = [(0, 1, 1, 0, 0), (0, 1, 1, 0, 0), (0, 1, 1, 1, 0), (0, 0, 1, 1, 0), 
 SYM_DROP = [(0, 0, 1, 0, 0), (0, 1, 1, 1, 0), (1, 1, 1, 1, 1), (1, 1, 1, 1, 1), (0, 1, 1, 1, 0)]
 SYM_GAS = [(0, 1, 0, 1, 0), (1, 0, 1, 0, 1), (0, 1, 0, 1, 0), (1, 0, 1, 0, 1), (0, 1, 0, 1, 0)]
 SYM_BOX = [(1, 1, 1, 1, 1), (1, 0, 0, 0, 1), (1, 0, 1, 0, 1), (1, 0, 0, 0, 1), (1, 1, 1, 1, 1)]
-# Exclamation mark — the warning glyph for the hidden Sentry test block.
-SYM_BANG = [(0, 0, 1, 0, 0), (0, 0, 1, 0, 0), (0, 0, 1, 0, 0), (0, 0, 0, 0, 0), (0, 0, 1, 0, 0)]
 SYM_DOCK = [(1, 0, 0, 0, 1), (0, 1, 0, 1, 0), (0, 0, 1, 0, 0), (0, 1, 0, 1, 0), (1, 0, 0, 0, 1)]
 
 
@@ -3028,8 +3026,6 @@ if __name__ == "__main__":
     gen_quarry_gantry()
     gen_quarry_drill()
     gen_frame_casing()
-    gen_quarry_module("speed_module", (90, 200, 255, 255))
-    gen_quarry_module("efficiency_module", (120, 230, 140, 255))
     gen_quarry_module("fortune_module", (120, 180, 255, 255))
     gen_quarry_module("silk_touch_module", (230, 180, 255, 255))
     gen_gui_quarry((224, 64, 90, 255), (90, 22, 28, 255))
@@ -3124,8 +3120,6 @@ if __name__ == "__main__":
     # Multiple stations (MULTI_STATION_DESIGN.md).
     gen_station_core()
     gen_station_charter()
-    # Developer diagnostics — hidden Sentry test block: a steel panel with a red warning glyph.
-    gen_panel_block("sentry_test", N_RED, SYM_BANG)
     # Meteor events (meteor-events-design.md): crater rock/core, alien loot, tracker/caller, entity.
     gen_meteor_rock()
     gen_meteor_core()

@@ -1,10 +1,13 @@
 # Configurator
 
-The network tool — sets what each pipe face does, per resource layer.
+The network tool — sets what each pipe face does, per resource layer. The Configurator is
+**Neroland Core's** item (`nerolandcore:configurator`), the one wrench every Neroland mod uses; Nerospace's
+Universal Pipes answer it directly.
 
 ## Obtaining
 
-**Craft** (shaped): two Nerosteel Ingots over Redstone, wand-style.
+Craft it from Neroland Core's recipe (see the Neroland Core wiki or your recipe viewer). A Configurator from
+an older Nerospace world becomes Core's Configurator when the world loads.
 
 ## How it works
 
@@ -22,16 +25,17 @@ With the Configurator:
   the physical [Pipe Filter or Advanced Pipe Filter](Pipe-Filters-and-Upgrades) installed on
   that face. Drop a filter in to filter the face, take it out to clear it, and **hover the
   slot** to read exactly what the filter matches.
-
-- **Right-click a pipe face** → quick-cycles that face's mode for the currently selected layer.
-- **Sneak-right-click in air** (or on non-pipe blocks) → cycles which layer the quick mode edits
-
-  (Energy → Fluid → Gas → Items).
+- **Right-click a pipe face** → quick-cycles that face's mode for the layer selected on the Configurator.
+- **Right-click in the air** → cycles the selected layer: Automatic → Items → Fluids → Gas → Power.
+  On a pipe, **Automatic** edits the Energy layer.
 
 While the Configurator is in your hand, every Universal Pipe **shades its six faces** with the
 same colours as the panel rows (down blue, up yellow, north red, south green, west purple, east
 orange) — faces with a filter installed glow brighter — and any pipe holding a filter shows a
 **floating copy of the filter item** above it, so filtered segments stand out across a whole line.
+
+The same Configurator also sets the faces of Nerospace's machines, and sneak-right-click on a Combustion
+Generator, Passive Generator or Solar Panel shows its power (see [Powering Machines](Powering-Machines)).
 
 ## Tips
 
@@ -41,8 +45,4 @@ output to **In**; faces feeding machines and chests are happiest on **Out** or A
 
 ## Details
 
-- ID: `nerospace:configurator` · Stack size: 1
-
-The NeroLogistics and NeroTech Configurators also open the Universal Pipe panel with sneak-use.
-For a quick face edit, they use the pipe layer last selected in that panel. The Nerospace
-Configurator can configure NeroLogistics conduits and the basic machine faces in NeroTech.
+- ID: `nerolandcore:configurator` (Neroland Core) · Stack size: 1

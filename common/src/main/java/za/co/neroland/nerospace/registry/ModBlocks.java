@@ -187,21 +187,6 @@ public final class ModBlocks {
                     .lightLevel(s -> 12).sound(SoundType.METAL).noLootTable()));
                     //?}
 
-    /**
-     * Hidden developer diagnostic block — give-only ({@code /give @s nerospace:sentry_test}; NOT listed in
-     * the creative tab). Placing it fires one synthetic Sentry event to confirm error reporting end to end
-     * on a real jar (every loader + MC version). Backed by
-     * {@link za.co.neroland.nerospace.telemetry.SentryTestBlock}.
-     */
-    public static final RegistryEntry<za.co.neroland.nerospace.telemetry.SentryTestBlock> SENTRY_TEST =
-            BLOCKS.register("sentry_test",
-                    key -> new za.co.neroland.nerospace.telemetry.SentryTestBlock(BlockBehaviour.Properties.of()
-                            //? if >=26.4 {
-                            /*.setId(key).mapColor(MapColor.COLOR_RED).strength(1.0F, 1.0F).sound(BlockSoundSets.METAL)));
-                            *///?} else {
-                            .setId(key).mapColor(MapColor.COLOR_RED).strength(1.0F, 1.0F).sound(SoundType.METAL)));
-                            //?}
-
     public static final RegistryEntry<CombustionGeneratorBlock> COMBUSTION_GENERATOR = BLOCKS.register("combustion_generator",
             key -> new CombustionGeneratorBlock(BlockBehaviour.Properties.of()
                     .setId(key)

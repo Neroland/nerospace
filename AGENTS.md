@@ -283,11 +283,16 @@
   params `station` + `members=omit`, no actions). `NerospaceMapSource` gained `breath`, `oxygenSources`, `routeLegs`,
   `terraformReaches`, `dimensionAvailable`. Tests: `NerospaceMapAnswersTest` + one per pure rule, all layers under
   `MapLayerConformance`. Wiki `Map-Layers.md`. No new store, no NeroMaps dependency.
-- **DEFERRED for sign-off: upgrade-module migration to Core.** Core's `UpgradeType` enum is fixed
-  {SPEED, EFFICIENCY, RANGE, CAPACITY}; Nerospace modules are {SPEED, EFFICIENCY, FORTUNE, SILK_TOUCH}.
-  FORTUNE/SILK_TOUCH (quarry) have no Core equivalent, so a full migration would drop quarry function OR add
-  mining-specific constants to Core's generic enum (a Core API/ecosystem decision). Left as-is. Also
-  deferred: a shared remote Maven (GitHub Packages) so CI + other contributors resolve Core without a local
+- **Core shared items: 2026-12-11 for 2.16.0** (Core pin 1.33.0). The Configurator, Speed and Efficiency modules
+  and the Sentry test block are Core's (`nerolandcore:configurator`, `:speed_module`, `:efficiency_module`,
+  `:sentry_test`); Core's `LegacyIds` converts the old `nerospace:` ids on load. Nerospace no longer registers
+  them. `UniversalPipeBlockEntity` is a `ConfiguratorTool.Target`: Core's selected channel maps 1:1 to
+  `PipeResourceType` (automatic = ENERGY), sneak opens the pipe panel. `UpgradeModuleItem.typeOf` classifies Core
+  SPEED/EFFICIENCY through `UpgradeModules.typeOf` (RANGE/CAPACITY ignored) and Nerospace's own cards (FORTUNE,
+  SILK_TOUCH, EVAPORATOR) by item. `nerospace:selected_pipe_type` stays registered only so old stacks load.
+  Display renames (ids unchanged): Ore Scanner (`survey_scanner`), Sulfur Dust (`sulfur`), Cargo Parcel
+  (`cargo_crate`), Void Crystal Cluster (`void_crystal` block).
+- **Deferred:** a shared remote Maven (GitHub Packages) so CI + other contributors resolve Core without a local
   publish (Maven Local is dev-machine-only).
 
 ## Wiki — keep `wiki/` updated

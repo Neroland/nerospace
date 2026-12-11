@@ -373,7 +373,7 @@ Cell: 26.3 NeoForge dev client at minimum (`:neoforge:26.3:runClient`), creative
    chest; an Advanced Pipe Filter on that face filters it.
 10. **Holding → crate.** Set `cargoHoldTimeoutMinutes=1`, `/neroland config reload`. Break pad C's Cargo
     Pad while a flight A → C is in the air (or park a crewed rocket on C). Expect: status "holding",
-    NeroLink/log breadcrumb `hold flight=N`; after a minute a **Cargo Crate** item drops at C's position
+    NeroLink/log breadcrumb `hold flight=N`; after a minute a **Cargo Parcel** item drops at C's position
     holding the manifest; right-click it — items land in your inventory. Nothing lost.
 11. **Return empty.** Toggle "Return empty" on route A → C, launch; after unloading at C the rocket
     vanishes and a return flight arrives back on A (empty). Fuel for both legs was taken at launch.

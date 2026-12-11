@@ -20,7 +20,7 @@ materials:
 | Greenxertz | alien bricks | alien tile, alien pillars | alien crystal, alien lamps |
 | Cindara | Block of Cindrite | polished basalt, Basalt Spire | Magma Glass, shroomlights |
 | Glacira | Block of Glacite | packed ice, Permafrost | blue ice, sea lanterns |
-| Nyxara | Nyx Stone | polished blackstone, purpur pillars | tinted glass, Void Crystal |
+| Nyxara | Nyx Stone | polished blackstone, purpur pillars | tinted glass, Void Crystal Cluster |
 | Europa | Europa Ice Bricks, Chaos Ice | Polished Vent Basalt, Cut Europa Ice | tinted glass, sea lanterns |
 
 Structures only appear in newly generated land.

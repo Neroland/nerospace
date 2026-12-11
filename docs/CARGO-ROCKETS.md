@@ -132,7 +132,7 @@ other check and before the commit, keyed `launch/<id>` / `dock/<id>` with the id
    - dimension not loaded / chunk not loaded → `AWAITING_CHUNK` (no timeout, never loads anything);
    - no Cargo Pad at the position, or a rocket already docked there, or the pad refuses every stack
      → `HOLDING`, retried every `cargoHoldRetrySeconds`; `FlightHeld` fires once;
-   - after `cargoHoldTimeoutMinutes` of holding → the remaining manifest becomes a Cargo Crate item
+   - after `cargoHoldTimeoutMinutes` of holding → the remaining manifest becomes a Cargo Parcel item (id `cargo_crate`)
      at the destination position, state `DROPPED`, `FlightDropped` fires;
    - otherwise → `UNLOADING`: a cargo rocket materialises on the pad and one stack per 2 ticks moves
      into the pad inventory (so pipes keep up), then `DELIVERED` + `FlightArrived` + arrival effect.

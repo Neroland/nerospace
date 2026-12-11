@@ -111,7 +111,7 @@ replaces a block you placed: if anything is in the way, nothing is built and the
 | Solar Wing (×2) | — | 8 Truss, 12 Solar Wing |
 | Hydroponics Bay | Habitat Ring | 32 Hull Plating, 16 Hull Window, 12 Hydroponics Tray, 8 Station Floor |
 | Gravity Deck | Habitat Ring | 24 Hull Plating, 8 Hull Window, 9 Gravity Plate, 4 Gravity Shard |
-| Observatory | Research class | 16 Hull Window, 8 Hull Plating, 4 Truss, 8 Titanium Ingot, 1 Voidglass Lens, 2 Void Crystal |
+| Observatory | Research class | 16 Hull Window, 8 Hull Plating, 4 Truss, 8 Titanium Ingot, 1 Voidglass Lens, 2 Void Crystal Cluster |
 
 Modules grow west, north, south and up from the core room; the airlock side stays free for docking. Building the
 Docking Ring on an older station replaces its 3×3 launch pad.
@@ -134,7 +134,7 @@ Docking Ring on an older station replaces its 3×3 launch pad.
 
 A glazed cupola on the core room's roof with a **Telescope** at its top, reached by a truss ladder inside the
 room. On a Research station, players who may use the station see the next locked world in the rocket's
-destination list as a full planet card while they are aboard. Each Void Crystal placed in the column above the
+destination list as a full planet card while they are aboard. Each Void Crystal Cluster placed in the column above the
 telescope shows one more world, up to three.
 
 ## Station blocks

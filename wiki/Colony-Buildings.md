@@ -38,7 +38,7 @@ Each building uses one light that never changes or goes out on its own:
 | Lunar Outpost, Martian Settlement, Cryo Station | Void Crystal Block (Neroland Core) | 6 |
 | Ember Forge | Magma Glass | 7 |
 | Canopy Commune | Glowcap Block | 10 |
-| Twilight Enclave | Void Crystal | 10 |
+| Twilight Enclave | Void Crystal Cluster | 10 |
 
 Low rooms have lights in or under the ceiling. Tall halls and domes have lights set into the floor.
 
@@ -72,7 +72,7 @@ Since 2.9.0 Nerospace also ships a **wonder** for NeroColonies 1.0.0 or later: t
 tower raised in four phases on one 19 × 19 plot. Any of the six planetary colony types may raise one, once
 the colony is Thriving, and a colony has at most one. It is built from hull plating, nerosteel, hull
 windows and trusses with Neroland Core's Starsteel, Nero Alloy, Plasma Glass and Void Crystal blocks, so
-no colony needs another planet's stone. Void Crystal Blocks light it, and Void Crystals crown its
+no colony needs another planet's stone. Void Crystal Blocks light it, and Void Crystal Clusters crown its
 emitters.
 
 | Phase | Building | Size | What the colony gets when it stands |

@@ -221,13 +221,9 @@ or add `-Dnerospace.telemetry.test=true` to the IDE run config's VM args. Check 
 `telemetryEnabled=false` in `run/config/nerospace.properties` and reloading must stop
 events — that's the opt-out test.
 
-For verifying a **release jar** end-to-end, the mod also registers a hidden diagnostic block,
-`nerospace:sentry_test`. It does not appear in the creative menu and cannot be crafted — the
-only way to obtain it is the command `/give @s nerospace:sentry_test`. Placing it sends a
-single synthetic, clearly-labelled test event ("safe to ignore") through the exact same
-pipeline — and therefore the same scrubbing, opt-out gate, and session cap — as a real error
-report. The event text does not include the block's coordinates. If telemetry is disabled it sends nothing and says so in chat. Regular gameplay can
-never trigger it.
+Nerospace no longer registers a diagnostic block of its own: the hidden test block is Neroland
+Core's `nerolandcore:sentry_test` (described in Neroland Core's privacy notice), and an old
+`nerospace:sentry_test` in a world becomes Core's block when the world loads.
 
 ---
 

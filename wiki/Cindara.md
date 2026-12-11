@@ -31,8 +31,8 @@ and the usual large copper and iron ore veins deep underground.
 | Basalt Spire | Natural columns that ember strikes never hit. Needs an iron pickaxe. |
 | Magma Glass | Glows (light 7). The only transparent block lava cannot destroy. Breaks without Silk Touch. Craft: 8 Glass around a Magma Block → 8. |
 | Ash Layer | Builds up like snow during Ash Fall (the weather adds up to four layers; you can stack it to eight). Three or more layers slow you down. It only melts next to fire or lava. Shovel it for Ash Dust (one per layer). |
-| Sulfur Crust | Cindara's new ore. Drops 2 to 4 Sulfur (Fortune applies). If fire touches it, it sets nearby flammable blocks alight and burns down to Ashstone. |
-| Sulfur | Two Sulfur and one coal or charcoal craft into two Gunpowder. |
+| Sulfur Crust | Cindara's new ore. Drops 2 to 4 Sulfur Dust (Fortune applies). If fire touches it, it sets nearby flammable blocks alight and burns down to Ashstone. |
+| Sulfur Dust | Two Sulfur Dust and one coal or charcoal craft into two Gunpowder. |
 | Ash Dust | Two craft into Ashstone; one crafts into an Ash Layer. |
 | Cindrite Ore | Unchanged. Generates at the same rate as before, more often in the Ember Plains. |
 
@@ -66,7 +66,7 @@ The full sky is drawn on Minecraft 26.1.2, 26.2 and 26.3 (NeoForge, Fabric and F
 ## The Ember-kin
 
 Cindara's **[villagers](Alien-Villagers)** are the stocky **Ember-kin**. They build hamlets and ruins from
-cindrite, basalt and magma glass, and they trade cindrite, sulfur and heat-protection suit parts (only the helmet
+cindrite, basalt and magma glass, and they trade cindrite, sulfur dust and heat-protection suit parts (only the helmet
 until you reach their highest trust tier). They also buy ash. Their settlements appear only in newly generated land.
 See [Alien Structures](Alien-Structures).
 

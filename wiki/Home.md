@@ -54,10 +54,10 @@ In the order you usually reach them:
 
 - **[Luna](Luna)**: grey, airless moon; titanium (Ilmenite), Helium-3, Crater Glass. Tier 1.
 - **[Mars](Mars)**: rust-red dunes, canyons and a Dry Ice cap; Hematite, dust storms, rover wrecks and the [Mars Rover](Rover). Tier 2.
-- **[Cindara](Cindara)**: volcanic ash world under a red giant; Cindrite, Sulfur, ash fall, the Ember-kin. Tier 3.
+- **[Cindara](Cindara)**: volcanic ash world under a red giant; Cindrite, Sulfur Dust, ash fall, the Ember-kin. Tier 3.
 - **[Glacira](Glacira)**: ice plains, methane shores and spires; Glacite, diamond dust, auroras, the Frostbound. Tier 4.
 - **[Greenxertz](Greenxertz)**: bioluminescent jungle under twin suns; Nerosteel, Xertz Quartz, spore blooms, the Xertz. Tier 2.
-- **[Nyxara](Nyxara)**: tidally locked; Dayside, Twilight Band and Nightside; Voidglass, Void Crystal, flares, the Duskborn. Tier 4 after Deep Space progress.
+- **[Nyxara](Nyxara)**: tidally locked; Dayside, Twilight Band and Nightside; Voidglass, Void Crystal Cluster, flares, the Duskborn. Tier 4 after Deep Space progress.
 - **[Europa](Europa)**: an ice shell over a hidden ocean under a fixed Jupiter; Deuterium, Brine, hydrothermal vents, plume falls and radiation storms, the Brinekin. Tier 4.
 - **[Titan](Titan)**: Saturn's moon under a thick orange haze; tholin dunes, ice plains, cryovolcanoes and seas of liquid methane, slow falls, methane rain, the Hazeborn. Tier 4.
 - **[Mercury](Mercury)**: sun-baked basalt, solar scorch. Tier 3. Thermal Weave and Rad Lining.
@@ -136,10 +136,10 @@ land centred on a pad, or on an automatic Landing Pod: see **[Landing Pads](Land
 | **[Orbital Station](Orbital-Stations)** | Tier 1+ rocket | black, the homeworld below | `~0.1×` | A platform in orbit, plus any [station you found](Station-Charter) yourself. Airless/void. |
 | **[Luna](Luna)** | Tier 1 rocket | black and starry, Earth over the horizon | `~0.17×` | Grey airless moon; Ilmenite (titanium), Helium-3, Crater Glass. 28-day lunar day, no weather. |
 | **[Mars](Mars)** | Tier 2 rocket | butterscotch, blue sunsets, dust storms | `~0.38×` | Rust-red dunes and canyons; Hematite, Perchlorate, Dry Ice. **Cold** (any Tier 2 [suit](Oxygen-Suit); Cryo Suit on the Polar Cap) + **radiation** in dust storms (Rad Lining). |
-| **[Cindara](Cindara)** | Tier 3+ rocket | red giant, eclipse, ash fall | `~0.8×` | Volcanic world; Cindrite, Sulfur. **Heat** (×4 O₂ drain without a [Thermal Suit](Oxygen-Suit)). |
+| **[Cindara](Cindara)** | Tier 3+ rocket | red giant, eclipse, ash fall | `~0.8×` | Volcanic world; Cindrite, Sulfur Dust. **Heat** (×4 O₂ drain without a [Thermal Suit](Oxygen-Suit)). |
 | **[Glacira](Glacira)** | Tier 4 rocket | pale sun, two moons, auroras | `~0.4×` | Frozen world; Glacite, Methane Ice. **Cold** (×4 O₂ drain without a [Cryo Suit](Oxygen-Suit)). |
 | **[Greenxertz](Greenxertz)** | Tier 2+ rocket | twin suns, real day/night | `~0.6×` | Green jungle world; Nerosteel + Xertz Quartz, the Xertz villagers. Spore blooms. |
-| **[Nyxara](Nyxara)** | Tier 4 rocket (Deep Space progress) | fixed sun in the west, galaxy in the east, flares | `~0.9×` | Tidally locked; Dayside, Twilight Band and Nightside by longitude; Voidglass, Void Crystal, Gravity Shards. **Radiation** everywhere ([Rad Lining](Oxygen-Suit#rad-lining-radiation)). |
+| **[Nyxara](Nyxara)** | Tier 4 rocket (Deep Space progress) | fixed sun in the west, galaxy in the east, flares | `~0.9×` | Tidally locked; Dayside, Twilight Band and Nightside by longitude; Voidglass, Void Crystal Cluster, Gravity Shards. **Radiation** everywhere ([Rad Lining](Oxygen-Suit#rad-lining-radiation)). |
 | **[Europa](Europa)** | Tier 4 rocket | black, a fixed Jupiter with drifting bands, a daily eclipse | `~0.13×` | Ice shell over a hidden ocean; Deuterium, Brine Salt, Oxidant Ice, hydrothermal vents. **Cold** (Cryo Suit on the surface, any Tier 2 suit under the ice) + **radiation** on the open surface (Rad Lining). |
 | **[Titan](Titan)** | Tier 4 rocket | thick orange haze, a dim ringed Saturn, methane rain | `~0.14×` | Tholin dunes, ice plains, cryovolcanic fields and polar methane seas; Clathrate Ore, Tholin Resin, liquid methane. Thick air: falls are slow. **Frigid cold** (Cryo or Adaptive Weave). |
 | **[Mercury](Mercury)** | Tier 3 rocket | huge sun, solar scorch | `0.38×` | Sun-baked basalt. **Heat** and **radiation** (Thermal Weave + Rad Lining). |

@@ -38,6 +38,8 @@ import net.minecraft.world.level.storage.ValueOutput;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.sideconfig.Channel;
+import za.co.neroland.nerolandcore.sideconfig.ConfiguratorItem;
 import za.co.neroland.nerolandcore.sideconfig.ConfiguratorTool;
 import za.co.neroland.nerospace.menu.MenuOpener;
 import za.co.neroland.nerolandcore.gas.GasBuffer;
@@ -225,6 +227,12 @@ public class UniversalPipeBlockEntity extends BlockEntity implements WorldlyCont
 
     // --- Per-face I/O modes (Configurator) -----------------------------------
 
+    /**
+     * Neroland Core's Configurator ({@code nerolandcore:configurator}) clicked this pipe. Sneak + right-click opens
+     * the per-face configuration GUI; right-click cycles the clicked face's I/O mode (auto, in, out, off) for the
+     * layer the player selected on the Configurator (right-click in the air cycles it). Automatic edits the
+     * energy layer, the old Nerospace Configurator's default.
+     */
     @Override
     public InteractionResult configure(UseOnContext context) {
         if (context.getPlayer() instanceof net.minecraft.server.level.ServerPlayer player) {
@@ -232,12 +240,25 @@ public class UniversalPipeBlockEntity extends BlockEntity implements WorldlyCont
                 return MenuOpener.openOrConsume(player, this);
             }
             Direction face = context.getClickedFace();
-            PipeResourceType type = PipeResourceType.VALUES[this.configType];
+            PipeResourceType type = layerFor(ConfiguratorItem.selectedChannel(context.getItemInHand()));
             PipeIoMode mode = cycleMode(face, type);
             player.sendSystemMessage(Component.translatable("item.nerospace.configurator.face", type.label(),
                     face.getName(), Component.translatable("pipe.nerospace.mode." + mode.getSerializedName())), true);
         }
         return InteractionResult.SUCCESS;
+    }
+
+    /** The pipe layer for a Configurator channel: one to one, and automatic ({@code null}) is energy. */
+    static PipeResourceType layerFor(Channel channel) {
+        if (channel == null) {
+            return PipeResourceType.ENERGY;
+        }
+        return switch (channel) {
+            case ENERGY -> PipeResourceType.ENERGY;
+            case FLUID -> PipeResourceType.FLUID;
+            case GAS -> PipeResourceType.GAS;
+            case ITEM -> PipeResourceType.ITEM;
+        };
     }
 
     public long deliveredEnergyRate(long tick) {

@@ -93,7 +93,7 @@ public final class NerospaceTelemetry {
     /**
      * Called once per loader at bootstrap. Starts reporting iff the player has not opted out
      * ({@code telemetryEnabled=true}, the default). Dev (IDE) runs ALSO report now — so the developer
-     * can test error reporting end to end (e.g. the {@code sentry_test} block) — but they are tagged
+     * can test error reporting end to end (e.g. Neroland Core's {@code nerolandcore:sentry_test} block) — but they are tagged
      * {@code environment=development} / {@code runtime=development} so they are trivially filtered out of
      * production metrics. Set {@code telemetryEnabled=false} to silence everything (incl. dev).
      */
@@ -103,24 +103,6 @@ public final class NerospaceTelemetry {
             return;
         }
         start();
-    }
-
-    /**
-     * Fires a single synthetic Sentry event (a Nerospace-originated {@link IllegalStateException}), used by
-     * the give-only {@code sentry_test} block to confirm end-to-end reporting on a real (production) jar. The
-     * exception originates in Nerospace code so it passes the package-only {@code beforeSend} filter; the
-     * per-session de-dup means repeat calls in one session collapse to one event (restart to test again).
-     *
-     * @return {@code true} if telemetry is active and the event was dispatched; {@code false} if it was
-     *         skipped because telemetry is opted out / not in a production environment.
-     */
-    public static boolean sendTestEvent(String origin) {
-        if (!active) {
-            return false;
-        }
-        capture(new IllegalStateException(
-                "Nerospace Sentry test block (" + origin + ") — synthetic event, safe to ignore"));
-        return true;
     }
 
     private static synchronized void start() {

@@ -15,6 +15,11 @@ so every Neroland mod uses one set of endpoints. They craft and behave as before
 [Universal Pipe](Universal-Pipe) still connects to them (still voiding into the Trash Can through the
 compat bridge).
 
+Since Core 1.33.0 the **[Configurator](Configurator)** and the **Speed** and **Efficiency**
+[Upgrade Modules](Upgrade-Modules) are Core's too (`nerolandcore:configurator`, `nerolandcore:speed_module`,
+`nerolandcore:efficiency_module`): one wrench and one set of module cards for every Neroland mod. Old Nerospace
+Configurators and modules in a world turn into Core's when the world loads.
+
 ## One power network across mods
 
 Every Nerospace generator, battery, machine and pipe now exposes its energy on Core's shared

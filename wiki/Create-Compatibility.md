@@ -17,7 +17,7 @@ the same numbers Create uses for vanilla ores.
 | Methane Ice | 1 Methane Crystal, 75% +1, 75% Experience Nugget |
 | Deuterium Ice | 1 Deuterium Shard, 75% +1, 75% Experience Nugget |
 | Oxidant Ice | 1 Oxidant Crystal, 75% +1, 75% Experience Nugget |
-| Sulfur Crust | 2 Sulfur, 75% +1, 75% Experience Nugget |
+| Sulfur Crust | 2 Sulfur Dust, 75% +1, 75% Experience Nugget |
 | Perchlorate Crust | 1 Perchlorate Oxidiser, 75% +1, 75% Experience Nugget |
 | Raw Nerosium | 1 Nerosium Dust, 75% Experience Nugget |
 
@@ -31,7 +31,7 @@ Crystals break back into shards:
 | Nyx Prism | 2 Crystal Shards |
 | Nyx Crystal Cluster | 1 Crystal Shard, 50% +1 |
 | Shard Drift | 1 Crystal Shard |
-| Void Crystal | 3 Void Shards, 50% +1 |
+| Void Crystal Cluster | 3 Void Shards, 50% +1 |
 | Frost Crystal Cluster | 2 Frost Shards, 50% +1 |
 
 The [Nerosium Grinder](Nerosium-Grinder) still gives more Nerosium Dust per Raw Nerosium than Create does.

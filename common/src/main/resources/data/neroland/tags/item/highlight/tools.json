@@ -1,10 +1,6 @@
 {
   "replace": false,
   "values": [
-    {
-      "id": "nerospace:configurator",
-      "required": false
-    },
     "nerospace:nerosium_pickaxe",
     "nerospace:grav_striders",
     "nerospace:meteor_tracker",

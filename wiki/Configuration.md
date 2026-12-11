@@ -112,7 +112,7 @@ Settings for [Cargo Pads](Cargo-Pad) and cargo flights. The server decides all o
 | `cargoFuelCapacity` | `16000` | 1,000–64,000 | Rocket fuel (mB) a Cargo Pad's pipe-fed buffer holds. |
 | `cargoTravelTimeMultiplier` | `1.0` | 0.1–10 | Scales cargo flight time (higher = slower). |
 | `cargoHoldRetrySeconds` | `30` | 5–600 | How often a holding flight tries to land again. |
-| `cargoHoldTimeoutMinutes` | `30` | 1–1,440 | How long a flight holds before its cargo is dropped as a Cargo Crate at the destination (never deleted). |
+| `cargoHoldTimeoutMinutes` | `30` | 1–1,440 | How long a flight holds before its cargo is dropped as a Cargo Parcel at the destination (never deleted). |
 | `cargoFlightRetentionDays` | `7` | 1–90 | In-game days a finished flight record is kept. |
 | `cargoMaxFlightsPerOwner` | `16` | 1–128 | Live flights one player may have at once. |
 | `cargoMaxPads` | `256` | 8–4,096 | Most Cargo Pads that can be registered. |

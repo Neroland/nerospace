@@ -104,9 +104,9 @@ the same tiers and reputation:
 
 | Culture | Buys | Sells (rising with trust) |
 | --- | --- | --- |
-| **Ember-kin** | Ash Dust, Alien Fragments | Cindrite, Sulfur, Block of Cindrite, Magma Glass, the heat-protection suit helmet, diamonds, the rest of the heat-protection suit, Alien Tech Scrap |
+| **Ember-kin** | Ash Dust, Alien Fragments | Cindrite, Sulfur Dust, Block of Cindrite, Magma Glass, the heat-protection suit helmet, diamonds, the rest of the heat-protection suit, Alien Tech Scrap |
 | **Frostbound** | Frost Shards, Alien Fragments | Glacite, Methane Ice, Block of Glacite, Packed Cryo Ice, the cold-protection suit helmet, diamonds, the rest of the cold-protection suit, Helium-3 Canisters |
-| **Duskborn** | Shadow Lichen, Alien Fragments | Voidglass, Night Fibre, Void Crystal, Voidglass Lens, the Tier 2 suit helmet, Gravity Shards, the rest of the Tier 2 suit, Void Shards |
+| **Duskborn** | Shadow Lichen, Alien Fragments | Voidglass, Night Fibre, Void Crystal Cluster, Voidglass Lens, the Tier 2 suit helmet, Gravity Shards, the rest of the Tier 2 suit, Void Shards |
 | **Brinekin** | Brine Salt, Alien Fragments | Europa Ice Bricks, Brine Buckets, Deuterium Shards, Polished Vent Basalt, the cold-protection suit helmet, Oxidant Crystals, Tube Mats, a Hydrothermal Vent (the only way to get one without Silk Touch), Deuterium Cells, Rad Lining |
 | **Hazeborn** | Tholin Resin, Alien Fragments | Tholin Bricks, Methane Buckets, Methane Clathrate, Titan Ice Bricks, the cold-protection suit helmet (Cryo Weave), Tholin Resin, Cryolava Rock, Cut Titan Ice, Rad Lining |
 

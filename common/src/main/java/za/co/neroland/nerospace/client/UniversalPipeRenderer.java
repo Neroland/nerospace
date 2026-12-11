@@ -21,7 +21,7 @@ import net.minecraft.world.phys.Vec3;
 
 import net.minecraft.client.player.LocalPlayer;
 
-import za.co.neroland.nerospace.item.ConfiguratorItem;
+import za.co.neroland.nerolandcore.sideconfig.ConfiguratorItem;
 import za.co.neroland.nerospace.pipe.PipeGas;
 import za.co.neroland.nerospace.pipe.PipeIoMode;
 import za.co.neroland.nerospace.pipe.PipeResourceType;

@@ -18,7 +18,7 @@ Energy costs below are at the default `suit.energyUseMultiplier` of 1. A server 
 | Jump-Jet | chest | Mk III | Hover upward in short bursts, 40 FE a tick. Heat-limited. Always on. |
 | Flight Harness | chest | Mk IV | Sustained flight, after deep space. Cannot be fitted with the Jump-Jet. Always on. |
 | Night Visor | helmet | Mk I | Night vision, 1 FE a tick. |
-| Survey Scanner | helmet | Mk II | Fire it with the Survey Scanner key (B by default) or from the Suit Panel: 500 FE, then a cooldown. Outlines world-generated ore near you through walls, coloured by ore, for 10 seconds and names the nearest one on the action bar. Not chests, not blocks you placed. |
+| Ore Scanner | helmet | Mk II | Fire it with the Ore Scanner key (B by default) or from the Suit Panel: 500 FE, then a cooldown. Outlines world-generated ore near you through walls, coloured by ore, for 10 seconds and names the nearest one on the action bar. Not chests, not blocks you placed. |
 | Spore Filter | helmet | Mk I | Keeps out the Greenxertz spore bloom with just the helmet on. It is the only module that works without the rest of the suit. No energy. |
 | Stride Servos | legs | Mk II | Walk and sprint 20% faster. 4 FE a tick while sprinting. |
 | Leap Servos | legs | Mk II | Jumps go 1.5 blocks higher at any gravity, 200 FE a jump. |
@@ -59,9 +59,9 @@ Double-tap jump to fly. You move where you look at 0.6 blocks a tick (`suit.flig
 
 Steady night vision that does not flicker as it runs out, for 1 FE a tick. Switch it off and the night vision it gave goes with it.
 
-## Survey Scanner
+## Ore Scanner
 
-Press the **Survey Scanner** key (**B** by default; rebind it under Controls, Nerospace) or **Pulse Survey Scanner** in the Suit Panel. A pulse costs 500 FE and the scanner then recharges for 5 seconds (`suit.scanner.cooldownTicks`). It looks for ore within 32 blocks (`suit.scanner.radius`) in loaded chunks, outlines up to the 24 nearest for 10 seconds, visible through stone and coloured by ore (diamond cyan, gold yellow, redstone red and so on), which only you can see, and tells you on the action bar how many it found, the nearest one's name, its distance and direction, and whether it is above or below you. It reads only ore blocks from world generation: never chests or other containers, never a block someone placed. The outlines blink for the last two seconds before they go, and an outline disappears as soon as you mine its ore. Prefer sparks? Set the client setting `suit.scanner.outline` to `false`. The scanner must be switched on, and the Pulse button appears only while one is fitted. If a pulse cannot fire, the action bar says why: no scanner in your helmet, not the full suit, helmet breached, scanner switched off, still recharging (with the seconds left) or not enough suit power. The ore positions go only to you and are kept nowhere.
+Press the **Ore Scanner** key (**B** by default; rebind it under Controls, Nerospace) or **Pulse Ore Scanner** in the Suit Panel. A pulse costs 500 FE and the scanner then recharges for 5 seconds (`suit.scanner.cooldownTicks`). It looks for ore within 32 blocks (`suit.scanner.radius`) in loaded chunks, outlines up to the 24 nearest for 10 seconds, visible through stone and coloured by ore (diamond cyan, gold yellow, redstone red and so on), which only you can see, and tells you on the action bar how many it found, the nearest one's name, its distance and direction, and whether it is above or below you. It reads only ore blocks from world generation: never chests or other containers, never a block someone placed. The outlines blink for the last two seconds before they go, and an outline disappears as soon as you mine its ore. Prefer sparks? Set the client setting `suit.scanner.outline` to `false`. The scanner must be switched on, and the Pulse button appears only while one is fitted. If a pulse cannot fire, the action bar says why: no scanner in your helmet, not the full suit, helmet breached, scanner switched off, still recharging (with the seconds left) or not enough suit power. The ore positions go only to you and are kept nowhere.
 
 ## Spore Filter
 
@@ -120,7 +120,7 @@ Every module, weave and plating is crafted at a crafting table. A recipe unlocks
 | Jump-Jet | `T _ T` over Rocket Fuel Canister, `R`, Rocket Fuel Canister |
 | Flight Harness | `V`, Jump-Jet, `V` over `V N V` |
 | Night Visor | three `G` over `N` |
-| Survey Scanner | `C G C` over `N R N` |
+| Ore Scanner | `C G C` over `N R N` |
 | Spore Filter | Xertz Fibre over `N` |
 | Stride Servos | `C _ C` over `N R N` |
 | Leap Servos | `C`, Slime Ball, `C` over `N _ N` |

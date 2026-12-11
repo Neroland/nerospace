@@ -3,8 +3,9 @@ package za.co.neroland.nerospace.module;
 /**
  * The kinds of cross-machine upgrade module (the quarry is the first consumer, but the system is
  * machine-agnostic: any machine can embed a {@link MachineModules} and read the same effects). Each
- * module is its own registered item ({@link UpgradeModuleItem}); a machine counts the modules in its
- * slots and aggregates their effects.
+ * Nerospace-only module is its own registered item ({@link UpgradeModuleItem}); {@link #SPEED} and
+ * {@link #EFFICIENCY} come from Neroland Core's shared modules. A machine counts the modules in its slots and
+ * aggregates their effects.
  */
 public enum ModuleType {
 

@@ -49,7 +49,7 @@
   "gui.nerospace.star_guide.step.cargo_rocket.text": "A Cargo Rocket needs no pilot. Deploy it on a Cargo Pad, pick the destination pad in the GUI and press Launch — or let the schedule do it.",
   "gui.nerospace.star_guide.step.first_freight": "Supply Line",
   "gui.nerospace.star_guide.step.first_freight.text": "Your first delivery arrives on the far pad with nobody at either end. Pipes take it from there. Flights survive a server restart.",
-  "item.nerospace.cargo_crate": "Cargo Crate",
+  "item.nerospace.cargo_crate": "Cargo Parcel",
   "item.nerospace.cargo_hull": "Cargo Hull",
   "item.nerospace.cargo_pad": "Cargo Pad",
   "item.nerospace.cargo_rocket": "Cargo Rocket",
