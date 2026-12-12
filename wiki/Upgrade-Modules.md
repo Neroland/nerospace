@@ -33,7 +33,8 @@ are **Neroland Core's** shared cards (`nerolandcore:speed_module`, `nerolandcore
 anything in the `neroland:upgrades/speed` or `neroland:upgrades/efficiency` tags), the same ones every
 Neroland mod's machines take. Fortune, Silk Touch and Evaporator are Nerospace's own. Core's Range and
 Capacity modules do nothing in a Nerospace machine, so its module slots do not take them. The [Quarry Controller](Quarry-Controller)
-has **1 module slot at Tier 1** (more at higher tiers).
+has **1 module slot at Tier 1** (more at higher tiers). Hover over an empty module slot in the
+Quarry Controller or the Tunnel Bore to see the list of modules it takes.
 
 | Module | Effect | Notes |
 | --- | --- | --- |
@@ -68,4 +69,4 @@ R S R
   `nerolandcore:efficiency_module`. Old `nerospace:speed_module` and `nerospace:efficiency_module` cards
   become Core's when a world loads.
 
-- Used by: [Quarry Controller](Quarry-Controller) (more machines planned)
+- Used by: [Quarry Controller](Quarry-Controller) and [Tunnel Bore](Tunnel-Bore)

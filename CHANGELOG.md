@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.19.0] - 2026-12-12
+
+### Added
+
+- Hovering an empty module slot now shows what it accepts. The Quarry Controller's and the Tunnel Bore's module
+  slots list Speed, Efficiency, Fortune, Silk Touch and Evaporator Modules (a Tunnel Bore slot its tier has not
+  opened says so). The Terraformer's upgrade slot lists Nerosteel Ingot and Cindrite and which tier each gives.
+
+### Changed
+
+- Requires Neroland Core 1.35.0.
+- Dependency updates: NeoForge 26.4.0.24-beta for Minecraft 26.4.
+
 ## [2.18.0] - 2026-12-12
 
 ### Added

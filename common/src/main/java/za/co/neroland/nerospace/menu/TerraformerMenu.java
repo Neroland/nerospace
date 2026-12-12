@@ -1,5 +1,8 @@
 package za.co.neroland.nerospace.menu;
 
+import java.util.List;
+
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -10,6 +13,8 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.item.ItemStack;
 
+import za.co.neroland.nerolandcore.upgrade.HintedSlot;
+import za.co.neroland.nerolandcore.upgrade.UpgradeHints;
 import za.co.neroland.nerospace.machine.TerraformerBlockEntity;
 import za.co.neroland.nerospace.registry.ModItems;
 import za.co.neroland.nerospace.registry.ModMenuTypes;
@@ -135,7 +140,7 @@ public class TerraformerMenu extends AbstractContainerMenu {
         return getEnergy() > 0;
     }
 
-    private static class UpgradeSlot extends Slot {
+    private static class UpgradeSlot extends Slot implements HintedSlot {
         UpgradeSlot(Container container, int slot, int x, int y) {
             //? if >=26.4 {
             super(container, slot, x, y, Slot.Section.CONTAINER);
@@ -152,6 +157,15 @@ public class TerraformerMenu extends AbstractContainerMenu {
         @Override
         public int getMaxStackSize() {
             return 1;
+        }
+
+        @Override
+        public List<Component> slotHint() {
+            return UpgradeHints.builder()
+                    .accepts(Component.translatable(ModItems.NEROSTEEL_INGOT.get().getDescriptionId()))
+                    .accepts(Component.translatable(ModItems.CINDRITE.get().getDescriptionId()))
+                    .note(Component.translatable("gui.nerospace.terraformer.upgrade_hint"))
+                    .build();
         }
     }
 }

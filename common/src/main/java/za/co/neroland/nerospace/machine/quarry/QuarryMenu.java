@@ -1,5 +1,8 @@
 package za.co.neroland.nerospace.machine.quarry;
 
+import java.util.List;
+
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -10,6 +13,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
+import za.co.neroland.nerolandcore.upgrade.HintedSlot;
 import za.co.neroland.nerospace.module.UpgradeModuleItem;
 import za.co.neroland.nerospace.registry.ModItems;
 import za.co.neroland.nerospace.registry.ModMenuTypes;
@@ -182,7 +186,7 @@ public class QuarryMenu extends AbstractContainerMenu {
         }
     }
 
-    private static final class ModuleSlot extends Slot {
+    private static final class ModuleSlot extends Slot implements HintedSlot {
         ModuleSlot(Container container, int slot, int x, int y) {
             //? if >=26.4 {
             super(container, slot, x, y, Slot.Section.CONTAINER);
@@ -194,6 +198,11 @@ public class QuarryMenu extends AbstractContainerMenu {
         @Override
         public boolean mayPlace(ItemStack stack) {
             return UpgradeModuleItem.isModule(stack);
+        }
+
+        @Override
+        public List<Component> slotHint() {
+            return UpgradeModuleItem.miningSlotHint();
         }
     }
 
