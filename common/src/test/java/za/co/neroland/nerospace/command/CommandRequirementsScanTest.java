@@ -23,8 +23,11 @@ import org.junit.jupiter.api.Test;
  */
 class CommandRequirementsScanTest {
 
-    /** The only arguments a {@code .requires(...)} may start with. */
-    private static final List<String> ALLOWED = List.of("Commands.hasPermission(");
+    /**
+     * The only arguments a {@code .requires(...)} may start with. Split so the legacy rename of
+     * {@code Commands.hasPermission(} (lines below 1.21.6) does not rewrite this test's own constant.
+     */
+    private static final List<String> ALLOWED = List.of("Commands" + ".hasPermission(");
 
     private static final List<String> SOURCE_ROOTS = List.of(
             "common/src/main/java", "fabric/src/main/java", "neoforge/src/main/java", "forge/src/main/java");
