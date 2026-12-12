@@ -2757,61 +2757,238 @@ def gen_gui_quarry(accent, accent_d):
     save(img, os.path.join(GUI_DIR, "quarry.png"))
 
 
-def gen_tunnel_bore(name, accent, glow, seed):
-    """Tunnel Bore: a steel housing with a tier-coloured stripe on the sides and top and a round drill
-    face on the front (idle and active variants)."""
-    rng = random.Random(seed)
-    # side: steel plate, tier stripe, rivets
-    img = new_img()
-    px = img.load()
-    noise_fill(img, METAL, rng)
+# Drill-head sheet layout (px, in the 32x32 master half). Mirrored in tools/tunnel_bore_models.py, which
+# owns the geometry and the UV rule; change both together.
+BORE_DRILL_W, BORE_DRILL_H = 64, 32
+BORE_TILE_FACE = (0, 0, 16, 16)        # front face of a cutter stage (centred crop)
+BORE_TILE_BACK = (16, 0, 16, 16)       # rear face of a cutter stage (centred crop)
+BORE_TILE_SIDE = (0, 16, 16, 4)        # stage rim: u across the face, v front -> back
+BORE_TILE_SHAFT = (0, 20, 16, 4)       # shaft: u across the face, v front -> back
+BORE_TILE_TOOTH = (16, 16, 4, 8)       # tooth flank, idle; the hot copy sits 4 px to the right
+BORE_TILE_TIP = (24, 16, 4, 4)         # tooth front and nose, idle; the hot copy sits 4 px to the right
+BORE_HOT_SHIFT = 4
+
+
+def _bore_frame(px, front_back):
+    """The parts every vertical face of the housing shares: top cap, bottom skid and the corner posts."""
+    cap_hi = _mix(METAL[3], METAL_L, 0.55)
+    for x in range(S):
+        px[x, 0] = cap_hi
+        px[x, 1] = METAL[3]
+        px[x, 2] = METAL_D
+        px[x, 13] = METAL[3]
+        px[x, 14] = METAL[2]
+        px[x, 15] = METAL_D
+    for y in range(3, 13):
+        px[0, y] = cap_hi if front_back else METAL[3]
+        px[1, y] = METAL[0]
+        px[14, y] = METAL[0]
+        px[15, y] = METAL[2]
+    for x in (1, 14):                       # skid bolts under each post
+        px[x, 14] = METAL_L
+
+
+def _gen_tunnel_bore_drill(name, accent, glow, seed):
+    """The drill head's own sheet: a 32x32 master half (tiles above) and, in the right half, its transpose
+    (pixel (u, v) copied to (32 + v, u)) so block-model side faces can run a tile along u without a UV
+    rotation. Dark cutter steel, bright carbide teeth, tier-coloured cutting tips (idle and hot)."""
+    rng = random.Random(seed + 40)
+    accent_d = _mix(accent, METAL_D, 0.5)
+    accent_l = _mix(accent, (255, 255, 255, 255), 0.35)
+    white_hot = _mix(glow, (255, 255, 255, 255), 0.6)
+    carbide = _mix(METAL_L, (255, 255, 255, 255), 0.25)
+    m = Image.new("RGBA", (32, 32), CLEAR)
+    px = m.load()
+    # FACE: square rings (a stage of side s ends on ring s/2 - 1) with flutes on the diagonals.
+    fx, fy, fw, fh = BORE_TILE_FACE
+    for y in range(fh):
+        for x in range(fw):
+            dx, dy = x - 7.5, y - 7.5
+            ring = int(max(abs(dx), abs(dy)))
+            # a stage of side s shows rings 0 .. s/2 - 1: odd rings are its bright rim
+            c = _mix(METAL[3], METAL_L, 0.5) if ring % 2 == 1 else METAL[1]
+            if ring % 2 == 0 and rng.random() < 0.3:
+                c = METAL[0]
+            if abs(abs(dx) - abs(dy)) < 0.1:
+                c = METAL_D                                  # flutes
+            px[fx + x, fy + y] = c
+    for (cx, cy) in [(7, 7), (8, 7), (7, 8), (8, 8)]:
+        px[fx + cx, fy + cy] = METAL_L
+    # BACK: plain dark plate with one lighter ring.
+    bx, by, bw, bh = BORE_TILE_BACK
+    for y in range(bh):
+        for x in range(bw):
+            ring = int(max(abs(x - 7.5), abs(y - 7.5)))
+            px[bx + x, by + y] = METAL[2] if ring == 3 else rng.choice([METAL_D, METAL_D, METAL[2]])
+    # SIDE: a bright cutting edge at the front (v = 0) with a tier insert every 4 px, then serrated steel.
+    sx, sy, sw, sh = BORE_TILE_SIDE
+    for x in range(sw):
+        px[sx + x, sy] = accent if x % 4 == 1 else METAL_L
+        px[sx + x, sy + 1] = METAL_D if x % 4 == 3 else METAL[3]
+        px[sx + x, sy + 2] = METAL_D if x % 4 == 3 else METAL[0]
+        px[sx + x, sy + 3] = METAL_D
+    # SHAFT: a polished round bar (shaded across u) with a tier ring at the front.
+    hx, hy, hw, hh = BORE_TILE_SHAFT
+    bar = [METAL[0], METAL_L, METAL[3], METAL_D]
+    for x in range(hw):
+        for y in range(hh):
+            px[hx + x, hy + y] = accent_d if y == 0 else bar[x % 4]
+    # TOOTH (idle, then hot): tier-coloured leading end, carbide body, dark trailing edge.
+    tx, ty, tw, th = BORE_TILE_TOOTH
+    for hot in (0, 1):
+        ox = tx + hot * BORE_HOT_SHIFT
+        lead = [white_hot, glow, accent] if hot else [accent, accent_d]
+        for y in range(th):
+            for x in range(tw):
+                if y < len(lead):
+                    c = lead[y]
+                else:
+                    c = carbide if x == 0 else (METAL_L if x < 3 else METAL[3])
+                    if y % 3 == 0:
+                        c = _mix(c, METAL[0], 0.45)          # grind marks
+                px[ox + x, ty + y] = c
+    # TIP (idle, then hot).
+    px0, py0, pw, ph = BORE_TILE_TIP
+    for hot in (0, 1):
+        ox = px0 + hot * BORE_HOT_SHIFT
+        for y in range(ph):
+            for x in range(pw):
+                edge = x in (0, pw - 1) or y in (0, ph - 1)
+                if hot:
+                    c = glow if edge else white_hot
+                else:
+                    c = accent if edge else accent_l
+                    if x == pw - 1 or y == ph - 1:
+                        c = accent_d
+                px[ox + x, py0 + y] = c
+    # Unused master pixels: dark steel, so a stray sample never shows a hole.
+    for y in range(32):
+        for x in range(32):
+            if px[x, y][3] == 0:
+                px[x, y] = METAL_D
+    sheet = Image.new("RGBA", (BORE_DRILL_W, BORE_DRILL_H), CLEAR)
+    sheet.paste(m, (0, 0))
+    sheet.paste(m.transpose(Image.Transpose.TRANSPOSE), (32, 0))
+    save(sheet, os.path.join(BLOCK_DIR, name + "_drill.png"))
+
+
+def gen_tunnel_bore(name, accent, glow, seed, ribs=()):
+    """Tunnel Bore housing and drill head. The housing textures are painted as whole views of the block
+    (every model face samples them by position, see tools/tunnel_bore_models.py): top cap, bottom skid,
+    corner posts, an inset hull with a tier belt, side vents and heat ports, and on the front the bearing
+    collar round the shaft hole. `_front_active` and `_side_active` light the collar ring and the heat
+    ports. `ribs` are extra stiffener columns on the side hull for the higher tiers. The drill head has
+    its own sheet (`<name>_drill.png`)."""
+    accent_d = _mix(accent, METAL_D, 0.55)
+    hole = (10, 12, 18, 255)
+
+    def base(seed_off):
+        img = new_img()
+        noise_fill(img, METAL, random.Random(seed + seed_off))
+        return img, img.load()
+
+    # --- side (u = z: the front of the bore is at the left) ---
+    for active in (False, True):
+        img, px = base(1)
+        _bore_frame(px, False)
+        for y in range(3, 13):
+            px[2, y] = METAL_D                       # shadow beside the posts
+            px[13, y] = METAL_D
+        for x in range(4, 12):                       # intake slats
+            px[x, 4] = METAL_D
+            px[x, 5] = METAL[3]
+            px[x, 6] = METAL_D
+        for x in ribs:
+            for y in range(3, 13):
+                px[x, y] = METAL_L if y in (3, 9) else METAL[3]
+        for x in range(2, 14):                       # tier belt
+            px[x, 7] = accent
+            px[x, 8] = accent_d
+        px[2, 7] = px[13, 7] = METAL_L
+        for x in (4, 5, 6, 9, 10, 11):               # heat ports
+            px[x, 10] = glow if active else METAL_D
+            px[x, 11] = accent if active else accent_d
+        save(img, os.path.join(BLOCK_DIR, name + ("_side_active.png" if active else "_side.png")))
+
+    # --- top (u = x, v = z: the front is at the top) ---
+    img, px = base(2)
     bevel(img, METAL_L, METAL_D)
     for x in range(1, 15):
-        px[x, 7] = accent
-        px[x, 8] = METAL_D
-    for (rx, ry) in [(2, 2), (13, 2), (2, 13), (13, 13)]:
-        px[rx, ry] = METAL_L
-    save(img, os.path.join(BLOCK_DIR, name + "_side.png"))
-    # top: vented plate with the tier stripe along the bore axis
-    img = new_img()
-    px = img.load()
-    noise_fill(img, METAL, rng)
-    bevel(img, METAL_L, METAL_D)
-    for y in range(3, 13):
-        if y % 2 == 1:
-            for x in range(3, 7):
-                px[x, y] = METAL_D
-            for x in range(9, 13):
-                px[x, y] = METAL_D
-    for y in range(1, 15):
+        px[x, 1] = METAL[3]
+    for y in range(4, 13, 2):
+        for x in list(range(2, 6)) + list(range(10, 14)):
+            px[x, y] = METAL_D
+    for y in range(3, 15):
         px[7, y] = accent
-        px[8, y] = accent
+        px[8, y] = accent_d
+    for (rx, ry) in [(1, 1), (14, 1), (1, 14), (14, 14)]:
+        px[rx, ry] = METAL_L
     save(img, os.path.join(BLOCK_DIR, name + "_top.png"))
-    # front: a round cutter head with teeth, glowing core while active
+
+    # --- bottom: dark skid plate with treads (also the shadowed undersides and the shaft hole walls) ---
+    img = new_img()
+    noise_fill(img, [METAL[2], METAL_D, METAL_D], random.Random(seed + 3))
+    px = img.load()
+    for y in range(2, 14, 3):
+        for x in range(1, 15):
+            px[x, y] = METAL[0]
+    save(img, os.path.join(BLOCK_DIR, name + "_bottom.png"))
+
+    # --- back: exhaust grille, power socket, tier stripe ---
+    img, px = base(4)
+    _bore_frame(px, True)
+    for y in range(3, 13):
+        px[2, y] = METAL_D
+        px[13, y] = METAL_D
+    for y in (4, 6, 8):
+        for x in range(4, 9):
+            px[x, y] = METAL_D
+    for y in range(4, 7):
+        for x in range(10, 13):
+            px[x, y] = METAL_D
+    px[11, 5] = I_CYAN
+    for x in range(3, 13):
+        px[x, 10] = accent
+        px[x, 11] = accent_d
+    save(img, os.path.join(BLOCK_DIR, name + "_back.png"))
+
+    # --- front: the bearing collar round the shaft hole (the drill itself is drawn by the renderer) ---
     for active in (False, True):
-        img = new_img()
-        px = img.load()
-        noise_fill(img, METAL, random.Random(seed + 7))
-        bevel(img, METAL_L, METAL_D)
-        for y in range(S):
-            for x in range(S):
-                d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
-                if d <= 6.6:
-                    px[x, y] = METAL_D
-                if 5.2 <= d <= 6.6 and (x + y) % 3 == 0:
-                    px[x, y] = METAL_L          # cutter teeth
-        for i in range(3, 13):                  # cross of cutting arms
-            px[i, 7] = accent
-            px[i, 8] = accent
-            px[7, i] = accent
-            px[8, i] = accent
-        core = glow if active else METAL_L
+        img, px = base(7)
+        _bore_frame(px, True)
+        for x in range(6, 10):                       # tier nameplate on the cap
+            px[x, 1] = accent
+        for y in range(3, 13):                       # recess between posts and collar
+            px[2, y] = METAL_D
+            px[13, y] = METAL_D
+        for y in range(3, 13):
+            for x in range(3, 13):
+                ring = min(x - 3, 12 - x, y - 3, 12 - y)
+                if ring == 0:                        # collar rim
+                    c = METAL_L if (y == 3 or x == 3) else METAL[0]
+                    if (x, y) in ((3, 12), (12, 3)):
+                        c = METAL[3]
+                elif ring == 1:                      # tier ring: dim idle, lit while boring
+                    c = (glow if (x + y) % 2 == 0 else accent) if active else accent_d
+                else:
+                    c = hole
+                px[x, y] = c
+        for (bx, by) in [(3, 3), (12, 3), (3, 12), (12, 12)]:   # collar bolts
+            px[bx, by] = METAL_L
+        if not active:
+            for (lx, ly) in [(7, 4), (8, 11), (4, 8), (11, 7)]:  # idle pilot lamps
+                px[lx, ly] = accent
         for (cx, cy) in [(7, 7), (8, 7), (7, 8), (8, 8)]:
-            px[cx, cy] = core
-        if active:
-            for (cx, cy) in [(6, 7), (9, 8), (7, 6), (8, 9)]:
-                px[cx, cy] = glow
+            px[cx, cy] = (22, 26, 36, 255)
         save(img, os.path.join(BLOCK_DIR, name + ("_front_active.png" if active else "_front.png")))
+
+    _gen_tunnel_bore_drill(name, accent, glow, seed)
+
+
+def gen_tunnel_bores():
+    gen_tunnel_bore("tunnel_bore", N_RED, N_GLOW, 2701)
+    gen_tunnel_bore("tunnel_bore_t2", N_PURPLE, (200, 130, 255, 255), 2702, ribs=(8,))
+    gen_tunnel_bore("tunnel_bore_t3", GOLD, (255, 240, 170, 255), 2703, ribs=(3, 12))
 
 
 def gen_gui_tunnel_bore(accent, accent_d):
@@ -3118,6 +3295,10 @@ def gen_advanced_pipe_filter():
 
 
 if __name__ == "__main__":
+    if "--tunnel-bore" in sys.argv:
+        # Only the Tunnel Bore housing and drill sheets (with --force: repaint just those).
+        gen_tunnel_bores()
+        sys.exit(0)
     # Solar panels (SOLAR_PANEL_DESIGN): shared futuristic blue+green PV deck; the edge ring colour
     # codes the tier — T1 signal red, T2 nerosium magenta, T3 gold.
     gen_solar_panel("solar_panel_t1", N_RED)
@@ -3138,9 +3319,7 @@ if __name__ == "__main__":
     gen_quarry_module("fortune_module", (120, 180, 255, 255))
     gen_quarry_module("silk_touch_module", (230, 180, 255, 255))
     gen_gui_quarry((224, 64, 90, 255), (90, 22, 28, 255))
-    gen_tunnel_bore("tunnel_bore", N_RED, N_GLOW, 2701)
-    gen_tunnel_bore("tunnel_bore_t2", N_PURPLE, (200, 130, 255, 255), 2702)
-    gen_tunnel_bore("tunnel_bore_t3", GOLD, (255, 240, 170, 255), 2703)
+    gen_tunnel_bores()
     gen_gui_tunnel_bore((224, 64, 90, 255), (90, 22, 28, 255))
     # Heavy Launch Complex. (Rocket entity sheets are owned by tools/rocket_models.py.)
     gen_launch_gantry()

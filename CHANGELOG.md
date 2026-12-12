@@ -7,6 +7,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.17.1] - 2026-12-12
+
+### Added
+
+- The Tunnel Bore has a drill head on its drill face, drawn per tier (more cutter stages and tooth rows on the
+  Mk II and Mk III). It spins up while the bore digs, its teeth and nose glow hot, and it coasts to rest when the
+  bore stops. The spin is client-side only; nothing new is saved or synced.
+
+### Changed
+
+- The Tunnel Bore blocks no longer hide the faces of neighbouring blocks (the housing is not a full cube).
+- The `/nerospace gallery` gives the Mk II and Mk III bores a part charge, so all three drills are seen spinning;
+  the longer tunnels stop inside the stone wall.
+- NeroEconomy compatibility is built against NeroEconomy 0.13.1.
+
 ## [2.17.0] - 2026-12-11
 
 ### Added
