@@ -2742,9 +2742,13 @@ def gen_gui_quarry(accent, accent_d):
             for x in range(x0, x1):
                 px[x, y] = PANEL
 
-    socket(8, 20)                       # frame casing
-    for i in range(4):                  # module sockets (room for up to 4 — Tier 3)
-        socket(26 + i * 18, 20)
+    for i in range(4):                  # frame casing sockets on the left (QuarryMenu: 8 + i * 18)
+        socket(8 + i * 18, 20)
+    for y in range(18, 38):             # divider between the frame sockets and the module sockets
+        px[90, y] = accent_d
+        px[91, y] = SOCKET_HI
+    for i in range(4):                  # module sockets on the right (QuarryMenu: 98 + i * 18; up to 4 on Tier 3)
+        socket(98 + i * 18, 20)
     for r in range(2):                  # output grid
         for c in range(6):
             socket(8 + c * 18, 42 + r * 18)

@@ -30,6 +30,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The bore's screen keeps the frame slot on its own at the top left and moves the module slots to the top right,
   behind a divider. Saved bores keep their modules and output; a bore that was mid-tunnel builds its frame ring before it
   carries on.
+- The quarry's screen matches: its four Frame Casing sockets sit on the left and its module sockets on the right,
+  behind a divider, and the module sockets a tier does not open are shaded. (Its drawn sockets no longer sit off
+  from the real slots.)
 - The `/nerospace gallery` places each Tunnel Bore with its frame ring already built.
 - The Star Guide's Frame Casing entry mentions the Tunnel Bore.
 
