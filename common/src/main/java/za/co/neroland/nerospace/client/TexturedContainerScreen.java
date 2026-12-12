@@ -13,9 +13,12 @@ import net.minecraft.client.gui.GuiPipeline;
 /*import net.minecraft.client.renderer.RenderPipelines;
 *///?}
 import net.minecraft.network.chat.Component;
+import net.minecraft.world.inventory.Slot;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+
+import za.co.neroland.nerolandcore.client.UpgradeSlotTooltip;
 
 /**
  * Base class for Nerospace machine screens ("spacified"). Draws a sci-fi hull panel (256x256 PNG at
@@ -132,6 +135,9 @@ public abstract class TexturedContainerScreen<T extends AbstractContainerMenu> e
                     GaugeTooltips.wrap(this.font, this.gaugeLines, GaugeTooltips.wrapWidth(this.width)),
                     this.gaugeMouseX, this.gaugeMouseY);
             this.gaugeLines.clear();
+        } else {
+            // No gauge hovered: an empty module/upgrade slot explains what it accepts (Core's HintedSlot).
+            UpgradeSlotTooltip.show(extractor, this.font, upgradeHintSlot(), this.gaugeMouseX, this.gaugeMouseY);
         }
     }
 
@@ -268,5 +274,15 @@ public abstract class TexturedContainerScreen<T extends AbstractContainerMenu> e
     /** Centred label text within {@code [dx, dx+width)}. */
     protected void labelCentered(GuiGraphicsExtractor g, Component text, int dx, int width, int dy, int color) {
         g.centeredText(this.font, text, this.leftPos + dx + width / 2, this.topPos + dy, color);
+    }
+
+    /** The slot under the mouse, for the upgrade slot hint (26.4 keeps it behind a slot widget). */
+    private Slot upgradeHintSlot() {
+        //? if >=26.4 {
+        net.minecraft.client.gui.components.inventory.SlotWidget widget = getHoveredSlot();
+        return widget == null ? null : widget.slot();
+        //?} else {
+        /*return this.hoveredSlot;
+        *///?}
     }
 }
