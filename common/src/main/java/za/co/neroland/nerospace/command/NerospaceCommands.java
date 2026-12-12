@@ -96,13 +96,14 @@ public final class NerospaceCommands {
      * {@code RegisterCommandsEvent}, Fabric {@code CommandRegistrationCallback}) with the dispatcher.
      */
     public static void register(com.mojang.brigadier.CommandDispatcher<CommandSourceStack> dispatcher) {
-        // gallery / gravity / station are player-only (the requirement sits on each of them, not on the shared
-        // root, so the ops clock/weather commands below stay usable from the console and command blocks); the
-        // executors further restrict to creative.
+        // gallery / gravity / station / privacy are player-only: each executor refuses a non-player source with
+        // command.nerospace.player_only (Minecraft 26.4 accepts only permission checks in requires(...), so the
+        // player check runs when the command runs). The shared root carries no requirement, so the ops
+        // clock/weather commands below stay usable from the console and command blocks; the executors further
+        // restrict to creative.
         dispatcher.register(
                 Commands.literal("nerospace")
                         .then(Commands.literal("gallery")
-                                .requires(src -> src.getPlayer() != null)
                                 .executes(ctx -> runSafely(ctx.getSource(), "gallery",
                                         () -> buildGallery(ctx.getSource())))
                                 .then(Commands.literal("clear")
@@ -111,11 +112,9 @@ public final class NerospaceCommands {
                                 // Operator-only sky showcase (permission level 2 on its own node).
                                 .then(PlanetCommands.gallerySky()))
                         .then(Commands.literal("gravity")
-                                .requires(src -> src.getPlayer() != null)
                                 .executes(ctx -> runSafely(ctx.getSource(), "gravity",
                                         () -> reportGravity(ctx.getSource()))))
                         .then(Commands.literal("station")
-                                .requires(src -> src.getPlayer() != null)
                                 .then(Commands.literal("list")
                                         .executes(ctx -> runSafely(ctx.getSource(), "station list",
                                                 () -> listStations(ctx.getSource()))))
@@ -128,7 +127,6 @@ public final class NerospaceCommands {
                                                                 IntegerArgumentType.getInteger(ctx, "slot")))))))
                         // POPIA s23 / GDPR Art. 15: any player may export what Nerospace stores about THEM.
                         .then(Commands.literal("privacy")
-                                .requires(src -> src.getPlayer() != null)
                                 .then(Commands.literal("export")
                                         .executes(ctx -> runSafely(ctx.getSource(), "privacy export",
                                                 () -> exportPrivacy(ctx.getSource()))))));
@@ -189,6 +187,10 @@ public final class NerospaceCommands {
 
     /** {@code /nerospace station list} — show founded stations (slot + name). */
     private static int listStations(CommandSourceStack source) {
+        if (source.getPlayer() == null) {
+            source.sendFailure(Component.translatable("command.nerospace.player_only"));
+            return 0;
+        }
         java.util.List<StationRegistry.StationEntry> all = StationRegistry.get(source.getServer()).all();
         if (all.isEmpty()) {
             source.sendSuccess(() -> Component.translatable("command.nerospace.station.list_empty"), false);

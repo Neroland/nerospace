@@ -28,6 +28,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The quarry's mining helpers (harvest tool, drop handling, output ejection, liquid handling) moved into a shared
   `MiningSupport` class used by the quarry and the bore; the quarry behaves as before.
 
+## [2.16.1] - 2026-12-11
+
+### Fixed
+
+- Fabric 26.4: the game crashed while creating or loading a world, because some `/nerospace` commands (`gallery`,
+  `gravity`, `station` and `privacy`) used a check that Minecraft 26.4 no longer accepts. Those commands now check
+  that they were run by a player when they run, and tell anyone else they are for players only.
+
+### Changed
+
+- Dependencies: Neroland Core 1.34.0, NeoForge 26.4.0.21-beta, Forge 26.4-67.0.4, NeroEconomy 0.13.0 (optional).
+
 ## [2.16.0] - 2026-12-11
 
 ### Changed
