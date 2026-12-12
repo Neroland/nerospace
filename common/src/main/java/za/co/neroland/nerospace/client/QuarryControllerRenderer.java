@@ -1,7 +1,6 @@
 package za.co.neroland.nerospace.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -9,13 +8,11 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.machine.quarry.QuarryControllerBlockEntity;
 import za.co.neroland.nerospace.machine.quarry.QuarryRegion;
 
@@ -28,23 +25,14 @@ import za.co.neroland.nerospace.machine.quarry.QuarryRegion;
  * the only simplification is the head MOTION: it eases toward the current dig cell
  * ({@code region.columnPos(cursor, currentY)}, server-synced via the BE update tag) instead of replaying
  * the root's per-block mined-history time-lerp — so the head still glides down the pit with the dig
- * without the extra synced state. Uses the proven submission API + {@link ClientBlockEntityRenderers} seam.</p>
+ * without the extra synced state. Uses the proven submission API + {@link ClientBlockEntityRenderers} seam. The
+ * gantry and bit geometry live in {@link MiningHeadGeometry}, shared with the Tunnel Bore.</p>
  */
 public class QuarryControllerRenderer
         implements BlockEntityRenderer<QuarryControllerBlockEntity, QuarryControllerRenderState> {
 
-    /** Purple strut texture for the moving gantry (bridge / trucks / carriage / shaft). */
-    private static final Identifier GANTRY_TEX =
-            Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "textures/block/quarry_gantry.png");
-    /** Red/steel strut texture for the drill head. */
-    private static final Identifier DRILL_TEX =
-            Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "textures/block/quarry_drill.png");
-    /** Full-bright light (the frame is emissive); per-face lighting still shades by normal. */
-    private static final int FULL_BRIGHT = 0x00F000F0;
-    /** Top of the bit (chuck collar top, local Y) — the support shaft meets it here. */
-    private static final float BIT_TOP = 0.72F;
     /** Spike apex (local Y); the head is placed so this sits on the mined block's top face. */
-    private static final float TIP_Y = -0.6F;
+    private static final float TIP_Y = MiningHeadGeometry.TIP_Y;
 
     @Override
     public QuarryControllerRenderState createRenderState() {
@@ -190,7 +178,7 @@ public class QuarryControllerRenderer
         s.hz = rz - p.getZ();
 
         double now = tick + partialTick;
-        s.headSpin = (float) ((now * 18.0) % 360.0); // fast spin reads as a working drill
+        s.headSpin = (float) ((now * MiningHeadGeometry.SPIN_PER_TICK) % 360.0); // fast spin reads as a working drill
     }
 
     @Override
@@ -200,8 +188,8 @@ public class QuarryControllerRenderer
             return;
         }
         // Gantry (purple): world-relative, at the base pose.
-        collector.order(1).submitCustomGeometry(poseStack, RenderTypes.entityCutout(GANTRY_TEX),
-                (pose, c) -> drawGantry(s, pose, c));
+        collector.order(1).submitCustomGeometry(poseStack, RenderTypes.entityCutout(MiningHeadGeometry.GANTRY_TEX),
+                (pose, c) -> MiningHeadGeometry.drawGantry(pose, c, s.topY, s.hx, s.hy, s.hz, s.z0, s.z1));
         // Drill head (red): spun around the vertical axis at the dig cell.
         poseStack.pushPose();
         poseStack.translate(s.hx, s.hy, s.hz);
@@ -210,110 +198,8 @@ public class QuarryControllerRenderer
         //?} else {
         /*poseStack.mulPose(Axis.YP.rotationDegrees(s.headSpin));
         *///?}
-        collector.order(1).submitCustomGeometry(poseStack, RenderTypes.entityCutout(DRILL_TEX),
-                (pose, c) -> drawBit(pose, c));
+        collector.order(1).submitCustomGeometry(poseStack, RenderTypes.entityCutout(MiningHeadGeometry.DRILL_TEX),
+                (pose, c) -> MiningHeadGeometry.drawBit(pose, c));
         poseStack.popPose();
-    }
-
-    /** The gantry crane that rides the frame: bridge + end trucks + carriage + support shaft. */
-    private static void drawGantry(QuarryControllerRenderState s, PoseStack.Pose pose, VertexConsumer c) {
-        float ty = (float) s.topY;
-        float hx = (float) s.hx;
-        float hz = (float) s.hz;
-        float z0 = (float) s.z0;
-        float z1 = (float) s.z1;
-        // Bridge beam: spans Z at the head's X, sitting on the frame plane (moves in X with the dig).
-        texBeam(c, pose, hx - 0.15F, ty, z0, hx + 0.15F, ty + 0.22F, z1);
-        // End trucks: ride the two side rails of the frame.
-        texBox(c, pose, hx - 0.22F, ty - 0.05F, z0, hx + 0.22F, ty + 0.28F, z0 + 0.35F);
-        texBox(c, pose, hx - 0.22F, ty - 0.05F, z1 - 0.35F, hx + 0.22F, ty + 0.28F, z1);
-        // Carriage: the moving drill mount that tracks the dig column.
-        texBox(c, pose, hx - 0.26F, ty - 0.06F, hz - 0.26F, hx + 0.26F, ty + 0.30F, hz + 0.26F);
-        // Support shaft from the carriage down to the top of the spinning bit.
-        texBeam(c, pose, hx - 0.07F, (float) s.hy + BIT_TOP, hz - 0.07F, hx + 0.07F, ty, hz + 0.07F);
-    }
-
-    /** The drill head (local space, origin at the head centre, Y up): a detailed frame-textured bit. */
-    private static void drawBit(PoseStack.Pose pose, VertexConsumer c) {
-        texBox(c, pose, -0.24F, 0.58F, -0.24F, 0.24F, BIT_TOP, 0.24F); // chuck collar
-        texBox(c, pose, -0.12F, 0.22F, -0.12F, 0.12F, 0.58F, 0.12F);   // shaft
-        texBox(c, pose, -0.22F, 0.05F, -0.22F, 0.22F, 0.22F, 0.22F);   // flared hub
-        texBox(c, pose, 0.20F, 0.05F, -0.05F, 0.34F, 0.30F, 0.05F);    // flute +x
-        texBox(c, pose, -0.34F, 0.05F, -0.05F, -0.20F, 0.30F, 0.05F);  // flute -x
-        texBox(c, pose, -0.05F, 0.05F, 0.20F, 0.05F, 0.30F, 0.34F);    // flute +z
-        texBox(c, pose, -0.05F, 0.05F, -0.34F, 0.05F, 0.30F, -0.20F);  // flute -z
-        // tapering spike with a glowing tip
-        float bw = 0.22F;
-        spikeFace(c, pose, -bw, -bw, bw, -bw, 0, 0, -1); // north
-        spikeFace(c, pose, bw, -bw, bw, bw, 1, 0, 0);    // east
-        spikeFace(c, pose, bw, bw, -bw, bw, 0, 0, 1);    // south
-        spikeFace(c, pose, -bw, bw, -bw, -bw, -1, 0, 0); // west
-    }
-
-    /** One tapering spike face: two base corners (at y=0.05) up to the apex, base white, tip glowing. */
-    private static void spikeFace(VertexConsumer c, PoseStack.Pose pose,
-            float ax, float az, float bx, float bz, float nx, float ny, float nz) {
-        tv(c, pose, ax, 0.05F, az, 0.0F, 0.0F, nx, ny, nz, 255, 255, 255);
-        tv(c, pose, bx, 0.05F, bz, 1.0F, 0.0F, nx, ny, nz, 255, 255, 255);
-        tv(c, pose, 0.0F, TIP_Y, 0.0F, 0.5F, 1.0F, nx, ny, nz, 255, 176, 230);
-        tv(c, pose, 0.0F, TIP_Y, 0.0F, 0.5F, 1.0F, nx, ny, nz, 255, 176, 230);
-    }
-
-    // --- textured geometry helpers (entityCutout = QUADS, cull off, depth-correct) -------------
-
-    private static void tv(VertexConsumer c, PoseStack.Pose pose, float x, float y, float z,
-            float u, float v, float nx, float ny, float nz, int r, int g, int b) {
-        c.addVertex(pose, x, y, z)
-                .setColor(r, g, b, 255)
-                .setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(FULL_BRIGHT)
-                .setNormal(pose, nx, ny, nz);
-    }
-
-    /** A textured quad (4 corners, one normal, UV from (0,0) to (uMax,vMax)), drawn white. */
-    private static void quad(VertexConsumer c, PoseStack.Pose pose,
-            float ax, float ay, float az, float bx, float by, float bz,
-            float cx, float cy, float cz, float dx, float dy, float dz,
-            float nx, float ny, float nz, float uMax, float vMax) {
-        tv(c, pose, ax, ay, az, 0.0F, 0.0F, nx, ny, nz, 255, 255, 255);
-        tv(c, pose, bx, by, bz, uMax, 0.0F, nx, ny, nz, 255, 255, 255);
-        tv(c, pose, cx, cy, cz, uMax, vMax, nx, ny, nz, 255, 255, 255);
-        tv(c, pose, dx, dy, dz, 0.0F, vMax, nx, ny, nz, 255, 255, 255);
-    }
-
-    /** A textured box; UVs map 1 texture tile per block (dims are assumed &le; ~1, so no wrap needed). */
-    private static void texBox(VertexConsumer c, PoseStack.Pose pose,
-            float x0, float y0, float z0, float x1, float y1, float z1) {
-        float dx = x1 - x0;
-        float dy = y1 - y0;
-        float dz = z1 - z0;
-        quad(c, pose, x0, y0, z0, x1, y0, z0, x1, y0, z1, x0, y0, z1, 0, -1, 0, dx, dz); // down
-        quad(c, pose, x0, y1, z0, x1, y1, z0, x1, y1, z1, x0, y1, z1, 0, 1, 0, dx, dz);  // up
-        quad(c, pose, x0, y0, z0, x1, y0, z0, x1, y1, z0, x0, y1, z0, 0, 0, -1, dx, dy); // north
-        quad(c, pose, x0, y0, z1, x1, y0, z1, x1, y1, z1, x0, y1, z1, 0, 0, 1, dx, dy);  // south
-        quad(c, pose, x0, y0, z0, x0, y0, z1, x0, y1, z1, x0, y1, z0, -1, 0, 0, dz, dy); // west
-        quad(c, pose, x1, y0, z0, x1, y0, z1, x1, y1, z1, x1, y1, z0, 1, 0, 0, dz, dy);  // east
-    }
-
-    /** A textured beam: subdivides the longest axis into &le;1-block segments so the texture tiles. */
-    private static void texBeam(VertexConsumer c, PoseStack.Pose pose,
-            float x0, float y0, float z0, float x1, float y1, float z1) {
-        float dx = x1 - x0;
-        float dy = y1 - y0;
-        float dz = z1 - z0;
-        if (dx >= dy && dx >= dz) {
-            for (float x = x0; x < x1 - 1.0e-4F; x += 1.0F) {
-                texBox(c, pose, x, y0, z0, Math.min(x + 1.0F, x1), y1, z1);
-            }
-        } else if (dz >= dx && dz >= dy) {
-            for (float z = z0; z < z1 - 1.0e-4F; z += 1.0F) {
-                texBox(c, pose, x0, y0, z, x1, y1, Math.min(z + 1.0F, z1));
-            }
-        } else {
-            for (float y = y0; y < y1 - 1.0e-4F; y += 1.0F) {
-                texBox(c, pose, x0, y, z0, x1, Math.min(y + 1.0F, y1), z1);
-            }
-        }
     }
 }

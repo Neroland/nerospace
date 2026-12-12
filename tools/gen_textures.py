@@ -2757,18 +2757,6 @@ def gen_gui_quarry(accent, accent_d):
     save(img, os.path.join(GUI_DIR, "quarry.png"))
 
 
-# Drill-head sheet layout (px, in the 32x32 master half). Mirrored in tools/tunnel_bore_models.py, which
-# owns the geometry and the UV rule; change both together.
-BORE_DRILL_W, BORE_DRILL_H = 64, 32
-BORE_TILE_FACE = (0, 0, 16, 16)        # front face of a cutter stage (centred crop)
-BORE_TILE_BACK = (16, 0, 16, 16)       # rear face of a cutter stage (centred crop)
-BORE_TILE_SIDE = (0, 16, 16, 4)        # stage rim: u across the face, v front -> back
-BORE_TILE_SHAFT = (0, 20, 16, 4)       # shaft: u across the face, v front -> back
-BORE_TILE_TOOTH = (16, 16, 4, 8)       # tooth flank, idle; the hot copy sits 4 px to the right
-BORE_TILE_TIP = (24, 16, 4, 4)         # tooth front and nose, idle; the hot copy sits 4 px to the right
-BORE_HOT_SHIFT = 4
-
-
 def _bore_frame(px, front_back):
     """The parts every vertical face of the housing shares: top cap, bottom skid and the corner posts."""
     cap_hi = _mix(METAL[3], METAL_L, 0.55)
@@ -2788,97 +2776,13 @@ def _bore_frame(px, front_back):
         px[x, 14] = METAL_L
 
 
-def _gen_tunnel_bore_drill(name, accent, glow, seed):
-    """The drill head's own sheet: a 32x32 master half (tiles above) and, in the right half, its transpose
-    (pixel (u, v) copied to (32 + v, u)) so block-model side faces can run a tile along u without a UV
-    rotation. Dark cutter steel, bright carbide teeth, tier-coloured cutting tips (idle and hot)."""
-    rng = random.Random(seed + 40)
-    accent_d = _mix(accent, METAL_D, 0.5)
-    accent_l = _mix(accent, (255, 255, 255, 255), 0.35)
-    white_hot = _mix(glow, (255, 255, 255, 255), 0.6)
-    carbide = _mix(METAL_L, (255, 255, 255, 255), 0.25)
-    m = Image.new("RGBA", (32, 32), CLEAR)
-    px = m.load()
-    # FACE: square rings (a stage of side s ends on ring s/2 - 1) with flutes on the diagonals.
-    fx, fy, fw, fh = BORE_TILE_FACE
-    for y in range(fh):
-        for x in range(fw):
-            dx, dy = x - 7.5, y - 7.5
-            ring = int(max(abs(dx), abs(dy)))
-            # a stage of side s shows rings 0 .. s/2 - 1: odd rings are its bright rim
-            c = _mix(METAL[3], METAL_L, 0.5) if ring % 2 == 1 else METAL[1]
-            if ring % 2 == 0 and rng.random() < 0.3:
-                c = METAL[0]
-            if abs(abs(dx) - abs(dy)) < 0.1:
-                c = METAL_D                                  # flutes
-            px[fx + x, fy + y] = c
-    for (cx, cy) in [(7, 7), (8, 7), (7, 8), (8, 8)]:
-        px[fx + cx, fy + cy] = METAL_L
-    # BACK: plain dark plate with one lighter ring.
-    bx, by, bw, bh = BORE_TILE_BACK
-    for y in range(bh):
-        for x in range(bw):
-            ring = int(max(abs(x - 7.5), abs(y - 7.5)))
-            px[bx + x, by + y] = METAL[2] if ring == 3 else rng.choice([METAL_D, METAL_D, METAL[2]])
-    # SIDE: a bright cutting edge at the front (v = 0) with a tier insert every 4 px, then serrated steel.
-    sx, sy, sw, sh = BORE_TILE_SIDE
-    for x in range(sw):
-        px[sx + x, sy] = accent if x % 4 == 1 else METAL_L
-        px[sx + x, sy + 1] = METAL_D if x % 4 == 3 else METAL[3]
-        px[sx + x, sy + 2] = METAL_D if x % 4 == 3 else METAL[0]
-        px[sx + x, sy + 3] = METAL_D
-    # SHAFT: a polished round bar (shaded across u) with a tier ring at the front.
-    hx, hy, hw, hh = BORE_TILE_SHAFT
-    bar = [METAL[0], METAL_L, METAL[3], METAL_D]
-    for x in range(hw):
-        for y in range(hh):
-            px[hx + x, hy + y] = accent_d if y == 0 else bar[x % 4]
-    # TOOTH (idle, then hot): tier-coloured leading end, carbide body, dark trailing edge.
-    tx, ty, tw, th = BORE_TILE_TOOTH
-    for hot in (0, 1):
-        ox = tx + hot * BORE_HOT_SHIFT
-        lead = [white_hot, glow, accent] if hot else [accent, accent_d]
-        for y in range(th):
-            for x in range(tw):
-                if y < len(lead):
-                    c = lead[y]
-                else:
-                    c = carbide if x == 0 else (METAL_L if x < 3 else METAL[3])
-                    if y % 3 == 0:
-                        c = _mix(c, METAL[0], 0.45)          # grind marks
-                px[ox + x, ty + y] = c
-    # TIP (idle, then hot).
-    px0, py0, pw, ph = BORE_TILE_TIP
-    for hot in (0, 1):
-        ox = px0 + hot * BORE_HOT_SHIFT
-        for y in range(ph):
-            for x in range(pw):
-                edge = x in (0, pw - 1) or y in (0, ph - 1)
-                if hot:
-                    c = glow if edge else white_hot
-                else:
-                    c = accent if edge else accent_l
-                    if x == pw - 1 or y == ph - 1:
-                        c = accent_d
-                px[ox + x, py0 + y] = c
-    # Unused master pixels: dark steel, so a stray sample never shows a hole.
-    for y in range(32):
-        for x in range(32):
-            if px[x, y][3] == 0:
-                px[x, y] = METAL_D
-    sheet = Image.new("RGBA", (BORE_DRILL_W, BORE_DRILL_H), CLEAR)
-    sheet.paste(m, (0, 0))
-    sheet.paste(m.transpose(Image.Transpose.TRANSPOSE), (32, 0))
-    save(sheet, os.path.join(BLOCK_DIR, name + "_drill.png"))
-
-
 def gen_tunnel_bore(name, accent, glow, seed, ribs=()):
-    """Tunnel Bore housing and drill head. The housing textures are painted as whole views of the block
-    (every model face samples them by position, see tools/tunnel_bore_models.py): top cap, bottom skid,
-    corner posts, an inset hull with a tier belt, side vents and heat ports, and on the front the bearing
-    collar round the shaft hole. `_front_active` and `_side_active` light the collar ring and the heat
-    ports. `ribs` are extra stiffener columns on the side hull for the higher tiers. The drill head has
-    its own sheet (`<name>_drill.png`)."""
+    """Tunnel Bore housing. The textures are painted as whole views of the block (every model face samples
+    them by position, see tools/tunnel_bore_models.py): top cap, bottom skid, corner posts, an inset hull
+    with a tier belt, side vents and heat ports, and on the front the bearing collar round the shaft hole.
+    `_front_active` and `_side_active` light the collar ring and the heat ports. `ribs` are extra stiffener
+    columns on the side hull for the higher tiers. The working machinery (gantry and travelling drill head)
+    is drawn by the renderer with the quarry's gantry and drill textures."""
     accent_d = _mix(accent, METAL_D, 0.55)
     hole = (10, 12, 18, 255)
 
@@ -2952,7 +2856,7 @@ def gen_tunnel_bore(name, accent, glow, seed, ribs=()):
         px[x, 11] = accent_d
     save(img, os.path.join(BLOCK_DIR, name + "_back.png"))
 
-    # --- front: the bearing collar round the shaft hole (the drill itself is drawn by the renderer) ---
+    # --- front: the bearing collar round the shaft hole ---
     for active in (False, True):
         img, px = base(7)
         _bore_frame(px, True)
@@ -2982,8 +2886,6 @@ def gen_tunnel_bore(name, accent, glow, seed, ribs=()):
             px[cx, cy] = (22, 26, 36, 255)
         save(img, os.path.join(BLOCK_DIR, name + ("_front_active.png" if active else "_front.png")))
 
-    _gen_tunnel_bore_drill(name, accent, glow, seed)
-
 
 def gen_tunnel_bores():
     gen_tunnel_bore("tunnel_bore", N_RED, N_GLOW, 2701)
@@ -2992,8 +2894,8 @@ def gen_tunnel_bores():
 
 
 def gen_gui_tunnel_bore(accent, accent_d):
-    """A 176x210 Tunnel Bore screen hull: four module sockets on top, a 2x6 output grid, a readout band,
-    and the standard player inventory at (8,126)."""
+    """A 176x210 Tunnel Bore screen hull in the quarry's layout: the frame casing socket and four module
+    sockets on top, a 2x6 output grid, a readout band, and the standard player inventory at (8,126)."""
     W, H = 176, 210
     img = Image.new("RGBA", (256, 256), CLEAR)
     px = img.load()
@@ -3029,8 +2931,9 @@ def gen_gui_tunnel_bore(accent, accent_d):
             for x in range(x0, x1):
                 px[x, y] = PANEL
 
+    socket(8, 20)                       # frame casing
     for i in range(4):                  # module sockets (Tier 1 opens 1, Tier 2 two, Tier 3 four)
-        socket(8 + i * 18, 20)
+        socket(26 + i * 18, 20)
     for r in range(2):                  # output grid
         for c in range(6):
             socket(8 + c * 18, 42 + r * 18)
@@ -3296,7 +3199,7 @@ def gen_advanced_pipe_filter():
 
 if __name__ == "__main__":
     if "--tunnel-bore" in sys.argv:
-        # Only the Tunnel Bore housing and drill sheets (with --force: repaint just those).
+        # Only the Tunnel Bore housing textures (with --force: repaint just those).
         gen_tunnel_bores()
         sys.exit(0)
     # Solar panels (SOLAR_PANEL_DESIGN): shared futuristic blue+green PV deck; the edge ring colour

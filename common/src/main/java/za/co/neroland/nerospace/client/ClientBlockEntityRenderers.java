@@ -37,7 +37,7 @@ public final class ClientBlockEntityRenderers {
         sink.register(ModBlockEntities.UNIVERSAL_PIPE.get(), context -> new UniversalPipeRenderer());
         // Quarry controller: the gantry crane + spinning drill head tracking the dig.
         sink.register(ModBlockEntities.QUARRY_CONTROLLER.get(), context -> new QuarryControllerRenderer());
-        // Tunnel Bore: the drill head sticking out of the front face, spinning while it digs.
+        // Tunnel Bore: the quarry-style gantry and drill head, travelling to the block being dug.
         sink.register(ModBlockEntities.TUNNEL_BORE.get(), context -> new TunnelBoreRenderer());
         // Launch gantry: the service tower that reclines to release a launching rocket, then swings back.
         sink.register(ModBlockEntities.LAUNCH_GANTRY.get(), context -> new LaunchGantryRenderer());

@@ -12,11 +12,44 @@ Place the bore facing the way you want to dig: it bores in the direction you are
 is level with the bore, and the tunnel is centred on the bore left to right, so a Tier 1 bore digs one block
 to each side and two blocks up.
 
-A drill head sticks out of the drill face. It spins up while the bore is digging, with its teeth and nose
-glowing hot, and coasts to a stop when the bore stops.
+Give it power and Frame Casing and it starts work. Open it (use it with an empty hand) to see its power,
+status, how far the tunnel has got, its fluid buffer, its frame slot, its module slots and the output slots.
 
-Give it power and it starts at once. Open it (use it with an empty hand) to see its power, status, how far
-the tunnel has got, its fluid buffer, its module slots and the output slots.
+## The frame ring
+
+Like the [Quarry Controller](Quarry-Controller), the bore needs a frame before it digs. The frame is a square
+ring of [Frame Casing](Upgrade-Modules) one block outside the tunnel face, standing in the first slice of the
+tunnel (the layer of blocks right in front of the drill face). It frames the tunnel mouth.
+
+| Tier | Tunnel face | Ring | Frame Casing |
+| --- | --- | --- | --- |
+| **Tier 1** | 3 × 3 | 5 × 5 | 16 |
+| **Tier 2** | 5 × 5 | 7 × 7 | 24 |
+| **Tier 3** | 7 × 7 | 9 × 9 | 32 |
+
+- **Building it:** put Frame Casing in the **frame slot** (top-left of the screen). The bore places the ring
+  one casing at a time, at the quarry's speed, starting at the top-left corner and going clockwise. Terrain in
+  the way is replaced. Chests, machines and other blocks with a block entity, unbreakable blocks (bedrock) and
+  the bore itself are left in place, and the ring counts as whole without them. If the frame slot runs dry it
+  waits ("needs N Frame Casing") until you add more. A pipe or hopper can feed casings into the frame slot from
+  any side; casings never come out through a pipe.
+- **Building it by hand:** Frame Casing is placeable. If you build the whole ring yourself before the bore
+  needs it, the bore takes it over at once and starts digging.
+- **Keeping it whole:** while it digs, the bore checks its ring about once a second. If a casing is broken it
+  pauses ("frame incomplete") and puts the missing casings back from its frame slot, then carries on. With no
+  casings in the slot it waits until you add some or rebuild the ring by hand.
+- **Claims and loaded chunks:** the ring follows the same rules as the tunnel. The bore only builds where you
+  could build when you placed it, never loads a chunk, and stops at the world border.
+- **Finishing:** when the tunnel is complete the bore takes the standing ring back into its frame slot (anything
+  that does not fit drops beside it). If you break a bore whose ring is standing, the ring crumbles on its own,
+  each casing dropping as it goes, just like a quarry's frame; a new bore that takes the ring over stops it.
+- A bore from before the frame ring was added builds its ring before it digs any further.
+
+## The mining head
+
+While the bore works, a gantry runs from the drill face along the tunnel and a quarry-style drill head travels
+on it to the block being dug, spinning while the bore is digging and resting when it stops. While the ring is
+being built the head waits at the tunnel mouth.
 
 ## Tiers
 
@@ -48,18 +81,21 @@ Each tier's max length is cut to the server setting `tunnelBoreMaxLength` (8 to 
   buffer stays empty.
 - **Left alone:** air, unbreakable blocks (bedrock) and blocks with a block entity (chests, machines, spawners)
   are skipped and left in place.
-- **Finished:** when the tunnel reaches its max length the bore stops and shows "Finished — tunnel complete".
-  Breaking a bore drops it with everything in its slots. A bore's progress is kept when the chunk unloads or the
+- **Finished:** when the tunnel reaches its max length the bore takes its frame ring back and shows "Finished
+  — tunnel complete". Breaking a bore drops it with everything in its slots. A bore's progress is kept when the chunk unloads or the
   world reloads.
 
 ### Where it stops
 
 | Status | Meaning |
 | --- | --- |
+| **Building frame ring** | Placing the frame ring from the frame slot. |
+| **Needs N Frame Casing** | The frame slot is empty and the ring is not finished; add Frame Casing or finish the ring by hand. |
+| **Paused — frame incomplete** | A ring casing was broken. The bore puts it back from its frame slot, or waits for casings. |
 | **Boring** | Digging. |
 | **Paused — out of power** | Not enough energy for the next block. |
 | **Paused — output buffer full** | Empty the output slots, or give it somewhere to push them. |
-| **Waiting for chunk** | The next block is in a chunk that is not loaded. The bore never loads a chunk itself; it carries on when someone or something has the chunk loaded. |
+| **Waiting for chunk** | The next block (or ring cell) is in a chunk that is not loaded. The bore never loads a chunk itself; it carries on when someone or something has the chunk loaded. |
 | **Stopped — claimed ground** | The next block is in a claim you could not build in when you placed the bore. When you place it, the bore notes which claimed chunks on its path you may work in, and digs only through those; ask the claim's owner for access, then pick the bore up and place it again. |
 | **Stopped — world border** | The tunnel has reached the world border. |
 | **Needs Tier N here** | This planet needs a higher-tier bore. |
@@ -112,9 +148,9 @@ G B G
 
 - IDs: `nerospace:tunnel_bore`, `nerospace:tunnel_bore_t2`, `nerospace:tunnel_bore_t3` · Tool: pickaxe, iron
   tier · Drops: itself (plus its buffered items and modules)
-- Capabilities: energy **in** (any side); upgrade modules **in** (any side); mined **items out** (any side);
+- Capabilities: energy **in** (any side); Frame Casing and upgrade modules **in** (any side); mined **items out** (any side);
   **fluid out** (any side). Only the output slots can be extracted.
 - The bore stores no player data: it does not record who placed it.
-- Shown in the creative gallery (`/nerospace gallery`): the three tiers face a stone wall and bore into it.
-  Tier 1 digs its whole tunnel; Tiers 2 and 3 have only enough power for part of the wall, then their drills
-  coast to a stop.
+- Shown in the creative gallery (`/nerospace gallery`): the three tiers face a stone wall, each with its frame
+  ring already built round its tunnel mouth, and bore into it. Tier 1 digs its whole tunnel; Tiers 2 and 3 have
+  only enough power for part of the wall, then their drill heads come to rest.

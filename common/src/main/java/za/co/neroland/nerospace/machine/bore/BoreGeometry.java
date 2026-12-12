@@ -1,13 +1,17 @@
 package za.co.neroland.nerospace.machine.bore;
 
 /**
- * The Tunnel Bore's pure rules: the tunnel face per tier, the length limits, where each cell of the tunnel lies
- * and what a block costs. No Minecraft classes, so it is unit-tested on a plain JVM.
+ * The Tunnel Bore's pure rules: the tunnel face per tier, the length limits, where each cell of the tunnel lies,
+ * where the frame ring goes and what a block costs. No Minecraft classes, so it is unit-tested on a plain JVM.
  *
  * <p>The tunnel is a square face, {@link #faceSize} blocks wide and tall, centred on the bore's column, with its
  * bottom row level with the bore (the tunnel floor is the bore's floor). Slice 1 is the block in front of the bore.
  * Within a slice the cells are numbered from the top row down, left to right as seen from behind the bore looking
  * the way it faces.</p>
+ *
+ * <p>The frame ring is the square of cells one block outside the face, in the plane of slice 1: a side of
+ * {@code faceSize + 2}, so {@code 4 * (faceSize + 1)} cells (16, 24 and 32 for the three tiers). It never touches a
+ * tunnel cell or the bore's own block.</p>
  */
 public final class BoreGeometry {
 
@@ -65,14 +69,69 @@ public final class BoreGeometry {
      */
     public static int[] cell(int originX, int originY, int originZ, int stepX, int stepZ, int size, int depth,
             int index) {
-        int row = index / size;
-        int col = index % size;
-        int lateral = col - size / 2;
+        return place(originX, originY, originZ, stepX, stepZ, depth, lateral(size, index), rise(size, index));
+    }
+
+    /** A tunnel cell's offset to the right of the bore's column (negative = left), for {@link #cell}. */
+    public static int lateral(int size, int index) {
+        return index % size - size / 2;
+    }
+
+    /** A tunnel cell's height above the tunnel floor (0 = the bore's own level), for {@link #cell}. */
+    public static int rise(int size, int index) {
+        return size - 1 - index / size;
+    }
+
+    /** Cells in the frame ring around a face of side {@code size}: {@code 4 * (size + 1)}. */
+    public static int frameCells(int size) {
+        return 4 * (size + 1);
+    }
+
+    /**
+     * The world cell of a frame-ring cell, in the plane of slice 1. Numbered as seen from behind the bore, clockwise
+     * from the top-left corner: the top row left to right, down the right side, the bottom row right to left, then
+     * up the left side. An index outside the ring wraps round it.
+     *
+     * @return {@code {x, y, z}}
+     */
+    public static int[] frameCell(int originX, int originY, int originZ, int stepX, int stepZ, int size,
+            int index) {
+        int[] lr = frameOffset(size, index);
+        return place(originX, originY, originZ, stepX, stepZ, 1, lr[0], lr[1]);
+    }
+
+    /**
+     * A frame-ring cell as {@code {lateral, rise}}: offset to the right of the bore's column and height above the
+     * tunnel floor ({@code -1} = the row under the floor, {@code size} = the row over the roof).
+     */
+    public static int[] frameOffset(int size, int index) {
+        int n = size + 2;
+        int i = Math.floorMod(index, frameCells(size));
+        int col;
+        int rowFromTop;
+        if (i < n) {
+            col = i;
+            rowFromTop = 0;
+        } else if (i < 2 * n - 1) {
+            col = n - 1;
+            rowFromTop = i - (n - 1);
+        } else if (i < 3 * n - 2) {
+            col = (n - 1) - (i - (2 * n - 2));
+            rowFromTop = n - 1;
+        } else {
+            col = 0;
+            rowFromTop = (n - 1) - (i - (3 * n - 3));
+        }
+        return new int[] {col - (size / 2 + 1), size - rowFromTop};
+    }
+
+    private static int[] place(int originX, int originY, int originZ, int stepX, int stepZ, int depth, int lateral,
+            int rise) {
         // Right-hand side when looking along (stepX, stepZ): north (0,-1) -> east (+1, 0).
         int rightX = -stepZ;
         int rightZ = stepX;
         int x = originX + stepX * depth + rightX * lateral;
-        int y = originY + (size - 1 - row);
+        int y = originY + rise;
         int z = originZ + stepZ * depth + rightZ * lateral;
         return new int[] {x, y, z};
     }

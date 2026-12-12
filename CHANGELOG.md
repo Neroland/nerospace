@@ -7,6 +7,32 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.18.0] - 2026-12-12
+
+### Added
+
+- The Tunnel Bore needs a frame ring, like the Quarry Controller: a square of Frame Casing one block outside the
+  tunnel face, in the first slice in front of the drill face (16 casings for Tier 1, 24 for Tier 2, 32 for Tier 3).
+  The bore has a frame slot (top-left of its screen) and builds the ring from it one casing at a time, at the
+  quarry's speed, before it digs. A ring built by hand is taken over at once. If a casing is broken while it digs,
+  the bore pauses ("frame incomplete") and rebuilds it from the frame slot. A finished bore takes its ring back
+  into the frame slot; a broken bore's ring crumbles like a quarry's frame. Pipes and hoppers can feed Frame
+  Casing into the frame slot; it never comes out through a pipe. New statuses: "Building frame ring", "Needs N
+  Frame Casing" and "Paused — frame incomplete". The bore's tooltip names the casing count.
+
+### Changed
+
+- The Tunnel Bore's mining head now looks and moves like the quarry's: a gantry runs from the drill face along
+  the tunnel, and the quarry's drill head travels on it to the block being dug, easing between blocks and
+  spinning while the bore digs. The bore sends its depth and position in the slice to nearby players for this,
+  as the quarry does; nothing about players is sent. The fixed drill head from 2.17.1 is gone, and the bore's
+  item now shows the housing.
+- The bore's screen moves the module slots one place to the right to make room for the frame slot, as on the
+  quarry. Saved bores keep their modules and output; a bore that was mid-tunnel builds its frame ring before it
+  carries on.
+- The `/nerospace gallery` places each Tunnel Bore with its frame ring already built.
+- The Star Guide's Frame Casing entry mentions the Tunnel Bore.
+
 ## [2.17.1] - 2026-12-12
 
 ### Added
