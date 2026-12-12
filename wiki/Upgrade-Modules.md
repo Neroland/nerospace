@@ -11,6 +11,10 @@ frame blocks, so you can outline a mining area by hand instead of using landmark
 broken by a player drops its casing, and a **finished dig returns its standing casings** to the
 controller's frame slots.
 
+The [Tunnel Bore](Tunnel-Bore) needs a ring of Frame Casing too: a square one around its tunnel mouth
+(16, 24 or 32 casings by tier), built from its frame slot the same way and returned when the tunnel is
+finished.
+
 **Craft** (shaped, makes 4):
 
 ```text

@@ -33,9 +33,9 @@ import za.co.neroland.nerospace.menu.MenuOpener;
 import za.co.neroland.nerospace.registry.ModBlockEntities;
 
 /**
- * The Tunnel Bore: a facing machine that bores a straight horizontal tunnel forward from its front face. Placed
- * facing away from the player, so it digs the way the player looks. Holds its {@link MinerTier}; backed by
- * {@link TunnelBoreBlockEntity}. Right-click opens the menu.
+ * The Tunnel Bore: a facing machine that bores a straight horizontal tunnel forward from its front face, once a frame
+ * ring of Frame Casing stands round the tunnel mouth. Placed facing away from the player, so it digs the way the
+ * player looks. Holds its {@link MinerTier}; backed by {@link TunnelBoreBlockEntity}. Right-click opens the menu.
  */
 public class TunnelBoreBlock extends BaseEntityBlock {
 
@@ -120,12 +120,13 @@ public class TunnelBoreBlock extends BaseEntityBlock {
 
     //? if <1.21.5 {
     /*// Before 1.21.5 there is no BlockEntity.preRemoveSideEffects hook (which drops a Container's contents):
-    // drop the bore's inventory from the block when it is replaced.
+    // drop the bore's inventory from the block when it is replaced, then run the hook (it orphans the frame ring).
     @Override
     protected void onRemove(net.minecraft.world.level.block.state.BlockState state, net.minecraft.world.level.Level level,
             net.minecraft.core.BlockPos pos, net.minecraft.world.level.block.state.BlockState newState, boolean movedByPiston) {
         if (!state.is(newState.getBlock()) && level.getBlockEntity(pos) instanceof TunnelBoreBlockEntity be) {
             net.minecraft.world.Containers.dropContents(level, pos, be);
+            be.preRemoveSideEffects(pos, state);
         }
         super.onRemove(state, level, pos, newState, movedByPiston);
     }

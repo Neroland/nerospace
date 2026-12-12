@@ -11,14 +11,20 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import za.co.neroland.nerospace.module.UpgradeModuleItem;
+import za.co.neroland.nerospace.registry.ModItems;
 import za.co.neroland.nerospace.registry.ModMenuTypes;
 
 /**
- * Menu for the Tunnel Bore: four module slots (only the tier's count accept a card), the 2x6 output buffer and
- * the player inventory. Status, depth and gauges are synced through {@link ContainerData}; the open module count
- * too, so one client layout serves every tier.
+ * Menu for the Tunnel Bore, in the quarry's layout: the frame casing slot top left, four module slots beside it (only
+ * the tier's count accept a card), the 2x6 output buffer and the player inventory. Status, depth and gauges are
+ * synced through {@link ContainerData}; the open module count too, so one client layout serves every tier.
  */
 public class TunnelBoreMenu extends AbstractContainerMenu {
+
+    /** Screen positions of the top slot row (the screen shades closed module sockets with the same numbers). */
+    public static final int FRAME_X = 8;
+    public static final int MODULE_X = 98;
+    public static final int SLOT_ROW_Y = 20;
 
     private final Container container;
     private final ContainerData data;
@@ -36,8 +42,10 @@ public class TunnelBoreMenu extends AbstractContainerMenu {
         this.container = container;
         this.data = data;
 
+        this.addSlot(new FrameSlot(container, TunnelBoreBlockEntity.FRAME_SLOT, FRAME_X, SLOT_ROW_Y));
         for (int i = 0; i < TunnelBoreBlockEntity.MODULE_SLOTS; i++) {
-            this.addSlot(new ModuleSlot(this, container, i, 8 + i * 18, 20));
+            this.addSlot(new ModuleSlot(this, container, TunnelBoreBlockEntity.MODULE_START + i, i,
+                    MODULE_X + i * 18, SLOT_ROW_Y));
         }
         for (int i = 0; i < TunnelBoreBlockEntity.OUTPUT_SLOTS; i++) {
             int row = i / 6;
@@ -70,8 +78,14 @@ public class TunnelBoreMenu extends AbstractContainerMenu {
             if (!this.moveItemStackTo(raw, playerStart, playerEnd, true)) {
                 return ItemStack.EMPTY;
             }
+        } else if (raw.is(ModItems.FRAME_CASING.get())) {
+            if (!this.moveItemStackTo(raw, TunnelBoreBlockEntity.FRAME_SLOT,
+                    TunnelBoreBlockEntity.FRAME_SLOT + TunnelBoreBlockEntity.FRAME_SLOTS, false)) {
+                return ItemStack.EMPTY;
+            }
         } else if (UpgradeModuleItem.isModule(raw) && openModuleSlots() > 0) {
-            if (!this.moveItemStackTo(raw, 0, openModuleSlots(), false)) {
+            int moduleStart = TunnelBoreBlockEntity.MODULE_START;
+            if (!this.moveItemStackTo(raw, moduleStart, moduleStart + openModuleSlots(), false)) {
                 return ItemStack.EMPTY;
             }
         } else {
@@ -135,20 +149,40 @@ public class TunnelBoreMenu extends AbstractContainerMenu {
         return Math.max(1, this.data.get(10));
     }
 
+    /** Frame Casings in this bore's ring (16, 24 or 32). */
+    public int frameCells() {
+        return Math.max(0, this.data.get(11));
+    }
+
     // --- Slot kinds -------------------------------------------------------------
+
+    private static final class FrameSlot extends Slot {
+        FrameSlot(Container container, int slot, int x, int y) {
+            //? if >=26.4 {
+            super(container, slot, x, y, Slot.Section.CONTAINER);
+            //?} else {
+            /*super(container, slot, x, y);
+            *///?}
+        }
+
+        @Override
+        public boolean mayPlace(ItemStack stack) {
+            return stack.is(ModItems.FRAME_CASING.get());
+        }
+    }
 
     private static final class ModuleSlot extends Slot {
         private final TunnelBoreMenu menu;
         private final int moduleIndex;
 
-        ModuleSlot(TunnelBoreMenu menu, Container container, int slot, int x, int y) {
+        ModuleSlot(TunnelBoreMenu menu, Container container, int slot, int moduleIndex, int x, int y) {
             //? if >=26.4 {
             super(container, slot, x, y, Slot.Section.CONTAINER);
             //?} else {
             /*super(container, slot, x, y);
             *///?}
             this.menu = menu;
-            this.moduleIndex = slot;
+            this.moduleIndex = moduleIndex;
         }
 
         @Override

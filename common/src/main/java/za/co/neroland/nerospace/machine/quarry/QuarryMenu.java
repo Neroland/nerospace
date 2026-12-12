@@ -27,6 +27,11 @@ public class QuarryMenu extends AbstractContainerMenu {
     private final int machineSlots;
     private final int moduleSlots;
 
+    /** X of the first module socket; the frame casing sockets sit at {@code 8 + i * 18}, left of a divider. */
+    public static final int MODULE_X = 98;
+    /** Most module sockets the screen shows (Tier 3). */
+    public static final int MAX_MODULE_SOCKETS = 4;
+
     /** Client constructor (Tier-1 layout). */
     public QuarryMenu(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory,
@@ -50,7 +55,7 @@ public class QuarryMenu extends AbstractContainerMenu {
         }
         for (int i = 0; i < moduleSlots; i++) {
             this.addSlot(new ModuleSlot(container, QuarryControllerBlockEntity.FRAME_SLOTS + i,
-                    98 + i * 18, 20));
+                    MODULE_X + i * 18, 20));
         }
 
         int outStart = QuarryControllerBlockEntity.FRAME_SLOTS + moduleSlots;
@@ -205,5 +210,10 @@ public class QuarryMenu extends AbstractContainerMenu {
         public boolean mayPlace(ItemStack stack) {
             return false;
         }
+    }
+
+    /** Module slots this quarry's tier opens; the screen shades the rest. */
+    public int openModuleSlots() {
+        return this.moduleSlots;
     }
 }

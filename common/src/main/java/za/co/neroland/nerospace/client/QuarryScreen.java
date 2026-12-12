@@ -20,6 +20,7 @@ public class QuarryScreen extends TexturedContainerScreen<QuarryMenu> {
             Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "textures/gui/quarry.png");
     private static final int ACCENT = MinerTier.TIER_1.accentColor();
     private static final int FLUID = 0xFF4FA8FF;
+    private static final int CLOSED_SOCKET = 0xC0101820;
 
     private final GaugeMath.RateWindow energyWindow = new GaugeMath.RateWindow();
     private final GaugeMath.RateWindow fluidWindow = new GaugeMath.RateWindow();
@@ -33,6 +34,13 @@ public class QuarryScreen extends TexturedContainerScreen<QuarryMenu> {
 
     @Override
     protected void extractForeground(GuiGraphicsExtractor g) {
+        // Shade the module sockets this tier does not open.
+        for (int i = this.menu.openModuleSlots(); i < QuarryMenu.MAX_MODULE_SOCKETS; i++) {
+            int x = this.leftPos + QuarryMenu.MODULE_X + i * 18;
+            int y = this.topPos + 20;
+            g.fill(x - 1, y - 1, x + 17, y + 17, CLOSED_SOCKET);
+        }
+
         int energy = this.menu.getEnergy();
         int maxEnergy = this.menu.getMaxEnergy();
         float energyFrac = maxEnergy == 0 ? 0f : (float) energy / maxEnergy;

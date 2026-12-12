@@ -12,8 +12,8 @@ import za.co.neroland.nerospace.machine.quarry.MinerTier;
 
 /**
  * Screen for the Tunnel Bore: a power gauge, the bore's status, how far the tunnel has got and the
- * fluid-buffer gauge, around the module sockets and the output slots. Sockets the bore's tier does not
- * open are shaded.
+ * fluid-buffer gauge, around the frame casing socket, the module sockets and the output slots (the quarry's
+ * layout). Sockets the bore's tier does not open are shaded.
  */
 public class TunnelBoreScreen extends TexturedContainerScreen<TunnelBoreMenu> {
 
@@ -38,8 +38,8 @@ public class TunnelBoreScreen extends TexturedContainerScreen<TunnelBoreMenu> {
         // Shade the module sockets this tier does not open.
         int open = this.menu.openModuleSlots();
         for (int i = open; i < TunnelBoreBlockEntity.MODULE_SLOTS; i++) {
-            int x = this.leftPos + 8 + i * 18;
-            int y = this.topPos + 20;
+            int x = this.leftPos + TunnelBoreMenu.MODULE_X + i * 18;
+            int y = this.topPos + TunnelBoreMenu.SLOT_ROW_Y;
             g.fill(x - 1, y - 1, x + 17, y + 17, CLOSED_SOCKET);
         }
 
@@ -59,10 +59,14 @@ public class TunnelBoreScreen extends TexturedContainerScreen<TunnelBoreMenu> {
                 TunnelBoreBlockEntity.ENERGY_BUFFER, this.energyWindow.perTick(), -1, -1));
 
         TunnelBoreBlockEntity.Status status = this.menu.getStatus();
-        Component statusLine = status == TunnelBoreBlockEntity.Status.WRONG_PLANET
-                ? Component.translatable("gui.nerospace.tunnel_bore.status.wrong_planet", this.menu.requiredTier())
-                : Component.translatable("gui.nerospace.tunnel_bore.status."
-                        + status.name().toLowerCase(java.util.Locale.ROOT));
+        Component statusLine = switch (status) {
+            case WRONG_PLANET -> Component.translatable("gui.nerospace.tunnel_bore.status.wrong_planet",
+                    this.menu.requiredTier());
+            case NEED_MATERIAL -> Component.translatable("gui.nerospace.tunnel_bore.status.need_material",
+                    this.menu.frameCells());
+            default -> Component.translatable("gui.nerospace.tunnel_bore.status."
+                    + status.name().toLowerCase(java.util.Locale.ROOT));
+        };
         label(g, statusLine, 8, 97, SUBTLE);
 
         int fluid = this.menu.getFluid();

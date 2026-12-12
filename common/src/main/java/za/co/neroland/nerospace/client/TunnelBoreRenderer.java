@@ -1,7 +1,6 @@
 package za.co.neroland.nerospace.client;
 
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
 import com.mojang.math.Axis;
 
 import net.minecraft.client.renderer.SubmitNodeCollector;
@@ -9,120 +8,188 @@ import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
 import net.minecraft.client.renderer.feature.ModelFeatureRenderer;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.state.level.CameraRenderState;
-import net.minecraft.client.renderer.texture.OverlayTexture;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.level.Level;
-import net.minecraft.world.level.LightLayer;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
 import org.joml.Quaternionf;
 
-import za.co.neroland.nerospace.NerospaceCommon;
-import za.co.neroland.nerospace.machine.bore.BoreDrill;
+import za.co.neroland.nerospace.machine.bore.BoreGeometry;
 import za.co.neroland.nerospace.machine.bore.TunnelBoreBlock;
 import za.co.neroland.nerospace.machine.bore.TunnelBoreBlockEntity;
 
 /**
- * Draws the Tunnel Bore's drill head: the cutter stages, shaft, teeth and nose that stick out of the front face
- * (the housing is the block model), turned to the bore's facing and spinning about the shaft while it digs. Cube
- * tables, texture coordinates and the spin rules are the pure {@link BoreDrill}; the drawing follows
- * {@link QuarryControllerRenderer}'s drill (textured boxes through {@link RenderTypes#entityCutout(Identifier)}).
+ * Draws the Tunnel Bore's working machinery the way the quarry draws its own: a gantry that rides the frame ring and a
+ * spinning drill head that travels to the block being dug, with the quarry's geometry and textures
+ * ({@link MiningHeadGeometry}) through {@link RenderTypes#entityCutout(Identifier)}. The housing is the block model.
  *
- * <p>The spin lives on the block entity, client side only ({@link TunnelBoreBlockEntity#drillSpin}): it spins up
- * over 10 ticks when the {@code active} block state turns on and coasts to rest over 30 when it turns off. While
- * active the teeth and nose show their hot tiles at full brightness; everything else is lit by the block in
- * front of the bore, since the bore's own cell is inside a solid block and reads dark.</p>
+ * <p>The quarry's machinery works downwards from a horizontal frame; the bore's works forwards from the upright ring
+ * round its tunnel mouth. So the renderer draws in a "bore space" that is the quarry's space turned on its side:
+ * origin at the bore's centre, x to the right (as seen from behind the bore), y back towards the bore (the quarry's
+ * up), z down. The ring's face towards the bore is the frame plane, the bridge spans the ring top to bottom and slides
+ * sideways, the carriage follows the head and the shaft runs from the carriage along the tunnel to the head, whose
+ * spike points down the tunnel at the near face of the block being dug.</p>
+ *
+ * <p>The head target is the synced slice and cell ({@link TunnelBoreBlockEntity#renderDepth},
+ * {@link TunnelBoreBlockEntity#renderCursor}, from the block-entity update tag). The head eases toward it once per
+ * game tick and is interpolated across the tick, as the quarry's is. Nothing is drawn until the frame ring is
+ * complete, while it is broken, or once the tunnel is finished.</p>
  */
 public class TunnelBoreRenderer
         implements BlockEntityRenderer<TunnelBoreBlockEntity, TunnelBoreRenderState> {
 
-    private static final Identifier TEX_T1 =
-            Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "textures/block/tunnel_bore_drill.png");
-    private static final Identifier TEX_T2 =
-            Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "textures/block/tunnel_bore_t2_drill.png");
-    private static final Identifier TEX_T3 =
-            Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "textures/block/tunnel_bore_t3_drill.png");
-    /** Full-bright light for the hot teeth and nose while digging. */
-    private static final int FULL_BRIGHT = 0x00F000F0;
-    private static final float PIXEL = 1.0F / 16.0F;
+    /** Spike apex (local Y); the head is placed so this sits on the near face of the block being dug. */
+    private static final float TIP_Y = MiningHeadGeometry.TIP_Y;
 
     @Override
     public TunnelBoreRenderState createRenderState() {
         return new TunnelBoreRenderState();
     }
 
+    @Override
+    public int getViewDistance() {
+        // Slack beyond the tunnel box, which shouldRender measures through getRenderBoundingBox.
+        return 64;
+    }
+
+    @Override
+    public boolean shouldRenderOffScreen() {
+        // The head works up to 128 blocks from the bore, so keep drawing when the bore's own section is culled (the
+        // camera down the tunnel), as the quarry does. See getRenderBoundingBox for the NeoForge frustum step.
+        return true;
+    }
+
     /**
-     * Widen the per-BE frustum-cull box to the drill head: the Mk III head reaches 15 px in front of the block and
-     * sweeps 9.1 px about the shaft, past the block's own faces. The box is the block plus one block on every side
-     * (in front, to each side, above and below). NeoForge (only) routes the per-BE frustum test through this
-     * method; on Fabric and Forge it is an unused public method, hence no {@code @Override}. See
-     * {@link QuarryControllerRenderer#getRenderBoundingBox}.
+     * Widen the per-BE frustum-cull box to the whole tunnel this tier can dig, plus the ring and the gantry. NeoForge
+     * (only) routes the per-BE frustum test through this method; on Fabric and Forge it is an unused public method,
+     * hence no {@code @Override}. See {@link QuarryControllerRenderer#getRenderBoundingBox}. The tier's own longest
+     * tunnel is used, not the server setting (which the client may not know), so the box is never too short.
      */
     public AABB getRenderBoundingBox(TunnelBoreBlockEntity be) {
         BlockPos p = be.getBlockPos();
+        Direction facing = facing(be.getBlockState());
+        int level = be.tier().level();
+        int size = BoreGeometry.faceSize(level);
+        int reach = BoreGeometry.tierMaxLength(level) + 1;
+        int side = size / 2 + 2;
+        int fx = facing.getStepX();
+        int fz = facing.getStepZ();
+        int sideX = Math.abs(fz) * side;
+        int sideZ = Math.abs(fx) * side;
         return new AABB(
-                p.getX() - 1, p.getY() - 1, p.getZ() - 1,
-                p.getX() + 2, p.getY() + 2, p.getZ() + 2);
+                p.getX() + Math.min(0, fx * reach) - sideX, p.getY() - 2, p.getZ() + Math.min(0, fz * reach) - sideZ,
+                p.getX() + Math.max(0, fx * reach) + sideX + 1, p.getY() + size + 2,
+                p.getZ() + Math.max(0, fz * reach) + sideZ + 1);
+    }
+
+    /**
+     * Distance cull against the tunnel box rather than the bore block, as the quarry does (never an unconditional
+     * {@code true}: with {@link #shouldRenderOffScreen()} that would leave the renderer unculled).
+     */
+    @Override
+    public boolean shouldRender(TunnelBoreBlockEntity blockEntity, Vec3 cameraPos) {
+        return getRenderBoundingBox(blockEntity).inflate(getViewDistance()).contains(cameraPos);
     }
 
     @Override
     public void extractRenderState(TunnelBoreBlockEntity be, TunnelBoreRenderState s,
             float partialTick, Vec3 cameraPos, ModelFeatureRenderer.CrumblingOverlay breakProgress) {
         BlockEntityRenderer.super.extractRenderState(be, s, partialTick, cameraPos, breakProgress);
-        s.tier = be.tier().level();
-        BlockState state = be.getBlockState();
-        Direction facing = Direction.NORTH;
-        boolean active = false;
-        if (state.getBlock() instanceof TunnelBoreBlock) {
-            facing = state.getValue(TunnelBoreBlock.FACING);
-            active = state.getValue(TunnelBoreBlock.ACTIVE);
-        }
-        s.facingTurn = 180.0F - facing.toYRot();
-        s.active = active;
-
-        Level level = be.getLevel();
-        if (level == null) {
-            s.frontLight = FULL_BRIGHT;
-            s.spin = be.drillSpin.angle(partialTick);
+        TunnelBoreBlockEntity.Status status = be.status();
+        if (status == TunnelBoreBlockEntity.Status.FINISHED || be.getLevel() == null) {
+            // The tunnel is done and the ring reclaimed: a gantry and head left in it would be a ghost.
+            s.active = false;
             return;
         }
-        BlockPos front = be.getBlockPos().relative(facing);
-        s.frontLight = BoreDrill.packLight(level.getBrightness(LightLayer.BLOCK, front),
-                level.getBrightness(LightLayer.SKY, front));
-        // Advance once per game tick (FPS-independent), then interpolate across the tick for a smooth turn.
-        be.drillSpin.advanceTo(level.getGameTime(), active);
-        s.spin = be.drillSpin.angle(partialTick);
+        if (!be.renderFrameBuilt() || status == TunnelBoreBlockEntity.Status.FRAME_INCOMPLETE) {
+            // No gantry or head until the frame ring is whole; when it is, the head starts at its target.
+            s.active = false;
+            be.dispInit = false;
+            return;
+        }
+        s.active = true;
+        BlockState blockState = be.getBlockState();
+        Direction facing = facing(blockState);
+        s.facingTurn = 180.0F - facing.toYRot();
+
+        int level = be.tier().level();
+        int size = BoreGeometry.faceSize(level);
+        // The frame plane: the ring stands in slice 1, so its face towards the bore is half a block in front of the
+        // bore's centre. The ring runs from the row under the floor to the row over the roof.
+        s.topY = -0.5;
+        s.z0 = -(size + 0.5);
+        s.z1 = 1.5;
+
+        // Head target: the block being dug (or, paused, where the dig will resume). The spike apex sits on the
+        // block's near face.
+        int cells = BoreGeometry.cellsPerSlice(level);
+        int depth = be.renderDepth();
+        int cursor = be.renderCursor();
+        if (cursor >= cells) {
+            depth++;
+            cursor = 0;
+        }
+        depth = Math.max(1, Math.min(BoreGeometry.tierMaxLength(level), depth));
+        double tx = BoreGeometry.lateral(size, cursor);
+        double ty = -depth + 0.5 - TIP_Y;
+        double tz = -BoreGeometry.rise(size, cursor);
+        long tick = be.getLevel().getGameTime();
+        if (!be.dispInit) {
+            be.dispX = be.prevDispX = tx;
+            be.dispY = be.prevDispY = ty;
+            be.dispZ = be.prevDispZ = tz;
+            be.dispInit = true;
+            be.lastDispTick = tick;
+        } else if (tick != be.lastDispTick) {
+            // Ease ONCE per tick (FPS-independent), keeping the previous tick's position so the frame interpolates
+            // across the tick: the quarry's motion, unchanged.
+            be.lastDispTick = tick;
+            be.prevDispX = be.dispX;
+            be.prevDispY = be.dispY;
+            be.prevDispZ = be.dispZ;
+            be.dispX += (tx - be.dispX) * 0.4;
+            be.dispY += (ty - be.dispY) * 0.4;
+            be.dispZ += (tz - be.dispZ) * 0.4;
+        }
+        s.hx = be.prevDispX + (be.dispX - be.prevDispX) * partialTick;
+        s.hy = be.prevDispY + (be.dispY - be.prevDispY) * partialTick;
+        s.hz = be.prevDispZ + (be.dispZ - be.prevDispZ) * partialTick;
+
+        // The bit spins while the bore digs (the block's active state) and stands still while it waits.
+        boolean digging = blockState.getBlock() instanceof TunnelBoreBlock && blockState.getValue(TunnelBoreBlock.ACTIVE);
+        double now = tick + partialTick;
+        s.headSpin = digging ? (float) ((now * MiningHeadGeometry.SPIN_PER_TICK) % 360.0) : 0.0F;
     }
 
     @Override
     public void submit(TunnelBoreRenderState s, PoseStack poseStack, SubmitNodeCollector collector,
             CameraRenderState cameraState) {
-        Identifier texture = texture(s.tier);
-        float[][] cubes = BoreDrill.cubes(s.tier);
-        // Two poses: the straight cubes, then the cubes turned 45 degrees about the shaft.
-        for (int pass = 0; pass < 2; pass++) {
-            boolean turned = pass == 1;
-            poseStack.pushPose();
-            poseStack.translate(0.5F, 0.5F, 0.5F);
-            turn(poseStack, Axis.YP.rotationDegrees(s.facingTurn));
-            turn(poseStack, Axis.ZP.rotationDegrees(turned ? s.spin + 45.0F : s.spin));
-            poseStack.scale(PIXEL, PIXEL, PIXEL);
-            poseStack.translate(-8.0F, -8.0F, -8.0F);
-            collector.order(1).submitCustomGeometry(poseStack, RenderTypes.entityCutout(texture),
-                    (pose, c) -> drawCubes(s, cubes, turned, pose, c));
-            poseStack.popPose();
+        if (!s.active) {
+            return;
         }
+        poseStack.pushPose();
+        // Into bore space: the bore's centre, turned to its facing, then the quarry's up tipped back along the tunnel.
+        poseStack.translate(0.5F, 0.5F, 0.5F);
+        turn(poseStack, Axis.YP.rotationDegrees(s.facingTurn));
+        turn(poseStack, Axis.XP.rotationDegrees(90.0F));
+        // Gantry: rides the ring plane.
+        collector.order(1).submitCustomGeometry(poseStack, RenderTypes.entityCutout(MiningHeadGeometry.GANTRY_TEX),
+                (pose, c) -> MiningHeadGeometry.drawGantry(pose, c, s.topY, s.hx, s.hy, s.hz, s.z0, s.z1));
+        // Drill head: spun about the tunnel axis at the block being dug.
+        poseStack.pushPose();
+        poseStack.translate(s.hx, s.hy, s.hz);
+        turn(poseStack, Axis.YP.rotationDegrees(s.headSpin));
+        collector.order(1).submitCustomGeometry(poseStack, RenderTypes.entityCutout(MiningHeadGeometry.DRILL_TEX),
+                (pose, c) -> MiningHeadGeometry.drawBit(pose, c));
+        poseStack.popPose();
+        poseStack.popPose();
     }
 
-    private static Identifier texture(int tier) {
-        if (tier >= 3) {
-            return TEX_T3;
-        }
-        return tier == 2 ? TEX_T2 : TEX_T1;
+    private static Direction facing(BlockState state) {
+        return state.getBlock() instanceof TunnelBoreBlock ? state.getValue(TunnelBoreBlock.FACING) : Direction.NORTH;
     }
 
     private static void turn(PoseStack poseStack, Quaternionf rotation) {
@@ -131,37 +198,5 @@ public class TunnelBoreRenderer
         //?} else {
         /*poseStack.mulPose(rotation);
         *///?}
-    }
-
-    /** Every cube of one pose ({@code turned} = the 45-degree ones), in pixel space. */
-    private static void drawCubes(TunnelBoreRenderState s, float[][] cubes, boolean turned,
-            PoseStack.Pose pose, VertexConsumer c) {
-        for (float[] cube : cubes) {
-            if (BoreDrill.turned(cube) != turned) {
-                continue;
-            }
-            boolean hot = s.active && BoreDrill.hasHotTiles(cube);
-            int light = hot ? FULL_BRIGHT : s.frontLight;
-            for (int face = 0; face < BoreDrill.FACES; face++) {
-                float[] n = BoreDrill.normal(face);
-                float[][] verts = BoreDrill.face(cube, face, hot);
-                for (float[] v : verts) {
-                    tv(c, pose, v[0], v[1], v[2], v[3] / BoreDrill.SHEET_W, v[4] / BoreDrill.SHEET_H,
-                            n[0], n[1], n[2], light);
-                }
-            }
-        }
-    }
-
-    // --- textured geometry (entityCutout = QUADS, depth-correct); same vertex chain as the quarry's ---------
-
-    private static void tv(VertexConsumer c, PoseStack.Pose pose, float x, float y, float z,
-            float u, float v, float nx, float ny, float nz, int light) {
-        c.addVertex(pose, x, y, z)
-                .setColor(255, 255, 255, 255)
-                .setUv(u, v)
-                .setOverlay(OverlayTexture.NO_OVERLAY)
-                .setLight(light)
-                .setNormal(pose, nx, ny, nz);
     }
 }

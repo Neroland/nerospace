@@ -46,6 +46,7 @@ import za.co.neroland.nerospace.machine.CombustionGeneratorBlockEntity;
 import za.co.neroland.nerospace.machine.FuelRefineryBlockEntity;
 import za.co.neroland.nerospace.machine.HydrationModuleBlockEntity;
 import za.co.neroland.nerospace.machine.NerosiumGrinderBlockEntity;
+import za.co.neroland.nerospace.machine.bore.BoreGeometry;
 import za.co.neroland.nerospace.machine.bore.TunnelBoreBlock;
 import za.co.neroland.nerospace.machine.bore.TunnelBoreBlockEntity;
 import za.co.neroland.nerospace.machine.quarry.QuarryControllerBlockEntity;
@@ -1154,8 +1155,10 @@ public final class NerospaceCommands {
      * facing east into it (Tier 3 centred on {@code bz}, Tier 2 nine blocks south, Tier 1 sixteen). Tier 1 is fully
      * powered, so it bores its 3x3 tunnel through the wall; its 32-block run stays inside the footprint
      * {@code clearGallery} wipes. Tiers 2 and 3 get a part charge that runs out about 14 slices in, still inside the
-     * 16-block wall, so every tier's drill head is seen spinning (then coasting to rest) without the longer tunnels
-     * leaving the footprint.
+     * 16-block wall, so every tier's gantry and travelling drill head are seen at work (then coming to rest) without
+     * the longer tunnels leaving the footprint. Each bore's Frame Casing ring is placed with it, round the tunnel
+     * mouth in the wall's first layer, so the bores adopt it at once and start digging; {@code clearGallery} wipes
+     * the rings with the rest of the footprint.
      */
     private static void buildGalleryTunnelBores(ServerLevel level, BlockState floor, int bx, int bz, int fy) {
         for (int dx = -3; dx <= 16; dx++) {
@@ -1180,6 +1183,14 @@ public final class NerospaceCommands {
 
     /** {@code energy}: FE to start with; -1 fills the buffer, 0 leaves the bore unpowered. */
     private static void placeGalleryBore(ServerLevel level, BlockState state, BlockPos pos, int energy, int tier) {
+        int size = 2 * tier + 1;
+        // The frame ring first, so the bore finds it whole on its first tick and adopts it.
+        BlockState casing = ModBlocks.QUARRY_FRAME.get().defaultBlockState();
+        for (int i = 0; i < BoreGeometry.frameCells(size); i++) {
+            int[] c = BoreGeometry.frameCell(pos.getX(), pos.getY(), pos.getZ(), Direction.EAST.getStepX(),
+                    Direction.EAST.getStepZ(), size, i);
+            level.setBlockAndUpdate(new BlockPos(c[0], c[1], c[2]), casing);
+        }
         level.setBlockAndUpdate(pos, state.setValue(TunnelBoreBlock.FACING, Direction.EAST));
         if (energy != 0 && level.getBlockEntity(pos) instanceof TunnelBoreBlockEntity bore) {
             if (energy < 0) {
@@ -1188,7 +1199,6 @@ public final class NerospaceCommands {
                 bore.fillEnergy(energy);
             }
         }
-        int size = 2 * tier + 1;
         spawnLabelStand(level, pos.west(2),
                 Component.translatable("command.nerospace.gallery.label.tunnel_bore", tier, size, size));
     }
