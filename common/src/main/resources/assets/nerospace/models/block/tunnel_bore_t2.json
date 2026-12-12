@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/orientable",
+  "textures": {
+    "front": "nerospace:block/tunnel_bore_t2_front",
+    "side": "nerospace:block/tunnel_bore_t2_side",
+    "top": "nerospace:block/tunnel_bore_t2_top"
+  }
+}

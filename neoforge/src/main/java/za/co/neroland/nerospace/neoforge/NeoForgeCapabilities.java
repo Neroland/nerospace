@@ -238,6 +238,22 @@ public final class NeoForgeCapabilities {
                         ? new WorldlyContainerWrapper(be, side)
                         : VanillaContainerWrapper.of(be));
 
+        // Tunnel Bore: grid power in, mined output + absorbed fluid out, upgrade modules in.
+        event.registerBlockEntity(
+                ENERGY,
+                ModBlockEntities.TUNNEL_BORE.get(),
+                (be, side) -> be.getEnergy());
+        event.registerBlockEntity(
+                FLUID,
+                ModBlockEntities.TUNNEL_BORE.get(),
+                (be, side) -> be.getTank());
+        event.registerBlockEntity(
+                Capabilities.Item.BLOCK,
+                ModBlockEntities.TUNNEL_BORE.get(),
+                (be, side) -> side != null
+                        ? new WorldlyContainerWrapper(be, side)
+                        : VanillaContainerWrapper.of(be));
+
         // Rocket launch pad: a fluid sink that forwards rocket_fuel into a docked rocket (pipe / Fuel Tank
         // refuelling automation), plus an item sink that forwards fuel canisters into the rocket's intake.
         // Registered on the BLOCK (no block entity) — the proxies find the docked rocket.
@@ -303,6 +319,7 @@ public final class NeoForgeCapabilities {
         event.registerBlockEntity(core, ModBlockEntities.TERRAFORMER.get(), (be, side) -> be.getEnergy());
         event.registerBlockEntity(core, ModBlockEntities.FUEL_REFINERY.get(), (be, side) -> be.sideConfig().energyView(side));
         event.registerBlockEntity(core, ModBlockEntities.QUARRY_CONTROLLER.get(), (be, side) -> be.getEnergy());
+        event.registerBlockEntity(core, ModBlockEntities.TUNNEL_BORE.get(), (be, side) -> be.getEnergy());
     }
 
     /**
@@ -355,6 +372,8 @@ public final class NeoForgeCapabilities {
                 (be, side) -> NeoForgeFluidResourceHandler.of(
                         za.co.neroland.nerospace.machine.MachineSideConfig.fluidView(be.sideConfig(), side)));
         event.registerBlockEntity(standard, ModBlockEntities.QUARRY_CONTROLLER.get(),
+                (be, side) -> NeoForgeFluidResourceHandler.of(be.getTank()));
+        event.registerBlockEntity(standard, ModBlockEntities.TUNNEL_BORE.get(),
                 (be, side) -> NeoForgeFluidResourceHandler.of(be.getTank()));
 
         // DELIBERATELY NOT REGISTERED: ModBlocks.ROCKET_LAUNCH_PAD / RocketPadFluidProxy. The standard
@@ -502,6 +521,9 @@ public final class NeoForgeCapabilities {
             energy = machine::getEnergy;
             fluid = machine::getTank;
         } else if (be instanceof QuarryControllerBlockEntity machine) {
+            energy = machine::getEnergy;
+            fluid = machine::getTank;
+        } else if (be instanceof za.co.neroland.nerospace.machine.bore.TunnelBoreBlockEntity machine) {
             energy = machine::getEnergy;
             fluid = machine::getTank;
         } else if (be instanceof za.co.neroland.nerospace.rocket.LaunchControllerBlockEntity controller) {

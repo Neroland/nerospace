@@ -96,6 +96,7 @@ class ConfigSchemaCompatTest {
         m.put("suit.dockChargeRate", "500");
         m.put("suit.allowEnchanting", "true");
         m.put("rockets.ascentHeight", "96");
+        m.put("tunnelBoreMaxLength", "128");
         return m;
     }
 

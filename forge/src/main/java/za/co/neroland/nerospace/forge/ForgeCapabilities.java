@@ -130,6 +130,9 @@ public final class ForgeCapabilities {
         } else if (be instanceof QuarryControllerBlockEntity machine) {
             energy = machine::getEnergy;
             fluid = machine::getTank;
+        } else if (be instanceof za.co.neroland.nerospace.machine.bore.TunnelBoreBlockEntity machine) {
+            energy = machine::getEnergy;
+            fluid = machine::getTank;
         } else if (be instanceof za.co.neroland.nerospace.rocket.LaunchControllerBlockEntity controller) {
             energy = controller::getEnergy;
             fluid = controller::getTank;

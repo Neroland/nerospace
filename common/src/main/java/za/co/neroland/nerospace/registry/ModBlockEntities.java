@@ -84,6 +84,11 @@ public final class ModBlockEntities {
             BLOCK_ENTITIES.register("quarry_landmark",
                     key -> BlockEntityTypeCompat.create(QuarryLandmarkBlockEntity::new, ModBlocks.QUARRY_LANDMARK.get()));
 
+    public static final RegistryEntry<BlockEntityType<za.co.neroland.nerospace.machine.bore.TunnelBoreBlockEntity>> TUNNEL_BORE =
+            BLOCK_ENTITIES.register("tunnel_bore",
+                    key -> BlockEntityTypeCompat.create(za.co.neroland.nerospace.machine.bore.TunnelBoreBlockEntity::new,
+                            ModBlocks.TUNNEL_BORE.get(), ModBlocks.TUNNEL_BORE_T2.get(), ModBlocks.TUNNEL_BORE_T3.get()));
+
     public static final RegistryEntry<BlockEntityType<MeteorCoreBlockEntity>> METEOR_CORE =
             BLOCK_ENTITIES.register("meteor_core",
                     key -> BlockEntityTypeCompat.create(MeteorCoreBlockEntity::new, ModBlocks.METEOR_CORE.get()));

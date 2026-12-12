@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "B": "nerospace:tunnel_bore_t2",
+    "G": "minecraft:gold_block"
+  },
+  "pattern": [
+    " G ",
+    "GBG",
+    " G "
+  ],
+  "result": {
+    "id": "nerospace:tunnel_bore_t3"
+  }
+}

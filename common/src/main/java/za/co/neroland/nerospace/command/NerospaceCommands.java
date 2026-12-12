@@ -46,6 +46,8 @@ import za.co.neroland.nerospace.machine.CombustionGeneratorBlockEntity;
 import za.co.neroland.nerospace.machine.FuelRefineryBlockEntity;
 import za.co.neroland.nerospace.machine.HydrationModuleBlockEntity;
 import za.co.neroland.nerospace.machine.NerosiumGrinderBlockEntity;
+import za.co.neroland.nerospace.machine.bore.TunnelBoreBlock;
+import za.co.neroland.nerospace.machine.bore.TunnelBoreBlockEntity;
 import za.co.neroland.nerospace.machine.quarry.QuarryControllerBlockEntity;
 import za.co.neroland.nerospace.pipe.PipeIoMode;
 import za.co.neroland.nerospace.pipe.PipeResourceType;
@@ -633,6 +635,10 @@ public final class NerospaceCommands {
         buildGalleryQuarry(level, floor, origin.getX() + 86, origin.getZ() - 72, fy, 32,
                 Component.translatable("command.nerospace.gallery.label.miner", 3, 33, 33));
 
+        // TUNNEL BORES: the three tiers facing east into a stone wall, south of the quarry claims. Tier 1 is
+        // powered and bores its 3x3 tunnel; its 32-block run ends at the gallery's east edge.
+        buildGalleryTunnelBores(level, floor, origin.getX() + 94, origin.getZ() - 33, fy);
+
         // SOLAR ARRAYS (SOLAR_PANEL_DESIGN, SW bearing): one unit per tier, then a multi-unit seam-joined
         // field per tier (so the per-cell trackers reading as one surface is visible), plus a
         // battery → universal cable → panel hookup that lights the panel's power connector.
@@ -1141,6 +1147,41 @@ public final class NerospaceCommands {
             }
         }
         spawnLabelStand(level, new BlockPos(qx + mid, fy + 1, qz - 1), label);
+    }
+
+    /**
+     * The Tunnel Bore display: a stone wall 16 blocks thick, with the Tier 3, 2 and 1 bores at column {@code bx}
+     * facing east into it (Tier 3 centred on {@code bz}, Tier 2 nine blocks south, Tier 1 sixteen). Only Tier 1
+     * is powered, so it bores its 3x3 tunnel through the wall; its 32-block run stays inside the footprint
+     * {@code clearGallery} wipes.
+     */
+    private static void buildGalleryTunnelBores(ServerLevel level, BlockState floor, int bx, int bz, int fy) {
+        for (int dx = -3; dx <= 16; dx++) {
+            for (int dz = -4; dz <= 18; dz++) {
+                level.setBlockAndUpdate(new BlockPos(bx + dx, fy, bz + dz), floor);
+            }
+        }
+        BlockState stone = Blocks.STONE.defaultBlockState();
+        for (int dx = 1; dx <= 16; dx++) {
+            for (int dz = -4; dz <= 18; dz++) {
+                for (int dy = 1; dy <= 7; dy++) {
+                    level.setBlockAndUpdate(new BlockPos(bx + dx, fy + dy, bz + dz), stone);
+                }
+            }
+        }
+        placeGalleryBore(level, ModBlocks.TUNNEL_BORE_T3.get().defaultBlockState(), new BlockPos(bx, fy + 1, bz), false, 3);
+        placeGalleryBore(level, ModBlocks.TUNNEL_BORE_T2.get().defaultBlockState(), new BlockPos(bx, fy + 1, bz + 9), false, 2);
+        placeGalleryBore(level, ModBlocks.TUNNEL_BORE.get().defaultBlockState(), new BlockPos(bx, fy + 1, bz + 16), true, 1);
+    }
+
+    private static void placeGalleryBore(ServerLevel level, BlockState state, BlockPos pos, boolean powered, int tier) {
+        level.setBlockAndUpdate(pos, state.setValue(TunnelBoreBlock.FACING, Direction.EAST));
+        if (powered && level.getBlockEntity(pos) instanceof TunnelBoreBlockEntity bore) {
+            bore.fillEnergy();
+        }
+        int size = 2 * tier + 1;
+        spawnLabelStand(level, pos.west(2),
+                Component.translatable("command.nerospace.gallery.label.tunnel_bore", tier, size, size));
     }
 
     /**

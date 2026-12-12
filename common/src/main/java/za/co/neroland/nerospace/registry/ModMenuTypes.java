@@ -69,6 +69,10 @@ public final class ModMenuTypes {
             MENUS.register("quarry_controller",
                     key -> new MenuType<>(QuarryMenu::new, FeatureFlags.VANILLA_SET));
 
+    public static final RegistryEntry<MenuType<za.co.neroland.nerospace.machine.bore.TunnelBoreMenu>> TUNNEL_BORE =
+            MENUS.register("tunnel_bore",
+                    key -> new MenuType<>(za.co.neroland.nerospace.machine.bore.TunnelBoreMenu::new, FeatureFlags.VANILLA_SET));
+
     public static final RegistryEntry<MenuType<TerraformerMenu>> TERRAFORMER =
             MENUS.register("terraformer",
                     key -> new MenuType<>(TerraformerMenu::new, FeatureFlags.VANILLA_SET));

@@ -325,6 +325,20 @@ public final class NerospaceFabric implements ModInitializer {
                 (be, direction) -> ContainerStorage.of(be, direction),
                 ModBlockEntities.QUARRY_CONTROLLER.get());
 
+        // Tunnel Bore: grid power in, mined output + absorbed fluid out, upgrade modules in.
+        ENERGY.registerForBlockEntity(
+                (be, direction) -> be.getEnergy(),
+                ModBlockEntities.TUNNEL_BORE.get());
+        FLUID.registerForBlockEntity(
+                (be, direction) -> be.getTank(),
+                ModBlockEntities.TUNNEL_BORE.get());
+        FluidStorage.SIDED.registerForBlockEntity(
+                (be, direction) -> FabricFluidStorageAdapter.of(be.getTank()),
+                ModBlockEntities.TUNNEL_BORE.get());
+        ItemStorage.SIDED.registerForBlockEntity(
+                (be, direction) -> ContainerStorage.of(be, direction),
+                ModBlockEntities.TUNNEL_BORE.get());
+
         // Rocket launch pad: a fluid sink forwarding rocket_fuel into a docked rocket (refuelling
         // automation), plus an item sink forwarding fuel canisters into the rocket's intake. Registered on
         // the BLOCK (no block entity) — the proxies find the rocket above the pad.
@@ -389,6 +403,7 @@ public final class NerospaceFabric implements ModInitializer {
         FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> be.getEnergy(), ModBlockEntities.TERRAFORMER.get());
         FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> be.sideConfig().energyView(dir), ModBlockEntities.FUEL_REFINERY.get());
         FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> be.getEnergy(), ModBlockEntities.QUARRY_CONTROLLER.get());
+        FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> be.getEnergy(), ModBlockEntities.TUNNEL_BORE.get());
     }
 
     private static void addOverworldOre(String placedFeatureName) {

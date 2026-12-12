@@ -26,6 +26,7 @@ import za.co.neroland.nerospace.machine.HydrationModuleBlock;
 import za.co.neroland.nerospace.machine.SolarPanelBlock;
 import za.co.neroland.nerospace.machine.TerraformMonitorBlock;
 import za.co.neroland.nerospace.machine.TerraformerBlock;
+import za.co.neroland.nerospace.machine.bore.TunnelBoreBlock;
 import za.co.neroland.nerospace.machine.quarry.MinerTier;
 import za.co.neroland.nerospace.machine.quarry.QuarryControllerBlock;
 import za.co.neroland.nerospace.machine.quarry.QuarryFrameBlock;
@@ -348,6 +349,34 @@ public final class ModBlocks {
                     .sound(BlockSoundSets.METAL).lightLevel(s -> 7).noOcclusion()));
                     //?} else {
                     /*.sound(SoundType.METAL).lightLevel(s -> 7).noOcclusion()));
+                    *///?}
+
+    // --- Tunnel Bore (horizontal miner; shares the quarry's MinerTier) --------
+    public static final RegistryEntry<TunnelBoreBlock> TUNNEL_BORE = BLOCKS.register("tunnel_bore",
+            key -> new TunnelBoreBlock(BlockBehaviour.Properties.of()
+                    .setId(key).mapColor(MapColor.METAL).strength(3.5F, 6.0F)
+                    //? if >=26.4 {
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.METAL), MinerTier.TIER_1));
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.METAL), MinerTier.TIER_1));
+                    *///?}
+
+    public static final RegistryEntry<TunnelBoreBlock> TUNNEL_BORE_T2 = BLOCKS.register("tunnel_bore_t2",
+            key -> new TunnelBoreBlock(BlockBehaviour.Properties.of()
+                    .setId(key).mapColor(MapColor.COLOR_MAGENTA).strength(3.5F, 6.0F)
+                    //? if >=26.4 {
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.METAL), MinerTier.TIER_2));
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.METAL), MinerTier.TIER_2));
+                    *///?}
+
+    public static final RegistryEntry<TunnelBoreBlock> TUNNEL_BORE_T3 = BLOCKS.register("tunnel_bore_t3",
+            key -> new TunnelBoreBlock(BlockBehaviour.Properties.of()
+                    .setId(key).mapColor(MapColor.GOLD).strength(3.5F, 6.0F)
+                    //? if >=26.4 {
+                    .requiresCorrectToolForDrops().sound(BlockSoundSets.METAL), MinerTier.TIER_3));
+                    //?} else {
+                    /*.requiresCorrectToolForDrops().sound(SoundType.METAL), MinerTier.TIER_3));
                     *///?}
 
     // --- Rockets ------------------------------------------------------------

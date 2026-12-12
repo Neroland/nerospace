@@ -296,6 +296,9 @@ public final class NerospaceConfig {
             "with NeroRuins installed, each new Ancient Ruin's loot vault also holds one Starlog Shard (a Precursor "
             + "Trail waypoint). true by default; false = Ancient Ruins keep their usual loot only. Has no effect "
             + "without NeroRuins");
+    private static final ConfigValue<Integer> TUNNEL_BORE_MAX_LENGTH = SCHEMA.intRange("tunnelBoreMaxLength",
+            128, 8, 128, true, "max tunnel length a Tunnel Bore digs, in blocks; each tier's own limit "
+            + "(32/64/128) is clamped to this (8..128, default 128)");
 
     private static ConfigValue<Double> particleRate(String type, double def, String what) {
         return SCHEMA.doubleRange("particles." + type + ".perPlayerPerTick", def, 0.0D, 8.0D, false,
@@ -710,6 +713,11 @@ public final class NerospaceConfig {
     /** Configured quarry footprint side, clamped to a practical 4..64 block range. */
     public static int quarryMaxSide() {
         return QUARRY_MAX_SIDE.get();
+    }
+
+    /** Configured Tunnel Bore length cap (8..128); each tier's own maximum is clamped to it. */
+    public static int tunnelBoreMaxLength() {
+        return TUNNEL_BORE_MAX_LENGTH.get();
     }
 
     /**

@@ -25,6 +25,8 @@ Landmarks](Quarry-Landmark)**, place the controller beside it, give it **frame m
    mods' — see [Universal Pipe](Universal-Pipe)). Liquid it has nowhere to put is destroyed rather
    than allowed to hold the dig up.
 
+> For sideways mining (a straight tunnel the way it faces), see the **[Tunnel Bore](Tunnel-Bore)**.
+
 It never destroys an **item** it can't store: if the output buffer fills or the power runs out, it
 **pauses** (the GUI tells you why) and resumes on its own once you fix it. Liquids are the deliberate
 exception — see below.

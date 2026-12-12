@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.17.0] - 2026-12-11
+
+### Added
+
+- **Tunnel Bore**, a new mining machine that digs sideways. Place it facing the way you want to dig and power it:
+  it bores a straight square tunnel from its drill face, slice by slice, and pushes what it digs into an adjacent
+  inventory. Three tiers: the Tunnel Bore (3x3 face, up to 32 blocks), the Mk II (5x5, 64 blocks) and the Mk III
+  (7x7, 128 blocks), with 1, 2 and 4 module slots and the quarry's speeds. Each block costs 40 FE plus 1 FE per
+  block of depth, so long tunnels cost more. It takes the quarry's upgrade modules and collects or evaporates
+  liquids like the quarry. Cindara needs a Mk II and Glacira a Mk III.
+- The bore never loads a chunk (it waits for the next chunk to be loaded), stops at the world border, leaves
+  bedrock and blocks with a block entity in place, and digs into a claim only where the player who placed it may
+  build. It stores no player data: only which claimed chunks on its path were allowed.
+- New server setting `tunnelBoreMaxLength` (8 to 128, default 128) caps every tier's tunnel length.
+- The `/nerospace gallery` shows the three bores facing into a stone wall, the Tier 1 bore powered and digging.
+
+### Changed
+
+- The quarry's mining helpers (harvest tool, drop handling, output ejection, liquid handling) moved into a shared
+  `MiningSupport` class used by the quarry and the bore; the quarry behaves as before.
+
 ## [2.16.1] - 2026-12-11
 
 ### Fixed

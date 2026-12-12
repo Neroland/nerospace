@@ -2757,6 +2757,115 @@ def gen_gui_quarry(accent, accent_d):
     save(img, os.path.join(GUI_DIR, "quarry.png"))
 
 
+def gen_tunnel_bore(name, accent, glow, seed):
+    """Tunnel Bore: a steel housing with a tier-coloured stripe on the sides and top and a round drill
+    face on the front (idle and active variants)."""
+    rng = random.Random(seed)
+    # side: steel plate, tier stripe, rivets
+    img = new_img()
+    px = img.load()
+    noise_fill(img, METAL, rng)
+    bevel(img, METAL_L, METAL_D)
+    for x in range(1, 15):
+        px[x, 7] = accent
+        px[x, 8] = METAL_D
+    for (rx, ry) in [(2, 2), (13, 2), (2, 13), (13, 13)]:
+        px[rx, ry] = METAL_L
+    save(img, os.path.join(BLOCK_DIR, name + "_side.png"))
+    # top: vented plate with the tier stripe along the bore axis
+    img = new_img()
+    px = img.load()
+    noise_fill(img, METAL, rng)
+    bevel(img, METAL_L, METAL_D)
+    for y in range(3, 13):
+        if y % 2 == 1:
+            for x in range(3, 7):
+                px[x, y] = METAL_D
+            for x in range(9, 13):
+                px[x, y] = METAL_D
+    for y in range(1, 15):
+        px[7, y] = accent
+        px[8, y] = accent
+    save(img, os.path.join(BLOCK_DIR, name + "_top.png"))
+    # front: a round cutter head with teeth, glowing core while active
+    for active in (False, True):
+        img = new_img()
+        px = img.load()
+        noise_fill(img, METAL, random.Random(seed + 7))
+        bevel(img, METAL_L, METAL_D)
+        for y in range(S):
+            for x in range(S):
+                d = ((x - 7.5) ** 2 + (y - 7.5) ** 2) ** 0.5
+                if d <= 6.6:
+                    px[x, y] = METAL_D
+                if 5.2 <= d <= 6.6 and (x + y) % 3 == 0:
+                    px[x, y] = METAL_L          # cutter teeth
+        for i in range(3, 13):                  # cross of cutting arms
+            px[i, 7] = accent
+            px[i, 8] = accent
+            px[7, i] = accent
+            px[8, i] = accent
+        core = glow if active else METAL_L
+        for (cx, cy) in [(7, 7), (8, 7), (7, 8), (8, 8)]:
+            px[cx, cy] = core
+        if active:
+            for (cx, cy) in [(6, 7), (9, 8), (7, 6), (8, 9)]:
+                px[cx, cy] = glow
+        save(img, os.path.join(BLOCK_DIR, name + ("_front_active.png" if active else "_front.png")))
+
+
+def gen_gui_tunnel_bore(accent, accent_d):
+    """A 176x210 Tunnel Bore screen hull: four module sockets on top, a 2x6 output grid, a readout band,
+    and the standard player inventory at (8,126)."""
+    W, H = 176, 210
+    img = Image.new("RGBA", (256, 256), CLEAR)
+    px = img.load()
+    rng = random.Random(2711)
+    INK = (5, 8, 13, 255)
+    HULL = [(13, 17, 25, 255), (15, 20, 29, 255), (11, 15, 22, 255)]
+    PANEL = (8, 11, 17, 255)
+    SOCKET = (20, 26, 36, 255)
+    SOCKET_HI = (44, 56, 74, 255)
+    for y in range(H):
+        for x in range(W):
+            px[x, y] = rng.choice(HULL)
+    for i in range(W):
+        px[i, 0] = accent
+        px[i, H - 1] = accent_d
+    for i in range(H):
+        px[0, i] = accent
+        px[W - 1, i] = accent_d
+
+    def socket(sx, sy):
+        for y in range(sy - 1, sy + 17):
+            for x in range(sx - 1, sx + 17):
+                px[x, y] = SOCKET
+        for x in range(sx - 1, sx + 17):
+            px[x, sy - 1] = INK
+            px[x, sy + 16] = SOCKET_HI
+        for y in range(sy - 1, sy + 17):
+            px[sx - 1, y] = INK
+            px[sx + 16, y] = SOCKET_HI
+
+    def recess(x0, y0, x1, y1):
+        for y in range(y0, y1):
+            for x in range(x0, x1):
+                px[x, y] = PANEL
+
+    for i in range(4):                  # module sockets (Tier 1 opens 1, Tier 2 two, Tier 3 four)
+        socket(8 + i * 18, 20)
+    for r in range(2):                  # output grid
+        for c in range(6):
+            socket(8 + c * 18, 42 + r * 18)
+    recess(6, 78, 170, 114)             # readout band
+    for row in range(3):                # player inventory
+        for col in range(9):
+            socket(8 + col * 18, 126 + row * 18)
+    for col in range(9):                # hotbar
+        socket(8 + col * 18, 184)
+    save(img, os.path.join(GUI_DIR, "tunnel_bore.png"))
+
+
 def gen_trash_can():
     rng = random.Random(1401)
     img = new_img()
@@ -3029,6 +3138,10 @@ if __name__ == "__main__":
     gen_quarry_module("fortune_module", (120, 180, 255, 255))
     gen_quarry_module("silk_touch_module", (230, 180, 255, 255))
     gen_gui_quarry((224, 64, 90, 255), (90, 22, 28, 255))
+    gen_tunnel_bore("tunnel_bore", N_RED, N_GLOW, 2701)
+    gen_tunnel_bore("tunnel_bore_t2", N_PURPLE, (200, 130, 255, 255), 2702)
+    gen_tunnel_bore("tunnel_bore_t3", GOLD, (255, 240, 170, 255), 2703)
+    gen_gui_tunnel_bore((224, 64, 90, 255), (90, 22, 28, 255))
     # Heavy Launch Complex. (Rocket entity sheets are owned by tools/rocket_models.py.)
     gen_launch_gantry()
     # Star Guide (progression block, 1.0).
