@@ -84,7 +84,7 @@ public class TunnelBoreBlockEntity extends BlockEntity implements WorldlyContain
     public static final int ENERGY_MAX_INSERT = 10_000;
     public static final int DATA_COUNT = 12;
     /** The quarry's frame pace: one casing every 10 ticks, and the ring re-checked every 20 while digging. */
-    private static final int FRAME_BUILD_INTERVAL = 10;
+    private static final int FRAME_BUILD_INTERVAL = 20;
     private static final int FRAME_BLOCKS_PER_STEP = 1;
     private static final int FRAME_CHECK_INTERVAL = 20;
     /** How often (server ticks) the bore pushes its dig state to clients for the mining head, as the quarry does. */

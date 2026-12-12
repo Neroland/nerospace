@@ -28,7 +28,7 @@ tunnel (the layer of blocks right in front of the drill face). It frames the tun
 | **Tier 3** | 7 × 7 | 9 × 9 | 32 |
 
 - **Building it:** put Frame Casing in the **frame slot** (top-left of the screen). The bore places the ring
-  one casing at a time, at the quarry's speed, starting at the top-left corner and going clockwise. Terrain in
+  one casing a second, starting at the top-left corner and going clockwise. Terrain in
   the way is replaced. Chests, machines and other blocks with a block entity, unbreakable blocks (bedrock) and
   the bore itself are left in place, and the ring counts as whole without them. If the frame slot runs dry it
   waits ("needs N Frame Casing") until you add more. A pipe or hopper can feed casings into the frame slot from
@@ -48,8 +48,8 @@ tunnel (the layer of blocks right in front of the drill face). It frames the tun
 ## The mining head
 
 While the bore works, a gantry runs from the drill face along the tunnel and a quarry-style drill head travels
-on it to the block being dug, spinning while the bore is digging and resting when it stops. While the ring is
-being built the head waits at the tunnel mouth.
+on it to the block being dug, spinning while the bore is digging and resting when it stops. The gantry and head
+appear only once the frame ring is complete, and disappear while it is broken.
 
 ## Tiers
 

@@ -35,8 +35,8 @@ import za.co.neroland.nerospace.machine.bore.TunnelBoreBlockEntity;
  *
  * <p>The head target is the synced slice and cell ({@link TunnelBoreBlockEntity#renderDepth},
  * {@link TunnelBoreBlockEntity#renderCursor}, from the block-entity update tag). The head eases toward it once per
- * game tick and is interpolated across the tick, as the quarry's is. While the ring is being built it hovers at the
- * centre of the tunnel mouth; once the tunnel is finished nothing is drawn.</p>
+ * game tick and is interpolated across the tick, as the quarry's is. Nothing is drawn until the frame ring is
+ * complete, while it is broken, or once the tunnel is finished.</p>
  */
 public class TunnelBoreRenderer
         implements BlockEntityRenderer<TunnelBoreBlockEntity, TunnelBoreRenderState> {
@@ -104,6 +104,12 @@ public class TunnelBoreRenderer
             s.active = false;
             return;
         }
+        if (!be.renderFrameBuilt() || status == TunnelBoreBlockEntity.Status.FRAME_INCOMPLETE) {
+            // No gantry or head until the frame ring is whole; when it is, the head starts at its target.
+            s.active = false;
+            be.dispInit = false;
+            return;
+        }
         s.active = true;
         BlockState blockState = be.getBlockState();
         Direction facing = facing(blockState);
@@ -117,29 +123,19 @@ public class TunnelBoreRenderer
         s.z0 = -(size + 0.5);
         s.z1 = 1.5;
 
-        double tx;
-        double ty;
-        double tz;
-        if (be.renderFrameBuilt() || status == TunnelBoreBlockEntity.Status.FRAME_INCOMPLETE) {
-            // Head target: the block being dug (or, paused, where the dig will resume). The spike apex sits on the
-            // block's near face.
-            int cells = BoreGeometry.cellsPerSlice(level);
-            int depth = be.renderDepth();
-            int cursor = be.renderCursor();
-            if (cursor >= cells) {
-                depth++;
-                cursor = 0;
-            }
-            depth = Math.max(1, Math.min(BoreGeometry.tierMaxLength(level), depth));
-            tx = BoreGeometry.lateral(size, cursor);
-            ty = -depth + 0.5 - TIP_Y;
-            tz = -BoreGeometry.rise(size, cursor);
-        } else {
-            // Building the ring (or waiting for casing): hover at the centre of the tunnel mouth, in the ring plane.
-            tx = 0.0;
-            ty = -1.0;
-            tz = -(size - 1) / 2.0;
+        // Head target: the block being dug (or, paused, where the dig will resume). The spike apex sits on the
+        // block's near face.
+        int cells = BoreGeometry.cellsPerSlice(level);
+        int depth = be.renderDepth();
+        int cursor = be.renderCursor();
+        if (cursor >= cells) {
+            depth++;
+            cursor = 0;
         }
+        depth = Math.max(1, Math.min(BoreGeometry.tierMaxLength(level), depth));
+        double tx = BoreGeometry.lateral(size, cursor);
+        double ty = -depth + 0.5 - TIP_Y;
+        double tz = -BoreGeometry.rise(size, cursor);
         long tick = be.getLevel().getGameTime();
         if (!be.dispInit) {
             be.dispX = be.prevDispX = tx;
