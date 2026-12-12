@@ -91,6 +91,8 @@ public class TunnelBoreBlockEntity extends BlockEntity implements WorldlyContain
     /** The cell within the slice, 0 = top left. */
     private int cursor;
     private Status status = Status.RUNNING;
+    /** Client-only: the drill head's spin for the renderer (eased from the {@code active} state; never saved). */
+    public final BoreDrill.Spin drillSpin = new BoreDrill.Spin();
 
     private final ContainerData dataAccess = new ContainerData() {
         @Override
@@ -166,6 +168,12 @@ public class TunnelBoreBlockEntity extends BlockEntity implements WorldlyContain
     /** Fills the energy buffer (the creative gallery's demo power). */
     public void fillEnergy() {
         this.energy.setRaw(ENERGY_BUFFER);
+        setChanged();
+    }
+
+    /** Sets a part charge (the creative gallery's demo power for a bore that must stop inside its wall). */
+    public void fillEnergy(int amount) {
+        this.energy.setRaw(Math.max(0, Math.min(ENERGY_BUFFER, amount)));
         setChanged();
     }
 

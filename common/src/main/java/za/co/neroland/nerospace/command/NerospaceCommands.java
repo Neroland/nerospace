@@ -1151,9 +1151,11 @@ public final class NerospaceCommands {
 
     /**
      * The Tunnel Bore display: a stone wall 16 blocks thick, with the Tier 3, 2 and 1 bores at column {@code bx}
-     * facing east into it (Tier 3 centred on {@code bz}, Tier 2 nine blocks south, Tier 1 sixteen). Only Tier 1
-     * is powered, so it bores its 3x3 tunnel through the wall; its 32-block run stays inside the footprint
-     * {@code clearGallery} wipes.
+     * facing east into it (Tier 3 centred on {@code bz}, Tier 2 nine blocks south, Tier 1 sixteen). Tier 1 is fully
+     * powered, so it bores its 3x3 tunnel through the wall; its 32-block run stays inside the footprint
+     * {@code clearGallery} wipes. Tiers 2 and 3 get a part charge that runs out about 14 slices in, still inside the
+     * 16-block wall, so every tier's drill head is seen spinning (then coasting to rest) without the longer tunnels
+     * leaving the footprint.
      */
     private static void buildGalleryTunnelBores(ServerLevel level, BlockState floor, int bx, int bz, int fy) {
         for (int dx = -3; dx <= 16; dx++) {
@@ -1169,15 +1171,22 @@ public final class NerospaceCommands {
                 }
             }
         }
-        placeGalleryBore(level, ModBlocks.TUNNEL_BORE_T3.get().defaultBlockState(), new BlockPos(bx, fy + 1, bz), false, 3);
-        placeGalleryBore(level, ModBlocks.TUNNEL_BORE_T2.get().defaultBlockState(), new BlockPos(bx, fy + 1, bz + 9), false, 2);
-        placeGalleryBore(level, ModBlocks.TUNNEL_BORE.get().defaultBlockState(), new BlockPos(bx, fy + 1, bz + 16), true, 1);
+        // Part charges: a 7x7 slice costs 49 x (40 + depth) FE and a 5x5 one 25 x (40 + depth), so 32 000 and
+        // 16 000 FE both run out in slice 14, inside the 16-block wall.
+        placeGalleryBore(level, ModBlocks.TUNNEL_BORE_T3.get().defaultBlockState(), new BlockPos(bx, fy + 1, bz), 32_000, 3);
+        placeGalleryBore(level, ModBlocks.TUNNEL_BORE_T2.get().defaultBlockState(), new BlockPos(bx, fy + 1, bz + 9), 16_000, 2);
+        placeGalleryBore(level, ModBlocks.TUNNEL_BORE.get().defaultBlockState(), new BlockPos(bx, fy + 1, bz + 16), -1, 1);
     }
 
-    private static void placeGalleryBore(ServerLevel level, BlockState state, BlockPos pos, boolean powered, int tier) {
+    /** {@code energy}: FE to start with; -1 fills the buffer, 0 leaves the bore unpowered. */
+    private static void placeGalleryBore(ServerLevel level, BlockState state, BlockPos pos, int energy, int tier) {
         level.setBlockAndUpdate(pos, state.setValue(TunnelBoreBlock.FACING, Direction.EAST));
-        if (powered && level.getBlockEntity(pos) instanceof TunnelBoreBlockEntity bore) {
-            bore.fillEnergy();
+        if (energy != 0 && level.getBlockEntity(pos) instanceof TunnelBoreBlockEntity bore) {
+            if (energy < 0) {
+                bore.fillEnergy();
+            } else {
+                bore.fillEnergy(energy);
+            }
         }
         int size = 2 * tier + 1;
         spawnLabelStand(level, pos.west(2),

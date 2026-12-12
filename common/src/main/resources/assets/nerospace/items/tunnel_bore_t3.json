@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "nerospace:block/tunnel_bore_t3"
+    "model": "nerospace:block/tunnel_bore_t3_item"
   }
 }

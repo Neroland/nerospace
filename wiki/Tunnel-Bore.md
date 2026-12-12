@@ -12,6 +12,9 @@ Place the bore facing the way you want to dig: it bores in the direction you are
 is level with the bore, and the tunnel is centred on the bore left to right, so a Tier 1 bore digs one block
 to each side and two blocks up.
 
+A drill head sticks out of the drill face. It spins up while the bore is digging, with its teeth and nose
+glowing hot, and coasts to a stop when the bore stops.
+
 Give it power and it starts at once. Open it (use it with an empty hand) to see its power, status, how far
 the tunnel has got, its fluid buffer, its module slots and the output slots.
 
@@ -112,5 +115,6 @@ G B G
 - Capabilities: energy **in** (any side); upgrade modules **in** (any side); mined **items out** (any side);
   **fluid out** (any side). Only the output slots can be extracted.
 - The bore stores no player data: it does not record who placed it.
-- Shown in the creative gallery (`/nerospace gallery`): the three tiers face a stone wall, and Tier 1 bores
-  into it.
+- Shown in the creative gallery (`/nerospace gallery`): the three tiers face a stone wall and bore into it.
+  Tier 1 digs its whole tunnel; Tiers 2 and 3 have only enough power for part of the wall, then their drills
+  coast to a stop.
