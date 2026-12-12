@@ -1,5 +1,9 @@
 package za.co.neroland.nerospace.machine.bore;
 
+import java.util.List;
+
+import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -10,6 +14,7 @@ import net.minecraft.world.inventory.SimpleContainerData;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
+import za.co.neroland.nerolandcore.upgrade.HintedSlot;
 import za.co.neroland.nerospace.module.UpgradeModuleItem;
 import za.co.neroland.nerospace.registry.ModItems;
 import za.co.neroland.nerospace.registry.ModMenuTypes;
@@ -171,7 +176,7 @@ public class TunnelBoreMenu extends AbstractContainerMenu {
         }
     }
 
-    private static final class ModuleSlot extends Slot {
+    private static final class ModuleSlot extends Slot implements HintedSlot {
         private final TunnelBoreMenu menu;
         private final int moduleIndex;
 
@@ -188,6 +193,15 @@ public class TunnelBoreMenu extends AbstractContainerMenu {
         @Override
         public boolean mayPlace(ItemStack stack) {
             return this.moduleIndex < this.menu.openModuleSlots() && UpgradeModuleItem.isModule(stack);
+        }
+
+        @Override
+        public List<Component> slotHint() {
+            if (this.moduleIndex >= this.menu.openModuleSlots()) {
+                return List.of(Component.translatable("gui.nerospace.module_slot.locked")
+                        .withStyle(ChatFormatting.GRAY));
+            }
+            return UpgradeModuleItem.miningSlotHint();
         }
     }
 

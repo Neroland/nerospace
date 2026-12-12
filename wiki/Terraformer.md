@@ -68,7 +68,7 @@ N B N
 - **Tiers:** drop an upgrade into the upgrade slot — a **Nerosteel Ingot → Tier 2**, a **Cindrite →
 
   Tier 3**. Higher tiers convert more columns per cycle; **Tier 3** also seeds a low rate of ore into
-  the converted subsurface (Nerospace ores).
+  the converted subsurface (Nerospace ores). Hover over the empty upgrade slot to see which items it takes.
 
 - **Lazy / catch-up:** columns in unloaded chunks are skipped and converted later when you explore into
 

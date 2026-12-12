@@ -1,10 +1,14 @@
 package za.co.neroland.nerospace.module;
 
+import java.util.List;
+
+import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.upgrade.UpgradeHints;
 import za.co.neroland.nerolandcore.upgrade.UpgradeModules;
 import za.co.neroland.nerolandcore.upgrade.UpgradeType;
 
@@ -55,5 +59,19 @@ public class UpgradeModuleItem extends Item {
 
     public static boolean isModule(ItemStack stack) {
         return typeOf(stack) != null;
+    }
+
+    /**
+     * The hover hint of an empty mining-machine module slot (Quarry Controller, Tunnel Bore): Core's Speed and
+     * Efficiency Modules plus Nerospace's Fortune, Silk Touch and Evaporator Modules, the five types
+     * {@link MachineModules} reads. Built from translation keys only, so it is safe on a dedicated server.
+     */
+    public static List<Component> miningSlotHint() {
+        return UpgradeHints.builder()
+                .accepts(UpgradeType.SPEED, UpgradeType.EFFICIENCY)
+                .accepts(Component.translatable("item.nerospace.fortune_module"))
+                .accepts(Component.translatable("item.nerospace.silk_touch_module"))
+                .accepts(Component.translatable("item.nerospace.evaporator_module"))
+                .build();
     }
 }
