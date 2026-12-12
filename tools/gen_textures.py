@@ -2931,9 +2931,12 @@ def gen_gui_tunnel_bore(accent, accent_d):
             for x in range(x0, x1):
                 px[x, y] = PANEL
 
-    socket(8, 20)                       # frame casing
-    for i in range(4):                  # module sockets (Tier 1 opens 1, Tier 2 two, Tier 3 four)
-        socket(26 + i * 18, 20)
+    socket(8, 20)                       # frame casing, on its own at the left
+    for y in range(18, 38):             # divider between the frame socket and the module sockets
+        px[90, y] = accent_d
+        px[91, y] = SOCKET_HI
+    for i in range(4):                  # module sockets on the right (Tier 1 opens 1, Tier 2 two, Tier 3 four)
+        socket(98 + i * 18, 20)
     for r in range(2):                  # output grid
         for c in range(6):
             socket(8 + c * 18, 42 + r * 18)

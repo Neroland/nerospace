@@ -23,7 +23,7 @@ public class TunnelBoreMenu extends AbstractContainerMenu {
 
     /** Screen positions of the top slot row (the screen shades closed module sockets with the same numbers). */
     public static final int FRAME_X = 8;
-    public static final int MODULE_X = 26;
+    public static final int MODULE_X = 98;
     public static final int SLOT_ROW_Y = 20;
 
     private final Container container;

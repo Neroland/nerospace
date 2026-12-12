@@ -27,8 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   spinning while the bore digs. The bore sends its depth and position in the slice to nearby players for this,
   as the quarry does; nothing about players is sent. The fixed drill head from 2.17.1 is gone, and the bore's
   item now shows the housing.
-- The bore's screen moves the module slots one place to the right to make room for the frame slot, as on the
-  quarry. Saved bores keep their modules and output; a bore that was mid-tunnel builds its frame ring before it
+- The bore's screen keeps the frame slot on its own at the top left and moves the module slots to the top right,
+  behind a divider. Saved bores keep their modules and output; a bore that was mid-tunnel builds its frame ring before it
   carries on.
 - The `/nerospace gallery` places each Tunnel Bore with its frame ring already built.
 - The Star Guide's Frame Casing entry mentions the Tunnel Bore.
