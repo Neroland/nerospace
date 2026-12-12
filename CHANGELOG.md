@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.16.1] - 2026-12-11
+
+### Fixed
+
+- Fabric 26.4: the game crashed while creating or loading a world, because some `/nerospace` commands (`gallery`,
+  `gravity`, `station` and `privacy`) used a check that Minecraft 26.4 no longer accepts. Those commands now check
+  that they were run by a player when they run, and tell anyone else they are for players only.
+
+### Changed
+
+- Dependencies: NeoForge 26.4.0.19-beta, Forge 26.4-67.0.4.
+
 ## [2.16.0] - 2026-12-11
 
 ### Changed
