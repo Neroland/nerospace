@@ -7,7 +7,10 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 
+import com.mojang.datafixers.util.Pair;
 import com.mojang.serialization.Codec;
+import com.mojang.serialization.DataResult;
+import com.mojang.serialization.DynamicOps;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 
 import net.minecraft.core.BlockPos;
@@ -87,14 +90,42 @@ public final class RouteRegistry extends SavedData {
     /** The codec, exposed for the plain-JVM round-trip tests. */
     public static Codec<RouteRegistry> codec() {
         return RecordCodecBuilder.create(inst -> inst.group(
-                PadRecord.CODEC.listOf().optionalFieldOf("pads", List.of()).forGetter(r -> new ArrayList<>(r.pads.values())),
-                RouteRecord.CODEC.listOf().optionalFieldOf("routes", List.of()).forGetter(r -> new ArrayList<>(r.routes.values())),
-                FlightRecord.CODEC.listOf().optionalFieldOf("flights", List.of()).forGetter(r -> new ArrayList<>(r.flights.values())),
+                lenientList(PadRecord.CODEC).optionalFieldOf("pads", List.of())
+                        .forGetter(r -> new ArrayList<>(r.pads.values())),
+                lenientList(RouteRecord.CODEC).optionalFieldOf("routes", List.of())
+                        .forGetter(r -> new ArrayList<>(r.routes.values())),
+                lenientList(FlightRecord.CODEC).optionalFieldOf("flights", List.of())
+                        .forGetter(r -> new ArrayList<>(r.flights.values())),
                 Codec.INT.optionalFieldOf("next_pad_id", 1).forGetter(r -> r.nextPadId),
                 Codec.INT.optionalFieldOf("next_route_id", 1).forGetter(r -> r.nextRouteId),
                 Codec.INT.optionalFieldOf("next_flight_id", 1).forGetter(r -> r.nextFlightId),
                 Codec.LONG.optionalFieldOf("delivered_total", 0L).forGetter(r -> r.deliveredTotal)
         ).apply(inst, RouteRegistry::fromData));
+    }
+
+    /**
+     * A list codec that decodes each entry on its own and skips an entry it cannot read, so one bad entry (a stack of
+     * an item whose mod was removed, aboard a flight, say) costs only that entry instead of the whole store. A strict
+     * {@code listOf()} fails the list, then the store: Core's recovery then reports the file as undecodable and keeps
+     * whatever vanilla made of it. Encodes exactly like {@code listOf()}, so the file format does not change.
+     */
+    static <E> Codec<List<E>> lenientList(Codec<E> element) {
+        Codec<List<E>> strict = element.listOf();
+        return new Codec<>() {
+            @Override
+            public <T> DataResult<Pair<List<E>, T>> decode(DynamicOps<T> ops, T input) {
+                return ops.getList(input).map(entries -> {
+                    List<E> out = new ArrayList<>();
+                    entries.accept(entry -> element.parse(ops, entry).result().ifPresent(out::add));
+                    return Pair.of(out, ops.empty());
+                });
+            }
+
+            @Override
+            public <T> DataResult<T> encode(List<E> input, DynamicOps<T> ops, T prefix) {
+                return strict.encode(input, ops, prefix);
+            }
+        };
     }
 
     private static RouteRegistry fromData(List<PadRecord> pads, List<RouteRecord> routes, List<FlightRecord> flights,
