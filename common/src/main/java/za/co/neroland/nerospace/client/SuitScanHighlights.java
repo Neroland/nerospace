@@ -53,6 +53,8 @@ public final class SuitScanHighlights {
     private static final List<Mark> MARKS = new ArrayList<>();
     private static ClientLevel markLevel;
     private static long age = -1;
+    /** {@code null} until checked; {@code FALSE} once a display came without the accessor mixins. */
+    private static Boolean accessors;
 
     private SuitScanHighlights() {
     }
@@ -128,6 +130,11 @@ public final class SuitScanHighlights {
     }
 
     private static Display.BlockDisplay spawn(ClientLevel level, BlockPos pos, BlockState state, int colour) {
+        if (!accessorsApplied()) {
+            // The accessor mixins did not apply (a loader that did not load Nerospace's mixin config): show sparks
+            // instead of crashing the client tick.
+            return null;
+        }
         //? if >=26.2 {
         Display.BlockDisplay display = new Display.BlockDisplay(net.minecraft.world.entity.EntityTypes.BLOCK_DISPLAY,
                 level);
@@ -140,8 +147,12 @@ public final class SuitScanHighlights {
         }
         display.setId(nextId--);
         // The setters are private in vanilla on every line; the invokers reach them (mixin.*ScanAccess).
-        ((BlockDisplayScanAccess) display).nerospace$setBlockState(state);
-        DisplayScanAccess access = (DisplayScanAccess) display;
+        if (!(display instanceof BlockDisplayScanAccess blockAccess) || !(display instanceof DisplayScanAccess access)
+                || !(display instanceof EntityScanAccess)) {
+            accessors = Boolean.FALSE;
+            return null;
+        }
+        blockAccess.nerospace$setBlockState(state);
         access.nerospace$setGlowColorOverride(colour);
         access.nerospace$setBrightnessOverride(Brightness.FULL_BRIGHT);
         access.nerospace$setViewRange(4.0F);
@@ -161,7 +172,17 @@ public final class SuitScanHighlights {
     /** Glowing on a client-only entity: {@code setGlowingTag} would only re-copy the (absent) server flag. */
     private static void glow(Display.BlockDisplay display, boolean on) {
         display.setGlowingTag(on);
-        ((EntityScanAccess) display).nerospace$setSharedFlag(GLOWING_FLAG, on);
+        if (display instanceof EntityScanAccess access) {
+            access.nerospace$setSharedFlag(GLOWING_FLAG, on);
+        }
+    }
+
+    /**
+     * Whether the {@code mixin.*ScanAccess} accessors were applied. Unknown until the first display is made; once a
+     * display lacks them the outline is skipped for the rest of the session and the sparks are shown instead.
+     */
+    private static boolean accessorsApplied() {
+        return accessors == null || accessors;
     }
 
     private static void remove(Mark mark) {

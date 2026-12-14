@@ -43,7 +43,8 @@ public final class FlightRecord {
                 Codec.INT.optionalFieldOf("fuel", 0).forGetter(Path::fuel),
                 // Lazy: resolving ItemStack's codec initialises the item registries, which only a flight that carries
                 // items needs (and which plain-JVM tests on the 1.21.x lines cannot bootstrap).
-                cargoStackCodec().listOf()
+                // Lenient: a stack that no longer decodes (its mod was removed) is dropped, not the whole flight.
+                RouteRegistry.lenientList(cargoStackCodec())
                         .optionalFieldOf("items", List.of()).forGetter(Path::items),
                 Codec.LONG.fieldOf("departed_at").forGetter(Path::departedAt),
                 Codec.LONG.fieldOf("arrives_at").forGetter(Path::arrivesAt)

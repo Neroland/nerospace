@@ -7,6 +7,27 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.19.2] - 2026-12-14
+
+### Fixed
+
+- Forge (Minecraft 1.21.1 and newer): Nerospace's mixins were never loaded, because Forge reads mixin configs only
+  from the jar manifest and the jar named them only in `mods.toml`. Pulsing the Survey Scanner with the outline on
+  crashed the game (MC-NEROSPACE-1A), and every other change Nerospace makes through a mixin was missing on Forge.
+  The jar now names its mixin configs in the manifest. Forge 1.20.6 is unchanged.
+- The Survey Scanner falls back to sparks instead of crashing the client tick if its outline accessors are ever
+  missing.
+- Cargo routes: one unreadable entry in the saved cargo network (for example a stack of an item from a removed mod
+  aboard a flight) no longer fails the whole store on load (MC-NEROLAND-CORE-V). The unreadable pad, route, flight
+  or cargo stack is skipped and everything else loads. The file format is unchanged.
+- Crash reports: a crash caused by another mod's mixin naming a class its own dependency does not have (for example
+  a Valkyrien Skies addon built for a different Valkyrien Skies) is no longer reported as a Nerospace crash
+  (MC-NEROSPACE-1B).
+
+### Changed
+
+- Dependencies: Neroland Core 1.35.2, NeroEconomy 0.13.2 (optional).
+
 ## [2.19.1] - 2026-12-14
 
 ### Changed

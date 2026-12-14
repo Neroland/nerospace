@@ -9,7 +9,9 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.List;
 import java.util.UUID;
 
+import com.google.gson.JsonArray;
 import com.google.gson.JsonElement;
+import com.google.gson.JsonObject;
 import com.mojang.serialization.JsonOps;
 
 import net.minecraft.core.BlockPos;
@@ -160,6 +162,43 @@ class RouteRegistryTest {
         assertEquals(1, reloaded.inboundCount(b.id()));
         assertNotNull(reloaded.routeForOrigin(a.id()));
         assertEquals(route.id(), reloaded.routeForOrigin(a.id()).id());
+    }
+
+    @Test
+    @DisplayName("one unreadable entry is skipped on load; the rest of the store survives")
+    void lenientDecode() {
+        RouteRegistry registry = new RouteRegistry();
+        UUID owner = UUID.randomUUID();
+        PadRecord a = registry.registerPad(OVERWORLD, new BlockPos(0, 64, 0), owner, "A");
+        PadRecord b = registry.registerPad(GREENXERTZ, new BlockPos(3, 65, 3), owner, "B");
+        PadRecord c = registry.registerPad(GREENXERTZ, new BlockPos(9, 65, 9), owner, "C");
+        RouteRecord route = registry.setRoute(a.id(), b.id());
+        registry.createFlight(route.id(), a.id(), b.id(), owner.toString(), false,
+                at(OVERWORLD, a.pos()), at(GREENXERTZ, b.pos()), 250, List.of(), 1_000L, 2_400);
+        registry.recordDelivery();
+
+        JsonObject encoded = RouteRegistry.codec().encodeStart(JsonOps.INSTANCE, registry)
+                .result().orElseThrow(() -> new AssertionError("encode failed")).getAsJsonObject();
+        JsonArray pads = encoded.getAsJsonArray("pads");
+        pads.get(2).getAsJsonObject().addProperty("pos", "not a position");
+        JsonArray flights = encoded.getAsJsonArray("flights");
+        flights.get(0).getAsJsonObject().getAsJsonObject("ident").remove("origin");
+        JsonArray routes = encoded.getAsJsonArray("routes");
+        routes.add("not a route");
+
+        RouteRegistry reloaded = RouteRegistry.codec().parse(JsonOps.INSTANCE, encoded)
+                .result().orElseThrow(() -> new AssertionError("one bad entry failed the whole store"));
+        assertEquals(2, reloaded.padCount(), "only the unreadable pad is skipped");
+        assertNull(reloaded.pad(c.id()));
+        assertNotNull(reloaded.pad(a.id()));
+        assertNotNull(reloaded.routeForOrigin(a.id()), "the readable route survives the unreadable one");
+        assertTrue(reloaded.liveFlights().isEmpty(), "the unreadable flight is skipped");
+        assertEquals(1L, reloaded.deliveredTotal());
+
+        // The file format is unchanged: an intact store encodes to the same tree as before.
+        JsonElement again = RouteRegistry.codec().encodeStart(JsonOps.INSTANCE, roundTrip(registry))
+                .result().orElseThrow(() -> new AssertionError("encode failed"));
+        assertEquals(RouteRegistry.codec().encodeStart(JsonOps.INSTANCE, registry).result().orElseThrow(), again);
     }
 
     @Test
