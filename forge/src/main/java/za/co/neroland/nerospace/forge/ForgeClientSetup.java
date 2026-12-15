@@ -315,15 +315,24 @@ public final class ForgeClientSetup {
         Material flow = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/rocket_fuel_flow"));
         FluidModel model = new FluidModel.Unbaked(still, flow, still, BlockTintSources.constant(0xFFFFFFFF))
                 .bake(event.materials(), () -> NerospaceCommon.MOD_ID + ":rocket_fuel");
-        event.register(ModFluids.ROCKET_FUEL.get(), model);
-        event.register(ModFluids.ROCKET_FUEL_FLOWING.get(), model);
+        // MC-NEROSPACE-1C: when mod loading stopped before the fluids registered (another mod failed), Forge still
+        // bakes models for its error screen. Skip unbound fluids so that screen shows the real cause.
+        registerFluidModel(event, ModFluids.ROCKET_FUEL, model);
+        registerFluidModel(event, ModFluids.ROCKET_FUEL_FLOWING, model);
         // 2.7.0: Titan's methane, its own still/flow sprites, untinted.
         Material methaneStill = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_still"));
         Material methaneFlow = new Material(Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "block/methane_flow"));
         FluidModel methane = new FluidModel.Unbaked(methaneStill, methaneFlow, methaneStill, BlockTintSources.constant(0xFFFFFFFF))
                 .bake(event.materials(), () -> NerospaceCommon.MOD_ID + ":methane");
-        event.register(ModFluids.METHANE.get(), methane);
-        event.register(ModFluids.METHANE_FLOWING.get(), methane);
+        registerFluidModel(event, ModFluids.METHANE, methane);
+        registerFluidModel(event, ModFluids.METHANE_FLOWING, methane);
+    }
+
+    private static void registerFluidModel(ModelEvent.BakeFluidModels event,
+            java.util.function.Supplier<? extends net.minecraft.world.level.material.Fluid> fluid, FluidModel model) {
+        if (za.co.neroland.nerospace.registry.RegistrationProvider.isPresent(fluid)) {
+            event.register(fluid.get(), model);
+        }
     }
     //?}
 }
