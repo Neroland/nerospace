@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.19.3] - 2026-12-15
+
+### Fixed
+
+- Forge: when another mod stops the game loading before Nerospace's fluids are registered, the client no longer
+  crashes while baking the rocket fuel and methane models (MC-NEROSPACE-1C). Forge's loading-error screen now shows
+  the real cause.
+
+### Changed
+
+- Dependencies: NeoForge 26.4.0.34-beta, Forge 26.4-67.0.5.
+
 ## [2.19.2] - 2026-12-14
 
 ### Fixed
