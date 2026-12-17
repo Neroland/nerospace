@@ -21,6 +21,8 @@ import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 
+import org.jetbrains.annotations.Nullable;
+
 import za.co.neroland.nerospace.api.Hazard;
 import za.co.neroland.nerospace.api.NerospaceOxygen;
 import za.co.neroland.nerospace.api.NerospaceTerraforming;
@@ -391,6 +393,15 @@ public final class OxygenManager {
      * the landing site (the pad is not a field source, so it stays a simple radius check).
      */
     private static boolean isBreathable(ServerLevel level, BlockPos center) {
+        return isBreathable(level, center, null);
+    }
+
+    /**
+     * As {@link #isBreathable(ServerLevel, BlockPos)}, leaving out the external contributions whose source id is in
+     * {@code ignoredNamespace} (null leaves nothing out, which is the player path). Neroland Core's breathable-air
+     * contract asks this so a mod can tell whether there is air here it did not put there. Never loads a chunk.
+     */
+    static boolean isBreathable(ServerLevel level, BlockPos center, @Nullable String ignoredNamespace) {
         // Terraformed ground is permanently breathable (the Terraformer flags the chunk), except on a world whose
         // terraform table says it never gains an atmosphere (Europa).
         boolean noAtmosphere = noAtmosphere(level);
@@ -414,10 +425,21 @@ public final class OxygenManager {
             return true;
         }
         // External contributions (a NeroAgriculture greenhouse, say) are pressure like any other.
-        if (NerospaceOxygen.pressureAt(level, center) >= NerospaceOxygen.BREATHABLE_PRESSURE) {
+        if (contributionPressure(level, center, ignoredNamespace) >= NerospaceOxygen.BREATHABLE_PRESSURE) {
             return true;
         }
         return shelterNearby(level, center);
+    }
+
+    /**
+     * External contribution pressure at {@code pos}, 0-15, leaving out sources in {@code ignoredNamespace} (null
+     * leaves nothing out, the same answer as {@link NerospaceOxygen#pressureAt}). 0 where the chunk is not loaded.
+     */
+    static int contributionPressure(ServerLevel level, BlockPos pos, @Nullable String ignoredNamespace) {
+        if (!level.hasChunkAt(pos)) {
+            return 0;
+        }
+        return OxygenContributionState.get(level).pressureAt(pos, level.getGameTime(), ignoredNamespace);
     }
 
     /**

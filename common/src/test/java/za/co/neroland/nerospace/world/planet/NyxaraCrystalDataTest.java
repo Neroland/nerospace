@@ -157,12 +157,13 @@ class NyxaraCrystalDataTest {
     }
 
     @Test
-    @DisplayName("Crystal Shard carries the Core materials highlight, like Void Shard")
+    @DisplayName("Crystal Shard and Core's Void Crystal Shard carry the Core materials highlight")
     void shardIsHighlighted() throws IOException {
         String tag = Files.readString(main().resolve("resources/data/neroland/tags/item/highlight/materials.json"),
                 StandardCharsets.UTF_8);
         assertTrue(tag.contains("\"nerospace:crystal_shard\""));
-        assertTrue(tag.contains("\"nerospace:void_shard\""));
+        assertTrue(tag.contains("\"nerolandcore:void_crystal_shard\""));
+        assertFalse(tag.contains("\"nerospace:void_shard\""), "the Void Shard moved to Neroland Core 1.36.0");
     }
 
     @Test

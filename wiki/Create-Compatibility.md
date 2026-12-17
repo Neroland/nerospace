@@ -31,7 +31,7 @@ Crystals break back into shards:
 | Nyx Prism | 2 Crystal Shards |
 | Nyx Crystal Cluster | 1 Crystal Shard, 50% +1 |
 | Shard Drift | 1 Crystal Shard |
-| Void Crystal Cluster | 3 Void Shards, 50% +1 |
+| Void Crystal Cluster | 3 Void Crystal Shards (Neroland Core), 50% +1 |
 | Frost Crystal Cluster | 2 Frost Shards, 50% +1 |
 
 The [Nerosium Grinder](Nerosium-Grinder) still gives more Nerosium Dust per Raw Nerosium than Create does.

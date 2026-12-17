@@ -68,6 +68,10 @@ N N N
 
 - **Automation:** emits a **comparator signal** from its oxygen tank level.
 
+- **Other mods' air:** oxygen machines from other mods (NeroColonies' Colony Oxygen Generator, for one) supply
+  air through Neroland Core, and it counts the same as contributed oxygen. See
+  [Neroland Core](Neroland-Core#breathable-air-across-mods).
+
 ## Tips
 
 Build an airtight room, run a power line to a generator inside it, and the room stays breathable as

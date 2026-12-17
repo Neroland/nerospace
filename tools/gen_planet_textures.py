@@ -1503,7 +1503,6 @@ PLANET_BLOCK_TEXTURES = [
     _row("nyxara", "voidglass_lens", "item_lens", pal=(hexc("#5A6168"), hexc("#4DD0E1"), hexc("#C77DFF"))),
     _row("nyxara", "gravity_shard", "item_gem", pal=(hexc("#9B5DE5"), hexc("#C77DFF"), hexc("#4DD0E1")), shard=True),
     _row("nyxara", "night_fibre", "item_fibre", pal=(hexc("#0D0A14"), hexc("#2B2440"), hexc("#5B2D8E"))),
-    _row("nyxara", "void_shard", "item_gem", pal=(hexc("#5B2D8E"), hexc("#9B5DE5"), hexc("#C77DFF")), shard=True),
     _row("nyxara", "dusk_moth_spawn_egg", "item_spawn_egg", pal=(hexc("#2B2440"), hexc("#C77DFF"), hexc("#0D0A14"))),
     # ---------------------------------------------------------------- Europa
     _row("europa", "europa_ice", "noise", pal=EUROPA_ICE, grain=0.22, chunk=0.75),

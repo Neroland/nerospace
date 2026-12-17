@@ -122,7 +122,7 @@ public final class AlienTrades {
             .buy(EMERALD, 11, "nerospace:suit_boots", 1, 4, 10)
             .buy(EMERALD, 18, "nerospace:suit_chestplate", 1, 2, 15)
             .buy(EMERALD, 16, "nerospace:suit_leggings", 1, 2, 15)
-            .buy2("nerospace:alien_core", 1, EMERALD, 24, "nerospace:void_shard", 2, 2, 20)
+            .buy2("nerospace:alien_core", 1, EMERALD, 24, "nerolandcore:void_crystal_shard", 2, 2, 20)
             .build();
 
     /**

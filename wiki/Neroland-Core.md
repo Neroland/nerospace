@@ -74,6 +74,25 @@ Finally, Nerospace's signature materials and key items also appear in Core's sha
 tab, so a pack with several Neroland mods shows one organised tab — while Nerospace's full catalogue still
 lives in its own dedicated Nerospace tab.
 
+## Breathable air across mods
+
+Neroland Core 1.36.0 has one question every mod can ask: "is the air here breathable?" Nerospace answers it for
+its worlds. Its airless planets, moons and the [Orbital Station](Orbital-Stations) are airless, and the same places
+a player can breathe there are breathable to other mods too: terraformed ground, an
+[Oxygen Generator](Oxygen-Generator)'s field, the area around a launch pad, pod or dock, and oxygen other mods
+contribute. Any other dimension has air.
+
+Another mod's oxygen machine can supply air through Core as well. Nerospace keeps that supply as an ordinary
+oxygen contribution (at most 64 blocks across, at most an hour before it must be refreshed), so, for example,
+NeroColonies' **Colony Oxygen Generator** makes the air around a colony on a Nerospace world breathable for players.
+A supply is named after the machine, never a player, and nothing about you is stored.
+
+## Shared materials
+
+The **Void Crystal Shard** that a [Nyxara](Nyxara) Void Crystal Cluster drops (mined without Silk Touch) is
+Neroland Core's (`nerolandcore:void_crystal_shard`), the same Void Crystal material other Neroland mods use. Until
+Nerospace 2.20.0 it was Nerospace's own Void Shard; Core turns old Void Shards into its shard when a world loads.
+
 ## Shared space biome tags
 
 Neroland Core keeps two biome tags that other mods use to find off-Earth ground: `neroland:space/planet_biomes`

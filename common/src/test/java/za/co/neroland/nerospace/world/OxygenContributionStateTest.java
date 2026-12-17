@@ -156,4 +156,29 @@ class OxygenContributionStateTest {
 
         assertEquals(0, reloaded.size(0L), "both malformed rows should be dropped");
     }
+
+    @Test
+    @DisplayName("an ignored namespace leaves that mod's contributions out and keeps the rest")
+    void ignoredNamespaceIsLeftOut() {
+        Identifier colony = Identifier.fromNamespaceAndPath("nerocolonies", "oxygen/1");
+        OxygenContributionState state = new OxygenContributionState();
+        state.put(SOURCE, CENTER, 16, 4, 0L, DURATION);
+        state.put(colony, CENTER, 16, 9, 0L, DURATION);
+
+        assertEquals(13, state.pressureAt(CENTER, 0L));
+        assertEquals(13, state.pressureAt(CENTER, 0L, null), "null leaves nothing out");
+        assertEquals(4, state.pressureAt(CENTER, 0L, "nerocolonies"));
+        assertEquals(9, state.pressureAt(CENTER, 0L, "neroagriculture"));
+        assertEquals(13, state.pressureAt(CENTER, 0L, "nerocolony"), "a namespace prefix is not a match");
+    }
+
+    @Test
+    @DisplayName("namespace matching compares the whole namespace")
+    void namespaceMatch() {
+        assertTrue(OxygenContributionState.inNamespace("nerocolonies:oxygen/1", "nerocolonies"));
+        assertFalse(OxygenContributionState.inNamespace("nerocolonies:oxygen/1", "nerocolony"));
+        assertFalse(OxygenContributionState.inNamespace("nerocolonies:oxygen/1", "nerocolonies:oxygen"));
+        assertFalse(OxygenContributionState.inNamespace("nerocolonies:oxygen/1", null));
+        assertFalse(OxygenContributionState.inNamespace("nerocolonies", "nerocolonies"));
+    }
 }

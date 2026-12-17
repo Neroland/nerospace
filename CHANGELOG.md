@@ -7,6 +7,26 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.20.0] - 2026-12-17
+
+### Added
+
+- Nerospace answers Neroland Core's breathable-air contract (Core 1.36.0). Other mods ask Core whether the air on a
+  Nerospace world is breathable and get the same answer a player's lungs do: Nerospace's airless planets are airless,
+  and terraformed ground, oxygen fields, launch pads, pods, docks and contributed oxygen are breathable. Their oxygen
+  machines supply air through Core, which Nerospace stores as an ordinary external oxygen contribution (same bounds,
+  same expiry), so NeroColonies' Colony Oxygen Generator makes breathable air for players on a Nerospace world. A mod
+  can leave its own supplies out of the question to ask whether there is air it did not make. Nothing is stored per
+  player.
+
+### Changed
+
+- The Void Shard moved to Neroland Core as the Void Crystal Shard (`nerolandcore:void_crystal_shard`). Void Crystal
+  Clusters mined without Silk Touch drop Core's shard, four of them still craft a cluster, Create crushing yields it,
+  and the Duskborn trade takes it. Old `nerospace:void_shard` stacks load as Core's shard. The `c:gems`,
+  `c:gems/void` and `nerospace:planet_crystals` tags list Core's shard. The Void Crystal Cluster block is unchanged.
+- Dependencies: Neroland Core 1.36.0.
+
 ## [2.19.3] - 2026-12-15
 
 ### Fixed
