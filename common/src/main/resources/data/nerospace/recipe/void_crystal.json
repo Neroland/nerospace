@@ -2,7 +2,7 @@
   "type": "minecraft:crafting_shaped",
   "category": "building",
   "key": {
-    "#": "nerospace:void_shard"
+    "#": "nerolandcore:void_crystal_shard"
   },
   "pattern": [
     "##",

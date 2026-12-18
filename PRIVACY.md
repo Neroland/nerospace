@@ -88,7 +88,8 @@ band width, per-block gravity overrides, launch and cargo pads' positions and la
 and free docks (they never record who built them), a rocket's chosen dock, pad or free dock and the
 last station position it left from (stored on the rocket, not on any player), station
 classes, modules and founding day, terraformers and their overlays, oxygen fields and external
-oxygen contributions, and meteor events. Short-lived in-memory state (who is asleep near
+oxygen contributions (including air other mods supply through Neroland Core's breathable-air
+contract, named after the machine and never a player), and meteor events. Short-lived in-memory state (who is asleep near
 Bio-Bark, the last planet synced to your client, magnetic-ore pulls, geyser grace) refers to
 online players only, is never saved and disappears when you log out.
 All of these are registered with Neroland Core's shared erasure hook, so one

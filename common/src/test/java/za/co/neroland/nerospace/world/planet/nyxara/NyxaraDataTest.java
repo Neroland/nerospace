@@ -26,8 +26,7 @@ class NyxaraDataTest {
 
     static final List<String> BLOCKS = List.of("nyx_stone", "dawnband_stone", "shadow_lichen", "void_crystal",
             "voidglass_ore", "gravity_shard_block");
-    static final List<String> ITEMS = List.of("voidglass", "voidglass_lens", "gravity_shard", "night_fibre",
-            "void_shard");
+    static final List<String> ITEMS = List.of("voidglass", "voidglass_lens", "gravity_shard", "night_fibre");
     static final List<String> BIOMES = List.of("nyxara_dayside", "nyxara_twilight_band", "nyxara_nightside");
 
     private static boolean exists(String path) {

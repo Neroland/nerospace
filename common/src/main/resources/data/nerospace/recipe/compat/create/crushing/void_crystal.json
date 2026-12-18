@@ -31,11 +31,11 @@
   ],
   "results": [
     {
-      "item": "nerospace:void_shard",
+      "item": "nerolandcore:void_crystal_shard",
       "count": 3
     },
     {
-      "item": "nerospace:void_shard",
+      "item": "nerolandcore:void_crystal_shard",
       "count": 1,
       "chance": 0.5
     }

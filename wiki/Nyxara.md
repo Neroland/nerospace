@@ -50,7 +50,8 @@ shape: its hills and valleys do not line up with the Overworld's.
   Night Fibre make a string).
 - **Void Crystal Cluster**: purple crystal that glows at light 10. It bends beams: it is in the block tag
   `#nerospace:beam_refractors`, which other mods can read. Mine it with Silk Touch to keep it. Otherwise it drops a
-  **Void Shard**. Four shards craft a crystal. Void Crystal Clusters above a station [Telescope](Orbital-Stations) extend its view.
+  **Void Crystal Shard**, Neroland Core's shared Void Crystal material (until 2.20.0 this was Nerospace's own Void
+  Shard; old Void Shards turn into Core's shard when a world loads). Four shards craft a cluster. Void Crystal Clusters above a station [Telescope](Orbital-Stations) extend its view.
 - **Voidglass Ore**: drops **Voidglass** (Fortune helps). Four Voidglass around a glass pane make a **Voidglass Lens**.
 - **Gravity Shard Block**: makes entities in the 3×5×3 column above it weightless with a slow upward drift (about
   Levitation I), whether you placed it or found it in the wild. Leave the column to come down. Nine **Gravity

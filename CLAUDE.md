@@ -310,6 +310,15 @@
   gantry and drill head through the shared `client/MiningHeadGeometry`, from the depth and cursor synced in the
   update tag every 4 ticks (no player data).
 
+- **Void Shard to Core, breathable air: 2026-12-17 for 2.20.0** (Core pin 1.36.0). `nerospace:void_shard` is no
+  longer registered: Void Crystal Clusters drop Core's `nerolandcore:void_crystal_shard`
+  (`NyxaraContent.VOID_CRYSTAL_SHARD` is an alias of Core's entry; Core's `LegacyIds` loads the old id as it), and
+  every recipe, tag, trade and loot table names Core's shard. `world/NerospaceBreathableAir` is Core's
+  `BreathableAirProvider` (registered in `NerospaceCommon.init`): `airless` = the planet trait; `pressureAt` = 15
+  off airless worlds or where `OxygenManager.isBreathable(level, pos, ignoredNamespace)` holds, else max(oxygen field,
+  contribution pressure without the ignored namespace); `supply`/`withdraw` = `NerospaceOxygen.contribute`/`remove`.
+  Never loads a chunk; nothing player-keyed.
+
 ## Wiki — keep `wiki/` updated
 
 - This mod has its own **dedicated wiki** in `wiki/` at the repo root: the player- and

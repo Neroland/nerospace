@@ -55,6 +55,9 @@ public final class NerospaceCommon {
         // Optional NeroRuins hand-off (Precursors Star Guide chapter, Ancient Ruin starlog): ids only, no dependency.
         za.co.neroland.nerospace.compat.neroruins.NeroRuinsCompat.init();
         installMeteorPlanetProvider();
+        // Core's breathable-air contract (Core 1.36.0): other mods' oxygen machines and air checks reach
+        // Nerospace's atmosphere rules through Core, without naming Nerospace. Stores nothing per player.
+        za.co.neroland.nerospace.world.NerospaceBreathableAir.register();
         // Hook gates (Star Guide hint, oxygen top-up): listens on Core's gate bus; no quest mod is imported.
         za.co.neroland.nerospace.progression.QuestHooks.init();
         za.co.neroland.nerospace.progression.WorldsProgress.init();

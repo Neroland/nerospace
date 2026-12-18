@@ -100,6 +100,12 @@ Limits: radius ≤ 64, strength ≤ 15, duration ≤ one hour. Re-contributing w
 replaces the previous value, so the natural "this machine currently produces N" shape is idempotent.
 `remove(level, source)` withdraws it.
 
+Neroland Core 1.36.0's breathable-air contract (`za.co.neroland.nerolandcore.oxygen.BreathableAir`) reaches the
+same store: Nerospace registers as its provider, so a mod that only knows Core can call `BreathableAir.supply` and
+`withdraw` (stored as a contribution, same bounds) and ask `BreathableAir.airless` and `pressureAt`. `pressureAt` is
+15 off an airless world and wherever a player could breathe, else the higher of the oxygen field and the contributed
+pressure; pass your own namespace to leave your supplies out of the answer.
+
 Contributions must be refreshed before they expire. That is deliberate: a machine that is destroyed
 while its chunk is unloaded cannot leave permanent free air behind.
 

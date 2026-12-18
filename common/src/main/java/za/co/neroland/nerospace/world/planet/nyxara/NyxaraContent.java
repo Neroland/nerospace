@@ -273,8 +273,13 @@ public final class NyxaraContent {
     public static final RegistryEntry<Item> GRAVITY_SHARD = item("gravity_shard");
     /** Sheared from Shadow Lichen. */
     public static final RegistryEntry<Item> NIGHT_FIBRE = item("night_fibre");
-    /** Void Crystal mined without Silk Touch. */
-    public static final RegistryEntry<Item> VOID_SHARD = item("void_shard");
+    /**
+     * Void Crystal mined without Silk Touch. Moved to Neroland Core 1.36.0 ({@code nerolandcore:void_crystal_shard});
+     * Core loads the old Nerospace id as this item.
+     */
+    public static final RegistryEntry<Item> VOID_CRYSTAL_SHARD =
+            za.co.neroland.nerospace.registry.RegistrationProvider.alias(
+                    za.co.neroland.nerolandcore.registry.ModItems.VOID_CRYSTAL_SHARD);
     /** The Nyxara crystal drop (clusters, crazed crystal, drifts, mirror crystal, prisms); four make Twilight Crystal. */
     public static final RegistryEntry<Item> CRYSTAL_SHARD = item("crystal_shard");
 
@@ -296,8 +301,8 @@ public final class NyxaraContent {
     /**
      * The Nyxara run of the planets tab, in order: Nyx Stone, Dawnband Stone, Shadow Lichen, Void Crystal,
      * Voidglass Ore, Gravity Shard Block, the crystal blocks (Sunglass, Crazed, Shard Drift, Twilight, Rose, Spire,
-     * Prism, Budding, Cluster, Smoke, Mirror), then Voidglass, Voidglass Lens, Gravity Shard, Night Fibre, Void Shard,
-     * Crystal Shard.
+     * Prism, Budding, Cluster, Smoke, Mirror), then Voidglass, Voidglass Lens, Gravity Shard, Night Fibre, Core's Void
+     * Crystal Shard, Crystal Shard.
      */
     public static List<Supplier<? extends ItemLike>> creativeContents() {
         List<Supplier<? extends ItemLike>> out = new ArrayList<>();
@@ -322,7 +327,7 @@ public final class NyxaraContent {
         out.add(VOIDGLASS_LENS);
         out.add(GRAVITY_SHARD);
         out.add(NIGHT_FIBRE);
-        out.add(VOID_SHARD);
+        out.add(VOID_CRYSTAL_SHARD);
         out.add(CRYSTAL_SHARD);
         return Collections.unmodifiableList(out);
     }

@@ -14,6 +14,8 @@ import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.saveddata.SavedData;
 import net.minecraft.world.level.saveddata.SavedDataType;
 
+import org.jetbrains.annotations.Nullable;
+
 import za.co.neroland.nerolandcore.data.SavedDataCompat;
 import za.co.neroland.nerolandcore.data.SavedDataRecovery;
 
@@ -80,11 +82,20 @@ public final class OxygenContributionState extends SavedData {
      * query that changed nothing. Collection happens on the write paths ({@link #put}, {@link #prune}).</p>
      */
     public int pressureAt(BlockPos pos, long now) {
+        return pressureAt(pos, now, null);
+    }
+
+    /**
+     * As {@link #pressureAt(BlockPos, long)}, leaving out every contribution whose source id is in
+     * {@code ignoredNamespace} (null leaves nothing out). Neroland Core's breathable-air contract uses it so a mod
+     * can ask whether there is air here that its own machines did not supply. Also a pure read.
+     */
+    public int pressureAt(BlockPos pos, long now, @Nullable String ignoredNamespace) {
         // Accumulated as a double and floored once at the end: flooring each entry first would lose most
         // of a fractional contribution, so two overlapping sources of 5.9 would read 10 instead of 11.
         double total = 0.0D;
         for (Entry entry : this.entries.values()) {
-            if (entry.expiresAt() <= now) {
+            if (entry.expiresAt() <= now || inNamespace(entry.source(), ignoredNamespace)) {
                 continue;
             }
             // Unpacked in place rather than through BlockPos.of, which would allocate per entry per call
@@ -102,6 +113,15 @@ public final class OxygenContributionState extends SavedData {
             total += entry.strength() * timeFraction * distanceFraction;
         }
         return Math.clamp((int) Math.floor(total), 0, MAX_PRESSURE);
+    }
+
+    /**
+     * Whether a stored source id (an {@link Identifier} written as {@code namespace:path}) is in {@code namespace}.
+     * False for a null namespace. Compared on the text, so no id is parsed on the breathability tick path.
+     */
+    static boolean inNamespace(String source, @Nullable String namespace) {
+        return namespace != null && source.length() > namespace.length()
+                && source.charAt(namespace.length()) == ':' && source.startsWith(namespace);
     }
 
     /** Live (unexpired) contribution count, collecting expired rows on the way. */
