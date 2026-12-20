@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.20.1] - 2026-12-20
+
+### Fixed
+
+- Forge: Nerospace no longer puts an item handler on other mods' inventories. It used to wrap every block entity that
+  is a vanilla inventory, and a block entity whose inventory reads its own item handler then looped back into that
+  wrapper until the server ran out of stack (MC-NEROSPACE-1D). Only Nerospace's own machines get Nerospace's item
+  handler now; other mods' inventories keep the item handlers their own mods give them.
+- The gallery capture harness (`/nsgallery`) now posts its "screenshot saved" message on the client thread. It was
+  posted from the thread that wrote the file, which could fail with "Close the existing render pass before performing
+  additional commands" (MC-NEROSPACE-1E).
+
 ## [2.20.0] - 2026-12-17
 
 ### Added

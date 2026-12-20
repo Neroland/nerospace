@@ -404,12 +404,15 @@ public final class GalleryCaptureHarness {
             }
             return;
         }
+        // The callback runs on the IO worker that wrote the PNG, not the client thread. Chat (and any mod
+        // listening to it) may touch the renderer, which throws off the render thread ("Close the existing
+        // render pass..."), so hand the message back to the client thread as vanilla's screenshot key does.
         Screenshot.grab(mc.gameDirectory, "nerospace/" + name + ".png", target, 1,
-                msg -> {
+                msg -> mc.execute(() -> {
                     if (mc.player != null) {
                         mc.player.sendSystemMessage(msg);
                     }
-                });
+                }));
     }
 
     private static void finish(Minecraft mc) {
