@@ -20,7 +20,7 @@ plugins {
 // The version checked out in the IDE / used by a plain `build`. This is the committed source state: it matches
 // vcsVersion in settings.gradle.kts and minecraft_version in gradle.properties. A string LITERAL: Stonecutter
 // rewrites it in place on switch.
-stonecutter active "26.4"
+stonecutter active "26.4.1"
 
 neroland {
     dependsOnCore = true
@@ -647,8 +647,8 @@ subprojects {
     if (name == "1.21.3") {
         sourceSets["main"].java.exclude("**/compat/jei/**")
     }
-    // JEI publishes nothing for Minecraft 26.4 yet (no jei_version_26.4), so that cell skips compat/jei too.
-    if (name == "26.4") {
+    // JEI publishes nothing for Minecraft 26.4 or 26.4.1 yet (no jei_version_<mc>), so those cells skip compat/jei too.
+    if (name == "26.4" || name == "26.4.1") {
         sourceSets["main"].java.exclude("**/compat/jei/**")
     }
     // 1.20-1.20.4 (Java 17): the radiation-lining mixin that replaces the missing data component.

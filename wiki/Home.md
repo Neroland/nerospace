@@ -1,7 +1,7 @@
 # Nerospace Wiki
 
 **Nerospace** is a space-exploration / tech-progression mod for Minecraft (Java Edition), for
-**NeoForge, Fabric and Forge** on **Minecraft 1.20 to 26.4**. Mine alien materials, build machines, craft rockets, travel to other
+**NeoForge, Fabric and Forge** on **Minecraft 1.20 to 26.4.1**. Mine alien materials, build machines, craft rockets, travel to other
 worlds, survive their airless atmospheres with oxygen gear, found your own orbital stations, and
 eventually **terraform** a dead planet into livable, rained-on ground.
 
