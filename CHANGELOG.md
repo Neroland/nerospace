@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.20.2] - 2026-12-20
+
+### Fixed
+
+- Fabric 26.4: Nerospace no longer crashes at startup with "Could not execute entrypoint stage 'main'" (a
+  NullPointerException on `ModFluids.ROCKET_FUEL` in `ModBlocks`). Building the rocket fuel and liquid methane fluids
+  named their world blocks directly, which started block registration before the fluids existed. The fluids now look
+  their blocks up only when they need them.
+
+### Changed
+
+- Dependencies: Neroland Core 1.36.1, NeroEconomy 0.13.3 and Forge 26.4-67.0.8 for the Forge 26.4 cell.
+
 ## [2.20.1] - 2026-12-20
 
 ### Fixed
