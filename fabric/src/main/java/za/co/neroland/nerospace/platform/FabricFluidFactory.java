@@ -14,7 +14,9 @@ public final class FabricFluidFactory implements FluidFactory {
         //? if >=26.4 {
         return new za.co.neroland.nerospace.fluid.NerospaceLiquidFluid(
                 za.co.neroland.nerospace.fluid.NerospaceLiquidFluid.properties("rocket_fuel_bucket"),
-                za.co.neroland.nerospace.registry.ModBlocks.ROCKET_FUEL_BLOCK, 2, 2, 20);
+                // Lazy: naming ModBlocks here would start its static init while ModFluids is still mid-init,
+                // and its rocket fuel block reads ModFluids.ROCKET_FUEL (still null) at once on Fabric.
+                () -> za.co.neroland.nerospace.registry.ModBlocks.ROCKET_FUEL_BLOCK.get(), 2, 2, 20);
         //?} else {
         /*return new RocketFuelFluid.Source();
         *///?}
@@ -34,7 +36,8 @@ public final class FabricFluidFactory implements FluidFactory {
         //? if >=26.4 {
         return new za.co.neroland.nerospace.fluid.NerospaceLiquidFluid(
                 za.co.neroland.nerospace.fluid.NerospaceLiquidFluid.properties("methane_bucket"),
-                za.co.neroland.nerospace.world.planet.titan.TitanContent.LIQUID_METHANE, 4, 1, 5);
+                // Lazy for the same reason: TitanContent's methane block reads ModFluids.METHANE.
+                () -> za.co.neroland.nerospace.world.planet.titan.TitanContent.LIQUID_METHANE.get(), 4, 1, 5);
         //?} else {
         /*return new za.co.neroland.nerospace.fluid.MethaneFluid.Source();
         *///?}
