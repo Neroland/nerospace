@@ -139,12 +139,23 @@ public final class ForgeCapabilities {
             gas = controller::getGas;
         }
 
-        Container container = be instanceof Container c ? c : null;
+        // Only Nerospace's own inventories get an item handler from here. Wrapping every foreign Container
+        // overflowed the stack on large packs: a block entity whose Container methods read its own
+        // ITEM_HANDLER fell through to this wrapper, which called those Container methods again. Foreign
+        // block entities expose items through their own mod (and vanilla's through Forge itself).
+        Container container = be instanceof Container c && isNerospaceBlockEntity(be) ? c : null;
         if (energy == null && fluid == null && gas == null && container == null) {
             return null;
         }
         return new MachineCaps(energy, fluid, gas, coreGas, container, sideConfig);
     }
+
+    /** Whether {@code be} is one of Nerospace's own block entities (by class, never a foreign subclass). */
+    private static boolean isNerospaceBlockEntity(BlockEntity be) {
+        return be.getClass().getName().startsWith(NEROSPACE_PACKAGE);
+    }
+
+    private static final String NEROSPACE_PACKAGE = "za.co.neroland.nerospace.";
 
     private static IItemHandler itemHandler(Container container, @Nullable Direction side) {
         if (container instanceof WorldlyContainer worldly && side != null) {
