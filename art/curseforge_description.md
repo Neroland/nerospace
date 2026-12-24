@@ -1,61 +1,63 @@
-[![NeroLink App](https://img.shields.io/badge/NeroLink_App-Available_Now-60d4e8?style=for-the-badge)](https://nerolandmc.net/nerolink/) [![Explore the Neroland ecosystem](https://img.shields.io/badge/Explore-The_Neroland_Ecosystem-1a5a6c?style=for-the-badge)](https://nerolandmc.net/ecosystem/)
-
-> 📱 **NeroLink App — your Neroland world on your phone.** Check energy, alerts and machines live, claim quest rewards and search your storage without logging in. **[Download the app at nerolandmc.net →](https://nerolandmc.net/nerolink)**
->
-> 🌌 **Explore the Neroland ecosystem.** See how Nerospace fits together with the rest of the Nero mods — every mod, wiki and changelog in one place. **[View the ecosystem at nerolandmc.net →](https://nerolandmc.net/ecosystem/)** · [Nerospace on the website](https://nerolandmc.net/mods/nerospace/)
-
-***
-
 # Nerospace
 
-**Mine alien ore, power up your machines, build rockets — then terraform a dead world until it rains.**
+**Build a rocket, fuel it, and ride it off the launch pad to 17 worlds you can walk on, from grey Luna to methane-soaked Titan.** Nerospace is a Minecraft space mod with rockets and planets, and every flight starts with ore you dug up yourself.
 
-Nerospace is a complete, standalone space-progression mod. One ore in the overworld starts a chain that ends with you breeding alien livestock on a moon you personally made breathable: machines, an all-in-one pipe network, four rocket tiers, four destinations, player-founded space stations, oxygen survival with hazard suits, and a staged terraforming endgame — all guided in-game by the **Star Guide**.
+![A purple rocket on a space station launch pad as the sun rises over Earth](https://raw.githubusercontent.com/Neroland/nerospace/main/art/gallery/nerospace_gallery_01_orbit_rocket.png)
 
-***
+You start with a pickaxe and one strange ore. From there you build machines, sew a suit, launch, and come home with materials the Overworld never had. Each new planet unlocks the rocket that reaches the next ones.
 
-## The journey
+## Why you'll want it
 
-1. **Nerosium.** A new overworld ore. Smelt it, or double your yield with the powered **Nerosium Grinder**.
-2. **Power & pipes.** Build generators and the **Universal Pipe** — energy, fluids, gas, _and_ items in one translucent tube, with per-face modes, filters, and visible travelling items.
-3. **First launch.** Craft a Tier 1 rocket, lay a 3×3 launch pad, and fly to the **Orbital Station**.
-4. **New worlds.** Tiered rockets take you further: green **Greenxertz**, volcanic **Cindara**, frozen **Glacira** — each with its own ores, creatures, and hazards.
-5. **Survive.** Every world out there is airless. Seal rooms, pipe oxygen from electrolysis generators, refill your **Oxygen Suit** at airlocks — and bring the **Thermal** or **Cryo Suit** where heat or cold quadruples your O₂ drain.
-6. **Found stations.** Rename a **Station Charter** in an anvil and found your own named orbital station, anchored by its Station Core and selectable as a rocket destination.
-7. **Go heavy.** Build the 5×5 **Heavy Launch Complex** with its boarding gantry, refine your own rocket fuel from coal and blaze powder, and launch the Tier 4 heavy rocket.
-8. **Terraform.** The endgame: an expanding terraformer matures dead ground through **Rooted → Hydrated → Living** stages — a glacite-fed water cycle, real weather, vibrant mature biomes, and three breedable livestock species that move in when the land can hold them.
+- 🚀 **Fly the rocket, don't click a portal.** Four rocket tiers, a real launch pad and a solar system map to pick your destination. Up to four players ride together, and your animals can come along on leads.
+- 🪐 **Every world feels different.** Luna, Mars, Venus, Jupiter's moons and the alien worlds Greenxertz, Cindara, Glacira and Nyxara each have their own gravity, and most have their own weather. Expect dust storms on Mars and methane rain on Titan.
+- 🌧️ **Bring a dead planet to life.** Set up a Terraformer and watch bare ground turn to grass, then water, then trees, rain and livestock.
+- 👩‍🚀 **One suit that grows with you.** Upgrade your Pathfinder Suit for heat, cold and vacuum, then add a jump jet, night visor or shield.
+- 🛰️ **Found your own space station.** Name it, dock at it, add modules and invite your crew.
+- 📦 **Put cargo on a schedule.** Cargo Rockets fly between your pads without a pilot, so your mining outpost can feed your home base.
+- 👽 **Meet the neighbours.** Trade with alien villagers, chase meteors across the Overworld, and face the Ruin Warden guarding the Mega-City.
 
-## The quirks you'll remember
+![Machines and pipes at a small outpost on the red plains of Mars](https://raw.githubusercontent.com/Neroland/nerospace/main/art/gallery/nerospace_gallery_08_mars_outpost.png)
 
-* 🐾 **Eight bespoke creatures** — glowing stalkers and crawlers native to each world, plus the Meadow Loper, Ember Strutter, and Woolly Drift, which only live on land _you_ terraformed.
-* ⭐ **The Star Guide** — a pedestal + guidebook that opens a live, interactive progression tree (7 chapters, 31 steps, synced to a full advancement tree), with a hologram showing your next goal.
-* 🛰️ **Stations are yours** — found up to 64 named stations per world; the rocket UI lists them all.
-* 🔧 **One pipe to rule them all** — no four parallel cable networks; the Universal Pipe carries everything at once.
-* 🌧️ **It actually rains** on a fully matured planet.
+## Your first hour
 
-Want to see everything at once? In a creative world, run **`/nerospace gallery`** — it builds a live showcase of every block, machine, creature, and pipe demo in the mod.
+1. Mine **Nerosium** in the Overworld with an iron pickaxe, then combine a Raw Nerosium with a book to make the **Star Guide**, your in-game handbook.
+2. Dig deeper for **Nerosteel**. Aim for about 60 ingots.
+3. Place a coal-burning **Combustion Generator** next to a **Nerosium Grinder** to double your ore.
+4. Craft a **Launch Pad**, a **Tier 1 Rocket**, a four-piece **Pathfinder Suit** and a stack of **Rocket Fuel Canisters**. The first rocket needs only a single pad block.
+5. Fuel up, pack two extra canisters for the way home, climb in and choose **Luna** or orbit.
+
+## Even better together
+
+All of these are optional:
+
+- **[NeroColonies](https://www.curseforge.com/minecraft/mc-mods/nerocolonies)** settles your planets, with colony buildings made for each world, a Spaceport and the Terraforming Spire wonder.
+- **[NeroRuins](https://www.curseforge.com/minecraft/mc-mods/neroruins)** hides ancient sites on your worlds and lays a trail of clues from Luna to Pluto.
+- **[NeroMaps](https://www.curseforge.com/minecraft/mc-mods/neromaps)** charts your stations and cargo routes, and shows how far your oxygen will take you.
+- **[NeroTech](https://www.curseforge.com/minecraft/mc-mods/nerotech)** turns planet ores into cheaper high-end parts.
+- **[NeroQuests](https://www.curseforge.com/minecraft/mc-mods/neroquests)** adds two guided quest chapters for the journey.
+
+## Good to know
+
+- **Minecraft 1.20 to 26.4.1** on NeoForge (1.20.2 and up), Forge (every version except 1.20.5) and Fabric.
+- **Required:** [Neroland Core](https://www.curseforge.com/minecraft/mc-mods/neroland-core), plus Fabric API on Fabric.
+- Planet skies are most detailed on Minecraft 26.1 and newer. Older versions get a simpler sky.
+- **Multiplayer:** install the same version on the server and on every client.
+- **Try before you mine:** in creative with cheats on, `/nerospace gallery` builds a showcase of the mod around you.
+- **Modpacks are welcome.** No need to ask, just credit "Nerospace by Neroland" and link this page and the [GitHub repository](https://github.com/Neroland/nerospace).
+
+## Links
+
+- [Nerospace on nerolandmc.net](https://nerolandmc.net/mods/nerospace/)
+- [Wiki](https://github.com/Neroland/nerospace/wiki)
+- [Discord](https://discord.gg/ArPXvYUzJG)
+- [Issues](https://github.com/Neroland/nerospace/issues)
+- [Changelog](https://github.com/Neroland/nerospace/blob/main/CHANGELOG.md)
+- [NeroLink app](https://nerolandmc.net/nerolink/): check your rockets, stations and life support from your phone.
+
+**Privacy:** Nerospace sends anonymous crash reports, session counts and performance timings: the error, game and system versions, installed mods, balance settings and recent mod actions, never your name, IP or coordinates. Turn it all off with `telemetryEnabled=false` in `config/nerospace.properties`. Your world save keeps what the mod needs, such as who owns a station or cargo pad and which planets you visited; `/neroland data eraseme` erases your data. Details: [PRIVACY.md](https://github.com/Neroland/nerospace/blob/main/PRIVACY.md).
 
 ## Special Thanks
 
 [<span style="color:#E67E23;">Comedy</span>](https://www.curseforge.com/members/comedy): For the assistance with getting NeroSpace's planet skies to render correctly. Go check out [<span style="color:#3598DB;">his amazing work</span>](https://www.curseforge.com/members/comedy/projects)!
-
-## Compatibility & modpacks
-
-* **Requires Neroland Core**, which must load before Nerospace. NeoForge, Forge or Fabric.
-* Plays well with others: conventional `c:` tags on every material and NeoForge capabilities on every machine face, so hoppers, pipes, and recipe viewers Just Work as the 26.1 ecosystem fills in.
-* **Modpacks are allowed and encouraged** — any platform, no need to ask. Just use the official files and credit _Nerospace by Neroland_ with links to this page and the [GitHub repository](https://github.com/Neroland/nerospace). Full terms: [LICENSE](https://github.com/Neroland/nerospace/blob/main/LICENSE).
-* Five clamped config multipliers (oxygen drain/capacity, energy rate, fuel cost, machine speed) make pack-tuning painless.
-
-## Links
-
-* 📖 **[Wiki](https://github.com/Neroland/nerospace/wiki)** — every block, item, creature, and system documented.
-* 💬 **[Discord](https://discord.gg/ArPXvYUzJG)** — chat, help, and sneak peeks.
-* 🐞 **[Issues](https://github.com/Neroland/nerospace/issues)** — bug reports and feature requests.
-* 🗒️ **[Changelog](https://github.com/Neroland/nerospace/blob/main/CHANGELOG.md)**
-* 🟢 **[Also on Modrinth](https://modrinth.com/mod/nerospace)** — install Neroland Core as well. A file on Modrinth is only a complete download once Core is published there and listed as a required dependency.
-
-> **Telemetry notice:** Nerospace sends anonymous error reports (stack trace + mod/game versions only — never IPs, usernames, UUIDs, or world data) to the developers via Sentry (EU servers) so crashes can be fixed. Opt out any time by setting `telemetryEnabled = false` in `config/nerospace-common.toml`. Full details: [PRIVACY.md](https://github.com/Neroland/nerospace/blob/main/PRIVACY.md).
-
-***
 
 _Created by Neroland. The project logo was made with the help of AI image tools; in-game art is generated by the project's own tooling and refined by hand._
