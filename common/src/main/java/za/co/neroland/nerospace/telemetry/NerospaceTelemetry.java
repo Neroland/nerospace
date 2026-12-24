@@ -94,7 +94,7 @@ public final class NerospaceTelemetry {
      * Called once per loader at bootstrap. Starts reporting iff the player has not opted out
      * ({@code telemetryEnabled=true}, the default). Dev (IDE) runs ALSO report now — so the developer
      * can test error reporting end to end (e.g. Neroland Core's {@code nerolandcore:sentry_test} block) — but they are tagged
-     * {@code environment=development} / {@code runtime=development} so they are trivially filtered out of
+     * {@code environment=development} / {@code build=development} so they are trivially filtered out of
      * production metrics. Set {@code telemetryEnabled=false} to silence everything (incl. dev).
      */
     public static void init() {
@@ -118,8 +118,8 @@ public final class NerospaceTelemetry {
         scopes = own;
         own.configureScope(scope -> {
             scope.setTag("loader", Services.PLATFORM.getPlatformName().toLowerCase(Locale.ROOT));
-            scope.setTag("dist", Services.PLATFORM.isClient() ? "client" : "dedicated_server");
-            scope.setTag("runtime", dev ? "development" : "production");
+            scope.setTag("mc_side", Services.PLATFORM.isClient() ? "client" : "dedicated_server");
+            scope.setTag("build", dev ? "development" : "production");
             scope.setTag("mc_version", minecraftVersion());
             // Config multipliers — surfaces crashes that only reproduce at non-default balance settings.
             scope.setTag("cfg_energy_rate", fmt(NerospaceConfig.energyRateMultiplier()));

@@ -58,7 +58,18 @@ public final class ForgeClientSetup {
 
     public static void init(BusGroup modBusGroup) {
         FMLClientSetupEvent.getBus(modBusGroup).addListener(ForgeClientSetup::onClientSetup);
-        // 26.4: no renderer or particle-provider events; both go into the client registries from client setup.
+        // 26.4: no renderer or particle-provider events; both go into the client registries, the renderers from client
+        // setup.
+        //? if >=26.4 {
+        // Particle providers are read once, when vanilla builds its particle resources, so they go in as soon as
+        // Nerospace's particle types exist (after its own DeferredRegister, hence LOWEST) instead of at client setup.
+        net.minecraftforge.registries.RegisterEvent.getBus(modBusGroup).addListener(
+                net.minecraftforge.eventbus.api.listener.Priority.LOWEST, event -> {
+                    if (event.getRegistryKey().equals(net.minecraft.core.registries.Registries.PARTICLE_TYPE)) {
+                        registerParticles();
+                    }
+                });
+        //?}
         //? if <26.4 {
         /*EntityRenderersEvent.RegisterRenderers.BUS.addListener(ForgeClientSetup::onRegisterEntityRenderers);
         *///?}
@@ -133,7 +144,7 @@ public final class ForgeClientSetup {
     private static void onClientSetup(FMLClientSetupEvent event) {
         event.enqueueWork(ForgeClientSetup::registerScreens);
         //? if >=26.4 {
-        event.enqueueWork(ForgeClientSetup::registerRenderersAndParticles);
+        event.enqueueWork(ForgeClientSetup::registerRenderers);
         //?}
         //? if <1.21.6 {
         /*// Methane's sprites are part-transparent: before 1.21.6 a fluid draws on the solid layer unless told.
@@ -169,7 +180,7 @@ public final class ForgeClientSetup {
     *///?}
 
     //? if >=26.4 {
-    private static void registerRenderersAndParticles() {
+    private static void registerRenderers() {
         ClientEntityRenderers.registerAll(new ClientEntityRenderers.Sink() {
             @Override
             public <E extends Entity> void register(EntityType<? extends E> type, EntityRendererProvider<E> provider) {
@@ -185,6 +196,9 @@ public final class ForgeClientSetup {
                         net.minecraft.core.registries.BuiltInRegistries.BLOCK_ENTITY_TYPE.getKey(type), provider);
             }
         });
+    }
+
+    private static void registerParticles() {
         za.co.neroland.nerospace.client.particle.ClientParticles.registerAll(ForgeClientSetup::registerParticle);
     }
 
