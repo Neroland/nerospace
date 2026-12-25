@@ -25,7 +25,8 @@ public final class DerelictContent {
     public static final RegistryEntry<Block> DECK = BeltContent.block("derelict_deck", Block::new,
             p -> BeltContent.metal(p.mapColor(MapColor.COLOR_GRAY).strength(3.0F, 9.0F).requiresCorrectToolForDrops()));
     public static final RegistryEntry<TransparentBlock> WINDOW = BeltContent.block("derelict_window",
-            TransparentBlock::new,
+            // The constructor is protected on some lines before 1.21, so a reference to it does not compile there.
+            p -> new TransparentBlock(p) { },
             p -> BeltContent.glass(p.mapColor(MapColor.COLOR_CYAN).strength(2.0F, 9.0F).requiresCorrectToolForDrops())
                     .noOcclusion().isRedstoneConductor((s, l, pos) -> false).isSuffocating((s, l, pos) -> false));
     public static final RegistryEntry<Block> LAMP = BeltContent.block("derelict_lamp", Block::new,
