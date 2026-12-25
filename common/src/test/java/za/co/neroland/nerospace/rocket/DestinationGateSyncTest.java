@@ -101,7 +101,7 @@ class DestinationGateSyncTest {
         assertEquals(Destinations.MERCURY, DestinationSelection.step(T4_FROM_OVERWORLD, viewerMask,
                 Destinations.TITAN, 1, Destinations.all().size()), "Mercury follows Titan");
         assertEquals(Destinations.STATION, DestinationSelection.step(T4_FROM_OVERWORLD, viewerMask,
-                Destinations.CALLISTO, 1, Destinations.all().size()), "and wraps after the last world");
+                Destinations.ASTEROID_BELT, 1, Destinations.all().size()), "and wraps after the last world");
         assertEquals(Outcome.OK, DestinationSelection.evaluate(Destinations.NYXARA, T4_FROM_OVERWORLD,
                 DestinationSelection.viewerGateMask(false, 0), T4_DEFAULT, false), "clearance granted");
         assertTrue(DestinationSelection.gateOpenFor(false, true));

@@ -58,6 +58,11 @@ public final class NerospaceCommon {
         // Core's breathable-air contract (Core 1.36.0): other mods' oxygen machines and air checks reach
         // Nerospace's atmosphere rules through Core, without naming Nerospace. Stores nothing per player.
         za.co.neroland.nerospace.world.NerospaceBreathableAir.register();
+        // Core's radiation reading (Core 1.38.0): Nerospace's 0..3 in quarters of a hundred, so its harmful level 2 is
+        // Core's harmful 50. About the place only; reads loaded chunks only.
+        za.co.neroland.nerolandcore.radiation.Radiation.register((level, pos) ->
+                za.co.neroland.nerospace.world.planet.RadiationRules.coreReading(
+                        za.co.neroland.nerospace.world.planet.PlanetHazards.radiationLevel(level, pos)));
         // Hook gates (Star Guide hint, oxygen top-up): listens on Core's gate bus; no quest mod is imported.
         za.co.neroland.nerospace.progression.QuestHooks.init();
         za.co.neroland.nerospace.progression.WorldsProgress.init();

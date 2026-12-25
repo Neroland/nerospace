@@ -207,6 +207,7 @@ public final class NerospaceConfig {
         SCHEMA.bool("weather.pluto.enabled", true, true, "nitrogen snow on Pluto");
         SCHEMA.bool("weather.ganymede.enabled", true, true, "radiation-belt weather on Ganymede");
         SCHEMA.bool("weather.callisto.enabled", true, true, "crater dust on Callisto");
+        SCHEMA.bool("weather.asteroid_belt.enabled", true, true, "solar storms and debris streams in the Asteroid Belt");
     }
     private static final ConfigValue<Boolean> CLOCK_ENABLED = SCHEMA.bool("clock.enabled", true, true,
             "planet day/night clocks. false = every planet clock holds at noon (Greenxertz keeps its real day)");

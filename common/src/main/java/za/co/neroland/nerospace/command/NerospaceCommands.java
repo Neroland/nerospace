@@ -70,6 +70,7 @@ import za.co.neroland.nerospace.rocket.StationStructure;
 import za.co.neroland.nerolandcore.storage.CreativeItemStoreBlockEntity;
 import za.co.neroland.nerospace.telemetry.NerospaceTelemetry;
 import za.co.neroland.nerolandcore.command.CommandArguments;
+import za.co.neroland.nerospace.world.planet.belt.BeltDisplay;
 
 /**
  * Creative-only debug commands (cheats / op level 2). {@code /nerospace gallery} builds a showcase
@@ -679,6 +680,10 @@ public final class NerospaceCommands {
         // beside a full 3x3 Docking Ring.
         buildCrewAndDock(level, floor, origin.getX() + 16, origin.getZ() - 64, fy);
 
+        // ASTEROID BELT (EAST, past the block grid): belt rock with its ores, posed drifters, an idle Drift Catcher, a
+        // Shield Panel shelter and a wrecked shuttle with its dead Docking Ring.
+        buildAsteroidBelt(level, origin.getX() + 98, origin.getZ() - 6, fy);
+
         // ITEM WALL (WEST-SOUTH-WEST, between the pipe rows and the solar arrays): every non-block item in
         // glow item frames, grouped by category.
         int wallItems = buildItemWall(level, floor, origin.getX() - 54, origin.getZ() + 8, fy);
@@ -919,6 +924,32 @@ public final class NerospaceCommands {
                 Component.translatable("command.nerospace.gallery.label.docking_ring"));
     }
 
+    /** The Asteroid Belt bay, 26 x 20 from its north-west corner {@code (x, z)}, seen from the south. */
+    private static void buildAsteroidBelt(ServerLevel level, int x, int z, int fy) {
+        BlockState ground = za.co.neroland.nerospace.world.planet.belt.BeltContent.ASTEROID_BRICKS.get()
+                .defaultBlockState();
+        for (int dx = 0; dx < 26; dx++) {
+            for (int dz = 0; dz < 20; dz++) {
+                level.setBlockAndUpdate(new BlockPos(x + dx, fy, z + dz), ground);
+            }
+        }
+        BeltDisplay.shuttle(level, new BlockPos(x + 13, fy + 2, z + 5));
+        spawnLabelStand(level, new BlockPos(x + 13, fy + 9, z + 5),
+                Component.translatable("command.nerospace.gallery.label.derelict_ship"));
+        BeltDisplay.lump(level, new BlockPos(x + 4, fy + 3, z + 14));
+        spawnLabelStand(level, new BlockPos(x + 4, fy + 5, z + 14),
+                Component.translatable("command.nerospace.gallery.label.asteroid_belt"));
+        BeltDisplay.drifters(level, new net.minecraft.world.phys.Vec3(x + 9.5D, fy + 3.0D, z + 14.5D), 3.0D);
+        spawnLabelStand(level, new BlockPos(x + 12, fy + 5, z + 14),
+                Component.translatable("command.nerospace.gallery.label.drifters"));
+        BeltDisplay.catcher(level, new BlockPos(x + 18, fy + 1, z + 14));
+        spawnLabelStand(level, new BlockPos(x + 18, fy + 4, z + 14),
+                Component.translatable("command.nerospace.gallery.label.drift_catcher"));
+        BeltDisplay.shelter(level, new BlockPos(x + 21, fy + 1, z + 13));
+        spawnLabelStand(level, new BlockPos(x + 22, fy + 5, z + 14),
+                Component.translatable("command.nerospace.gallery.label.shield_shelter"));
+    }
+
     /**
      * A Neroland Core ore or raw material whose home mod is Nerospace (every Nerospace ore has lived in Core since
      * Core 1.25.0, the solar-system ores since 1.29.0). The gallery shows them with Nerospace's own blocks and items.
@@ -977,6 +1008,7 @@ public final class NerospaceCommands {
                 za.co.neroland.nerospace.world.planet.titan.TitanContent.TITAN_COMPASS.get(),
                 ModItems.METEOR_CALLER.get()));
         creative.addAll(za.co.neroland.nerospace.world.planet.solar.SolarContent.compasses());
+        creative.addAll(za.co.neroland.nerospace.world.planet.belt.BeltContent.compasses());
 
         List<Item> materialsGroup = new ArrayList<>();
         List<Item> foodGroup = new ArrayList<>();

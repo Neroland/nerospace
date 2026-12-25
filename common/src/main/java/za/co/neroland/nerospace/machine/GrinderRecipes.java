@@ -53,6 +53,7 @@ public final class GrinderRecipes {
         }
         java.util.List<GrinderRows.Row> rows = new ArrayList<>(GrinderRows.EUROPA);
         rows.addAll(GrinderRows.TITAN);
+        rows.addAll(GrinderRows.BELT);
         for (GrinderRows.Row row : rows) {
             ItemStack input = new ItemStack(BuiltInRegistries.ITEM.getValue(Identifier.parse(row.input())));
             ItemStack output = getResult(input);

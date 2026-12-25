@@ -114,6 +114,8 @@ public final class ModTags {
         public static final TagKey<Block> BEAM_REFRACTORS = blockTag("nerospace", "beam_refractors");
         /** Overhead blocks that shade a player from ambient radiation (Sunglass Crystal). */
         public static final TagKey<Block> RADIATION_SHADE = blockTag("nerospace", "radiation_shade");
+        /** Rock the Asteroid Belt generated: what a waystation or a dock may clear out of its way. */
+        public static final TagKey<Block> BELT_ROCK = blockTag("nerospace", "belt_rock");
         /** Heat sources Europa's ices react to (an active vent, lava, magma, campfires). */
         public static final TagKey<Block> EUROPA_HEAT_SOURCES = blockTag("nerospace", "europa_heat_sources");
         /** Shell blocks an ice fracture cuts through. */

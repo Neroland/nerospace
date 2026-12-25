@@ -56,10 +56,12 @@ public final class NerospacePlanets {
     public static final PlanetId PLUTO = of("pluto");
     public static final PlanetId GANYMEDE = of("ganymede");
     public static final PlanetId CALLISTO = of("callisto");
+    /** 2.23.0: the Asteroid Belt (no ground: floating rock in open space). */
+    public static final PlanetId ASTEROID_BELT = of("asteroid_belt");
 
     /** 1.x order first, later worlds appended. Solar-system worlds follow Titan. */
     private static final List<PlanetId> ALL = List.of(GREENXERTZ, CINDARA, GLACIRA, STATION, LUNA, MARS, NYXARA,
-            EUROPA, TITAN, MERCURY, VENUS, JUPITER, SATURN, URANUS, NEPTUNE, PLUTO, GANYMEDE, CALLISTO);
+            EUROPA, TITAN, MERCURY, VENUS, JUPITER, SATURN, URANUS, NEPTUNE, PLUTO, GANYMEDE, CALLISTO, ASTEROID_BELT);
 
     private NerospacePlanets() {
     }

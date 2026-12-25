@@ -19,8 +19,8 @@ import za.co.neroland.nerospace.rocket.RocketEntity;
 
 /**
  * DEV ONLY: captures the Nerospace gallery set, one 1920x1080 PNG per {@link Shot}, in a throwaway singleplayer world
- * (fixed seed, creative, cheats on). Run it with {@code ./gradlew :fabric:26.3:captureGallery}; it lives in the Fabric
- * 26.3 {@code gametest} source set, so none of it is in the release jar.
+ * (fixed seed, creative, cheats on). Run it with {@code ./gradlew :fabric:26.4.1:captureGallery}; it lives in the Fabric
+ * 26.4.1 {@code gametest} source set, so none of it is in the release jar.
  *
  * <p>Each shot reuses the mod's own showcase tooling instead of searching terrain at runtime:
  * {@code /nerospace gallery sky <world> <state> here} sets the world's clock phase and weather to a named sky state and
@@ -121,7 +121,9 @@ public final class GalleryCaptureClientGameTest implements FabricClientGameTest 
             // 11. (2.7.0) Titan: a methane lake under the orange haze, Saturn through it in the south-south-west. The
             // lake is laid at the viewing spot (see titanLake) so the frame does not depend on the seed putting a sea at
             // the centre column. Pose not yet swept.
-            new Shot("titan_methane_sea", "titan", "methane_sea", titanLake(), new Vec3(0, 1.6, 0), 20.0F, -6.0F));
+            new Shot("titan_methane_sea", "titan", "methane_sea", titanLake(), new Vec3(0, 1.6, 0), 20.0F, -6.0F),
+            // 12. (2.23.0) The Asteroid Belt: the waystation and its Docking Ring from above, among the drifting rocks.
+            new Shot("asteroid_belt", "asteroid_belt", "noon", List.of(), new Vec3(-11.0, 9.0, -13.0), -52.6F, 25.0F));
 
     /** Lake extent along the view (z, south) and the west and east edges of the staged ground (x). */
     private static final int LAKE_NEAR = 3;

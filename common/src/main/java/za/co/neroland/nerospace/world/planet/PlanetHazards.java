@@ -17,6 +17,7 @@ import za.co.neroland.nerospace.block.rules.PrismBeamRules;
 import za.co.neroland.nerospace.block.rules.RadShadeRules;
 import za.co.neroland.nerospace.registry.ModTags;
 import za.co.neroland.nerospace.world.OxygenManager;
+import za.co.neroland.nerospace.world.planet.belt.BeltSun;
 import za.co.neroland.nerospace.world.planet.nyxara.NyxaraCrystalHazards;
 
 /**
@@ -64,7 +65,7 @@ public final class PlanetHazards {
                         ? Hazard.NONE : Hazard.COLD;
             }
         }
-        Hazard trait = planet.traits().hazard();
+        Hazard trait = traitHazard(level, pos, planet);
         return trait == Hazard.COLD
                 && ColdShelter.shielded(level, pos)
                 ? Hazard.NONE : trait;
@@ -94,7 +95,12 @@ public final class PlanetHazards {
             heat = biome.is(ModTags.Biomes.HAZARD_HEAT);
             cold = biome.is(ModTags.Biomes.HAZARD_COLD);
         }
-        return HazardOrderRules.present(planet.traits().hazard(), rad, heat, cold, weatherRadiation);
+        return HazardOrderRules.present(traitHazard(level, pos, planet), rad, heat, cold, weatherRadiation);
+    }
+
+    /** The planet's own hazard here. In the Asteroid Belt a rock between you and the sun takes it away. */
+    private static Hazard traitHazard(Level level, BlockPos pos, PlanetDefinition planet) {
+        return BeltSun.isBelt(level.dimension()) && BeltSun.shaded(level, pos) ? Hazard.NONE : planet.traits().hazard();
     }
 
     /**
@@ -147,7 +153,7 @@ public final class PlanetHazards {
 
     /**
      * Effective radiation (0..3) at a position: the planet trait, Nyxara's band biomes overriding it, one lower under a
-     * Sunglass Crystal roof (three cells above the head), plus weather on exposed positions outside an oxygen field (dust
+     * Sunglass Crystal roof (three cells above the head) or behind a rock in the Asteroid Belt, plus weather on exposed positions outside an oxygen field (dust
      * storm lifts to 2, a flare adds 1 off the nightside, 2 inside a flaring Nyx Prism's beam).
      * 0 off a planet. Reads only loaded chunks.
      */
@@ -158,7 +164,8 @@ public final class PlanetHazards {
         }
         String biome = biomeId(level, pos);
         int base = RadShadeRules.effectiveRadiation(RadiationRules.base(planet.traits().radiation(), biome),
-                NyxaraCrystalHazards.shaded(level, pos));
+                NyxaraCrystalHazards.shaded(level, pos)
+                        || (BeltSun.isBelt(level.dimension()) && BeltSun.shaded(level, pos)));
         WeatherEvent event = PlanetWeather.event(level);
         boolean exposed = event != WeatherEvent.NONE && PlanetWeather.exposedUnsealed(level, pos);
         int effective = RadiationRules.effective(base, event, biome, exposed);

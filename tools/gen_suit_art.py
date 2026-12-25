@@ -10,7 +10,7 @@ Everything the suit draws is produced here from Nerospace's own palette, so the 
 * ``textures/item/*.png``                                                    16x16 icons: pieces, platings, weaves, modules.
 * ``textures/block/suit_fabricator*.png``, ``suit_dock*.png`` + block / item models + Blockbench sources.
 * ``textures/gui/suit_fabricator.png`` (256x256, panel 176x166), ``suit_panel.png`` (256x64, 3-slice),
-  ``suit_hud.png`` (160x8, one 8x8 icon per module id in ``suit/SuitIds.java`` order, then "unknown").
+  ``suit_hud.png`` (184x8, one 8x8 icon per module id in ``suit/SuitIds.java`` order, then "unknown").
 
 Deterministic: every noise body is seeded from the md5 of the asset name, so a re-render is byte-identical.
 ADDITIVE-ONLY like the other generators: an existing file is kept unless ``--force`` is passed.
@@ -1096,7 +1096,7 @@ def gen_gui_panel():
 HUD_ORDER = ("life_support_tank", "o2_reclaimer", "power_cell", "solar_skin", "kinetic_shield", "jump_jet",
              "flight_harness", "eva_thrusters", "hardpoint", "tool_link", "night_visor", "survey_scanner",
              "spore_filter", "uplink_visor", "stride_servos", "leap_servos", "shock_absorbers", "mag_clamps",
-             "glide_fins", "unknown")
+             "glide_fins", "mag_boots", "manoeuvring_thruster", "rad_gauge", "unknown")
 HUD_ICONS = {
     "life_support_tank": ("..mmm...", ".wwwwl..", ".wwwwl..", ".cCccb..", ".wwwwl..", ".wwwwl..", ".wwwwl..",
                           "..lll..."),
@@ -1136,6 +1136,12 @@ HUD_ICONS = {
                    "........"),
     "glide_fins": ("T.......", "Tt......", "Ttt..T..", "Tttt.Tt.", "Ttuu.Ttu", "tuucCuuc", "........",
                    "........"),
+    "mag_boots": ("..ll....", "..lm....", "..lm....", "..llll..", ".dllllm.", ".dddddd.", ".rr..rr.",
+                  "........"),
+    "manoeuvring_thruster": ("O......O", ".o....o.", "..lwwl..", "..wmml..", "..wmml..", "..lllm..", ".o....o.",
+                             "O......O"),
+    "rad_gauge": ("..mmmm..", ".mYkkYm.", "mYYkkYYm", "mkkwwkkm", "mkkYYkkm", ".mkYYkm.", "..mmmm..",
+                  "........"),
     "unknown": ("........", "..llll..", ".l....l.", ".....l..", "....l...", "........", "....l...",
                 "........"),
 }

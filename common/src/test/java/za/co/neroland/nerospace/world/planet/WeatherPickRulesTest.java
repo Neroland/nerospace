@@ -26,7 +26,7 @@ class WeatherPickRulesTest {
         assertEquals(List.of(S, P), WeatherPickRules.startOrder(P, S));
         assertEquals(List.of(), WeatherPickRules.startOrder(WeatherParams.NONE, WeatherParams.NONE));
         for (PlanetDefinition planet : Planets.ALL) {
-            if (planet != Planets.EUROPA) {
+            if (planet != Planets.EUROPA && planet != Planets.ASTEROID_BELT) {
                 assertFalse(planet.secondaryWeather().hasWeather(), planet.langId());
             }
         }

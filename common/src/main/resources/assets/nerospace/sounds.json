@@ -286,5 +286,21 @@
     "sounds": [
       { "name": "minecraft:block.beacon.ambient", "type": "event", "volume": 0.45, "pitch": 1.9, "stream": true }
     ]
+  },
+  "entity.drifter.hit": {
+    "subtitle": "subtitles.nerospace.drifter.hit",
+    "sounds": [{ "name": "minecraft:block.deepslate.hit", "type": "event", "pitch": 0.7 }]
+  },
+  "entity.drifter.break": {
+    "subtitle": "subtitles.nerospace.drifter.break",
+    "sounds": [{ "name": "minecraft:block.deepslate.break", "type": "event", "pitch": 0.6 }]
+  },
+  "item.rock_harpoon.latch": {
+    "subtitle": "subtitles.nerospace.rock_harpoon.latch",
+    "sounds": [{ "name": "minecraft:block.chain.place", "type": "event", "pitch": 0.8 }]
+  },
+  "item.rock_harpoon.release": {
+    "subtitle": "subtitles.nerospace.rock_harpoon.release",
+    "sounds": [{ "name": "minecraft:block.chain.break", "type": "event", "pitch": 1.1 }]
   }
 }

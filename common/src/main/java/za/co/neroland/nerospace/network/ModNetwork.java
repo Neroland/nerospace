@@ -49,8 +49,9 @@ public final class ModNetwork {
      * and died decoding {@code nerospace:station_sync}, whose rows gained a relation byte in 2.1.
      * 1 = up to 2.1.0-beta.1, 2 = from the release after it.
      * 3 = the Pathfinder Suit payloads (suit_status, suit_toggle, suit_input, suit_pulse, suit_scan).
+     * 4 = suit_status carries the Rad Gauge reading (2.23.0).
      */
-    public static final int PROTOCOL_VERSION = 3;
+    public static final int PROTOCOL_VERSION = 4;
 
     private static final List<Clientbound<?>> CLIENTBOUND = new ArrayList<>();
     private static final List<Serverbound<?>> SERVERBOUND = new ArrayList<>();

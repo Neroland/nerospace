@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "P": "nerospace:derelict_plating",
+    "G": "minecraft:glass"
+  },
+  "pattern": [
+    "PGP",
+    "GGG",
+    "PGP"
+  ],
+  "result": {
+    "count": 5,
+    "id": "nerospace:derelict_window"
+  }
+}

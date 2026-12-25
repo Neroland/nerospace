@@ -57,6 +57,8 @@
     "nerospace:callisto_ice",
     "nerospace:crater_regolith",
     "nerospace:callisto_rock",
-    "nerospace:crater_bricks"
+    "nerospace:crater_bricks",
+    "nerospace:shield_panel",
+    "nerospace:drive_core"
   ]
 }

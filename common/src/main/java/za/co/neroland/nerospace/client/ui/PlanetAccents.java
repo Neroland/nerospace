@@ -87,6 +87,9 @@ public final class PlanetAccents {
         if (d.equals(ModDimensions.CALLISTO_LEVEL)) {
             return new int[] { 0xFFA08060, 0xFF4A3828 };
         }
+        if (d.equals(ModDimensions.ASTEROID_BELT_LEVEL)) {
+            return new int[] { 0xFFD8A858, 0xFF3A322C };
+        }
         return new int[] { HOME, HOME_DARK };
     }
 }

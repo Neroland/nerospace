@@ -1,5 +1,5 @@
 {
-  "buildings": ["nerospace:spaceport_2", "nerospace:spaceport_3"],
+  "buildings": ["nerospace:spaceport_2"],
   "machines": [
     {
       "block": "nerospace:fuel_tank",

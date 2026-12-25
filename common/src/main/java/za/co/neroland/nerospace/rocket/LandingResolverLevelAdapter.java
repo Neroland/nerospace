@@ -30,6 +30,8 @@ import za.co.neroland.nerospace.world.TerraformOverlayState;
 import za.co.neroland.nerospace.world.planet.PlanetDefinition;
 import za.co.neroland.nerospace.world.planet.Planets;
 import za.co.neroland.nerospace.world.station.StationAccess;
+import za.co.neroland.nerospace.world.planet.belt.BeltSun;
+import za.co.neroland.nerospace.world.planet.belt.BeltWaystation;
 
 /**
  * The level side of {@link LandingResolver}: builds the {@link LandingContext} snapshot from the
@@ -67,6 +69,8 @@ public final class LandingResolverLevelAdapter {
         TALLY.clear();
         if (isStation(flight.destination()) && flight.stationCentre() != null) {
             ensureStation(level, flight.stationSlot(), flight.stationCentre());
+        } else if (BeltSun.isBelt(level.dimension())) {
+            BeltWaystation.ensure(level);
         }
         LandingDecision decision = LandingResolver.resolve(gather(level, flight, excluded));
         lastLandingChunks = TALLY.size();
@@ -178,7 +182,8 @@ public final class LandingResolverLevelAdapter {
                     anchor, excluded, known);
             pads.addAll(LandingCandidates.plan(nodes, plan, i -> candidate(level, registry, registered.get(i))));
         }
-        int voidFloorY = station.isPresent() ? StationRegistry.PLATFORM_Y : level.getMinY();
+        int voidFloorY = station.isPresent() ? StationRegistry.PLATFORM_Y
+                : BeltSun.isBelt(level.dimension()) ? BeltWaystation.CENTRE.getY() : level.getMinY();
         return new LandingContext(destId, flight.explicitPad(), pads, returnSite, flight.originPadName(),
                 flight.originRegistered(), anchor, station, new LevelSampler(level, flight.rider(), voidFloorY),
                 excluded);

@@ -17,13 +17,16 @@ Energy costs below are at the default `suit.energyUseMultiplier` of 1. A server 
 | Kinetic Shield | chest | Mk III | Absorbs up to 4 damage a hit from mobs, players, projectiles and blasts, 400 FE a point. Off while the chest is breached. |
 | Jump-Jet | chest | Mk III | Hover upward in short bursts, 40 FE a tick. Heat-limited. Always on. |
 | Flight Harness | chest | Mk IV | Sustained flight, after deep space. Cannot be fitted with the Jump-Jet. Always on. |
+| Manoeuvring Thruster | chest | Mk I | Steers you through weak gravity: sprint pushes you where you look, jump up, sneak down. 10 FE a tick. |
 | Night Visor | helmet | Mk I | Night vision, 1 FE a tick. |
 | Ore Scanner | helmet | Mk II | Fire it with the Ore Scanner key (B by default) or from the Suit Panel: 500 FE, then a cooldown. Outlines world-generated ore near you through walls, coloured by ore, for 10 seconds and names the nearest one on the action bar. Not chests, not blocks you placed. |
+| Rad Gauge | helmet | Mk I | Shows the radiation around you, and in the Asteroid Belt whether you stand in the sun or in shadow. No energy. |
 | Spore Filter | helmet | Mk I | Keeps out the Greenxertz spore bloom with just the helmet on. It is the only module that works without the rest of the suit. No energy. |
 | Stride Servos | legs | Mk II | Walk and sprint 20% faster. 4 FE a tick while sprinting. |
 | Leap Servos | legs | Mk II | Jumps go 1.5 blocks higher at any gravity, 200 FE a jump. |
 | Shock Absorbers | boots | Mk I | Half fall damage each, none with two. 50 FE per heart absorbed. |
 | Glide Fins | boots | Mk II | Slow fall once you start falling. Hold sneak to drop. No energy. |
+| Mag Boots | boots | Mk I | Hold you to the ground where gravity is weak, so you walk instead of floating. 2 FE a tick while they hold. |
 
 "From" is the lowest frame of the piece the module is fitted to. "Two copies" means two of that module can sit in the same piece; every other module fits once. How many modules a piece holds depends on its frame: one at Mk I, two at Mk II and Mk III (three in a Mk III chest), three at Mk IV.
 
@@ -83,6 +86,21 @@ Each switched-on Shock Absorber takes half of your fall damage, and two take all
 
 Once you have fallen more than a block, the fins give you slow falling. Hold sneak to drop normally. They stay shut in water, while you fly in creative and while a jet or the harness is flying you. No energy.
 
+## Mag Boots
+
+Below half of Earth's gravity, Mag Boots pull you down to the block under your feet (up to two blocks away) and let you walk and jump as on a planet. They
+cost 2 FE a tick while they hold you.
+
+## Manoeuvring Thruster
+
+Off the ground, hold **sprint** to push yourself where you look, **jump** to rise and **sneak** to sink. It costs 10 FE a
+tick, and you keep drifting when you let go. It works only below half of Earth's gravity, such as in the
+[Asteroid Belt](Asteroid-Belt), on the [Moon](Luna) or at an [Orbital Station](Orbital-Stations).
+
+## Rad Gauge
+
+Shows the radiation level where you stand. In the Asteroid Belt it also tells you whether a rock is shading you.
+
 ## Energy reserve
 
 When the chest carries a Jump-Jet or Flight Harness, the last 3% of the battery (`suit.flight.failsafeReservePercent`) is kept for a controlled descent: no other module may draw it. Without a flight module the other modules can run the battery flat. Breathing and hazard shielding never use energy.
@@ -126,8 +144,11 @@ Every module, weave and plating is crafted at a crafting table. A recipe unlocks
 | Leap Servos | `C`, Slime Ball, `C` over `N _ N` |
 | Shock Absorbers | `N _ N` over `_ N _` |
 | Glide Fins | Phantom Membrane, gap, Phantom Membrane over `C N C` |
+| Mag Boots | `F _ F` over `N`, Block of Redstone, `N` (`F` = Ferronickel Ingot) |
+| Manoeuvring Thruster | `T F T` over `F`, Blaze Powder, `F` over `I _ I` (`I` = Iridium Ingot) |
+| Rad Gauge | `F` over Glass Pane, Quartz, Glass Pane over `R` |
 
-The Hardpoint is registered and does nothing. It is not crafted and does not appear in the creative tab. Later milestones add an EVA thruster, mag clamps, a tool link and a pressure lining as more of these modules, not as new armour.
+The Hardpoint is registered and does nothing. It is not crafted and does not appear in the creative tab. 
 
 ## Flight
 

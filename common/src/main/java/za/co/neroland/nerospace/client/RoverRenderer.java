@@ -88,7 +88,7 @@ public class RoverRenderer extends EntityRenderer<RoverEntity, RoverRenderState>
         /*int light = this.light();
         *///?}
         //? if >=26.3 {
-        collector.order(0).submitModel(this.hull, state, poseStack, this.hull.renderType(TEXTURE), light, OverlayTexture.NO_OVERLAY, -1);
+        collector.order(0).submitModel(this.hull, state, poseStack, this.hull.renderType(TEXTURE), light, OverlayTexture.NO_OVERLAY, state.outlineColor);
         //?} else {
         /*collector.order(0).submitModel(this.hull, state, poseStack, this.hull.renderType(TEXTURE),
                 light, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
@@ -96,7 +96,7 @@ public class RoverRenderer extends EntityRenderer<RoverEntity, RoverRenderState>
         if (state.lit) {
             this.glow.setupAnim(state);
             //? if >=26.3 {
-            collector.order(1).submitModel(this.glow, state, poseStack, this.glow.renderType(GLOW), FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+            collector.order(1).submitModel(this.glow, state, poseStack, this.glow.renderType(GLOW), FULL_BRIGHT, OverlayTexture.NO_OVERLAY, state.outlineColor);
             //?} else {
             /*collector.order(1).submitModel(this.glow, state, poseStack, this.glow.renderType(GLOW),
                     FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1, null, 0, null);

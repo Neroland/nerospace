@@ -143,7 +143,9 @@ class GuiAssetsTest {
             "hud.nerospace.weather.band_storm", "hud.nerospace.weather.ring_snow",
             "hud.nerospace.weather.ice_squall", "hud.nerospace.weather.dark_storm",
             "hud.nerospace.weather.nitrogen_snow", "hud.nerospace.weather.rad_belt",
-            "hud.nerospace.weather.crater_dust");
+            "hud.nerospace.weather.crater_dust",
+            "gui.nerospace.star_guide.chapter.asteroid_belt", "gui.nerospace.star_guide.rail.asteroid_belt",
+            "hud.nerospace.weather.solar_storm", "hud.nerospace.weather.debris_stream");
 
     static List<String> usedKeys() {
         List<String> keys = new ArrayList<>(List.of(

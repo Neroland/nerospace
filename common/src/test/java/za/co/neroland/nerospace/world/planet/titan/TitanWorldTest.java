@@ -84,9 +84,9 @@ class TitanWorldTest {
     @DisplayName("appended after Europa in the planet list, the public API, the destinations and Tier 4")
     void appended() {
         assertEquals(Planets.EUROPA, Planets.ALL.get(Planets.ALL.indexOf(Planets.TITAN) - 1));
-        assertEquals(Planets.CALLISTO, Planets.ALL.get(Planets.ALL.size() - 1));
+        assertEquals(Planets.ASTEROID_BELT, Planets.ALL.get(Planets.ALL.size() - 1));
         List<?> api = NerospacePlanets.all();
-        assertEquals(NerospacePlanets.CALLISTO, api.get(api.size() - 1));
+        assertEquals(NerospacePlanets.ASTEROID_BELT, api.get(api.size() - 1));
         assertEquals(NerospacePlanets.TITAN, api.get(8));
         assertEquals(9, Destinations.TITAN);
         assertEquals(Destinations.TITAN, Destinations.indexOf(ModDimensions.TITAN_LEVEL));

@@ -131,6 +131,10 @@ public final class GallerySkyStates {
         t.put("pluto", with(day(), face("nitrogen_snow", NIGHT, Weather.START, 90.0F, -20.0F, "nitrogen_snow")));
         t.put("ganymede", with(day(), face("rad_belt", NOON, Weather.START, 10.0F, -42.0F, "rad_belt")));
         t.put("callisto", with(day(), face("crater_dust", NOON, Weather.START, 180.0F, -8.0F, "crater_dust")));
+        // The belt's sun never moves: every hour shows the same sky. Then the open field and its two kinds of weather.
+        t.put("asteroid_belt", with(day(), face("rock_field", NOON, Weather.CLEAR, 90.0F, -12.0F, "rock_field"),
+                face("solar_storm", NOON, Weather.START, 90.0F, -20.0F, "solar_storm"),
+                face("debris_stream", NOON, Weather.START_SECONDARY, 180.0F, -8.0F, "debris_stream")));
         TABLE = Collections.unmodifiableMap(t);
     }
 

@@ -8,10 +8,12 @@ import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.ItemStack;
 
+import za.co.neroland.nerolandcore.radiation.Radiation;
 import za.co.neroland.nerospace.config.NerospaceConfig;
 import za.co.neroland.nerospace.network.ModNetwork;
 import za.co.neroland.nerospace.network.SuitStatusPayload;
 import za.co.neroland.nerospace.world.gravity.GravityManager;
+import za.co.neroland.nerospace.world.planet.belt.BeltSun;
 
 /**
  * Sends the worn chest's live readings to its wearer for the HUD: at most every {@link #PERIOD} ticks (4 Hz) and
@@ -89,9 +91,21 @@ public final class SuitStatusSync {
             flags |= SuitStatusPayload.FLAG_GROUNDED;
         }
         ServerLevel level = player.level();
+        int radiation = 0;
+        if (SuitModuleMath.activeCount(SuitModules.active(player, SuitPiece.HELMET), SuitIds.RAD_GAUGE) > 0) {
+            flags |= SuitStatusPayload.FLAG_GAUGE;
+            // Through Core, so another mod's radiation shows on the same gauge.
+            radiation = Radiation.levelAt(level, player.blockPosition());
+            if (BeltSun.isBelt(level.dimension()) && BeltSun.shaded(level, player.blockPosition())) {
+                flags |= SuitStatusPayload.FLAG_SHADED;
+            }
+        }
+        if (SuitModules.magBooted(player)) {
+            flags |= SuitStatusPayload.FLAG_MAG;
+        }
         int gravity = gravityHundredths(GravityManager.factorAt(level, player.blockPosition()));
         return new SuitStatusPayload(Math.max(0, Math.min(energy, capacity)), capacity, rcs, heat, mode, flags,
-                gravity);
+                gravity, radiation);
     }
 
     /** Gravity factor as whole hundredths, clamped so a wild override cannot overflow the VarInt. */

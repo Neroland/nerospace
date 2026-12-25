@@ -1,0 +1,50 @@
+{
+  "attributes": {
+    "minecraft:gameplay/natural_mob_spawns": {
+      "argument": {
+        "spawn_costs": {},
+        "spawns_by_category": {
+          "ambient": [],
+          "axolotls": [],
+          "creature": [],
+          "misc": [],
+          "monster": [],
+          "underground_water_creature": [],
+          "water_ambient": [],
+          "water_creature": []
+        }
+      },
+      "modifier": "overlay"
+    },
+    "minecraft:visual/water_fog_color": "#0A0A10"
+  },
+  "carvers": [],
+  "downfall": 0.0,
+  "effects": {
+    "foliage_color": "#9FC4D6",
+    "grass_color": "#9FC4D6",
+    "water_color": "#8FD8E8"
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [],
+    [
+      "nerospace:derelict_ship_placed"
+    ],
+    [],
+    [
+      "nerospace:asteroid_chondrite_placed",
+      "nerospace:asteroid_ferronickel_placed",
+      "nerospace:asteroid_iridium_placed",
+      "nerospace:icy_drift_volatile_ice_placed"
+    ],
+    [],
+    [],
+    [],
+    []
+  ],
+  "has_precipitation": false,
+  "temperature": -0.5
+}

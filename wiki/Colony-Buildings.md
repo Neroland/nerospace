@@ -102,7 +102,7 @@ by Void Crystal Blocks.
 | --- | --- | --- | --- |
 | Spaceport | 11 × 13 | Settled | A landing apron with a 3 × 3 crew pad ringed in nerosium, and light masts |
 | Spaceport II | 19 × 15 | Growing | A [Fuel Tank](Fuel-Tank) beside the crew pad; a separate 3 × 3 cargo bay with a [Cargo Pad](Cargo-Pad) at its centre and its own Fuel Tank; a roofed fuel depot with two more Fuel Tanks |
-| Spaceport III | 21 × 19 | Thriving | The crew pad grows to 5 × 5 with a [Launch Gantry](Launch-Gantry) on its north edge; a control tower with a truss climb to a glazed cab; light masts and a blast wall |
+| Spaceport III | 21 × 19 | Thriving | The crew pad grows to 5 × 5 with a [Launch Gantry](Launch-Gantry) on its north edge; a control tower with a truss climb to a glazed cab; light masts and a blast wall; a [Fuel Refinery](Fuel-Refinery) in the fuel depot (since 2.23.0) |
 
 The pads are ordinary [Rocket Launch Pad](Rocket-Launch-Pad) plates set into the floor, so they work like
 any pad you build yourself (see [Launch Pad Build Guide](Launch-Pad-Build-Guide)):
@@ -146,6 +146,10 @@ built, keeping up to 8 in each tank's slot. A tank burns a canister into 1,000 m
 has room, and nothing comes back out. Keep canisters in the colony's storage and the tanks stay full. The
 colony tends only the tanks its own Spaceport built, never one you place yourself, and never the Cargo
 Pad's hold.
+
+Since 2.23.0 Spaceport III also refines its own fuel: the Engineer keeps the depot's [Fuel Refinery](Fuel-Refinery)
+stocked with **Volatile Ice Shards** from the [Asteroid Belt](Asteroid-Belt), and the refinery fills the tanks beside
+it. It needs power, from the colony or from you.
 
 Without NeroColonies the Spaceport's files do nothing.
 

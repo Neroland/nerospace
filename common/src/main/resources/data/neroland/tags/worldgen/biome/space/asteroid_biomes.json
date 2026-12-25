@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "nerospace:asteroid_belt",
+      "required": false
+    },
+    {
+      "id": "nerospace:icy_drift",
+      "required": false
+    }
+  ]
+}

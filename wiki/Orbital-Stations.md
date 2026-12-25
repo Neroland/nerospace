@@ -35,6 +35,7 @@ and it works as before: the station goes in the next free spot and is built for 
 You do not need a charter to build a place rockets can reach. Place a **Docking Ring** anywhere in the station
 dimension **outside every station's claim** (and away from the shared platform) and it becomes a **free dock**.
 
+- It works in the [Asteroid Belt](Asteroid-Belt) too: place a ring on any rock, or repair the dead ring on a derelict ship.
 - It shows up in a rocket's **Dock at** list, marked *free dock*, when it is within **2,048 blocks** of where that
   rocket last stood in the station dimension. A rocket that has never been to the station measures from the
   shared platform at 0,0. There is no list of every free dock on the server.

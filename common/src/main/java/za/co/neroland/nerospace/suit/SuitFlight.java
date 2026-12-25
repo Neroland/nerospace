@@ -3,6 +3,7 @@ package za.co.neroland.nerospace.suit;
 import java.util.Map;
 import java.util.WeakHashMap;
 
+import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
@@ -127,10 +128,43 @@ public final class SuitFlight {
             player.setDeltaMovement(0, step.vy(), 0);
             player.fallDistance = 0;
             MovementAllowance.activate(player, 0.2D, false);
-        } else {
+        } else if (!thrust(player, live, loadout, full && !breached, capacity, gravity, jump, sneak, sprint)) {
             MovementAllowance.clear(player);
         }
         passive(player, chest, loadout, live, full && !breached);
+    }
+
+    /**
+     * Manoeuvring Thruster: off the ground in low gravity, jump pushes up, sneak down and sprint the way the wearer
+     * looks. A steady push, not a hover: letting go leaves the wearer drifting. Open to every frame from the start.
+     *
+     * @return whether it pushed this tick (and so holds the movement grant)
+     */
+    private static boolean thrust(ServerPlayer player, Live live, SuitLoadout loadout, boolean working, int capacity,
+            double gravity, boolean jump, boolean sneak, boolean sprint) {
+        if (!working || player.onGround() || player.isInWater() || player.isPassenger()
+                || player.getAbilities().flying || live.mode != Mode.GROUNDED || !(jump || sneak || sprint)
+                || !SuitModuleMath.lowGravity(gravity)
+                || SuitModuleMath.activeCount(loadout, SuitIds.MANOEUVRING_THRUSTER) < 1 || !flightAllowed(player)) {
+            return false;
+        }
+        int cost = SuitEnergyMath.cost(SuitEnergyMath.THRUSTER_PER_TICK, NerospaceConfig.suitEnergyUseMultiplier());
+        int floor = loadout.hasModule(SuitIds.JUMP_JET) || loadout.hasModule(SuitIds.FLIGHT_HARNESS)
+                ? SuitEnergyMath.reserve(capacity, NerospaceConfig.suitFlightReservePercent()) : 0;
+        if (!SuitModuleMath.canDraw(live.energy, cost, floor)) {
+            return false;
+        }
+        Vec3 look = player.getLookAngle();
+        double[] push = SuitModuleMath.thrust(look.x, look.y, look.z, jump, sneak, sprint);
+        if (push == null) {
+            return false;
+        }
+        live.energy -= cost;
+        player.setDeltaMovement(push[0], push[1], push[2]);
+        player.connection.send(new ClientboundSetEntityMotionPacket(player));
+        player.fallDistance = 0;
+        MovementAllowance.activate(player, SuitModuleMath.THRUST_SPEED * 1.6D, false);
+        return true;
     }
 
     private static void passive(ServerPlayer player, ItemStack chest, SuitLoadout loadout, Live live, boolean active) {

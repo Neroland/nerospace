@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "building",
+  "key": {
+    "F": "#c:ingots/ferronickel",
+    "R": "nerospace:asteroid_rock",
+    "G": "#c:ingots/gold"
+  },
+  "pattern": [
+    "FRF",
+    "RGR",
+    "FRF"
+  ],
+  "result": {
+    "count": 4,
+    "id": "nerospace:shield_panel"
+  }
+}

@@ -32,6 +32,16 @@ public final class ClientSuit {
         return (status.flags() & SuitStatusPayload.FLAG_SUIT) != 0;
     }
 
+    /** Whether a switched-on Rad Gauge is worn. */
+    public static boolean gauge() {
+        return (status.flags() & SuitStatusPayload.FLAG_GAUGE) != 0;
+    }
+
+    /** Whether Mag Boots hold the wearer to the ground. */
+    public static boolean magBooted() {
+        return (status.flags() & SuitStatusPayload.FLAG_MAG) != 0;
+    }
+
     /** Stored energy as a fraction of capacity, 0..1 (0 with no capacity). */
     public static float energyFraction() {
         SuitStatusPayload s = status;

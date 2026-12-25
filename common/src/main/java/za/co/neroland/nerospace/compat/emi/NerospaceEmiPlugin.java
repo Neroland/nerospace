@@ -55,7 +55,8 @@ public class NerospaceEmiPlugin implements EmiPlugin {
             registry.addRecipe(new GrindingEmiRecipe(grinding));
         }
         registry.addRecipe(new GrindingEmiRecipe(GrinderRecipes.meteor()));
-        registry.addRecipe(new RefiningEmiRecipe());
+        registry.addRecipe(RefiningEmiRecipe.standard());
+        registry.addRecipe(RefiningEmiRecipe.volatileIce());
         for (ItemStack fuel : CombustionGeneratorBlockEntity.knownFuels()) {
             registry.addRecipe(new CombustionFuelEmiRecipe(fuel, CombustionGeneratorBlockEntity.fuelValue(fuel)));
         }

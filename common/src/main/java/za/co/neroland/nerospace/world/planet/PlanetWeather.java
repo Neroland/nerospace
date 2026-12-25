@@ -19,6 +19,7 @@ import za.co.neroland.nerospace.config.NerospaceConfig;
 import za.co.neroland.nerospace.network.ModNetwork;
 import za.co.neroland.nerospace.network.PlanetWeatherPayload;
 import za.co.neroland.nerospace.world.OxygenManager;
+import za.co.neroland.nerospace.world.planet.belt.BeltSun;
 
 /**
  * Server-authoritative planet weather: one {@link WeatherMachine} per planet level, stepped
@@ -180,6 +181,10 @@ public final class PlanetWeather {
     public static boolean exposedUnsealed(ServerLevel level, BlockPos pos) {
         if (!level.hasChunkAt(pos)) {
             return false;
+        }
+        if (BeltSun.isBelt(level.dimension())) {
+            // The belt has no sky to be under: what counts is the line to its fixed sun.
+            return !BeltSun.shaded(level, pos) && !OxygenManager.isBreathableAt(level, pos);
         }
         int surface = level.getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ());
         return pos.getY() >= surface - 1 && !OxygenManager.isBreathableAt(level, pos);

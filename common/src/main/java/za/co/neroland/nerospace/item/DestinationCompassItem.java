@@ -21,6 +21,7 @@ import za.co.neroland.nerospace.telemetry.NerospaceTelemetry;
 import za.co.neroland.nerospace.registry.ModDimensions;
 import za.co.neroland.nerospace.rocket.Destinations;
 import za.co.neroland.nerospace.world.planet.nyxara.worldgen.NyxaraBand;
+import za.co.neroland.nerospace.world.planet.belt.BeltWaystation;
 
 /**
  * A creative-only travel device that teleports the holder straight to one Nerospace destination (a
@@ -63,6 +64,13 @@ public class DestinationCompassItem extends Item {
             return;
         }
 
+        if (!returning && this.destination.equals(ModDimensions.ASTEROID_BELT_LEVEL)) {
+            // The belt is void: everyone arrives at its waystation.
+            BeltWaystation.bring(dest, player);
+            arrived(player, false);
+            return;
+        }
+
         double x = player.getX();
         double z = player.getZ();
         if (!returning && this.destination.equals(ModDimensions.NYXARA_LEVEL)) {
@@ -96,6 +104,10 @@ public class DestinationCompassItem extends Item {
         }
 
         player.teleportTo(dest, x, y, z, Set.of(), player.getYRot(), player.getXRot(), true);
+        arrived(player, returning);
+    }
+
+    private void arrived(ServerPlayer player, boolean returning) {
         NerospaceTelemetry.breadcrumb("travel",
                 "compass dim=" + (returning ? "overworld" : Destinations.name(this.destination)));
         player.sendSystemMessage(returning

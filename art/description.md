@@ -1,6 +1,6 @@
 # Nerospace
 
-**Build a rocket, fuel it, and ride it off the launch pad to 17 worlds you can walk on, from grey Luna to methane-soaked Titan.** Nerospace is a Minecraft space mod with rockets and planets, and every flight starts with ore you dug up yourself.
+**Build a rocket, fuel it, and ride it off the launch pad to 18 worlds you can walk on, from grey Luna to methane-soaked Titan.** Nerospace is a Minecraft space mod with rockets and planets, and every flight starts with ore you dug up yourself.
 
 ![A purple rocket on a space station launch pad as the sun rises over Earth](https://raw.githubusercontent.com/Neroland/nerospace/main/art/gallery/nerospace_gallery_01_orbit_rocket.png)
 
@@ -10,6 +10,7 @@ You start with a pickaxe and one strange ore. From there you build machines, sew
 
 - 🚀 **Fly the rocket, don't click a portal.** Four rocket tiers, a real launch pad and a solar system map to pick your destination. Up to four players ride together, and your animals can come along on leads.
 - 🪐 **Every world feels different.** Luna, Mars, Venus, Jupiter's moons and the alien worlds Greenxertz, Cindara, Glacira and Nyxara each have their own gravity, and most have their own weather. Expect dust storms on Mars and methane rain on Titan.
+- 🪨 **Prospect the Asteroid Belt.** Drift between tumbling rocks with almost no gravity, harpoon the ones that float past, search derelict ships and take shelter from solar storms.
 - 🌧️ **Bring a dead planet to life.** Set up a Terraformer and watch bare ground turn to grass, then water, then trees, rain and livestock.
 - 👩‍🚀 **One suit that grows with you.** Upgrade your Pathfinder Suit for heat, cold and vacuum, then add a jump jet, night visor or shield.
 - 🛰️ **Found your own space station.** Name it, dock at it, add modules and invite your crew.

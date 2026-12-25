@@ -19,8 +19,11 @@ public final class SuitFlightMath {
     public record Step(Mode mode, double vx, double vy, double vz, int heat, boolean descending) {
     }
 
-    /** Gravity at or below this is zero-G and belongs to Milestone B's EVA thrusters. */
-    public static final double ZERO_G = 0.05D;
+    /**
+     * Gravity below this is true weightlessness, where suit flight and the leg and boot modules stand down. It must stay
+     * below the lightest world (the Asteroid Belt, 0.04).
+     */
+    public static final double ZERO_G = 0.02D;
 
     private SuitFlightMath() {
     }

@@ -86,7 +86,7 @@ public class FuelRefineryMenu extends AbstractContainerMenu {
                 if (!this.moveItemStackTo(raw, CATALYST_SLOT, CATALYST_SLOT + 1, false)) {
                     return ItemStack.EMPTY;
                 }
-            } else if (raw.is(Items.COAL) || raw.is(Items.CHARCOAL)) {
+            } else if (this.container.canPlaceItem(FuelRefineryBlockEntity.CARBON_SLOT, raw)) {
                 if (!this.moveItemStackTo(raw, CARBON_SLOT, CARBON_SLOT + 1, false)) {
                     return ItemStack.EMPTY;
                 }

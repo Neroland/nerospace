@@ -77,6 +77,11 @@ public final class RadiationRules {
         return level < DAMAGE_THRESHOLD ? 0.0F : (float) (level - DAMAGE_THRESHOLD + 1);
     }
 
+    /** Nerospace's 0..3 on Neroland Core's 0..100 scale: the harmful level 2 is Core's harmful 50. */
+    public static int coreReading(int effectiveLevel) {
+        return clamp(effectiveLevel) * 25;
+    }
+
     private static int clamp(int v) {
         return Math.max(0, Math.min(MAX, v));
     }

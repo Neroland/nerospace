@@ -23,7 +23,7 @@ rocket still flies to [Luna](Luna) and [Mars](Mars). Every rocket can fly home.
 | --- | --- | --- | --- |
 | **Tier 1** | Orbital Station, Luna | one pad block | Red livery, single bell, four raked fins, four landing legs, porthole cockpit |
 | **Tier 2** | Orbital Station, Luna, Greenxertz, Mars | 3×3 | Nerosium-purple livery, twin strap-on boosters, spinning radar dish, two fins |
-| **Tier 3** | Orbital Station, Luna, Greenxertz, Mars, Cindara, [Mercury](Mercury), [Callisto](Callisto) | ringed 3×3 | Gold / green livery, main bell ringed by four verniers, fold-out solar wings, scanning dish boom, panoramic canopy, long nose |
+| **Tier 3** | Orbital Station, Luna, Greenxertz, Mars, Cindara, [Mercury](Mercury), [Callisto](Callisto), [Asteroid Belt](Asteroid-Belt) | ringed 3×3 | Gold / green livery, main bell ringed by four verniers, fold-out solar wings, scanning dish boom, panoramic canopy, long nose |
 | **Tier 4** | Everything Tier 3 reaches, plus Glacira, Nyxara (after Deep Space progress), [Europa](Europa), [Titan](Titan), [Venus](Venus), [Jupiter](Jupiter), [Saturn](Saturn), [Uranus](Uranus), [Neptune](Neptune), [Pluto](Pluto), [Ganymede](Ganymede) | Heavy Launch Complex | Ice-blue livery, wide five-engine core, four boosters, grid fins, heavy legs, the tallest nose |
 
 Each tier is bigger than the last, both in geometry and in scale, so the progression reads from across

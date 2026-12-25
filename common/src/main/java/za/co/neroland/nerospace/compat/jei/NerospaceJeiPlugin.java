@@ -52,7 +52,8 @@ public class NerospaceJeiPlugin implements IModPlugin {
         List<GrinderRecipes.Grinding> grinding = new ArrayList<>(GrinderRecipes.all());
         grinding.add(GrinderRecipes.meteor());
         registration.addRecipes(GrindingCategory.TYPE, grinding);
-        registration.addRecipes(RefiningCategory.TYPE, List.of(RefiningCategory.RefiningRecipe.standard()));
+        registration.addRecipes(RefiningCategory.TYPE, List.of(RefiningCategory.RefiningRecipe.standard(),
+                RefiningCategory.RefiningRecipe.volatileIce()));
         registration.addRecipes(CombustionFuelCategory.TYPE, CombustionFuelCategory.allFuels());
     }
 

@@ -7,6 +7,35 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.23.0] - 2026-12-25
+
+### Added
+
+- **The Asteroid Belt**, a Tier 3 destination between Mars and Jupiter: floating rock in a black void, almost no gravity,
+  and a sun that never moves. Stand in a rock's shadow to take less radiation. Rockets dock at a waystation, and falling
+  out of the belt brings you back there at the cost of some suit durability.
+- Three ores to mine there: Ferronickel, Iridium and Volatile Ice, with an Icy Drift biome full of ice. They are Neroland
+  Core items, so every Nero mod can use them.
+- **Drifters**, small rocks that float past carrying metal or ice. Reel them in with the new **Rock Harpoon**, which also
+  pulls you across to larger rocks, or let the powered **Drift Catcher** collect them.
+- **Derelict ships** in three sizes, with salvage in the lockers, a Drive Core in the engine room and a dead Docking Ring
+  you can bring back to life with a Field Repair Kit.
+- Three suit modules: **Mag Boots**, the **Manoeuvring Thruster** and the **Rad Gauge**.
+- **Shield Panels**, which keep a Solar Storm's radiation off you.
+- Two kinds of belt weather: the Solar Storm and the Debris Stream (`weather.asteroid_belt.enabled`).
+- Volatile Ice Shards refine into rocket fuel without blaze powder, melt into a bucket of water and feed the Hydration
+  Module.
+- Colony Spaceport III has its own Fuel Refinery, and the colony's Engineer keeps it stocked with Volatile Ice Shards.
+- A Star Guide chapter, a gallery bay, an outpost in the Nero Mods Demo world and a wiki page for the belt.
+
+### Fixed
+
+- Minecraft 26.3 and newer: rockets, rovers and falling meteors no longer show a white outline.
+
+### Changed
+
+- Requires Neroland Core 1.38.0.
+
 ## [2.22.0] - 2026-12-25
 
 ### Added

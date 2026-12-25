@@ -141,4 +141,19 @@ class SuitModuleMathTest {
         assertEquals(1, SuitModuleMath.bearing(7, -7));
         assertEquals(7, SuitModuleMath.bearing(-7, -7));
     }
+
+    @Test
+    void magBootsAnswerWeakGravityOnly() {
+        assertTrue(SuitModuleMath.lowGravity(0.1D));
+        assertFalse(SuitModuleMath.lowGravity(0.0D));
+        assertFalse(SuitModuleMath.lowGravity(SuitModuleMath.LOW_GRAVITY));
+    }
+
+    @Test
+    void thrustHasOneSpeedAndCancels() {
+        double[] v = SuitModuleMath.thrust(1.0D, 0.0D, 0.0D, true, false, true);
+        assertEquals(SuitModuleMath.THRUST_SPEED, Math.sqrt(v[0] * v[0] + v[1] * v[1] + v[2] * v[2]), 1.0E-9);
+        assertTrue(v[0] > 0.0D && v[1] > 0.0D);
+        org.junit.jupiter.api.Assertions.assertNull(SuitModuleMath.thrust(1.0D, 0.0D, 0.0D, true, true, false));
+    }
 }

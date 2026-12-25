@@ -22,6 +22,7 @@ import za.co.neroland.nerospace.world.planet.luna.LunaPlanet;
 import za.co.neroland.nerospace.world.planet.mars.MarsPlanet;
 import za.co.neroland.nerospace.world.planet.nyxara.NyxaraPlanet;
 import za.co.neroland.nerospace.world.planet.station.StationPlanet;
+import za.co.neroland.nerospace.world.planet.belt.BeltPlanet;
 import za.co.neroland.nerospace.world.planet.callisto.CallistoPlanet;
 import za.co.neroland.nerospace.world.planet.ganymede.GanymedePlanet;
 import za.co.neroland.nerospace.world.planet.jupiter.JupiterPlanet;
@@ -59,10 +60,11 @@ public final class Planets {
     public static final PlanetDefinition PLUTO = PlutoPlanet.INSTANCE;
     public static final PlanetDefinition GANYMEDE = GanymedePlanet.INSTANCE;
     public static final PlanetDefinition CALLISTO = CallistoPlanet.INSTANCE;
+    public static final PlanetDefinition ASTEROID_BELT = BeltPlanet.INSTANCE;
 
-    /** Every planet, in the stable public order. Solar-system worlds are appended after Titan. */
+    /** Every planet, in the stable public order. Solar-system worlds are appended after Titan, then the Asteroid Belt. */
     public static final List<PlanetDefinition> ALL = List.of(GREENXERTZ, CINDARA, GLACIRA, STATION, LUNA, MARS, NYXARA,
-            EUROPA, TITAN, MERCURY, VENUS, JUPITER, SATURN, URANUS, NEPTUNE, PLUTO, GANYMEDE, CALLISTO);
+            EUROPA, TITAN, MERCURY, VENUS, JUPITER, SATURN, URANUS, NEPTUNE, PLUTO, GANYMEDE, CALLISTO, ASTEROID_BELT);
 
     private static final Map<ResourceKey<Level>, PlanetDefinition> BY_DIMENSION = new HashMap<>();
     private static final Map<Identifier, PlanetDefinition> BY_ID = new HashMap<>();

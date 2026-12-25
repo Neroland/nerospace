@@ -55,6 +55,8 @@ public final class ModCreativeTab {
                         acceptPresent(output, za.co.neroland.nerospace.world.planet.europa.EuropaContent.creativeContents());
                         acceptPresent(output, za.co.neroland.nerospace.world.planet.titan.TitanContent.creativeContents());
                         acceptPresent(output, za.co.neroland.nerospace.world.planet.solar.SolarContent.creativeContents());
+                        acceptPresent(output, za.co.neroland.nerospace.world.planet.belt.BeltContent.creativeContents());
+                        acceptPresent(output, za.co.neroland.nerospace.world.planet.belt.DerelictContent.creativeContents());
                     })
                     .build());
 

@@ -2,7 +2,7 @@ package za.co.neroland.nerospace.rocket;
 
 /**
  * Splits a destination bitmask across two {@code ContainerData} shorts. Each short is signed and must stay in
- * {@code 0..32767}, so one slot holds bits 0–14 and the next holds bits 15–29. Indices 0–18 (Home through Callisto)
+ * {@code 0..32767}, so one slot holds bits 0–14 and the next holds bits 15–29. Indices 0–19 (Home through the Asteroid Belt)
  * need both halves; the join is what menus and screens read.
  */
 public final class MaskBits {

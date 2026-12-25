@@ -37,6 +37,9 @@ public final class StarGuideGrants {
             Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "terraformed_ground");
     public static final Identifier LIVING_WORLD_GATE =
             Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "living_world");
+    /** Player-scope record gate: set foot in the Asteroid Belt. Never read for access. */
+    public static final Identifier REACHED_BELT_GATE =
+            Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, "reached_belt");
 
     private StarGuideGrants() {
     }
@@ -54,6 +57,9 @@ public final class StarGuideGrants {
         if (stage >= 3) {
             grant(player, "guide/living_world");
             ProgressionGates.open(player, LIVING_WORLD_GATE);
+        }
+        if (player.level().dimension() == za.co.neroland.nerospace.registry.ModDimensions.ASTEROID_BELT_LEVEL) {
+            ProgressionGates.open(player, REACHED_BELT_GATE);
         }
         driveCoreGates(player, stage);
         WorldsProgress.tick(player, Math.max(stage, Services.PLATFORM.isTerraformed(chunk) ? 1 : 0));

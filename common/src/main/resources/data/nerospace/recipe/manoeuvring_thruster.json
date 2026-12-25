@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "T": "#c:ingots/titanium",
+    "F": "#c:ingots/ferronickel",
+    "B": "minecraft:blaze_powder",
+    "I": "#c:ingots/iridium"
+  },
+  "pattern": [
+    "TFT",
+    "FBF",
+    "I I"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:manoeuvring_thruster"
+  }
+}

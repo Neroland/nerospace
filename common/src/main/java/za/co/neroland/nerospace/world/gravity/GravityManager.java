@@ -33,6 +33,7 @@ import za.co.neroland.nerospace.config.NerospaceConfig;
 import za.co.neroland.nerospace.platform.Services;
 import za.co.neroland.nerospace.registry.ModTags;
 import za.co.neroland.nerospace.world.planet.PlanetDefinition;
+import za.co.neroland.nerospace.suit.SuitModules;
 import za.co.neroland.nerospace.world.planet.Planets;
 
 /**
@@ -173,7 +174,7 @@ public final class GravityManager {
                     if (!level.hasChunkAt(pos)) {
                         continue;
                     }
-                    applyToLiving(living, factorAt(level, pos));
+                    applyToLiving(living, livingFactor(living, level, pos));
                 }
             }
             //?} else {
@@ -184,7 +185,7 @@ public final class GravityManager {
                             || !level.hasChunkAt(pos)) {
                         continue;
                     }
-                    applyCorrection(living, factorAt(level, pos));
+                    applyCorrection(living, livingFactor(living, level, pos));
                 }
             }
             *///?}
@@ -194,6 +195,22 @@ public final class GravityManager {
                 za.co.neroland.nerospace.world.planet.titan.ThickAtmosphere.tick(level);
             }
         }
+    }
+
+    /** The factor for a living entity: the place's, or normal gravity while a wearer's Mag Boots grip. */
+    private static double livingFactor(LivingEntity living, ServerLevel level, BlockPos pos) {
+        return SuitModules.magBooted(living) ? 1.0D : factorAt(level, pos);
+    }
+
+    /** Re-applies a player's gravity at once (their Mag Boots caught or let go) instead of at the next sweep. */
+    public static void refresh(ServerPlayer player) {
+        //? if >=1.20.5 {
+        ServerLevel level = player.level();
+        BlockPos pos = player.blockPosition();
+        if (level.hasChunkAt(pos)) {
+            applyToLiving(player, livingFactor(player, level, pos));
+        }
+        //?}
     }
 
     /**

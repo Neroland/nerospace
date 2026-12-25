@@ -11,7 +11,7 @@ Nerospace ships its planetary buildings there: for each of NeroColonies' six pla
 housing and a works chain (levels II and III, reached as upgrades of NeroColonies' own vanilla-built
 level I), a farm (levels I to III) and a landmark, all built from that planet's own blocks. It also ships the
 Terraforming Spire (a wonder in four phases) and the Spaceport (three levels any colony type may build), plus the
-Spaceport's tending file under ``data/nerospace/nerocolonies/tending/`` (the colony keeps its Fuel Tanks stocked with
+Spaceport's tending files under ``data/nerospace/nerocolonies/tending/`` (the colony keeps its Fuel Tanks stocked with
 Rocket Fuel Canisters). Nerospace never depends on NeroColonies: these are data files, read only when NeroColonies is
 installed.
 
@@ -34,8 +34,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT_DIR = os.path.join(ROOT, "common", "src", "main", "resources", "data", "nerospace", "nerocolonies",
                        "blueprints")
 LANG = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "nerospace", "lang", "en_us.json")
-TENDING_FILE = os.path.join(ROOT, "common", "src", "main", "resources", "data", "nerospace", "nerocolonies",
-                            "tending", "spaceport.json")
+TENDING_DIR = os.path.join(ROOT, "common", "src", "main", "resources", "data", "nerospace", "nerocolonies",
+                           "tending")
 BLOCKSTATES = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "nerospace", "blockstates")
 ITEMS = os.path.join(ROOT, "common", "src", "main", "resources", "assets", "nerospace", "items")
 
@@ -1051,12 +1051,14 @@ PORT = dict(
     ground=ns("hull_plating"), wall=ns("nerosteel_block"), window=ns("hull_window"), truss=ns("truss[axis=y]"),
     stripe=ns("nerosium_block"), cyan=ns("glacite_block"), frame=core("starsteel_block"),
     trim=core("nero_alloy_block"), light=STEADY, pad=ns("rocket_launch_pad"), tank=ns("fuel_tank"),
+    refinery=ns("fuel_refinery"),
     gantry=ns("launch_gantry"), cargo=ns("cargo_pad"))
 PORT_SIZE = {1: (11, 13), 2: (19, 15), 3: (21, 19)}     # level -> (width, depth)
 PORT_SKY = 15                                          # pads and the gantry are clear (air) up to this layer
 PORT_NAMES = {1: "Spaceport", 2: "Spaceport II", 3: "Spaceport III"}
 # The block-entity blocks a Spaceport places: each keeps its cell and state on every later level.
-PORT_KEEP = {ns("fuel_tank"), ns("launch_gantry"), ns("cargo_pad")}
+PORT_REFINERY = (-6, 1, 8)                             # the plot cell (dx, y, dz) of level III's Fuel Refinery
+PORT_KEEP = {ns("fuel_tank"), ns("launch_gantry"), ns("cargo_pad"), ns("fuel_refinery")}
 
 
 def port_crew_pad(level):
@@ -1130,6 +1132,8 @@ def spaceport(level):
     if level >= 3:
         # the Launch Gantry on the 5 x 5's north ring makes it a Heavy Launch Complex
         P(PORT_GANTRY[0], 0, PORT_GANTRY[1], M["gantry"])
+        # the depot's Fuel Refinery (2.23.0) stands between its two Fuel Tanks and pumps what it makes into both
+        P(PORT_REFINERY[0], PORT_REFINERY[1], PORT_REFINERY[2], M["refinery"])
         # the control tower: a stair of truss to a glazed cab, a glacite crown with a beacon
         x0, x1, z0, z1 = -9, -5, 12, 16
         cab = 7
@@ -1167,24 +1171,30 @@ def spaceport(level):
     return b
 
 
-# --------------------------------------------------------------------------- the Spaceport's tending file
+# --------------------------------------------------------------------------- the Spaceport's tending files
 
 # NeroColonies' machine tending (1.0.0+): the colony's Engineer (or, with none at work, the colony cycle) keeps every
 # Fuel Tank the Spaceport placed stocked with Rocket Fuel Canisters from colony storage. A Fuel Tank's one item slot
 # takes canisters only, through any face, and never gives anything back (a canister is used up as it fills the tank),
 # so there is nothing to take out. The Cargo Pad is not tended: its hold is the owner's cargo and its fuel buffer is
 # fluid, and which route it flies stays the owner's choice in its screen.
-PORT_TENDED = ["spaceport_2", "spaceport_3"]           # the levels that place Fuel Tanks
+#
+# Since 2.23.0 level III also has a Fuel Refinery between the depot's tanks, tended with Volatile Ice Shards: the one
+# carbon that needs no catalyst, so a colony with ice and power makes its own fuel. A building may be named by one
+# tending file only and every block a file tends must stand in every building it names, so level III has its own file.
+PORT_TANK_RULE = {"block": ns("fuel_tank"),
+                  "fuel": [{"item": ns("rocket_fuel_canister"), "keep": 8, "reserve": 0, "face": "side"}],
+                  "budget": 16}
+PORT_REFINERY_RULE = {"block": ns("fuel_refinery"),
+                      "inputs": [{"item": core("volatile_ice_shard"), "keep": 16, "reserve": 0, "face": "side"}],
+                      "budget": 16}
 
 
 def port_tending():
+    """Tending file name -> its content."""
     return {
-        "buildings": ["nerospace:" + bid for bid in PORT_TENDED],
-        "machines": [
-            {"block": ns("fuel_tank"),
-             "fuel": [{"item": ns("rocket_fuel_canister"), "keep": 8, "reserve": 0, "face": "side"}],
-             "budget": 16},
-        ],
+        "spaceport": {"buildings": [ns("spaceport_2")], "machines": [PORT_TANK_RULE]},
+        "spaceport_3": {"buildings": [ns("spaceport_3")], "machines": [PORT_TANK_RULE, PORT_REFINERY_RULE]},
     }
 
 
@@ -1209,17 +1219,17 @@ def dumps_tending(doc):
     return "\n".join(out) + "\n"
 
 
-def check_port_tending(doc, docs):
-    """The tending file names exactly the Spaceport levels that place Fuel Tanks, and every machine it tends is
-    placed by every building it names."""
+def check_port_tending(files, docs):
+    """The tending files name exactly the Spaceport levels that place Fuel Tanks, each once, and every machine a file
+    tends is placed by every building it names."""
     problems = []
     placing = sorted(bid for bid in docs if bid.startswith("spaceport_")
                      and any(block_id(s) == ns("fuel_tank") for s in docs[bid]["palette"].values()))
-    named = sorted(b.split(":", 1)[1] for b in doc["buildings"])
+    named = sorted(b.split(":", 1)[1] for doc in files.values() for b in doc["buildings"])
     if named != placing:
         problems.append("tending names %s, but the Fuel Tanks stand in %s" % (named, placing))
-    for rule in doc["machines"]:
-        for bid in named:
+    for doc, rule in [(doc, rule) for doc in files.values() for rule in doc["machines"]]:
+        for bid in [b.split(":", 1)[1] for b in doc["buildings"]]:
             if bid not in docs or not any(block_id(s) == rule["block"] for s in docs[bid]["palette"].values()):
                 problems.append("tending machine %s is not placed by %s" % (rule["block"], bid))
         if not (rule.get("inputs") or rule.get("fuel") or rule.get("outputs")):
@@ -1300,7 +1310,7 @@ TIER_ONE = {"nerocolonies:planetary/" + h: "nerospace:%s_2" % h
 
 EXACT_PREFIX = ("nerocolonies:",)
 EXACT = {ns("void_crystal"), core("void_crystal_block"), ns("glowcap_block"), ns("hydroponics_tray"), ns("nyx_prism"),
-         ns("rocket_launch_pad"), ns("fuel_tank"), ns("launch_gantry"), ns("cargo_pad")}
+         ns("rocket_launch_pad"), ns("fuel_tank"), ns("launch_gantry"), ns("cargo_pad"), ns("fuel_refinery")}
 
 
 def block_id(state):
@@ -1761,11 +1771,12 @@ def main(argv):
         raise SystemExit("expected %d blueprints, built %d" % (EXPECTED, len(built)))
     drift = 0
     tend = port_tending()
-    tend_text = dumps_tending(tend)
+    tend_paths = {os.path.join(TENDING_DIR, name + ".json"): dumps_tending(doc) for name, doc in tend.items()}
     if check_only:
-        if not os.path.exists(TENDING_FILE) or open(TENDING_FILE, encoding="utf-8").read() != tend_text:
-            print("DRIFT tending/spaceport")
-            drift += 1
+        for path, text in tend_paths.items():
+            if not os.path.exists(path) or open(path, encoding="utf-8").read() != text:
+                print("DRIFT tending/%s" % os.path.basename(path)[:-5])
+                drift += 1
         for bid, doc in built.items():
             path = os.path.join(OUT_DIR, bid + ".json")
             if not os.path.exists(path) or open(path, encoding="utf-8").read() != dumps(doc):
@@ -1783,11 +1794,12 @@ def main(argv):
         for bid, doc in built.items():
             with open(os.path.join(OUT_DIR, bid + ".json"), "w", encoding="utf-8", newline="\n") as f:
                 f.write(dumps(doc))
-        os.makedirs(os.path.dirname(TENDING_FILE), exist_ok=True)
-        with open(TENDING_FILE, "w", encoding="utf-8", newline="\n") as f:
-            f.write(tend_text)
-        print("wrote %d blueprints to %s and the tending file %s" % (len(built), os.path.relpath(OUT_DIR, ROOT),
-                                                                   os.path.relpath(TENDING_FILE, ROOT)))
+        os.makedirs(TENDING_DIR, exist_ok=True)
+        for path, text in tend_paths.items():
+            with open(path, "w", encoding="utf-8", newline="\n") as f:
+                f.write(text)
+        print("wrote %d blueprints to %s and %d tending files" % (len(built), os.path.relpath(OUT_DIR, ROOT),
+                                                                  len(tend_paths)))
     lang = load_lang()
     missing = {k: v for k, v in names.items() if lang.get(k) != v}
     for k, v in sorted(missing.items()):

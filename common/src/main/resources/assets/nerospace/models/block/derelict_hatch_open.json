@@ -1,0 +1,378 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "nerospace:block/derelict_hatch_edge",
+    "face": "nerospace:block/derelict_hatch",
+    "edge": "nerospace:block/derelict_hatch_edge"
+  },
+  "elements": [
+    {
+      "name": "jamb_west",
+      "from": [
+        0,
+        0,
+        5
+      ],
+      "to": [
+        2,
+        16,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#face",
+          "uv": [
+            14,
+            0,
+            16,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#face",
+          "uv": [
+            0,
+            0,
+            2,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#edge",
+          "uv": [
+            5,
+            0,
+            11,
+            16
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#edge",
+          "uv": [
+            5,
+            0,
+            11,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#edge",
+          "uv": [
+            5,
+            0,
+            11,
+            2
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#edge",
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "jamb_east",
+      "from": [
+        14,
+        0,
+        5
+      ],
+      "to": [
+        16,
+        16,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#face",
+          "uv": [
+            0,
+            0,
+            2,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#face",
+          "uv": [
+            14,
+            0,
+            16,
+            16
+          ]
+        },
+        "west": {
+          "texture": "#edge",
+          "uv": [
+            5,
+            0,
+            11,
+            16
+          ]
+        },
+        "east": {
+          "texture": "#edge",
+          "uv": [
+            5,
+            0,
+            11,
+            16
+          ],
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#edge",
+          "uv": [
+            5,
+            0,
+            11,
+            2
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#edge",
+          "uv": [
+            5,
+            14,
+            11,
+            16
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "sill",
+      "from": [
+        2,
+        0,
+        5
+      ],
+      "to": [
+        14,
+        1,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#face",
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ]
+        },
+        "south": {
+          "texture": "#face",
+          "uv": [
+            2,
+            15,
+            14,
+            16
+          ]
+        },
+        "up": {
+          "texture": "#edge",
+          "uv": [
+            2,
+            5,
+            14,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#edge",
+          "uv": [
+            2,
+            5,
+            14,
+            11
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "lintel",
+      "from": [
+        2,
+        15,
+        5
+      ],
+      "to": [
+        14,
+        16,
+        11
+      ],
+      "faces": {
+        "north": {
+          "texture": "#face",
+          "uv": [
+            2,
+            0,
+            14,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#face",
+          "uv": [
+            2,
+            0,
+            14,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#edge",
+          "uv": [
+            2,
+            5,
+            14,
+            11
+          ],
+          "cullface": "up"
+        },
+        "down": {
+          "texture": "#edge",
+          "uv": [
+            2,
+            5,
+            14,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "leaf_west",
+      "from": [
+        2,
+        1,
+        7
+      ],
+      "to": [
+        3,
+        15,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#face",
+          "uv": [
+            8,
+            1,
+            9,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#face",
+          "uv": [
+            7,
+            1,
+            8,
+            15
+          ]
+        },
+        "east": {
+          "texture": "#edge",
+          "uv": [
+            7,
+            1,
+            9,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#edge",
+          "uv": [
+            6,
+            0,
+            7,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#edge",
+          "uv": [
+            6,
+            0,
+            7,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "name": "leaf_east",
+      "from": [
+        13,
+        1,
+        7
+      ],
+      "to": [
+        14,
+        15,
+        9
+      ],
+      "faces": {
+        "north": {
+          "texture": "#face",
+          "uv": [
+            7,
+            1,
+            8,
+            15
+          ]
+        },
+        "south": {
+          "texture": "#face",
+          "uv": [
+            8,
+            1,
+            9,
+            15
+          ]
+        },
+        "west": {
+          "texture": "#edge",
+          "uv": [
+            7,
+            1,
+            9,
+            15
+          ]
+        },
+        "up": {
+          "texture": "#edge",
+          "uv": [
+            9,
+            0,
+            10,
+            2
+          ]
+        },
+        "down": {
+          "texture": "#edge",
+          "uv": [
+            9,
+            0,
+            10,
+            2
+          ]
+        }
+      }
+    }
+  ]
+}

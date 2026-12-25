@@ -20,10 +20,10 @@ public final class SuitDisplay {
         List<String> rad = List.of(SuitIds.RAD_LINING);
         switch (frame) {
             case MK1 -> dress(stand, frame, "", none,
-                    List.of(SuitIds.NIGHT_VISOR), List.of(SuitIds.LIFE_SUPPORT_TANK),
-                    List.of(), List.of(SuitIds.SHOCK_ABSORBERS));
+                    List.of(SuitIds.NIGHT_VISOR), List.of(SuitIds.MANOEUVRING_THRUSTER),
+                    List.of(), List.of(SuitIds.MAG_BOOTS));
             case MK2 -> dress(stand, frame, SuitIds.THERMAL_WEAVE, rad,
-                    List.of(SuitIds.SURVEY_SCANNER, SuitIds.NIGHT_VISOR),
+                    List.of(SuitIds.SURVEY_SCANNER, SuitIds.RAD_GAUGE),
                     List.of(SuitIds.O2_RECLAIMER, SuitIds.POWER_CELL),
                     List.of(SuitIds.STRIDE_SERVOS), List.of(SuitIds.SHOCK_ABSORBERS));
             case MK3 -> dress(stand, frame, SuitIds.CRYO_WEAVE, rad,

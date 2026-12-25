@@ -24,7 +24,9 @@ public enum WeatherEvent {
     DARK_STORM,
     NITROGEN_SNOW,
     RAD_BELT,
-    CRATER_DUST;
+    CRATER_DUST,
+    /** 2.23.0: a stream of fast drifters through the Asteroid Belt. */
+    DEBRIS_STREAM;
 
     public static WeatherEvent byName(String name) {
         if (name != null) {

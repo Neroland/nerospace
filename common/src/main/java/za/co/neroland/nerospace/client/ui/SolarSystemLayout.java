@@ -57,6 +57,7 @@ public final class SolarSystemLayout {
             moon(Destinations.STATION, Destinations.HOME, 11, 45, "station"),
             planet(Destinations.MARS, 3, 290, 8, "mars"),
             planet(Destinations.GREENXERTZ, 4, 248, 10, "greenxertz"),
+            planet(Destinations.ASTEROID_BELT, 4, 16, 8, "asteroid_belt"),
             planet(Destinations.JUPITER, 5, 66, 14, "jupiter"),
             moon(Destinations.EUROPA, Destinations.JUPITER, 13, 55, "europa"),
             moon(Destinations.GANYMEDE, Destinations.JUPITER, 13, 305, "ganymede"),

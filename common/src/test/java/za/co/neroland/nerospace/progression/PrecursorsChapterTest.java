@@ -56,7 +56,7 @@ class PrecursorsChapterTest {
     }
 
     @Test
-    @DisplayName("without NeroRuins the chapter is hidden; with it, it is shown last")
+    @DisplayName("without NeroRuins the chapter is hidden; with it, it is shown in its place")
     void visibility() {
         assertEquals(0, StarGuide.availabilityMask(mod -> false));
         assertEquals(1, StarGuide.availabilityMask("neroruins"::equals));
@@ -69,11 +69,11 @@ class PrecursorsChapterTest {
         }
 
         List<Integer> hidden = StarGuide.visibleChapters(0);
-        assertEquals(PRECURSORS, hidden.size());
+        assertEquals(StarGuide.CHAPTER_COUNT - 1, hidden.size());
         assertFalse(hidden.contains(PRECURSORS));
         List<Integer> shown = StarGuide.visibleChapters(1);
         assertEquals(StarGuide.CHAPTER_COUNT, shown.size());
-        assertEquals(PRECURSORS, shown.get(shown.size() - 1));
+        assertEquals(PRECURSORS, shown.get(PRECURSORS));
     }
 
     @Test

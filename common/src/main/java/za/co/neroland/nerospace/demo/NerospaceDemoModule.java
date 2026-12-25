@@ -47,6 +47,8 @@ import za.co.neroland.nerospace.suit.SuitFrame;
 import za.co.neroland.nerospace.world.planet.Planets;
 import za.co.neroland.nerospace.world.planet.WeatherEvent;
 import za.co.neroland.nerospace.world.planet.nyxara.worldgen.NyxaraBand;
+import za.co.neroland.nerospace.world.planet.belt.BeltDisplay;
+import za.co.neroland.nerospace.world.planet.belt.BeltWaystation;
 
 /**
  * Nerospace's exhibit in a Neroland Core <b>Nero Mods Demo</b> world: a launch row with every rocket tier on the pad
@@ -65,6 +67,8 @@ public final class NerospaceDemoModule implements DemoModule {
     private static final int LAUNCH_Z = 7;
     private static final int MACHINE_Z = 17;
     private static final int TRAVEL_Z = 25;
+    /** The Asteroid Belt stand shares the second travel pad row, east of the pads. */
+    private static final int BELT_Z = 28;
     /** 2.7.0: the Pathfinder Suit row, between the machine line and the travel pads. */
     private static final int SUIT_Z = 21;
 
@@ -100,7 +104,9 @@ public final class NerospaceDemoModule implements DemoModule {
             // 2.4.0: Europa under the eclipse (the sun behind Jupiter).
             new Outpost("europa", "eclipse", 0, 0, Float.NaN),
             // 2.7.0: Titan, a methane sea shore under the haze with Saturn, appended last (first pad of row two).
-            new Outpost("titan", "methane_sea", 0, 0, Float.NaN));
+            new Outpost("titan", "methane_sea", 0, 0, Float.NaN),
+            // 2.23.0: the Asteroid Belt, on the west rim of the waystation rock, looking out over the field.
+            new Outpost("asteroid_belt", "rock_field", -7, 0, Float.NaN));
 
     /** Travel pads per row (the plot is 36 wide, pads stand 4 apart from x = 4); later pads start a new row. */
     static final int PADS_PER_ROW = 8;
@@ -154,6 +160,7 @@ public final class NerospaceDemoModule implements DemoModule {
         buildMachineLine(ctx);
         buildSuitRow(ctx);
         buildTravelPads(ctx);
+        buildBeltStand(ctx);
     }
 
     // --- launch row ------------------------------------------------------------------------------------------
@@ -302,6 +309,19 @@ public final class NerospaceDemoModule implements DemoModule {
         }
     }
 
+    // --- Asteroid Belt stand ---------------------------------------------------------------------------------
+
+    /** Beside the second row of travel pads: belt rock with its ores, posed drifters and an idle Drift Catcher. */
+    private static void buildBeltStand(DemoBuildContext ctx) {
+        ServerLevel level = ctx.level();
+        BeltDisplay.lump(level, ctx.at(16, 3, BELT_Z));
+        BeltDisplay.drifters(level, Vec3.atCenterOf(ctx.at(21, 2, BELT_Z)), 3.0D);
+        BeltDisplay.catcher(level, ctx.at(31, 1, BELT_Z));
+        ctx.label(ctx.at(16, 5, BELT_Z), Component.translatable("demo.nerospace.label.belt_ores"));
+        ctx.label(ctx.at(24, 5, BELT_Z), Component.translatable("demo.nerospace.label.drifters"));
+        ctx.label(ctx.at(31, 4, BELT_Z), Component.translatable("demo.nerospace.label.drift_catcher"));
+    }
+
     // --- travel pads and outposts ----------------------------------------------------------------------------
 
     private static void buildTravelPads(DemoBuildContext ctx) {
@@ -372,9 +392,15 @@ public final class NerospaceDemoModule implements DemoModule {
         /*float pitch = state == null || Float.isNaN(state.pitch()) ? 0.0F : Mth.clamp(state.pitch(), -30.0F, 30.0F);
         *///?}
 
+        boolean belt = world.dimension().equals(ModDimensions.ASTEROID_BELT_LEVEL);
+        if (belt) {
+            BeltWaystation.ensure(world);
+        }
+
         // A small observation deck a few blocks above the ground, so nearby slopes do not block the view, on four
         // Station Wall legs.
-        BlockPos feet = viewingSpot(world, x, z).above(DECK_RISE);
+        // The belt has rocks above rocks, so its deck stands on the waystation and not on the highest rock.
+        BlockPos feet = (belt ? BeltWaystation.CENTRE.offset(x, 0, z) : viewingSpot(world, x, z)).above(DECK_RISE);
         BlockState floor = ModBlocks.STATION_FLOOR.get().defaultBlockState();
         BlockState leg = ModBlocks.STATION_WALL.get().defaultBlockState();
         for (int dx = -2; dx <= 2; dx++) {

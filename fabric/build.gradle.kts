@@ -4,7 +4,7 @@ import za.co.neroland.gradle.nerolandNode
 
 // A Fabric node (:fabric:<mc>). Everything shared - Loom (loom-remap on obfuscated lines), common/ source, Maven
 // publishing, Neroland Core, Sentry, JEI/EMI, fabric.mod.json tokens, the wiki bundle, the access widener, runs,
-// ecjCheck - is za.co.neroland.fabric; this file holds what Nerospace does differently, including the 26.3 gallery
+// ecjCheck - is za.co.neroland.fabric; this file holds what Nerospace does differently, including the 26.4.1 gallery
 // capture (client game tests).
 plugins {
     id("za.co.neroland.fabric")
@@ -45,13 +45,13 @@ if (mc in listOf("1.20", "1.20.2", "1.20.3")) {
 }
 
 // ------------------------------------------------------------------------------------------------------------
-// Gallery capture (DEV ONLY, LOCAL ONLY, Fabric 26.3 cell only). A Fabric client gametest in its own `gametest`
+// Gallery capture (DEV ONLY, LOCAL ONLY, Fabric 26.4.1 cell only). A Fabric client gametest in its own `gametest`
 // source set (fabric/src/gametest) opens the game, stages each gallery shot and writes 1920x1080 PNGs to art/gallery/.
-//   ./gradlew :fabric:26.3:captureGallery        (see art/gallery/README.md)
+//   ./gradlew :fabric:26.4.1:captureGallery        (see art/gallery/README.md)
 // It opens a game window, so it is opt-in: nothing here is a dependency of build/check/assemble/publish, and the
 // gametest source set is never packed into `jar`.
 // ------------------------------------------------------------------------------------------------------------
-if (mc == "26.3") {
+if (mc == "26.4.1") {
     // (reach the Fabric API extension by name.)
     (project.extensions.getByName("fabricApi") as FabricApiExtension).configureTests {
         createSourceSet.set(true)
@@ -89,16 +89,16 @@ if (mc == "26.3") {
     tasks.matching { it.name == "runClientGameTest" }.configureEach { dependsOn(prepareGalleryRun) }
     tasks.register("captureGallery") {
         group = "gallery"
-        description = "Opens the game (Fabric 26.3) and captures the Nerospace gallery images into art/gallery/. Local only."
+        description = "Opens the game (Fabric 26.4.1) and captures the Nerospace gallery images into art/gallery/. Local only."
         dependsOn(prepareGalleryRun, "runClientGameTest")
     }
     // Nero Mods Demo walkthrough (DEV ONLY, LOCAL ONLY): the same client gametest run, with only
     // DemoWorldClientGameTest acting. It opens the singleplayer world list, uses Neroland Core's demo button and
     // picker, creates the demo world, rides every Nerospace travel pad and writes screenshots to build/demo-capture/.
-    //   ./gradlew :fabric:26.3:captureDemo
+    //   ./gradlew :fabric:26.4.1:captureDemo
     tasks.register("captureDemo") {
         group = "gallery"
-        description = "Opens the game (Fabric 26.3) and walks through the Nero Mods Demo with screenshots. Local only."
+        description = "Opens the game (Fabric 26.4.1) and walks through the Nero Mods Demo with screenshots. Local only."
         dependsOn(prepareGalleryRun, "runClientGameTest")
     }
     val captureDemoPath = "${project.path}:captureDemo"

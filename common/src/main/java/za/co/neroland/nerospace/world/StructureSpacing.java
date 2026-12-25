@@ -19,7 +19,7 @@ public final class StructureSpacing {
     public static final int CELL_CHUNKS = 16;
 
     /** Not persisted; append freely. */
-    public enum Roi { NONE, HAMLET, RUIN, MEGA_CITY, ROVER_WRECK, DERELICT_HABITAT }
+    public enum Roi { NONE, HAMLET, RUIN, MEGA_CITY, ROVER_WRECK, DERELICT_HABITAT, DERELICT_SHIP }
 
     private StructureSpacing() {
     }
@@ -64,6 +64,8 @@ public final class StructureSpacing {
             return Roi.ROVER_WRECK;       // 12% (Mars only lists it)
         } else if (roll < 54) {
             return Roi.DERELICT_HABITAT;  // 6% (Mars only lists it)
+        } else if (roll < 80) {
+            return Roi.DERELICT_SHIP;     // 26% (the Asteroid Belt only lists it)
         }
         return Roi.NONE;
     }

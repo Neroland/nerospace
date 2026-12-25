@@ -155,6 +155,18 @@ public final class NeoForgeCapabilities {
                         ? new WorldlyContainerWrapper(be, side)
                         : VanillaContainerWrapper.of(be));
 
+        // Drift Catcher: grid power in, caught material out.
+        event.registerBlockEntity(
+                ENERGY,
+                za.co.neroland.nerospace.world.planet.belt.DerelictContent.DRIFT_CATCHER_BE.get(),
+                (be, side) -> be.getEnergy());
+        event.registerBlockEntity(
+                Capabilities.Item.BLOCK,
+                za.co.neroland.nerospace.world.planet.belt.DerelictContent.DRIFT_CATCHER_BE.get(),
+                (be, side) -> side != null
+                        ? new WorldlyContainerWrapper(be, side)
+                        : VanillaContainerWrapper.of(be));
+
         // Hydration Module: glacite in (no energy of its own).
         event.registerBlockEntity(
                 Capabilities.Item.BLOCK,
@@ -320,6 +332,7 @@ public final class NeoForgeCapabilities {
         event.registerBlockEntity(core, ModBlockEntities.FUEL_REFINERY.get(), (be, side) -> be.sideConfig().energyView(side));
         event.registerBlockEntity(core, ModBlockEntities.QUARRY_CONTROLLER.get(), (be, side) -> be.getEnergy());
         event.registerBlockEntity(core, ModBlockEntities.TUNNEL_BORE.get(), (be, side) -> be.getEnergy());
+        event.registerBlockEntity(core, za.co.neroland.nerospace.world.planet.belt.DerelictContent.DRIFT_CATCHER_BE.get(), (be, side) -> be.getEnergy());
     }
 
     /**
@@ -526,6 +539,8 @@ public final class NeoForgeCapabilities {
         } else if (be instanceof za.co.neroland.nerospace.machine.bore.TunnelBoreBlockEntity machine) {
             energy = machine::getEnergy;
             fluid = machine::getTank;
+        } else if (be instanceof za.co.neroland.nerospace.world.planet.belt.DriftCatcherBlockEntity machine) {
+            energy = machine::getEnergy;
         } else if (be instanceof za.co.neroland.nerospace.rocket.LaunchControllerBlockEntity controller) {
             energy = controller::getEnergy;
             fluid = controller::getTank;

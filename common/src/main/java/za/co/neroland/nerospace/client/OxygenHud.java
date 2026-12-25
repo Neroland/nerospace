@@ -32,6 +32,9 @@ import za.co.neroland.nerospace.world.planet.WeatherEvent;
 import za.co.neroland.nerospace.world.planet.europa.EuropaWarmth;
 import za.co.neroland.nerospace.world.OxygenFieldEvents;
 import za.co.neroland.nerospace.world.OxygenManager;
+import za.co.neroland.nerospace.world.planet.belt.BeltSun;
+import za.co.neroland.nerospace.network.SuitStatusPayload;
+import za.co.neroland.nerolandcore.radiation.Radiation;
 
 /**
  * Bespoke oxygen / hazard HUD gauge (terraform design §1.7): an O₂ bubble icon + bar drawn just to the
@@ -164,7 +167,18 @@ public final class OxygenHud {
             Glyphs.draw(g, Glyphs.Glyph.SUIT, barX - HudLayout.GLYPH_LEFT, line, c);
             g.text(mc.font, Component.translatable(t2 ? "hud.nerospace.suit_t2" : "hud.nerospace.suit_t1"), barX, line, c, true);
         }
-        if (OxygenManager.radLined(player)) {
+        if (ClientSuit.gauge()) {
+            // Rad Gauge: the server's reading and, in the belt, whether a rock keeps the sun off.
+            int reading = ClientSuit.status().radiation();
+            boolean harmful = reading >= Radiation.HARMFUL_LEVEL;
+            line = HudLayout.lineY(y, k++);
+            int c = harmful ? RAD : LABEL;
+            Glyphs.draw(g, Glyphs.Glyph.RADIATION, barX - HudLayout.GLYPH_LEFT, line, c);
+            String key = !BeltSun.isBelt(player.level().dimension()) ? "hud.nerospace.rad_gauge"
+                    : (ClientSuit.status().flags() & SuitStatusPayload.FLAG_SHADED) != 0
+                            ? "hud.nerospace.rad_gauge.shade" : "hud.nerospace.rad_gauge.sun";
+            g.text(mc.font, Component.translatable(key, reading), barX, line, c, true);
+        } else if (OxygenManager.radLined(player)) {
             line = HudLayout.lineY(y, k++);
             Glyphs.draw(g, Glyphs.Glyph.RADIATION, barX - HudLayout.GLYPH_LEFT, line, RAD);
             g.text(mc.font, Component.translatable("hud.nerospace.suit_rad"), barX, line, RAD, true);
@@ -313,7 +327,8 @@ public final class OxygenHud {
     private static Hazard computeClientHazard(LocalPlayer player) {
         BlockPos pos = player.blockPosition();
         WeatherEvent event = ClientPlanetWeather.event(player.level());
-        boolean open = player.level().hasChunkAt(pos)
+        boolean open = BeltSun.isBelt(player.level().dimension()) ? !BeltSun.shaded(player.level(), pos)
+                : player.level().hasChunkAt(pos)
                 && pos.getY() >= player.level().getHeight(Heightmap.Types.MOTION_BLOCKING, pos.getX(), pos.getZ()) - 1;
         String biome = player.level().hasChunkAt(pos)
                 ? player.level().getBiome(pos).unwrapKey().map(k -> k.identifier().toString()).orElse("") : "";

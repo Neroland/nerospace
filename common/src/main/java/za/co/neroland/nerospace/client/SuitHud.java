@@ -51,7 +51,8 @@ final class SuitHud {
             SuitIds.SOLAR_SKIN, SuitIds.KINETIC_SHIELD, SuitIds.JUMP_JET, SuitIds.FLIGHT_HARNESS,
             SuitIds.EVA_THRUSTERS, SuitIds.HARDPOINT, SuitIds.TOOL_LINK, SuitIds.NIGHT_VISOR, SuitIds.SURVEY_SCANNER,
             SuitIds.SPORE_FILTER, SuitIds.UPLINK_VISOR, SuitIds.STRIDE_SERVOS, SuitIds.LEAP_SERVOS,
-            SuitIds.SHOCK_ABSORBERS, SuitIds.MAG_CLAMPS, SuitIds.GLIDE_FINS};
+            SuitIds.SHOCK_ABSORBERS, SuitIds.MAG_CLAMPS, SuitIds.GLIDE_FINS,
+            SuitIds.MAG_BOOTS, SuitIds.MANOEUVRING_THRUSTER, SuitIds.RAD_GAUGE};
     private static final int ICON_SHEET_W = (ICON_ORDER.length + 1) * ICON_CELL;
     /** Icon tints: full colour when the module is on, a dim translucent grey-blue when it is off. */
     private static final int ICON_ON = 0xFFFFFFFF;

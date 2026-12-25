@@ -36,6 +36,7 @@ G N G
 
   slot — by hand, hopper, or item pipe (the slot is exposed to automation).
 
+- **Volatile Ice Shards** from the [Asteroid Belt](Asteroid-Belt) work too.
 - **It melts one item per pulse** into the linked Terraformer's hydration buffer (cap 1,024 units);
 
   it never melts an item the buffer can't fully hold, so no units are ever lost.
@@ -47,6 +48,6 @@ G N G
 ## Details
 
 - ID: `nerospace:hydration_module` · Tool: pickaxe, iron tier · Drops: itself
-- Input items are tag-driven (`nerospace:hydration_input`) — glacite-only by default; modpacks can
+- Input items are tag-driven (`nerospace:hydration_input`) — glacite and Volatile Ice Shards by default; modpacks can
 
   widen it (vanilla ice is deliberately excluded so the Glacira trip stays meaningful).

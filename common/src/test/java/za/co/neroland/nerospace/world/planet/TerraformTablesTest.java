@@ -53,6 +53,10 @@ class TerraformTablesTest {
                 assertTrue(p.terraform().isEmpty(), "the station has nothing to terraform");
                 continue;
             }
+            if (p == Planets.ASTEROID_BELT) {
+                assertTrue(p.terraform().isEmpty(), "floating rock has no ground to terraform");
+                continue;
+            }
             TerraformTable t = p.terraform().orElseThrow();
             assertEquals(p.langId(), t.langId());
             assertEquals(p.traits().terraformTarget().orElseThrow(), t.living(), p.langId());

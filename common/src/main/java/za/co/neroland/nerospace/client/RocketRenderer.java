@@ -116,7 +116,7 @@ public class RocketRenderer extends EntityRenderer<RocketEntity, RocketRenderSta
             *///?}
             int order = pass == Pass.HULL ? 0 : 1;
             //? if >=26.3 {
-            collector.order(order).submitModel(model, state, poseStack, renderType, light, OverlayTexture.NO_OVERLAY, -1);
+            collector.order(order).submitModel(model, state, poseStack, renderType, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
             //?} else {
             /*collector.order(order).submitModel(model, state, poseStack, renderType,
                     light, OverlayTexture.NO_OVERLAY, -1, null, 0, null);

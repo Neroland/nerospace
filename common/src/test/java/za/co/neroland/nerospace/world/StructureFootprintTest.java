@@ -73,7 +73,7 @@ class StructureFootprintTest {
                     hamlets += legacy == StructureSpacing.Roi.HAMLET ? 1 : 0;
                 } else {
                     assertTrue(now == StructureSpacing.Roi.NONE || now == StructureSpacing.Roi.ROVER_WRECK
-                            || now == StructureSpacing.Roi.DERELICT_HABITAT);
+                            || now == StructureSpacing.Roi.DERELICT_HABITAT || now == StructureSpacing.Roi.DERELICT_SHIP);
                 }
                 long salted = StructureSpacing.mix(Math.floorDiv(cx, 16), Math.floorDiv(cz, 16), 0x4D415253L);
                 differs += salted != h ? 1 : 0;

@@ -24,7 +24,8 @@ class ColdShelterRulesTest {
             // Before 2.4 these worlds asked the Dawnband lookup, which answers false wherever no flare runs; only
             // Nyxara has flares among them, so "no source" is the same answer.
             assertEquals(Source.NONE, ColdShelterRules.source(p.id().asString()), p.langId());
-            assertFalse(p.weather().event() == WeatherEvent.FLARE, p.langId() + " has no flare");
+            // The belt's solar storm brings radiation, not cold.
+            assertFalse(p != Planets.ASTEROID_BELT && p.weather().event() == WeatherEvent.FLARE, p.langId() + " has no flare");
         }
         assertEquals(Source.NONE, ColdShelterRules.source("minecraft:overworld"));
         assertEquals(Source.NONE, ColdShelterRules.source(null));

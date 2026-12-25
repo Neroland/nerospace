@@ -76,4 +76,11 @@ class RadiationRulesTest {
             }
         }
     }
+
+    @Test
+    void coreReadingMeetsCoresHarmfulLevel() {
+        assertEquals(0, RadiationRules.coreReading(0));
+        assertEquals(50, RadiationRules.coreReading(RadiationRules.DAMAGE_THRESHOLD));
+        assertEquals(75, RadiationRules.coreReading(9));
+    }
 }

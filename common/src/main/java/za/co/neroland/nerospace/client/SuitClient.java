@@ -76,13 +76,14 @@ public final class SuitClient {
         *///?}
     }
 
-    /** A suit chest with a Jump-Jet or Flight Harness is worn (the synced item component is enough to know). */
+    /** A suit chest with a Jump-Jet, Flight Harness or Manoeuvring Thruster is worn (the synced item component is enough to know). */
     static boolean flightFitted(net.minecraft.world.entity.player.Player player) {
         ItemStack chest = player.getItemBySlot(EquipmentSlot.CHEST);
         if (!(chest.getItem() instanceof SuitPieceItem piece) || piece.piece() != SuitPiece.CHEST) {
             return false;
         }
         SuitLoadout loadout = SuitStacks.loadout(chest);
-        return loadout.hasModule(SuitIds.JUMP_JET) || loadout.hasModule(SuitIds.FLIGHT_HARNESS);
+        return loadout.hasModule(SuitIds.JUMP_JET) || loadout.hasModule(SuitIds.FLIGHT_HARNESS)
+                || loadout.hasModule(SuitIds.MANOEUVRING_THRUSTER);
     }
 }
