@@ -55,12 +55,16 @@ public class HarpoonHeadRenderer extends EntityRenderer<HarpoonHeadEntity, Harpo
     @Override
     public void submit(HarpoonHeadRenderState state, PoseStack poseStack, SubmitNodeCollector collector,
             CameraRenderState cameraState) {
+        //? if >=1.21.9 {
+        int light = state.lightCoords;
+        //?} else {
+        /*int light = this.light();
+        *///?}
         poseStack.pushPose();
         poseStack.translate(0.0F, state.boundingBoxHeight / 2.0F, 0.0F);
         if (state.toHand != null) {
             QuadMesh line = TetherRenderer.line(state.toHand, state.toHand.length() * 1.02D, TetherRenderer.WIDTH);
             if (!line.isEmpty()) {
-                int light = state.lightCoords;
                 collector.submitCustomGeometry(poseStack, TetherRenderer.renderType(),
                         (pose, consumer) -> TetherRenderer.draw(line, pose, consumer, LINE_TINT, light));
             }
@@ -74,10 +78,10 @@ public class HarpoonHeadRenderer extends EntityRenderer<HarpoonHeadEntity, Harpo
         *///?}
         RenderType renderType = this.model.renderType(TEXTURE);
         //? if >=26.3 {
-        collector.order(0).submitModel(this.model, state, poseStack, renderType, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+        collector.order(0).submitModel(this.model, state, poseStack, renderType, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
         //?} else {
         /*collector.order(0).submitModel(this.model, state, poseStack, renderType,
-                state.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
+                light, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
         *///?}
         poseStack.popPose();
         super.submit(state, poseStack, collector, cameraState);

@@ -52,6 +52,11 @@ public class DrifterRenderer extends EntityRenderer<DrifterEntity, DrifterRender
     @Override
     public void submit(DrifterRenderState state, PoseStack poseStack, SubmitNodeCollector collector,
             CameraRenderState cameraState) {
+        //? if >=1.21.9 {
+        int light = state.lightCoords;
+        //?} else {
+        /*int light = this.light();
+        *///?}
         poseStack.pushPose();
         poseStack.translate(0.0F, 0.8F, 0.0F); // the middle of its box
         poseStack.scale(-1.0F, -1.0F, 1.0F);
@@ -65,10 +70,10 @@ public class DrifterRenderer extends EntityRenderer<DrifterEntity, DrifterRender
         DrifterModel model = this.models[state.shape];
         RenderType renderType = model.renderType(TEXTURES[state.kind]);
         //? if >=26.3 {
-        collector.order(0).submitModel(model, state, poseStack, renderType, state.lightCoords, OverlayTexture.NO_OVERLAY, state.outlineColor);
+        collector.order(0).submitModel(model, state, poseStack, renderType, light, OverlayTexture.NO_OVERLAY, state.outlineColor);
         //?} else {
         /*collector.order(0).submitModel(model, state, poseStack, renderType,
-                state.lightCoords, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
+                light, OverlayTexture.NO_OVERLAY, -1, null, 0, null);
         *///?}
         poseStack.popPose();
         super.submit(state, poseStack, collector, cameraState);
