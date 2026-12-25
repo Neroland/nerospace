@@ -28,4 +28,15 @@ class OxygenBudgetTest {
         // Floor at half of 3, then the shared scale, so two reclaimers cannot go under that floor.
         assertEquals(SuitOxygenMath.scale((int) Math.round(3 * 0.5), 1.0), two);
     }
+
+    @Test
+    void topUpTakesOnlyWhatFits() {
+        assertEquals(100, SuitOxygenMath.accepted(true, 500, 900, 100));
+        assertEquals(50, SuitOxygenMath.accepted(true, 850, 900, 100));
+        assertEquals(0, SuitOxygenMath.accepted(true, 900, 900, 100));
+        assertEquals(0, SuitOxygenMath.accepted(true, 1400, 900, 100));
+        assertEquals(0, SuitOxygenMath.accepted(false, 0, 300, 100));
+        assertEquals(0, SuitOxygenMath.accepted(true, 0, 900, -5));
+        assertEquals(900, SuitOxygenMath.accepted(true, 0, 900, Integer.MAX_VALUE));
+    }
 }

@@ -153,6 +153,14 @@ Two API surfaces touch player data, and both are covered by Neroland Core's shar
 - `hasModule(stack, id)`
 - `wornEnergy(player)` — FE on the worn chest, or 0
 
+Since 2.22.0 another mod can also top up a worn suit's air. Air is counted in units: a full suit holds 900, and each Life Support Tank adds 450, before the server's oxygen capacity setting. Call these on the server thread:
+
+- `isSealed(player)` — a full suit with no breached piece, the only state in which a suit takes air
+- `oxygen(player)` — units left (above the capacity while a rocket's arrival reserve lasts)
+- `oxygenCapacity(player)` — units the player can hold as dressed
+- `addOxygen(player, air, simulate)` — adds up to `air` units and returns how many the suit took, so you spend only that much of your own oxygen. It never fills past the capacity, and takes nothing in creative or spectator mode
+- `MB_PER_AIR` — 2 mB of oxygen gas per unit, the rate of the suit's own Gas Tank refill
+
 `Hazard` is unchanged. `HazardOrderRules.SuitClass` appends `ADAPTIVE`. A mod may refuse flight with `NerospaceSuitPolicy.registerFlightVeto`. The callback gets a level, a position and an entity type, never a player id.
 
 Oxygen contributions and terraforming overlays store **no player at all**. Their source and region ids

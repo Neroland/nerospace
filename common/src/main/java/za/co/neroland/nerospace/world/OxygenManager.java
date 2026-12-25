@@ -25,6 +25,7 @@ import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerospace.api.Hazard;
 import za.co.neroland.nerospace.api.NerospaceOxygen;
+import za.co.neroland.nerospace.api.NerospaceSuits;
 import za.co.neroland.nerospace.api.NerospaceTerraforming;
 import za.co.neroland.nerospace.api.NerospaceVisits;
 import za.co.neroland.nerospace.config.NerospaceConfig;
@@ -97,7 +98,7 @@ public final class OxygenManager {
     /** Air units a suit's tank regains per check from an in-range oxygen store (drain offsets it nicely). */
     private static final int AIRLOCK_REFILL_PER_CHECK = 90;
     /** Gas (mB) consumed per air unit restored — the conversion rate from a tank's oxygen to suit air. */
-    private static final int AIRLOCK_MB_PER_AIR = 2;
+    private static final int AIRLOCK_MB_PER_AIR = NerospaceSuits.MB_PER_AIR;
 
     /**
      * Tank fraction (percent) at or below which an exposed player gets the one-off "oxygen low" cue. Public since
@@ -127,8 +128,7 @@ public final class OxygenManager {
         }
 
         boolean suited = isFullSuit(player);
-        int max = NerospaceConfig.scale(suited ? OXYGEN_SUIT_MAX : OXYGEN_MAX,
-                NerospaceConfig.oxygenCapacityMultiplier());
+        int max = maxOxygenFor(player);
 
         // Nerospace's oxygen survival is scoped to its OWN airless dimensions. On any other world
         // (vanilla overworld/nether/end, or another mod's dimension) the mod must NOT touch the
@@ -365,6 +365,22 @@ public final class OxygenManager {
         }
     }
 
+    /**
+     * Puts up to {@code air} units into the player's suit and returns how many fitted. Only a full, unbreached suit on
+     * a living survival or adventure player takes any; it never fills past {@link #maxOxygenFor} and never lowers an
+     * arrival overfill. Server-side; the public face is {@link NerospaceSuits#addOxygen}.
+     */
+    public static int addSuitOxygen(ServerPlayer player, int air, boolean simulate) {
+        boolean wearing = player.isAlive() && !player.getAbilities().instabuild && !player.isSpectator()
+                && isFullSuit(player);
+        int current = Services.PLATFORM.getOxygen(player);
+        int accepted = za.co.neroland.nerospace.suit.SuitOxygenMath.accepted(wearing, current, maxOxygenFor(player), air);
+        if (accepted > 0 && !simulate) {
+            Services.PLATFORM.setOxygen(player, current + accepted);
+        }
+        return accepted;
+    }
+
     /** Maps oxygen onto the vanilla air-supply bar (full oxygen → no bubbles shown). */
     private static void mirrorToAirSupply(Player player, int oxygen, int max) {
         int airMax = player.getMaxAirSupply();
@@ -569,7 +585,7 @@ public final class OxygenManager {
     }
 
     /** Whether the player wears a full set of suit pieces (any frame, legacy or new) that are not breached. */
-    private static boolean isFullSuit(Player player) {
+    public static boolean isFullSuit(Player player) {
         return za.co.neroland.nerospace.suit.SuitView.fullSuit(player);
     }
 

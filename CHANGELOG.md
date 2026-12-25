@@ -7,8 +7,23 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.22.0] - 2026-12-25
+
+### Added
+
+- Other mods can top up a worn suit's air. `NerospaceSuits` in the public API gains `isSealed`, `oxygen`,
+  `oxygenCapacity`, `addOxygen` and the `MB_PER_AIR` rate. A suit takes air only while it is a full, unbreached set, and
+  never more than it can hold.
+
+### Fixed
+
+- Life Support Tanks now give the extra air they promise. The suit's air was always filled to the size of a suit
+  without tanks, so a fitted tank changed nothing outside a rocket landing.
+
 ### Changed
 
+- Requires Neroland Core 1.37.4.
+- Dependencies: NeroEconomy 0.15.0.
 - Rewritten store page description: shorter, current, with a first-hour guide.
 
 ## [2.21.1] - 2026-12-24
