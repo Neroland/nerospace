@@ -1630,7 +1630,7 @@
   "item.nerospace.kinetic_shield.tooltip.2": "Mobs, shots, blasts; 400 FE a point",
   "item.nerospace.jump_jet.tooltip": "Jump, then hold jump to hover upward",
   "item.nerospace.jump_jet.tooltip.2": "40 FE a tick at 1 g; all pieces Mk III+",
-  "item.nerospace.flight_harness.tooltip": "Double-tap jump to fly, after deep space",
+  "item.nerospace.flight_harness.tooltip": "Double-tap jump to fly",
   "item.nerospace.flight_harness.tooltip.2": "60 FE a tick at 1 g (120 boosting); all Mk IV",
   "item.nerospace.hardpoint.tooltip": "A mount for later upgrades",
   "item.nerospace.hardpoint.tooltip.2": "Does nothing yet",
