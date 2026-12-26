@@ -7,9 +7,8 @@ A longer-term wish list — ideas under consideration after 1.0, not commitments
 
 - More **destinations**, each with its own materials, hazards and biomes.
 
-- **Deeper station building** — more station modules and reasons to expand a founded station beyond
-
-  its landing platform.
+- **Deeper station building** — even more modules, now that a station can have a
+  [Shipyard, a Control Room and a Fuel Depot](Shipyard-and-Fuel-Depot).
 
 ## Survival & atmosphere
 

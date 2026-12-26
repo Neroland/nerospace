@@ -95,6 +95,11 @@ public final class DemoWorldClientGameTest implements FabricClientGameTest {
         pinFor(context, new Vec3(51.5, 70, -1.5), new Vec3(52, 65, 9), 60);
         shot(context, out, "demo_06b_nerospace_machines_and_pads");
 
+        pinFor(context, new Vec3(67.5, 67.2, -5.5), new Vec3(66.3, 65.9, 2), 60);
+        shot(context, out, "demo_06c_nerospace_ground_control");
+        pinFor(context, new Vec3(66.5, 68.3, 5.3), new Vec3(66.3, 65.3, 8.4), 60);
+        shot(context, out, "demo_06d_nerospace_shipyard");
+
         // 5. Every outpost through its real travel pad, and back through the return pad.
         for (int i = 0; i < WORLDS.length; i++) {
             String world = WORLDS[i];

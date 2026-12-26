@@ -330,6 +330,15 @@
   the Python, never the output. The ores, shards, ingots and Field Repair Kit are Core's (its `CoreOres`); never
   register them here. Record gate `nerospace:reached_belt`. No player data is stored. Spaceport III tends a Fuel Refinery
   with Volatile Ice (`tending/spaceport_3.json`). The gallery and demo client captures run on `:fabric:26.4.1`.
+- **Satellites and bigger stations: 2026-12-26 for 2.24.0.** `satellite/`: `SatelliteRegistry` (SavedData
+  `nerospace:satellites`, owner-keyed: satellites and relay dishes; erased and exported), `SatelliteTicker` (survey, relay,
+  watch, expiry; loaded chunks only) over the pure `SatelliteRules`, `SurveyRules`, `RelayRules`, `WatchRules`;
+  `GroundReach.setControlRoomRule` is how a station's Control Room widens a Ground Station's reach. The Ground Station stores
+  no owner and shows each viewer only their own rows. New station modules SHIPYARD, CONTROL_ROOM and FUEL_DEPOT in
+  `world/station/`. Art comes from `tools/gen_satellite_art.py` (`--check`). `command/GroundControlDisplay` builds the shared
+  exhibit for the gallery bay and the demo world. Link schema 6 (`satellites` section, owner-only `satellite_launched`
+  event): contract in `USING-NEROLINK.md`; bump `SCHEMA_VERSION` and that page together. `:fabric:26.4.1:captureScreens`
+  shoots the gallery bay, the modules and every new screen to `build/screen-capture/`; the wiki images come from it.
 
 ## Wiki — keep `wiki/` updated
 

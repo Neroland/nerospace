@@ -25,14 +25,15 @@ import za.co.neroland.nerospace.api.NerospacePlanets;
 import za.co.neroland.nerospace.api.PlanetId;
 import za.co.neroland.nerospace.registry.ModDimensions;
 import za.co.neroland.nerospace.rocket.RocketTier;
+import za.co.neroland.nerospace.satellite.SatelliteType;
 import za.co.neroland.nerospace.world.OxygenManager;
 
 /**
  * Nerospace's live half of the NeroLink module: the state changes worth pushing to a companion client
  * rather than waiting for it to poll.
  *
- * <p>Scoping follows the ecosystem rule. {@link NerospaceLinkModule#TOPIC_OXYGEN_LOW} and
- * {@link NerospaceLinkModule#TOPIC_ROCKET_LANDED} are the player's own state and go only to that player
+ * <p>Scoping follows the ecosystem rule. {@link NerospaceLinkModule#TOPIC_OXYGEN_LOW},
+ * {@link NerospaceLinkModule#TOPIC_ROCKET_LANDED} and {@link NerospaceLinkModule#TOPIC_SATELLITE_LAUNCHED} are the player's own state and go only to that player
  * ({@link LinkEvent#forPlayer}). {@link NerospaceLinkModule#TOPIC_STATION_STATE} is a broadcast, so it
  * carries the absolute minimum that still means something — a slot number, a dimension and a state. Not
  * the station's name, not its owner, not its position.</p>
@@ -177,6 +178,27 @@ public final class NerospaceLinkEvents {
                     NerospaceLinkModule.TOPIC_ROCKET_LANDED, player.getUUID(), payload));
         } catch (RuntimeException e) {
             warn(NerospaceLinkModule.TOPIC_ROCKET_LANDED, e);
+        }
+    }
+
+    // --- satellite_launched (owner-scoped) ---------------------------------
+
+    /** Called once a player's satellite reached orbit, or was refuelled there: its type and world, never a place. */
+    public static void satelliteLaunched(UUID owner, SatelliteType type, String dimension, boolean refuelled) {
+        if (owner == null || !enabled()) {
+            return;
+        }
+        try {
+            JsonObject payload = new JsonObject();
+            payload.addProperty("schema_version", NerospaceLinkModule.SCHEMA_VERSION);
+            payload.addProperty("type", type.name());
+            NerospaceLinkSnapshots.addWorld(payload, dimension);
+            payload.addProperty("refuelled", refuelled);
+            payload.addProperty("timestamp", System.currentTimeMillis());
+            publish(LinkEvent.forPlayer(NerospaceLinkModule.MODULE_ID,
+                    NerospaceLinkModule.TOPIC_SATELLITE_LAUNCHED, owner, payload));
+        } catch (RuntimeException e) {
+            warn(NerospaceLinkModule.TOPIC_SATELLITE_LAUNCHED, e);
         }
     }
 

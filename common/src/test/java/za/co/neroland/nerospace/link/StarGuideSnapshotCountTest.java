@@ -53,6 +53,6 @@ class StarGuideSnapshotCountTest {
                 za.co.neroland.nerospace.api.NerospacePlanets.all().get(7));
         assertEquals(za.co.neroland.nerospace.api.NerospacePlanets.TITAN,
                 za.co.neroland.nerospace.api.NerospacePlanets.all().get(8));
-        assertEquals(5, NerospaceLinkModule.SCHEMA_VERSION);
+        assertEquals(6, NerospaceLinkModule.SCHEMA_VERSION);
     }
 }

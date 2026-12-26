@@ -26,6 +26,8 @@
 - [Callisto](Callisto)
 - [Asteroid Belt](Asteroid-Belt)
 - [Orbital Stations](Orbital-Stations)
+- [Shipyard and Fuel Depot](Shipyard-and-Fuel-Depot)
+- [Satellites](Satellites)
 - [Landing Pads](Landing-Pads)
 - [Shaders](Shaders)
 - [Neroland Core](Neroland-Core)

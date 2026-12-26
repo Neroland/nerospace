@@ -134,7 +134,8 @@ If the **NeroLink companion bridge** is installed, Nerospace exposes a read-only
 your own data to your paired companion client: your rockets and the launch pads around you
 (with how many players are aboard each rocket — a number, never who), the Mars rovers **you**
 placed that are near you,
-the stations you own or are a member of, planet traits and which worlds you have reached, your
+the stations you own or are a member of, your own satellites (type, the world they are over, whether they are
+working and the time left, never a position), planet traits and which worlds you have reached, your
 life support (with the radiation, shadow and weather where you stand, read at that moment and never stored), and your Star Guide progress. Every section is filtered by the requesting player's
 UUID — a station you neither own nor belong to, and another player's oxygen or progress, can
 never appear in a response, and operator status is deliberately not honoured. Rockets and
@@ -142,7 +143,8 @@ pads have no owner in Nerospace, so that section reports only what you could alr
 from where you are standing (a 128-block radius, while online) rather than a server-wide
 list; rovers use the same radius and only ever show your own. The only two things a companion client can change are the name of a station you own
 and the acknowledgement of your own alerts; nothing can launch a rocket, move a player or
-edit the world remotely. The companion app can also read the Nerospace wiki pages bundled with
+edit the world remotely. When one of your satellites reaches orbit or is refuelled, your own paired app is told its
+type and world; nobody else is. The companion app can also read the Nerospace wiki pages bundled with
 the mod; they are the same for every player and the request uses nothing about you.
 
 The companion view of stations covers the stations you own or are a member of; member lists

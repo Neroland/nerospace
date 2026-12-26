@@ -684,6 +684,10 @@ public final class NerospaceCommands {
         // Shield Panel shelter and a wrecked shuttle with its dead Docking Ring.
         buildAsteroidBelt(level, origin.getX() + 98, origin.getZ() - 6, fy);
 
+        // GROUND CONTROL + SHIPYARD (SOUTH, nearer the centre than the machine strip): the satellite blocks and items, the
+        // Shipyard Fabricator and a Fuel Depot Tank at every level.
+        buildGroundControl(level, floor, origin.getX() - 9, origin.getZ() + 22, fy);
+
         // ITEM WALL (WEST-SOUTH-WEST, between the pipe rows and the solar arrays): every non-block item in
         // glow item frames, grouped by category.
         int wallItems = buildItemWall(level, floor, origin.getX() - 54, origin.getZ() + 8, fy);
@@ -924,6 +928,26 @@ public final class NerospaceCommands {
                 Component.translatable("command.nerospace.gallery.label.docking_ring"));
     }
 
+    /** The satellite and shipyard bay, 19 x 9 from its north-west corner {@code (x, z)}, seen from the north. */
+    private static void buildGroundControl(ServerLevel level, BlockState floor, int x, int z, int fy) {
+        for (int dx = 0; dx < 19; dx++) {
+            for (int dz = 0; dz < 9; dz++) {
+                level.setBlockAndUpdate(new BlockPos(x + dx, fy, z + dz), floor);
+            }
+        }
+        GroundControlDisplay.control(level, new BlockPos(x + 1, fy + 1, z + 7));
+        spawnLabelStand(level, new BlockPos(x + 3, fy + 5, z + 6),
+                Component.translatable("command.nerospace.gallery.label.ground_control"));
+        GroundControlDisplay.fabricator(level, new BlockPos(x + 8, fy + 1, z + 4));
+        spawnLabelStand(level, new BlockPos(x + 8, fy + 3, z + 4),
+                Component.translatable("command.nerospace.gallery.label.shipyard_fabricator"));
+        for (int level04 = 0; level04 <= 4; level04++) {
+            GroundControlDisplay.tank(level, new BlockPos(x + 10 + level04 * 2, fy + 1, z + 4), level04);
+        }
+        spawnLabelStand(level, new BlockPos(x + 14, fy + 4, z + 4),
+                Component.translatable("command.nerospace.gallery.label.fuel_depot"));
+    }
+
     /** The Asteroid Belt bay, 26 x 20 from its north-west corner {@code (x, z)}, seen from the south. */
     private static void buildAsteroidBelt(ServerLevel level, int x, int z, int fy) {
         BlockState ground = za.co.neroland.nerospace.world.planet.belt.BeltContent.ASTEROID_BRICKS.get()
@@ -1000,7 +1024,10 @@ public final class NerospaceCommands {
                 za.co.neroland.nerospace.world.planet.solar.SolarContent.PRESSURE_LINING.get()));
         java.util.Set<Item> vehicles = java.util.Set.of(ModItems.ROCKET_TIER_1.get(), ModItems.ROCKET_TIER_2.get(),
                 ModItems.ROCKET_TIER_3.get(), ModItems.ROCKET_TIER_4.get(), ModItems.CARGO_ROCKET.get(),
-                ModItems.CARGO_CRATE.get(), za.co.neroland.nerospace.world.planet.mars.MarsContent.ROVER.get());
+                ModItems.CARGO_CRATE.get(), za.co.neroland.nerospace.world.planet.mars.MarsContent.ROVER.get(),
+                za.co.neroland.nerospace.satellite.SatelliteContent.SURVEY_SATELLITE.get(),
+                za.co.neroland.nerospace.satellite.SatelliteContent.RELAY_SATELLITE.get(),
+                za.co.neroland.nerospace.satellite.SatelliteContent.WATCH_SATELLITE.get());
         java.util.Set<Item> creative = new java.util.HashSet<>(java.util.List.of(ModItems.STATION_COMPASS.get(),
                 ModItems.GREENXERTZ_COMPASS.get(),
                 ModItems.CINDARA_COMPASS.get(), ModItems.GLACIRA_COMPASS.get(), ModItems.LUNA_COMPASS.get(),
@@ -1444,7 +1471,7 @@ public final class NerospaceCommands {
     }
 
     /** Gallery fixtures shrug off hits (the flag was renamed in 26.3). */
-    private static void makeInvulnerable(Entity entity) {
+    static void makeInvulnerable(Entity entity) {
         //? if >=26.3 {
         entity.setPermanentlyInvulnerable(true);
         //?} else {

@@ -108,6 +108,12 @@ engage. See **[Oxygen Suit](Oxygen-Suit)** for the full page.
   [Station Floor](Station-Floor); rename in an anvil, carry it aboard, and pick the rocket UI's
   **FOUND** node to found your own named orbital station.
 
+## Satellites
+
+- **Satellite Frame**: the body every satellite is crafted from.
+- **Survey Satellite**, **Relay Satellite** and **Watch Satellite**: launch them from a Ground Station. Recipes and what
+  each one does are on [Satellites](Satellites).
+
 ## Star Guide
 
 - **Star Guide Book** — Book + Raw Nerosium (shapeless). Right-click to open the

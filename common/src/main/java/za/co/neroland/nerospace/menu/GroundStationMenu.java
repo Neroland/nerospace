@@ -27,6 +27,7 @@ import za.co.neroland.nerolandcore.progression.ProgressionGates;
 import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.api.NerospaceVisits;
 import za.co.neroland.nerospace.config.NerospaceConfig;
+import za.co.neroland.nerospace.link.NerospaceLinkEvents;
 import za.co.neroland.nerospace.map.NerospaceMapLayers;
 import za.co.neroland.nerospace.meteor.MeteorEventManager;
 import za.co.neroland.nerospace.meteor.MeteorEvents;
@@ -417,6 +418,8 @@ public class GroundStationMenu extends AbstractContainerMenu {
         if (flown) {
             ProgressionGates.open(server, player.getUUID(), FIRST_SATELLITE_GATE);
             ModNetwork.sendToPlayer(player, SatelliteNoticePayload.launched(plan.type(), refuel));
+            NerospaceLinkEvents.satelliteLaunched(player.getUUID(), plan.type(), SatelliteRegistry.dimId(this.world),
+                    refuel);
         }
         return true;
     }

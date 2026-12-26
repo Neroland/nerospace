@@ -128,6 +128,10 @@ the Build tab and the station has a Solar Wing that is switched on and making po
 
 ## The Shipyard
 
+![The station with its Shipyard, Control Room and Fuel Depot](images/station_modules.jpg)
+
+Pictures, screens and recipes for these three modules are on [Shipyard and Fuel Depot](Shipyard-and-Fuel-Depot).
+
 An open truss slipway with a **Shipyard Fabricator** at its end. It is open to space, so keep your suit on. The
 fabricator builds rockets of every tier, cargo rockets and satellites from the parts of their crafting recipes, for
 about a quarter less material (whole items, rounded up, so a single part is still a single part).
@@ -144,7 +148,7 @@ build can be taken out by hand or by pipes. A comparator reads how far the build
 
 An airtight room with a wall of **Mission Displays** around a **Ground Station**. While the room is powered, the Ground
 Station in it reaches satellites over every world you have visited. A Ground Station on the ground reaches its own
-planet and its moons.
+planet and its moons. See [Satellites](Satellites).
 
 ## The Fuel Depot
 
