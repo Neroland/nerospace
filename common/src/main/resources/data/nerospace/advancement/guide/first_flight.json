@@ -13,7 +13,7 @@
     }
   },
   "display": {
-    "description": "Fit a Flight Harness. Flight opens once you have reached deep space",
+    "description": "Fit a Flight Harness to a full Mk IV suit and double-tap jump",
     "frame": "challenge",
     "icon": {
       "id": "nerospace:flight_harness"

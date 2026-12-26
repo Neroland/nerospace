@@ -16,7 +16,7 @@ Energy costs below are at the default `suit.energyUseMultiplier` of 1. A server 
 | Solar Skin | chest | Mk II | 2 FE a tick under open sky, day or night. Always on. |
 | Kinetic Shield | chest | Mk III | Absorbs up to 4 damage a hit from mobs, players, projectiles and blasts, 400 FE a point. Off while the chest is breached. |
 | Jump-Jet | chest | Mk III | Hover upward in short bursts, 40 FE a tick. Heat-limited. Always on. |
-| Flight Harness | chest | Mk IV | Sustained flight, after deep space. Cannot be fitted with the Jump-Jet. Always on. |
+| Flight Harness | chest | Mk IV | Sustained flight. Cannot be fitted with the Jump-Jet. Always on. |
 | Manoeuvring Thruster | chest | Mk I | Steers you through weak gravity: sprint pushes you where you look, jump up, sneak down. 10 FE a tick. |
 | Night Visor | helmet | Mk I | Night vision, 1 FE a tick. |
 | Ore Scanner | helmet | Mk II | Fire it with the Ore Scanner key (B by default) or from the Suit Panel: 500 FE, then a cooldown. Outlines world-generated ore near you through walls, coloured by ore, for 10 seconds and names the nearest one on the action bar. Not chests, not blocks you placed. |
@@ -56,7 +56,7 @@ Jump, then hold jump in the air to climb. A burst lasts at most 3 seconds (`suit
 
 ## Flight Harness
 
-Double-tap jump to fly. You move where you look at 0.6 blocks a tick (`suit.flight.maxSpeed`), sprint to boost to 1.6 times that, hold jump to climb and sneak to descend. **Suit Brake** (Z by default) stops. Holding jump without double-tapping hovers like the Jump-Jet. Flight costs 60 FE a tick, 120 while boosting and 40 while hovering, all scaled by gravity as above. It needs all four pieces at Mk IV and works only once you have reached deep space: travel to a far planet by rocket, or terraform a world to its living stage. It works whenever it is fitted and cannot share the chest with a Jump-Jet.
+Double-tap jump to fly. You move where you look at 0.6 blocks a tick (`suit.flight.maxSpeed`), sprint to boost to 1.6 times that, hold jump to climb and sneak to descend. **Suit Brake** (Z by default) stops. Holding jump without double-tapping hovers like the Jump-Jet. Flight costs 60 FE a tick, 120 while boosting and 40 while hovering, all scaled by gravity as above. It needs all four pieces at Mk IV. It works whenever it is fitted and cannot share the chest with a Jump-Jet.
 
 ## Night Visor
 

@@ -7,6 +7,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.23.1] - 2026-12-26
+
+### Changed
+
+- The **Flight Harness** works as soon as it is fitted to a full Mk IV suit. It no longer waits until you have reached
+  deep space.
+- Requires Neroland Core 1.38.1.
+
+### Fixed
+
+- Crash reports caused by another mod's broken mixin are no longer sent as Nerospace's.
+
 ## [2.23.0] - 2026-12-25
 
 ### Added

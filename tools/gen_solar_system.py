@@ -625,8 +625,14 @@ def java_content(rows) -> str:
             else:
                 props = (f'p -> p.mapColor(MapColor.{color}).strength({strength}).requiresCorrectToolForDrops()'
                          f'.sound(SoundType.{sound})')
+            field = f'public static final RegistryEntry<Block> {const} = block("{block}", Block::new, {props});'
+            # Minecraft 26.4 moved the vanilla sound sets to BlockSoundSets.
             fields.append(
-                f'    public static final RegistryEntry<Block> {const} = block("{block}", Block::new, {props});')
+                "    //? if >=26.4 {\n"
+                f'    {field.replace("SoundType.", "BlockSoundSets.")}\n'
+                "    //?} else {\n"
+                f"    /*{field}\n"
+                "    *///?}")
             items.append(
                 f'    public static final RegistryEntry<BlockItem> {const}_ITEM = blockItem("{block}", {const});')
             creative.append(const + "_ITEM")
@@ -657,7 +663,11 @@ import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+//? if >=26.4 {{
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
+//?}} else {{
+/*import net.minecraft.world.level.block.SoundType;
+*///?}}
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 

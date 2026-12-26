@@ -13,7 +13,7 @@ Runtime checks for a scratch dedicated server and the owner's render client. Non
 - [ ] Suit Panel (default V): every installed module is listed per piece; toggling works; the Survey Scanner pulse costs 500 FE, respects the cooldown and reports ore from world generation only. `SuitModuleMathTest`, `SuitScannerPrivacyTest`.
 - [ ] Night Visor without flicker; Stride Servos speed while sprinting; Leap Servos +1.5 blocks at 1 g and less on Mars/Luna; Shock Absorbers halve / remove fall damage; Glide Fins slow fall; Kinetic Shield absorbs up to 4 per hit and never absorbs fall, heat, cold or radiation.
 - [ ] Jump-Jet hover on the Overworld, Mars, Luna and the station, inside and outside a Gravity Deck.
-- [ ] Flight Harness only after deep space, only at Mk IV: double-tap jump engages, sneak descends, sprint boosts, Suit Brake (default Z) stops. Fail-safe descent at 3% battery. Combat lock after player damage.
+- [ ] Flight Harness only at Mk IV: double-tap jump engages, sneak descends, sprint boosts, Suit Brake (default Z) stops. Fail-safe descent at 3% battery. Combat lock after player damage.
 - [ ] `suit.flight.dimensionMode=none` and a station with suit flight denied both refuse flight.
 - [ ] A flying suited player is not kicked on a dedicated server. An unsuited player hovering or moving too fast still is. `MovementAllowanceTest`; the mixin is `require = 0`, so check the log for a failed injection on each loader.
 - [ ] A lined new suit is in `#nerospace:suits/radiation_capable` and carries `nerospace:rad_lining` (NeroPower shielding, if installed).

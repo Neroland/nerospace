@@ -11,8 +11,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.phys.Vec3;
 
-import za.co.neroland.nerolandcore.progression.CoreGates;
-import za.co.neroland.nerolandcore.progression.ProgressionGates;
 import za.co.neroland.nerospace.api.NerospaceSuitPolicy;
 import za.co.neroland.nerospace.api.TemperatureBand;
 import za.co.neroland.nerospace.config.NerospaceConfig;
@@ -77,8 +75,7 @@ public final class SuitFlight {
         int capacity = SuitEnergyMath.capacity(loadout.frameEnum(), loadout.moduleCount(SuitIds.POWER_CELL),
                 NerospaceConfig.suitEnergyCapacityMultiplier());
         boolean harness = full && !breached && loadout.hasModule(SuitIds.FLIGHT_HARNESS)
-                && worn.effective() == SuitFrame.MK4
-                && ProgressionGates.isOpen(player, CoreGates.DEEP_SPACE);
+                && worn.effective() == SuitFrame.MK4;
         boolean jet = full && !breached && !harness && loadout.hasModule(SuitIds.JUMP_JET)
                 && worn.effective() != null && worn.effective().ordinal() >= SuitFrame.MK3.ordinal();
         ServerLevel level = player.level();
