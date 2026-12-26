@@ -595,6 +595,14 @@ public final class ModItems {
                 present(COMBUSTION_GENERATOR_ITEM, NEROSIUM_GRINDER_ITEM, PASSIVE_GENERATOR_ITEM, UNIVERSAL_PIPE_ITEM, OXYGEN_GENERATOR_ITEM, SOLAR_PANEL_ITEM, SOLAR_PANEL_T2_ITEM, SOLAR_PANEL_T3_ITEM, ROCKET_LAUNCH_PAD_ITEM, CARGO_PAD_ITEM, LAUNCH_GANTRY_ITEM, LAUNCH_CONTROLLER_ITEM, FUEL_TANK_ITEM, FUEL_REFINERY_ITEM, QUARRY_CONTROLLER_ITEM, QUARRY_LANDMARK_ITEM, TUNNEL_BORE_ITEM, TUNNEL_BORE_T2_ITEM, TUNNEL_BORE_T3_ITEM, TERRAFORMER_ITEM, HYDRATION_MODULE_ITEM, TERRAFORM_MONITOR_ITEM,
                         za.co.neroland.nerospace.world.planet.belt.DerelictContent.DRIFT_CATCHER_ITEM,
                         LANDING_POD_ITEM, DOCKING_PORT_ITEM,
+                        za.co.neroland.nerospace.satellite.SatelliteContent.GROUND_STATION_ITEM,
+                        za.co.neroland.nerospace.satellite.SatelliteContent.SATELLITE_FRAME,
+                        za.co.neroland.nerospace.satellite.SatelliteContent.SURVEY_SATELLITE,
+                        za.co.neroland.nerospace.satellite.SatelliteContent.RELAY_SATELLITE,
+                        za.co.neroland.nerospace.satellite.SatelliteContent.WATCH_SATELLITE,
+                        za.co.neroland.nerospace.satellite.SatelliteContent.RELAY_UPLINK_ITEM,
+                        za.co.neroland.nerospace.satellite.SatelliteContent.RELAY_RECEIVER_ITEM,
+                        za.co.neroland.nerospace.satellite.SatelliteContent.MISSION_DISPLAY_ITEM,
                         FORTUNE_MODULE, SILK_TOUCH_MODULE, EVAPORATOR_MODULE,
                         STAR_GUIDE_ITEM));
     }

@@ -63,6 +63,7 @@ public final class CargoFlights {
 
     /** Per-server tick entry point. Cheap when nothing is flying. */
     public static void tick(MinecraftServer server) {
+        za.co.neroland.nerospace.satellite.SatelliteTicker.tick(server);
         tick++;
         RouteRegistry registry = RouteRegistry.get(server);
         List<FlightRecord> live = registry.liveFlights();
@@ -247,6 +248,11 @@ public final class CargoFlights {
         ItemStack crate = CargoCrateItem.crate(ModItems.CARGO_CRATE.get(), flight.items());
         if (!crate.isEmpty()) {
             Containers.dropItemStack(level, pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D, crate);
+        }
+        if (SatelliteLift.isLift(flight) && !flight.landed()) {
+            // A satellite launch never costs the rocket: with no pad to land on, the rocket comes down as an item.
+            Containers.dropItemStack(level, pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D,
+                    new ItemStack(ModItems.CARGO_ROCKET.get()));
         }
         flight.items().clear();
         flight.complete(FlightState.DROPPED, now);

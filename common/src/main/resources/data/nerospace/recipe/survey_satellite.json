@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "F": "nerospace:satellite_frame",
+    "G": "minecraft:spyglass",
+    "T": "nerospace:survey_scanner"
+  },
+  "pattern": [
+    "T",
+    "F",
+    "G"
+  ],
+  "result": {
+    "id": "nerospace:survey_satellite"
+  }
+}

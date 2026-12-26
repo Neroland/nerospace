@@ -35,6 +35,10 @@
     "nerospace:hydration_module",
     "nerospace:xertz_resonator",
     "nerospace:meteor_caller",
-    "nerospace:docking_ring"
+    "nerospace:docking_ring",
+    "nerospace:ground_station",
+    "nerospace:relay_uplink",
+    "nerospace:relay_receiver",
+    "nerospace:mission_display"
   ]
 }

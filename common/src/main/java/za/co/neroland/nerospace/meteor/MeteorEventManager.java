@@ -21,6 +21,9 @@ import za.co.neroland.nerolandcore.data.SavedDataCompat;
 import za.co.neroland.nerolandcore.data.SavedDataRecovery;
 
 import za.co.neroland.nerospace.NerospaceCommon;
+import za.co.neroland.nerospace.config.NerospaceConfig;
+import za.co.neroland.nerospace.satellite.SatelliteTicker;
+import za.co.neroland.nerospace.satellite.WatchRules;
 
 /**
  * Per-{@link ServerLevel} driver + persistent state for natural meteor events (meteor-events design
@@ -49,8 +52,6 @@ public final class MeteorEventManager extends SavedData {
     private static final boolean NATURAL_SPAWN = true;
     /** Max simultaneous scheduled/falling meteors tracked per dimension. */
     private static final int MAX_ACTIVE_SITES = 4;
-    /** Warning window (seconds) a meteor is tracked as 'incoming' before it falls. */
-    private static final int WARNING_SECONDS = 30;
     /** Average seconds between natural impacts on an eligible dimension with players online (~2.5h). */
     private static final int AVG_INTERVAL_SECONDS = 9000;
     /** Minimum horizontal distance (blocks) from the anchor player a meteor targets. */
@@ -65,20 +66,24 @@ public final class MeteorEventManager extends SavedData {
 
     private final List<MeteorSite> sites;
     private int cooldown;
+    /** The next impact's site is already picked (a watch satellite saw it early), so the cooldown's end adds none. */
+    private boolean picked;
 
     public MeteorEventManager() {
-        this(new ArrayList<>(), 0);
+        this(new ArrayList<>(), 0, false);
     }
 
-    private MeteorEventManager(List<MeteorSite> sites, int cooldown) {
+    private MeteorEventManager(List<MeteorSite> sites, int cooldown, boolean picked) {
         this.sites = new ArrayList<>(sites);
         this.cooldown = cooldown;
+        this.picked = picked;
     }
 
     private static Codec<MeteorEventManager> codec() {
         return RecordCodecBuilder.create(inst -> inst.group(
                 MeteorSite.CODEC.listOf().fieldOf("sites").forGetter(m -> m.sites),
-                Codec.INT.fieldOf("cooldown").forGetter(m -> m.cooldown)
+                Codec.INT.fieldOf("cooldown").forGetter(m -> m.cooldown),
+                Codec.BOOL.optionalFieldOf("picked", false).forGetter(m -> m.picked)
         ).apply(inst, MeteorEventManager::new));
     }
 
@@ -103,20 +108,52 @@ public final class MeteorEventManager extends SavedData {
         }
         if (this.cooldown > 0) {
             this.cooldown--;
+            if (WatchRules.pickEarly(this.picked, this.cooldown, WatchRules.extraLead(
+                    NerospaceConfig.watchWarningSeconds())) && SatelliteTicker.meteorLead(level) > 0) {
+                // A watch satellite covers this world: pick the same meteor's site now. It still falls when it would have.
+                this.picked = true;
+                addSite(level, WatchRules.siteTimer(this.cooldown));
+                return true;
+            }
             return this.cooldown % 200 == 0; // persist roughly once every 10s of countdown
         }
         // Cooldown elapsed: schedule one meteor near a random online player (rarity is global per level).
         this.cooldown = nextInterval(level);
-        if (countByState(MeteorSite.SCHEDULED, MeteorSite.FALLING) >= MAX_ACTIVE_SITES) {
+        if (this.picked) {
+            this.picked = false;
             return true;
+        }
+        addSite(level, WatchRules.ORDINARY_WARNING_TICKS);
+        return true;
+    }
+
+    /** Schedules one meteor near a random online player, unless the world already has its share. */
+    private void addSite(ServerLevel level, int timer) {
+        if (countByState(MeteorSite.SCHEDULED, MeteorSite.FALLING) >= MAX_ACTIVE_SITES) {
+            return;
         }
         ServerPlayer anchor = level.players().get(level.getRandom().nextInt(level.players().size()));
         BlockPos target = pickTarget(level, anchor);
         if (target != null) {
-            this.sites.add(new MeteorSite(target.asLong(), MeteorSite.SCHEDULED,
-                    Math.max(1, WARNING_SECONDS * 20)));
+            this.sites.add(new MeteorSite(target.asLong(), MeteorSite.SCHEDULED, timer));
+            SatelliteTicker.meteorForeseen(level, target, timer);
         }
-        return true;
+    }
+
+    /** The next meteor to fall here: where, and in how many ticks. {@code null} when none is on its way. */
+    @Nullable
+    public Forecast nextImpact() {
+        Forecast next = null;
+        for (MeteorSite site : this.sites) {
+            if (site.state == MeteorSite.SCHEDULED && (next == null || site.timer < next.ticks())) {
+                next = new Forecast(site.blockPos(), site.timer);
+            }
+        }
+        return next;
+    }
+
+    /** A meteor on its way. */
+    public record Forecast(BlockPos pos, int ticks) {
     }
 
     private boolean advanceSites(ServerLevel level) {
@@ -173,6 +210,9 @@ public final class MeteorEventManager extends SavedData {
         MeteorSite best = null;
         double bestSq = Double.MAX_VALUE;
         for (MeteorSite site : this.sites) {
+            if (site.state == MeteorSite.SCHEDULED && !WatchRules.publicWarning(site.timer)) {
+                continue; // only a watch satellite's owner knows about this one yet
+            }
             double sq = site.blockPos().distSqr(from);
             if (sq < bestSq) {
                 bestSq = sq;

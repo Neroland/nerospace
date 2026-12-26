@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "C": "minecraft:clock",
+    "F": "nerospace:satellite_frame",
+    "T": "nerospace:meteor_tracker"
+  },
+  "pattern": [
+    "T",
+    "F",
+    "C"
+  ],
+  "result": {
+    "id": "nerospace:watch_satellite"
+  }
+}

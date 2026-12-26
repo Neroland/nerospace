@@ -63,6 +63,7 @@
     "nerospace:deuterium_cell",
     "nerospace:deuterium_ice",
     "nerospace:oxidant_ice",
-    "nerospace:tholin_resin"
+    "nerospace:tholin_resin",
+    "nerospace:satellite_frame"
   ]
 }

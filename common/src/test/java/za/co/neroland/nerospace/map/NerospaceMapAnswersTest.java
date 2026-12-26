@@ -197,7 +197,9 @@ class NerospaceMapAnswersTest {
     @Test
     void terraformFieldIsDeclaredOnce() {
         NerospaceMapLayers layers = new NerospaceMapLayers(NerospaceMapLayersTest.seeded());
-        assertEquals(1, layers.fields().size());
+        assertEquals(2, layers.fields().size());
+        assertEquals(NerospaceMapLayers.SURVEY_FIELD, layers.fields().get(1).id());
+        assertTrue(layers.fields().get(1).measuredOnly(), "survey counts go only to players who surveyed the chunk");
         var field = layers.fields().get(0);
         assertEquals(NerospaceMapLayers.TERRAFORM_FIELD, field.id());
         assertEquals(0.0F, field.min());

@@ -300,6 +300,37 @@ public final class NerospaceConfig {
     private static final ConfigValue<Integer> TUNNEL_BORE_MAX_LENGTH = SCHEMA.intRange("tunnelBoreMaxLength",
             128, 8, 128, true, "max tunnel length a Tunnel Bore digs, in blocks; each tier's own limit "
             + "(32/64/128) is clamped to this (8..128, default 128)");
+    // --- Satellites (2.24) — server-authoritative -----------------------------------------------
+    private static final ConfigValue<Boolean> SATELLITES_ENABLED = SCHEMA.bool("satellitesEnabled", true, true,
+            "whether satellites may be launched and do their work; false pauses "
+            + "the ones in orbit, and their time still runs out");
+    private static final ConfigValue<Integer> SATELLITE_LIFETIME_DAYS = SCHEMA.intRange("satelliteLifetimeDays", 14, 1, 365, true,
+            "how many Minecraft days one satellite works before it burns up "
+            + "(1..365, default 14)");
+    private static final ConfigValue<Integer> SATELLITES_PER_PLAYER = SCHEMA.intRange("satellitesPerPlayer", 4, 1, 6, true,
+            "how many satellites one player may have over each world (1..6, "
+            + "default 4)");
+    private static final ConfigValue<Integer> SURVEY_RADIUS_CHUNKS = SCHEMA.intRange("surveyRadiusChunks", 8, 1, 16, true,
+            "how far a Survey Satellite looks from its centre, in chunks (1..16, "
+            + "default 8)");
+    private static final ConfigValue<Integer> SURVEY_CHUNKS_PER_SECOND = SCHEMA.intRange("surveyChunksPerSecond", 4, 1, 32, true,
+            "how many loaded chunks one Survey Satellite counts each second "
+            + "(1..32, default 4); it never loads a chunk");
+    private static final ConfigValue<Integer> RELAY_MAX_PER_TICK = SCHEMA.intRange("relayMaxPerTick", 2000, 1, 100000, true,
+            "energy one Relay Satellite can send each tick over all its dishes "
+            + "(1..100000, default 2000)");
+    private static final ConfigValue<Integer> RELAY_BASE_LOSS_PERCENT = SCHEMA.intRange("relayBaseLossPercent", 10, 0, 75, true,
+            "energy a Relay Satellite loses on every link, in percent (0..75, "
+            + "default 10)");
+    private static final ConfigValue<Integer> RELAY_LOSS_PER_100 = SCHEMA.intRange("relayLossPercentPer100Blocks", 5, 0, 75, true,
+            "further energy lost for each 100 blocks between two dishes, in "
+            + "percent (0..75, default 5); a link never loses more than 75 in all");
+    private static final ConfigValue<Integer> RELAY_RANGE = SCHEMA.intRange("relayRange", 2000, 16, 100000, true,
+            "how far apart two dishes may stand, in blocks (16..100000, default "
+            + "2000)");
+    private static final ConfigValue<Integer> WATCH_WARNING_SECONDS = SCHEMA.intRange("watchWarningSeconds", 120, 30, 600, true,
+            "how many seconds before an impact a Watch Satellite warns its owner "
+            + "(30..600, default 120)");
 
     private static ConfigValue<Double> particleRate(String type, double def, String what) {
         return SCHEMA.doubleRange("particles." + type + ".perPlayerPerTick", def, 0.0D, 8.0D, false,
@@ -719,6 +750,46 @@ public final class NerospaceConfig {
     /** Configured Tunnel Bore length cap (8..128); each tier's own maximum is clamped to it. */
     public static int tunnelBoreMaxLength() {
         return TUNNEL_BORE_MAX_LENGTH.get();
+    }
+
+    public static boolean satellitesEnabled() {
+        return SATELLITES_ENABLED.get();
+    }
+
+    public static int satelliteLifetimeDays() {
+        return SATELLITE_LIFETIME_DAYS.get();
+    }
+
+    public static int satellitesPerPlayer() {
+        return SATELLITES_PER_PLAYER.get();
+    }
+
+    public static int surveyRadiusChunks() {
+        return SURVEY_RADIUS_CHUNKS.get();
+    }
+
+    public static int surveyChunksPerSecond() {
+        return SURVEY_CHUNKS_PER_SECOND.get();
+    }
+
+    public static int relayMaxPerTick() {
+        return RELAY_MAX_PER_TICK.get();
+    }
+
+    public static int relayBaseLossPercent() {
+        return RELAY_BASE_LOSS_PERCENT.get();
+    }
+
+    public static int relayLossPercentPer100Blocks() {
+        return RELAY_LOSS_PER_100.get();
+    }
+
+    public static int relayRange() {
+        return RELAY_RANGE.get();
+    }
+
+    public static int watchWarningSeconds() {
+        return WATCH_WARNING_SECONDS.get();
     }
 
     /**

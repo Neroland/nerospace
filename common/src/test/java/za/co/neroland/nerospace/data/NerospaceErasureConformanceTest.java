@@ -32,6 +32,8 @@ import za.co.neroland.nerospace.rocket.CrewLanding;
 import za.co.neroland.nerospace.rocket.LaunchCooldowns;
 import za.co.neroland.nerospace.rocket.StationRegistry;
 import za.co.neroland.nerospace.route.RouteRegistry;
+import za.co.neroland.nerospace.satellite.SatelliteRegistry;
+import za.co.neroland.nerospace.satellite.SatelliteType;
 import za.co.neroland.nerospace.village.VillageCoreLedger;
 import za.co.neroland.nerospace.village.VillageCoreOwnership;
 
@@ -95,6 +97,11 @@ class NerospaceErasureConformanceTest {
         ledger.record(loaded, owner);
         ledger.record(unloaded, owner);
 
+        SatelliteRegistry satellites = new SatelliteRegistry();
+        satellites.add(SatelliteType.RELAY, "minecraft:overworld", owner, 0L, 1_000L, 0, 0);
+        satellites.add(SatelliteType.SURVEY, "minecraft:overworld", UUID.fromString(OTHER), 0L, 1_000L, 0, 0);
+        satellites.claimDish("minecraft:overworld", new BlockPos(3, 70, 3), owner, true);
+
         LaunchCooldowns.tryStart(owner, 0L, 100L);
         CrewLanding.remember(owner, OVERWORLD, new BlockPos(0, 65, 0));
         // 2.1 rovers: one the player placed, one a stranger placed (stays theirs).
@@ -111,6 +118,7 @@ class NerospaceErasureConformanceTest {
             LaunchCooldowns.forget(uuid);                                 // 8
             CrewLanding.forget(uuid);                                     // 9
             myRover.set(RoverRules.forget(myRover.get(), uuid));          // 10 (RoverEntity.forgetOwner)
+            satellites.forgetPlayer(uuid);                                // 11
             theirRover.set(RoverRules.forget(theirRover.get(), uuid));
         };
         PlayerDataErasure.register(eraser);
@@ -122,6 +130,7 @@ class NerospaceErasureConformanceTest {
                             u -> stations.all().stream().anyMatch(e -> e.members().contains(u.toString())))
                     .probe("nerospace:planet_visits", u -> !visits.export(u).isEmpty())
                     .probe("nerospace:cargo_routes", routes::retainsData)
+                    .probe("nerospace:satellites", satellites::retainsData)
                     .probe("nerospace:village_core_owner", u -> loadedCore.isOwner(u) || ledger.retainsData(u))
                     .probe("nerospace:launch_cooldown", LaunchCooldowns::holds)
                     .probe("nerospace:crew_landing", CrewLanding::holds)

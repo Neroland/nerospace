@@ -173,6 +173,10 @@
     "nerospace:derelict_hatch",
     "nerospace:drive_core",
     "nerospace:derelict_docking_ring",
-    "nerospace:drift_catcher"
+    "nerospace:drift_catcher",
+    "nerospace:ground_station",
+    "nerospace:relay_uplink",
+    "nerospace:relay_receiver",
+    "nerospace:mission_display"
   ]
 }

@@ -42,6 +42,7 @@ public final class ModRegistries {
         // 2.23.0: the Asteroid Belt, appended after the solar worlds.
         za.co.neroland.nerospace.world.planet.belt.BeltContent.init();
         za.co.neroland.nerospace.world.planet.belt.DerelictContent.init();
+        za.co.neroland.nerospace.satellite.SatelliteContent.init();
         ModCreativeTab.init();
         za.co.neroland.nerospace.network.ModNetwork.init();
         za.co.neroland.nerospace.suit.SuitItems.init();

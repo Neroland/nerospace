@@ -96,6 +96,9 @@ public final class NerospaceMapLayers implements MapLayerProvider {
     public static final Identifier OXYGEN_RANGE = id("oxygen");
     /** 2.12.0: the terraform stage field id. */
     public static final Identifier TERRAFORM_FIELD = id("terraform");
+    /** Ore blocks per chunk, as Survey Satellites counted them. A map shows a player only chunks they have surveyed. */
+    public static final Identifier SURVEY_FIELD = id("survey_ores");
+    private static final int SURVEY_MAX = 512;
 
     /** The link module and section a station marker's card shows (2.12.0). */
     static final String CARD_MODULE = NerospaceCommon.MOD_ID;
@@ -129,7 +132,10 @@ public final class NerospaceMapLayers implements MapLayerProvider {
     private static final List<MapFieldInfo> FIELDS = List.of(
             MapFieldInfo.of(TERRAFORM_FIELD, "map.field.nerospace.terraform", 0.0F,
                     (float) TerraformStageField.MAX_STAGE, MapFieldInfo.Ramp.GROWTH)
-                    .withUnit("map.field.nerospace.terraform.unit"));
+                    .withUnit("map.field.nerospace.terraform.unit"),
+            MapFieldInfo.of(SURVEY_FIELD, "map.field.nerospace.survey_ores", 0.0F, SURVEY_MAX,
+                    MapFieldInfo.Ramp.RESOURCE)
+                    .withUnit("map.field.nerospace.survey_ores.unit").withMeasuredOnly(true));
 
     private final NerospaceMapSource source;
 
@@ -564,6 +570,15 @@ public final class NerospaceMapLayers implements MapLayerProvider {
     @Override
     public void queryField(MapViewer viewer, Identifier field, ResourceKey<Level> dimension, MapBounds bounds,
             MapFieldSink sink) {
+        if (SURVEY_FIELD.equals(field)) {
+            this.source.surveyCounts(viewer.server(), dimension, (chunkX, chunkZ, count) -> {
+                if (!sink.isFull() && bounds.intersects(new MapBounds(chunkX << 4, chunkZ << 4, (chunkX << 4) + 15,
+                        (chunkZ << 4) + 15))) {
+                    sink.chunk(chunkX, chunkZ, Math.min(SURVEY_MAX, count));
+                }
+            });
+            return;
+        }
         if (!TERRAFORM_FIELD.equals(field)) {
             return;
         }

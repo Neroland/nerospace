@@ -1,0 +1,1747 @@
+{
+  "parent": "minecraft:block/block",
+  "textures": {
+    "particle": "nerospace:block/ground_station_side",
+    "side": "nerospace:block/ground_station_side",
+    "top": "nerospace:block/ground_station_top",
+    "console": "nerospace:block/ground_station_console",
+    "dish": "nerospace:block/satellite_dish",
+    "back": "nerospace:block/satellite_dish_back"
+  },
+  "elements": [
+    {
+      "name": "plinth",
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        2,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0,
+            14,
+            16,
+            16
+          ],
+          "cullface": "east"
+        },
+        "up": {
+          "texture": "#top",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
+        },
+        "down": {
+          "texture": "#top",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ],
+          "cullface": "down"
+        }
+      }
+    },
+    {
+      "name": "desk_back",
+      "from": [
+        1,
+        2,
+        8
+      ],
+      "to": [
+        15,
+        8,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            1,
+            8,
+            15,
+            14
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            1,
+            8,
+            15,
+            14
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            8,
+            8,
+            16,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0,
+            8,
+            8,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "desk_leg_w",
+      "from": [
+        1,
+        2,
+        3
+      ],
+      "to": [
+        5,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            11,
+            8,
+            15,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            3,
+            8,
+            8,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            8,
+            8,
+            13,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "desk_leg_e",
+      "from": [
+        11,
+        2,
+        3
+      ],
+      "to": [
+        15,
+        8,
+        8
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            1,
+            8,
+            5,
+            14
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            3,
+            8,
+            8,
+            14
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            8,
+            8,
+            13,
+            14
+          ]
+        }
+      }
+    },
+    {
+      "name": "console",
+      "from": [
+        1,
+        8.5,
+        1.5
+      ],
+      "to": [
+        15,
+        10,
+        7.5
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          8,
+          8.5,
+          7.5
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            1,
+            6,
+            15,
+            7.5
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            1,
+            6,
+            15,
+            7.5
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0,
+            6,
+            6,
+            7.5
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0,
+            6,
+            6,
+            7.5
+          ]
+        },
+        "up": {
+          "texture": "#console",
+          "uv": [
+            1,
+            1,
+            15,
+            8
+          ]
+        },
+        "down": {
+          "texture": "#side",
+          "uv": [
+            1,
+            0,
+            15,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "rack",
+      "from": [
+        1,
+        8,
+        8
+      ],
+      "to": [
+        15,
+        11,
+        16
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            1,
+            5,
+            15,
+            8
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            1,
+            5,
+            15,
+            8
+          ],
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            8,
+            5,
+            16,
+            8
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0,
+            5,
+            8,
+            8
+          ]
+        },
+        "up": {
+          "texture": "#top",
+          "uv": [
+            1,
+            8,
+            15,
+            16
+          ]
+        }
+      }
+    },
+    {
+      "name": "mast",
+      "from": [
+        9.5,
+        11,
+        11
+      ],
+      "to": [
+        11.5,
+        12,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            4,
+            1,
+            6,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            4,
+            1,
+            6,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            4,
+            1,
+            6,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            4,
+            1,
+            6,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "name": "beacon_base",
+      "from": [
+        2,
+        11,
+        11
+      ],
+      "to": [
+        5,
+        12,
+        14
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            0,
+            1,
+            3,
+            2
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            0,
+            1,
+            3,
+            2
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            0,
+            1,
+            3,
+            2
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            0,
+            1,
+            3,
+            2
+          ]
+        },
+        "up": {
+          "texture": "#side",
+          "uv": [
+            0,
+            1,
+            3,
+            2
+          ]
+        }
+      }
+    },
+    {
+      "name": "beacon_whip",
+      "from": [
+        3,
+        12,
+        12
+      ],
+      "to": [
+        4,
+        16,
+        13
+      ],
+      "faces": {
+        "north": {
+          "texture": "#side",
+          "uv": [
+            4,
+            0,
+            5,
+            4
+          ]
+        },
+        "south": {
+          "texture": "#side",
+          "uv": [
+            4,
+            0,
+            5,
+            4
+          ]
+        },
+        "west": {
+          "texture": "#side",
+          "uv": [
+            4,
+            0,
+            5,
+            4
+          ]
+        },
+        "east": {
+          "texture": "#side",
+          "uv": [
+            4,
+            0,
+            5,
+            4
+          ]
+        }
+      }
+    },
+    {
+      "name": "beacon_lamp",
+      "from": [
+        2.5,
+        14,
+        11.5
+      ],
+      "to": [
+        4.5,
+        15,
+        13.5
+      ],
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#console",
+          "uv": [
+            12,
+            2,
+            14,
+            3
+          ]
+        },
+        "south": {
+          "texture": "#console",
+          "uv": [
+            12,
+            2,
+            14,
+            3
+          ]
+        },
+        "west": {
+          "texture": "#console",
+          "uv": [
+            12,
+            2,
+            14,
+            3
+          ]
+        },
+        "east": {
+          "texture": "#console",
+          "uv": [
+            12,
+            2,
+            14,
+            3
+          ]
+        },
+        "up": {
+          "texture": "#console",
+          "uv": [
+            12,
+            2,
+            14,
+            3
+          ]
+        },
+        "down": {
+          "texture": "#console",
+          "uv": [
+            12,
+            2,
+            14,
+            3
+          ]
+        }
+      }
+    },
+    {
+      "name": "dish_hub",
+      "from": [
+        8.5,
+        12,
+        10
+      ],
+      "to": [
+        12.5,
+        13,
+        14
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.5,
+          12,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#dish",
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#back",
+          "uv": [
+            6,
+            6,
+            10,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "dish_ring_n",
+      "from": [
+        8.5,
+        13,
+        8
+      ],
+      "to": [
+        12.5,
+        14,
+        10
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.5,
+          12,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#dish",
+          "uv": [
+            6,
+            4,
+            10,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#back",
+          "uv": [
+            6,
+            10,
+            10,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "dish_ring_s",
+      "from": [
+        8.5,
+        13,
+        14
+      ],
+      "to": [
+        12.5,
+        14,
+        16
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.5,
+          12,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#dish",
+          "uv": [
+            6,
+            10,
+            10,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#back",
+          "uv": [
+            6,
+            4,
+            10,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "name": "dish_ring_w",
+      "from": [
+        6.5,
+        13,
+        10
+      ],
+      "to": [
+        8.5,
+        14,
+        14
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.5,
+          12,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#dish",
+          "uv": [
+            4,
+            6,
+            6,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#back",
+          "uv": [
+            4,
+            6,
+            6,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "dish_ring_e",
+      "from": [
+        12.5,
+        13,
+        10
+      ],
+      "to": [
+        14.5,
+        14,
+        14
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.5,
+          12,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#dish",
+          "uv": [
+            10,
+            6,
+            12,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#back",
+          "uv": [
+            10,
+            6,
+            12,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "dish_ring_c",
+      "from": [
+        7.5,
+        13,
+        9
+      ],
+      "to": [
+        8.5,
+        14,
+        10
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.5,
+          12,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#dish",
+          "uv": [
+            5,
+            5,
+            6,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#back",
+          "uv": [
+            5,
+            10,
+            6,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "dish_ring_c",
+      "from": [
+        7.5,
+        13,
+        14
+      ],
+      "to": [
+        8.5,
+        14,
+        15
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.5,
+          12,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#dish",
+          "uv": [
+            5,
+            10,
+            6,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#back",
+          "uv": [
+            5,
+            5,
+            6,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "name": "dish_ring_c",
+      "from": [
+        12.5,
+        13,
+        9
+      ],
+      "to": [
+        13.5,
+        14,
+        10
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.5,
+          12,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#dish",
+          "uv": [
+            10,
+            5,
+            11,
+            6
+          ]
+        },
+        "down": {
+          "texture": "#back",
+          "uv": [
+            10,
+            10,
+            11,
+            11
+          ]
+        }
+      }
+    },
+    {
+      "name": "dish_ring_c",
+      "from": [
+        12.5,
+        13,
+        14
+      ],
+      "to": [
+        13.5,
+        14,
+        15
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.5,
+          12,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#dish",
+          "uv": [
+            10,
+            10,
+            11,
+            11
+          ]
+        },
+        "down": {
+          "texture": "#back",
+          "uv": [
+            10,
+            5,
+            11,
+            6
+          ]
+        }
+      }
+    },
+    {
+      "name": "dish_lip_n",
+      "from": [
+        8.5,
+        14,
+        8
+      ],
+      "to": [
+        12.5,
+        15,
+        9
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.5,
+          12,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#dish",
+          "uv": [
+            6,
+            4,
+            10,
+            5
+          ]
+        },
+        "down": {
+          "texture": "#back",
+          "uv": [
+            6,
+            11,
+            10,
+            12
+          ]
+        }
+      }
+    },
+    {
+      "name": "dish_lip_s",
+      "from": [
+        8.5,
+        14,
+        15
+      ],
+      "to": [
+        12.5,
+        15,
+        16
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.5,
+          12,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#dish",
+          "uv": [
+            6,
+            11,
+            10,
+            12
+          ]
+        },
+        "down": {
+          "texture": "#back",
+          "uv": [
+            6,
+            4,
+            10,
+            5
+          ]
+        }
+      }
+    },
+    {
+      "name": "dish_lip_w",
+      "from": [
+        6.5,
+        14,
+        10
+      ],
+      "to": [
+        7.5,
+        15,
+        14
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.5,
+          12,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#dish",
+          "uv": [
+            4,
+            6,
+            5,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#back",
+          "uv": [
+            4,
+            6,
+            5,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "dish_lip_e",
+      "from": [
+        13.5,
+        14,
+        10
+      ],
+      "to": [
+        14.5,
+        15,
+        14
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.5,
+          12,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "south": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "west": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "east": {
+          "texture": "#dish",
+          "uv": [
+            0,
+            0,
+            16,
+            1
+          ]
+        },
+        "up": {
+          "texture": "#dish",
+          "uv": [
+            11,
+            6,
+            12,
+            10
+          ]
+        },
+        "down": {
+          "texture": "#back",
+          "uv": [
+            11,
+            6,
+            12,
+            10
+          ]
+        }
+      }
+    },
+    {
+      "name": "feed_post",
+      "from": [
+        10,
+        13,
+        11.5
+      ],
+      "to": [
+        11,
+        16,
+        12.5
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.5,
+          12,
+          12
+        ]
+      },
+      "faces": {
+        "north": {
+          "texture": "#console",
+          "uv": [
+            12,
+            6,
+            13,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#console",
+          "uv": [
+            12,
+            6,
+            13,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#console",
+          "uv": [
+            12,
+            6,
+            13,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#console",
+          "uv": [
+            12,
+            6,
+            13,
+            7
+          ]
+        }
+      }
+    },
+    {
+      "name": "feed_tip",
+      "from": [
+        9.5,
+        16,
+        11
+      ],
+      "to": [
+        11.5,
+        17,
+        13
+      ],
+      "rotation": {
+        "angle": -22.5,
+        "axis": "x",
+        "origin": [
+          10.5,
+          12,
+          12
+        ]
+      },
+      "shade": false,
+      "faces": {
+        "north": {
+          "texture": "#console",
+          "uv": [
+            12,
+            6,
+            14,
+            7
+          ]
+        },
+        "south": {
+          "texture": "#console",
+          "uv": [
+            12,
+            6,
+            14,
+            7
+          ]
+        },
+        "west": {
+          "texture": "#console",
+          "uv": [
+            12,
+            6,
+            14,
+            7
+          ]
+        },
+        "east": {
+          "texture": "#console",
+          "uv": [
+            12,
+            6,
+            14,
+            7
+          ]
+        },
+        "up": {
+          "texture": "#console",
+          "uv": [
+            12,
+            6,
+            14,
+            7
+          ]
+        },
+        "down": {
+          "texture": "#console",
+          "uv": [
+            12,
+            6,
+            14,
+            7
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -242,6 +242,14 @@ public final class NerospaceFabric implements ModInitializer {
                 (be, direction) -> ContainerStorage.of(be, direction),
                 za.co.neroland.nerospace.world.planet.belt.DerelictContent.DRIFT_CATCHER_BE.get());
 
+        // Relay dishes: energy in at an Uplink, out at a Receiver. Ground Station: satellites into the tray.
+        ENERGY.registerForBlockEntity(
+                (be, direction) -> be.getEnergy(),
+                za.co.neroland.nerospace.satellite.SatelliteContent.RELAY_DISH_BE.get());
+        ItemStorage.SIDED.registerForBlockEntity(
+                (be, direction) -> ContainerStorage.of(be, direction),
+                za.co.neroland.nerospace.satellite.SatelliteContent.GROUND_STATION_BE.get());
+
         // Hydration Module: glacite in (no energy of its own).
         ItemStorage.SIDED.registerForBlockEntity(
                 (be, direction) -> ContainerStorage.of(be, direction),
@@ -413,6 +421,7 @@ public final class NerospaceFabric implements ModInitializer {
         FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> be.getEnergy(), ModBlockEntities.QUARRY_CONTROLLER.get());
         FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> be.getEnergy(), ModBlockEntities.TUNNEL_BORE.get());
         FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> be.getEnergy(), za.co.neroland.nerospace.world.planet.belt.DerelictContent.DRIFT_CATCHER_BE.get());
+        FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> be.getEnergy(), za.co.neroland.nerospace.satellite.SatelliteContent.RELAY_DISH_BE.get());
     }
 
     private static void addOverworldOre(String placedFeatureName) {

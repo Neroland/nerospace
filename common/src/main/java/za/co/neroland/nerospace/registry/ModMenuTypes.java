@@ -114,6 +114,10 @@ public final class ModMenuTypes {
             MENUS.register("station_console",
                     key -> new MenuType<>(za.co.neroland.nerospace.menu.StationConsoleMenu::new, FeatureFlags.VANILLA_SET));
 
+    public static final RegistryEntry<MenuType<za.co.neroland.nerospace.menu.GroundStationMenu>> GROUND_STATION =
+            MENUS.register("ground_station",
+                    key -> new MenuType<>(za.co.neroland.nerospace.menu.GroundStationMenu::new, FeatureFlags.VANILLA_SET));
+
     private ModMenuTypes() {
     }
 
