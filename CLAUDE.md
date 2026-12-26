@@ -318,6 +318,10 @@
   off airless worlds or where `OxygenManager.isBreathable(level, pos, ignoredNamespace)` holds, else max(oxygen field,
   contribution pressure without the ignored namespace); `supply`/`withdraw` = `NerospaceOxygen.contribute`/`remove`.
   Never loads a chunk; nothing player-keyed.
+- **Suit air top-up: 2026-12-25 for 2.22.0** (Core pin 1.37.4). `api/NerospaceSuits` gains `isSealed`, `oxygen`,
+  `oxygenCapacity`, `addOxygen(player, air, simulate)` and `MB_PER_AIR`; the rule is the pure `SuitOxygenMath.accepted`
+  and the write is `OxygenManager.addSuitOxygen`. `OxygenManager.tick` sizes the tank with `maxOxygenFor`, so Life
+  Support Tanks count everywhere; never size it from `OXYGEN_SUIT_MAX` again.
 
 ## Wiki — keep `wiki/` updated
 

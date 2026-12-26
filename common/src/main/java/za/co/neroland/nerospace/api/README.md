@@ -122,6 +122,10 @@ Item tag `nerospace:suits/radiation_capable` lists the suit pieces that can take
 `radLinedPieces(player)` counts lined armour pieces and `isFullyRadLined(player)` applies Nerospace's
 own four-piece rule. Pure reads; no player data.
 
+`NerospaceSuits.addOxygen(player, air, simulate)` (2.22.0) tops up a sealed suit and returns the units it took, never
+past `oxygenCapacity(player)`. `isSealed`, `oxygen` and `MB_PER_AIR` (2 mB of oxygen gas per unit) go with it. Nothing
+about the player is stored by the call.
+
 Other shared tags: `nerospace:radioactive` (items and blocks: the crystals and meteor core that carry
 radioactive material), `nerospace:planet_crystals`, `nerospace:planet_ices` (items and blocks),
 `nerospace:gas_canisters` with `/helium3`, `/deuterium` and `/rocket_fuel`, and the fluid tag

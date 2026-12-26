@@ -38,6 +38,17 @@ public final class SuitOxygenMath {
         return unshieldedHazard ? drain * 4 : drain;
     }
 
+    /**
+     * How much of {@code offered} air a suit takes: nothing without a full suit, and never past {@code capacity}. A
+     * suit already above its capacity (a rocket arrival reserve) takes nothing.
+     */
+    public static int accepted(boolean fullSuit, int current, int capacity, int offered) {
+        if (!fullSuit || offered <= 0) {
+            return 0;
+        }
+        return Math.min(offered, Math.max(0, capacity - Math.max(0, current)));
+    }
+
     /** Same clamp as {@code NerospaceConfig.scale}: at least 1. */
     public static int scale(int base, double multiplier) {
         return Math.max(1, (int) Math.round(base * multiplier));
