@@ -127,7 +127,7 @@ class NerospaceMapAnswersTest {
     @Test
     void hiddenWorldsLeaveTheChart() {
         NerospaceMapLayersTest.Seeded seeded = NerospaceMapLayersTest.seeded();
-        seeded.hidden = Set.of(ModDimensions.TITAN_LEVEL);
+        seeded.hidden = Set.of(ModDimensions.TITAN_LEVEL, ModDimensions.SATURN_LEVEL);
         MapSystem chart = new NerospaceMapLayers(seeded).system(at(OWNER, 0, 0));
         assertTrue(chart.bodies().stream().noneMatch(b -> b.id().getPath().equals("titan")));
         assertTrue(chart.bodies().stream().noneMatch(b -> b.id().getPath().equals("saturn")),

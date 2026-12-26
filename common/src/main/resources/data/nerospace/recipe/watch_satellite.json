@@ -4,12 +4,13 @@
   "key": {
     "C": "minecraft:clock",
     "F": "nerospace:satellite_frame",
-    "T": "nerospace:meteor_tracker"
+    "T": "nerospace:meteor_tracker",
+    "N": "#c:ingots/nerosteel"
   },
   "pattern": [
-    "T",
-    "F",
-    "C"
+    "NTN",
+    "NFN",
+    "NCN"
   ],
   "result": {
     "id": "nerospace:watch_satellite"

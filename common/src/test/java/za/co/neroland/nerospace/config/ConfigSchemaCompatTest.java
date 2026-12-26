@@ -74,7 +74,7 @@ class ConfigSchemaCompatTest {
         m.put("solar.clockDriven", "true");
         m.put("landing.podSearchRadius", "24");
         m.put("stations.maxMembers", "16");
-        m.put("stations.maxModules", "8");
+        m.put("stations.maxModules", "10");
         m.put("nyxara.twilightBandWidth", "2048");
         m.put("suit.underwaterRebreather", "true");
         m.put("suit.statusMessages", "true");
@@ -107,6 +107,9 @@ class ConfigSchemaCompatTest {
         m.put("relayLossPercentPer100Blocks", "5");
         m.put("relayRange", "2000");
         m.put("watchWarningSeconds", "120");
+        m.put("shipyardDiscountPercent", "25");
+        m.put("fuelDepotCapacityMb", "64000");
+        m.put("fuelDepotRefuelPerTick", "200");
         return m;
     }
 

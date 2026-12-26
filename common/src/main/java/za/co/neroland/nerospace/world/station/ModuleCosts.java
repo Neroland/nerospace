@@ -56,6 +56,26 @@ public final class ModuleCosts {
                 m.put("nerospace:voidglass_lens", 1);
                 m.put("nerospace:void_crystal", 2);
             }
+            case SHIPYARD -> {
+                m.put("nerospace:truss", 48);
+                m.put("nerospace:hull_plating", 24);
+                m.put("nerospace:station_floor", 32);
+                m.put("nerospace:titanium_ingot", 8);
+                m.put("nerospace:shipyard_fabricator", 1);
+            }
+            case CONTROL_ROOM -> {
+                m.put("nerospace:hull_plating", 48);
+                m.put("nerospace:hull_window", 12);
+                m.put("nerospace:station_floor", 24);
+                m.put("nerospace:mission_display", 10);
+                m.put("nerospace:ground_station", 1);
+            }
+            case FUEL_DEPOT -> {
+                m.put("nerospace:station_floor", 24);
+                m.put("nerospace:truss", 24);
+                m.put("nerospace:titanium_ingot", 4);
+                m.put("nerospace:fuel_depot_tank", 8);
+            }
         }
         return Collections.unmodifiableMap(m);
     }

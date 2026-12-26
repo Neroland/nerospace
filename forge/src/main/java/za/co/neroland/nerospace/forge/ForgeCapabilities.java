@@ -137,6 +137,10 @@ public final class ForgeCapabilities {
             energy = machine::getEnergy;
         } else if (be instanceof za.co.neroland.nerospace.satellite.RelayDishBlockEntity dish) {
             energy = dish::getEnergy;
+        } else if (be instanceof za.co.neroland.nerospace.world.station.shipyard.ShipyardFabricatorBlockEntity machine) {
+            energy = machine::getEnergy;
+        } else if (be instanceof za.co.neroland.nerospace.world.station.shipyard.FuelDepotTankBlockEntity tank) {
+            fluid = tank::getTank;
         } else if (be instanceof za.co.neroland.nerospace.rocket.LaunchControllerBlockEntity controller) {
             energy = controller::getEnergy;
             fluid = controller::getTank;

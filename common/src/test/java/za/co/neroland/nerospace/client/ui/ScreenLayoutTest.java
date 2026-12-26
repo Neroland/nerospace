@@ -124,8 +124,10 @@ class ScreenLayoutTest {
     @DisplayName("Station Console: module rows on a 9 px pitch, inside the page, above the button row")
     void consoleModuleRows() {
         List<int[]> rows = new ArrayList<>();
-        int[] header = { 10, ConsoleLayout.MODULE_HEADER_Y, 96, 9 };
+        int[] header = { 10, ConsoleLayout.MODULE_HEADER_Y, 66, 9 };
         rows.add(header);
+        rows.add(ConsoleLayout.OVERVIEW_UP);
+        rows.add(ConsoleLayout.OVERVIEW_DOWN);
         for (int t = 0; t < ConsoleLayout.MODULE_ROWS; t++) {
             int[] r = { 10, ConsoleLayout.moduleRowY(t), 96, 9 };
             assertTrue(inside(r, ConsoleLayout.PAGE_WELL), "module row " + t);
@@ -155,7 +157,21 @@ class ScreenLayoutTest {
             assertFalse(overlap(name, cost), "name vs cost");
             rows.add(r);
         }
+        for (int[] chevron : List.of(ConsoleLayout.BUILD_UP, ConsoleLayout.BUILD_DOWN)) {
+            assertTrue(inside(chevron, ConsoleLayout.PAGE_WELL), "chevron inside the page");
+            rows.add(chevron);
+        }
         assertNoOverlap(rows, "build rows");
+    }
+
+    @Test
+    @DisplayName("Station Console: scrolling reaches every module and stops there")
+    void consoleModuleScroll() {
+        int modules = za.co.neroland.nerospace.world.station.ModuleKind.TILE_COUNT;
+        int max = ConsoleLayout.maxModuleScroll(modules);
+        assertEquals(modules, max + ConsoleLayout.MODULE_ROWS, "the last module is the last row");
+        assertEquals(0, ConsoleLayout.maxModuleScroll(ConsoleLayout.MODULE_ROWS));
+        assertEquals(0, ConsoleLayout.maxModuleScroll(1));
     }
 
     @Test

@@ -177,6 +177,8 @@
     "nerospace:ground_station",
     "nerospace:relay_uplink",
     "nerospace:relay_receiver",
-    "nerospace:mission_display"
+    "nerospace:mission_display",
+    "nerospace:shipyard_fabricator",
+    "nerospace:fuel_depot_tank"
   ]
 }

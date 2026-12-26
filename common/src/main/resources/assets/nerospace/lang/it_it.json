@@ -985,7 +985,7 @@
   "gui.nerospace.station_console.pressurised": "%s / %s pressurizzati",
   "gui.nerospace.station_console.members_count": "Membri %s / %s",
   "gui.nerospace.station_console.routes": "Rotte %s / %s",
-  "gui.nerospace.station_console.modules": "Moduli %s / 8",
+  "gui.nerospace.station_console.modules": "Moduli %s / %s",
   "gui.nerospace.station_console.module.core_legacy": "Nucleo (originale)",
   "gui.nerospace.station_console.module.core": "Nucleo",
   "gui.nerospace.station_console.module.habitat_ring": "Anello abitativo",

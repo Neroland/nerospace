@@ -179,6 +179,30 @@ public final class NeoForgeCapabilities {
                         ? new WorldlyContainerWrapper(be, side)
                         : VanillaContainerWrapper.of(be));
 
+        // Shipyard Fabricator: grid power and parts in, the finished build out.
+        event.registerBlockEntity(
+                ENERGY,
+                za.co.neroland.nerospace.world.station.shipyard.ShipyardContent.SHIPYARD_FABRICATOR_BE.get(),
+                (be, side) -> be.getEnergy());
+        event.registerBlockEntity(
+                Capabilities.Item.BLOCK,
+                za.co.neroland.nerospace.world.station.shipyard.ShipyardContent.SHIPYARD_FABRICATOR_BE.get(),
+                (be, side) -> side != null
+                        ? new WorldlyContainerWrapper(be, side)
+                        : VanillaContainerWrapper.of(be));
+
+        // Fuel Depot Tank: every tank answers for its whole depot; canister in.
+        event.registerBlockEntity(
+                FLUID,
+                za.co.neroland.nerospace.world.station.shipyard.ShipyardContent.FUEL_DEPOT_TANK_BE.get(),
+                (be, side) -> be.getTank());
+        event.registerBlockEntity(
+                Capabilities.Item.BLOCK,
+                za.co.neroland.nerospace.world.station.shipyard.ShipyardContent.FUEL_DEPOT_TANK_BE.get(),
+                (be, side) -> side != null
+                        ? new WorldlyContainerWrapper(be, side)
+                        : VanillaContainerWrapper.of(be));
+
         // Hydration Module: glacite in (no energy of its own).
         event.registerBlockEntity(
                 Capabilities.Item.BLOCK,
@@ -346,6 +370,7 @@ public final class NeoForgeCapabilities {
         event.registerBlockEntity(core, ModBlockEntities.TUNNEL_BORE.get(), (be, side) -> be.getEnergy());
         event.registerBlockEntity(core, za.co.neroland.nerospace.world.planet.belt.DerelictContent.DRIFT_CATCHER_BE.get(), (be, side) -> be.getEnergy());
         event.registerBlockEntity(core, za.co.neroland.nerospace.satellite.SatelliteContent.RELAY_DISH_BE.get(), (be, side) -> be.getEnergy());
+        event.registerBlockEntity(core, za.co.neroland.nerospace.world.station.shipyard.ShipyardContent.SHIPYARD_FABRICATOR_BE.get(), (be, side) -> be.getEnergy());
     }
 
     /**
@@ -388,6 +413,8 @@ public final class NeoForgeCapabilities {
                 (be, side) -> NeoForgeFluidResourceHandler.of(
                         za.co.neroland.nerospace.storage.CoreTankBridge.fluid(be.getTank())));
 
+        event.registerBlockEntity(standard, za.co.neroland.nerospace.world.station.shipyard.ShipyardContent.FUEL_DEPOT_TANK_BE.get(),
+                (be, side) -> NeoForgeFluidResourceHandler.of(be.getTank()));
         event.registerBlockEntity(standard, ModBlockEntities.FUEL_TANK.get(),
                 (be, side) -> NeoForgeFluidResourceHandler.of(
                         za.co.neroland.nerospace.machine.MachineSideConfig.fluidView(be.sideConfig(), side)));
@@ -556,6 +583,10 @@ public final class NeoForgeCapabilities {
             energy = machine::getEnergy;
         } else if (be instanceof za.co.neroland.nerospace.satellite.RelayDishBlockEntity dish) {
             energy = dish::getEnergy;
+        } else if (be instanceof za.co.neroland.nerospace.world.station.shipyard.ShipyardFabricatorBlockEntity machine) {
+            energy = machine::getEnergy;
+        } else if (be instanceof za.co.neroland.nerospace.world.station.shipyard.FuelDepotTankBlockEntity tank) {
+            fluid = tank::getTank;
         } else if (be instanceof za.co.neroland.nerospace.rocket.LaunchControllerBlockEntity controller) {
             energy = controller::getEnergy;
             fluid = controller::getTank;

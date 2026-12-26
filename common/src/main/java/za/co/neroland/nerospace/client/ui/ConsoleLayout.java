@@ -20,7 +20,13 @@ public final class ConsoleLayout {
     public static final int MODULE_HEADER_Y = 100;
     public static final int MODULE_ROW_Y = 110;
     public static final int MODULE_PITCH = 9;
+    /** Module rows shown at once, on the Overview and on the Build tab; longer lists scroll. */
     public static final int MODULE_ROWS = 7;
+    /** Scroll chevrons beside the module headers of the Overview and the Build tab: up, then down. */
+    public static final int[] OVERVIEW_UP = { 78, 99, 12, 9 };
+    public static final int[] OVERVIEW_DOWN = { 94, 99, 12, 9 };
+    public static final int[] BUILD_UP = { 190, 39, 18, 10 };
+    public static final int[] BUILD_DOWN = { 212, 39, 18, 10 };
     /** Rename / Abandon / Claim (Overview), Add member, Send visitors home. */
     public static final int BUTTON_ROW_Y = 180;
 
@@ -42,14 +48,19 @@ public final class ConsoleLayout {
     private ConsoleLayout() {
     }
 
-    /** Top y of Overview module row {@code tile} (0 = core). */
-    public static int moduleRowY(int tile) {
-        return MODULE_ROW_Y + MODULE_PITCH * tile;
+    /** The furthest a module list of {@code modules} rows scrolls. */
+    public static int maxModuleScroll(int modules) {
+        return Math.max(0, modules - MODULE_ROWS);
     }
 
-    /** The Build tab row for module {@code tile} (0 = core). */
-    public static int[] buildRow(int tile) {
-        return new int[] { 10, BUILD_ROW_Y + BUILD_PITCH * tile, 220, 16 };
+    /** Top y of the Overview's visible module row {@code row} (0 = the first one shown). */
+    public static int moduleRowY(int row) {
+        return MODULE_ROW_Y + MODULE_PITCH * row;
+    }
+
+    /** The Build tab's visible row {@code row} (0 = the first one shown). */
+    public static int[] buildRow(int row) {
+        return new int[] { 10, BUILD_ROW_Y + BUILD_PITCH * row, 220, 16 };
     }
 
     /** Docking compact pad card {@code i} (0..5): two rows of three. */

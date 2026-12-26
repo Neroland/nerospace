@@ -85,10 +85,11 @@ public final class ModuleBuildRules {
         List<ModuleTemplates.Placement> template = ModuleTemplates.template(kind, index, centre);
         if (find(modules, kind, index) != null) {
             // REPAIR: fill only cells that are air/replaceable with no block entity. Never clear a cell (a doorway
-            // a player sealed stays sealed) and never replace a non-air block (a re-styled wall stays). Free.
+            // a player sealed stays sealed) and never replace a non-air block (a re-styled wall stays). Free, so the
+            // machines a module came with are never given out a second time.
             List<ModuleTemplates.Placement> fill = new ArrayList<>();
             for (ModuleTemplates.Placement p : template) {
-                if (p.cell() == ModuleTemplates.Cell.AIR) {
+                if (p.cell() == ModuleTemplates.Cell.AIR || p.cell().fixture()) {
                     continue;
                 }
                 ObstructionRules.CellSample s = sampler.apply(p.pos());

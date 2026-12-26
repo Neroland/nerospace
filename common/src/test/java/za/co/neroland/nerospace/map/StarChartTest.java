@@ -2,6 +2,7 @@ package za.co.neroland.nerospace.map;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
+import static org.junit.jupiter.api.Assertions.assertNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import java.util.HashSet;
@@ -37,7 +38,10 @@ class StarChartTest {
         for (var dim : List.of(ModDimensions.OVERWORLD, ModDimensions.STATION_LEVEL, ModDimensions.GREENXERTZ_LEVEL,
                 ModDimensions.CINDARA_LEVEL, ModDimensions.GLACIRA_LEVEL, ModDimensions.LUNA_LEVEL,
                 ModDimensions.MARS_LEVEL, ModDimensions.NYXARA_LEVEL, ModDimensions.EUROPA_LEVEL,
-                ModDimensions.TITAN_LEVEL)) {
+                ModDimensions.TITAN_LEVEL, ModDimensions.ASTEROID_BELT_LEVEL, ModDimensions.MERCURY_LEVEL,
+                ModDimensions.VENUS_LEVEL, ModDimensions.JUPITER_LEVEL, ModDimensions.SATURN_LEVEL,
+                ModDimensions.URANUS_LEVEL, ModDimensions.NEPTUNE_LEVEL, ModDimensions.PLUTO_LEVEL,
+                ModDimensions.GANYMEDE_LEVEL, ModDimensions.CALLISTO_LEVEL)) {
             assertTrue(StarChart.bodyFor(dim).isPresent(), dim.identifier().toString());
         }
         assertEquals(StarChart.EARTH, StarChart.bodyFor(ModDimensions.OVERWORLD).orElseThrow());
@@ -62,6 +66,23 @@ class StarChartTest {
         assertTrue(bodies.stream().anyMatch(b -> b.id().getPath().equals("earth")), "the Overworld always stays");
         List<MapBody> none = StarChart.bodies(d -> false, Set.of());
         assertEquals(Set.of("sol", "earth"), Set.copyOf(none.stream().map(b -> b.id().getPath()).toList()));
+    }
+
+    @Test
+    void aGiantWithoutItsWorldStaysForItsMoons() {
+        List<MapBody> bodies = StarChart.bodies(d -> !d.equals(ModDimensions.JUPITER_LEVEL), Set.of());
+        assertNull(find(bodies, "jupiter").dimension());
+        assertEquals("jupiter", find(bodies, "europa").parent().getPath());
+    }
+
+    @Test
+    void everyBodyHasAName() throws java.io.IOException {
+        try (var in = StarChartTest.class.getResourceAsStream("/assets/nerospace/lang/en_us.json")) {
+            String lang = new String(in.readAllBytes(), java.nio.charset.StandardCharsets.UTF_8);
+            for (StarChart.Row row : StarChart.ROWS) {
+                assertTrue(lang.contains("\"map.body.nerospace." + row.id().getPath() + "\""), row.id().toString());
+            }
+        }
     }
 
     private static MapBody find(List<MapBody> bodies, String path) {

@@ -75,7 +75,10 @@ Settings for [Orbital Stations](Orbital-Stations). The server decides all of the
 | Key | Default | Range | Meaning |
 | --- | --- | --- | --- |
 | `stations.maxMembers` | `16` | 0–16 | Members a station owner may add. |
-| `stations.maxModules` | `8` | 0–8 | Modules a station may have. |
+| `stations.maxModules` | `10` | 0–10 | Modules a station may have. |
+| `shipyardDiscountPercent` | `25` | 0–75 | How much less material a [Shipyard Fabricator](Orbital-Stations#the-shipyard) needs than the crafting grid, in percent, rounded up to whole items. |
+| `fuelDepotCapacityMb` | `64000` | 1,000–256,000 | Rocket fuel one [Fuel Depot Tank](Orbital-Stations#the-fuel-depot) holds, in mB. |
+| `fuelDepotRefuelPerTick` | `200` | 0–10,000 | Rocket fuel a powered Fuel Depot pumps per tick into all rockets docked at its station together, in mB. `0` turns it off. |
 | `stations.minSpacing` | `512` | 128–4,096 | Blocks (on each axis) a station [placed where you stand](Orbital-Stations#placing-your-own-station) must keep from every other station and from the shared platform at 0,0. |
 | `stations.maxRadius` | `30000` | 1,024–1,000,000 | How far from 0,0 (on each axis) a station may be placed. |
 | `stations.freeDockRadius` | `2048` | 0–8,192 | How close a [free dock](Orbital-Stations#free-docks) must be to where a rocket last stood in the station dimension to appear in its dock list. `0` turns free docks off. |

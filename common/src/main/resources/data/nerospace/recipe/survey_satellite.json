@@ -4,12 +4,13 @@
   "key": {
     "F": "nerospace:satellite_frame",
     "G": "minecraft:spyglass",
-    "T": "nerospace:survey_scanner"
+    "T": "nerospace:survey_scanner",
+    "N": "#c:ingots/nerosteel"
   },
   "pattern": [
-    "T",
-    "F",
-    "G"
+    "NTN",
+    "NFN",
+    "NGN"
   ],
   "result": {
     "id": "nerospace:survey_satellite"

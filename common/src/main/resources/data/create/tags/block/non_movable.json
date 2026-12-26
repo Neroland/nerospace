@@ -23,6 +23,8 @@
     "nerospace:drift_catcher",
     "nerospace:ground_station",
     "nerospace:relay_uplink",
-    "nerospace:relay_receiver"
+    "nerospace:relay_receiver",
+    "nerospace:shipyard_fabricator",
+    "nerospace:fuel_depot_tank"
   ]
 }
