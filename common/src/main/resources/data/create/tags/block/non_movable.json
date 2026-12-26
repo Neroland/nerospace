@@ -18,6 +18,8 @@
     "nerospace:solar_panel",
     "nerospace:solar_panel_t2",
     "nerospace:solar_panel_t3",
-    "nerospace:village_core"
+    "nerospace:village_core",
+    "nerospace:derelict_docking_ring",
+    "nerospace:drift_catcher"
   ]
 }

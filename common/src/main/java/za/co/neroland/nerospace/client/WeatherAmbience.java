@@ -179,6 +179,18 @@ public final class WeatherAmbience {
                         ModParticles.NEBULA_MOTE.isPresent() ? ModParticles.NEBULA_MOTE.get() : null, moteAcc, budget,
                         0.0, 0.004, 0.0);
             }
+            case "asteroid_belt" -> {
+                // Solar storm: charged violet motes. Debris stream: dust racing past from the west.
+                float storm = event == WeatherEvent.FLARE ? intensity : 0.0F;
+                moteAcc += NerospaceConfig.particleRate("nebula_mote") * 0.4F * weatherScale(0.0F, storm);
+                moteAcc = spawn(level, centre,
+                        ModParticles.NEBULA_MOTE.isPresent() ? ModParticles.NEBULA_MOTE.get() : null, moteAcc, budget,
+                        0.02, 0.0, 0.0);
+                float debris = event == WeatherEvent.DEBRIS_STREAM ? intensity : 0.0F;
+                dustAcc += NerospaceConfig.particleRate("dust") * weatherScale(0.0F, debris);
+                dustAcc = spawn(level, centre, ModParticles.DUST.isPresent() ? ModParticles.DUST.get() : null, dustAcc,
+                        budget, 0.3, 0.0, 0.0);
+            }
             case "titan" -> {
                 // Methane rain: slow, heavy drops. Cindara's ash particle (grey, falls at most 0.06 a tick) is the
                 // closest existing sprite; nothing falls in clear weather.
@@ -252,10 +264,10 @@ public final class WeatherAmbience {
                     ? ModSounds.AMBIENT_GLACIRA_DIAMOND_DUST : null;
             case SPORE_BLOOM -> "greenxertz".equals(planet) ? ModSounds.AMBIENT_GREENXERTZ_BLOOM : null;
             case FLARE -> "nyxara".equals(planet) ? ModSounds.AMBIENT_NYXARA_FLARE
-                    : "europa".equals(planet) ? ModSounds.AMBIENT_EUROPA_STORM : null;
+                    : "europa".equals(planet) || "asteroid_belt".equals(planet) ? ModSounds.AMBIENT_EUROPA_STORM : null;
             // Titan's methane rain and the solar-system weather have no loop of their own yet.
             case METHANE_RAIN, SOLAR_SCORCH, ACID_RAIN, BAND_STORM, RING_SNOW, ICE_SQUALL, DARK_STORM, NITROGEN_SNOW,
-                    RAD_BELT, CRATER_DUST, NONE -> null;
+                    RAD_BELT, CRATER_DUST, DEBRIS_STREAM, NONE -> null;
         };
         if (event == WeatherEvent.FLARE && lastEvent != WeatherEvent.FLARE && "nyxara".equals(planet)
                 && ModSounds.AMBIENT_NYXARA_FLARE_ONSET.isPresent()) {

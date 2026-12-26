@@ -41,6 +41,7 @@ import za.co.neroland.nerospace.world.planet.PlanetWeather;
 import za.co.neroland.nerospace.world.planet.Planets;
 import za.co.neroland.nerospace.world.planet.WeatherEvent;
 import za.co.neroland.nerospace.world.planet.WeatherMachine;
+import za.co.neroland.nerospace.world.planet.belt.BeltWaystation;
 import za.co.neroland.nerospace.world.planet.nyxara.worldgen.NyxaraBand;
 import za.co.neroland.nerolandcore.command.CommandArguments;
 
@@ -388,7 +389,14 @@ public final class PlanetCommands {
             player.teleportTo(level, player.getX(), player.getY(), player.getZ(), Set.of(), yaw, pitch, true);
             return;
         }
-        BlockPos feet = viewingSpot(level, Mth.floor(x), Mth.floor(z));
+        BlockPos feet;
+        if (level.dimension().equals(ModDimensions.ASTEROID_BELT_LEVEL)) {
+            // Rocks float above rocks here: the view is from the waystation's west rim.
+            BeltWaystation.ensure(level);
+            feet = BeltWaystation.CENTRE.west(6);
+        } else {
+            feet = viewingSpot(level, Mth.floor(x), Mth.floor(z));
+        }
         player.teleportTo(level, feet.getX() + 0.5D, feet.getY(), feet.getZ() + 0.5D, Set.of(), yaw, pitch, true);
     }
 

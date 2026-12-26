@@ -54,7 +54,7 @@ class ColonyBlueprintsTest {
 
     /** The block-entity blocks a Spaceport places, which NeroColonies never replaces during an upgrade. */
     private static final Set<String> KEEP = Set.of("nerospace:fuel_tank", "nerospace:launch_gantry",
-            "nerospace:cargo_pad");
+            "nerospace:cargo_pad", "nerospace:fuel_refinery");
 
     /** The launch-pad blocks: plain plates and (2.11.0) the Cargo Pad at the centre of the Spaceport's cargo bay. */
     private static final Set<String> PADS = Set.of("nerospace:rocket_launch_pad", "nerospace:cargo_pad");
@@ -302,34 +302,39 @@ class ColonyBlueprintsTest {
     }
 
     @Test
-    @DisplayName("the Spaceport's tending file keeps the Fuel Tanks stocked with canisters, and nothing else")
+    @DisplayName("the Spaceport's tending files keep its Fuel Tanks in canisters and level III's Fuel Refinery in ice")
     void spaceportTending() throws IOException {
-        Path file = repoRoot().resolve("common/src/main/resources/data/nerospace/nerocolonies/tending/spaceport.json");
-        JsonObject tending = JsonParser.parseString(Files.readString(file, StandardCharsets.UTF_8)).getAsJsonObject();
-        Map<String, JsonObject> all = blueprints();
+        checkTending("spaceport", "spaceport_2", Map.of("nerospace:fuel_tank", "nerospace:rocket_fuel_canister"));
+        checkTending("spaceport_3", "spaceport_3", Map.of("nerospace:fuel_tank", "nerospace:rocket_fuel_canister",
+                "nerospace:fuel_refinery", "nerolandcore:volatile_ice_shard"));
+    }
+
+    /** One tending file: the one building it names, and per machine block the one item it keeps stocked. */
+    private static void checkTending(String file, String building, Map<String, String> stock) throws IOException {
+        Path path = repoRoot().resolve("common/src/main/resources/data/nerospace/nerocolonies/tending")
+                .resolve(file + ".json");
+        JsonObject tending = JsonParser.parseString(Files.readString(path, StandardCharsets.UTF_8)).getAsJsonObject();
         JsonArray buildings = tending.getAsJsonArray("buildings");
-        assertEquals(2, buildings.size(), buildings.toString());
+        assertEquals(1, buildings.size(), buildings.toString());
+        assertEquals("nerospace:" + building, buildings.get(0).getAsString());
+        JsonObject json = blueprints().get(building);
+        assertNotNull(json, building);
         JsonArray machines = tending.getAsJsonArray("machines");
-        assertEquals(1, machines.size(), "only the Fuel Tank is tended");
-        JsonObject tank = machines.get(0).getAsJsonObject();
-        assertEquals("nerospace:fuel_tank", tank.get("block").getAsString());
-        assertFalse(tank.has("inputs") || tank.has("outputs") || tank.has("power"), "fuel only: " + tank);
-        JsonArray fuel = tank.getAsJsonArray("fuel");
-        assertEquals(1, fuel.size());
-        JsonObject line = fuel.get(0).getAsJsonObject();
-        assertEquals("nerospace:rocket_fuel_canister", line.get("item").getAsString());
-        int keep = line.get("keep").getAsInt();
-        assertTrue(keep >= 1 && keep <= 256, "keep " + keep);
-        int budget = tank.get("budget").getAsInt();
-        assertTrue(budget >= 1 && budget <= 256, "budget " + budget);
-        for (JsonElement building : buildings) {
-            String id = building.getAsString();
-            assertEquals("nerospace", namespace(id), id);
-            JsonObject json = all.get(id.substring(id.indexOf(':') + 1));
-            assertNotNull(json, id);
+        assertEquals(stock.size(), machines.size(), file);
+        for (JsonElement element : machines) {
+            JsonObject machine = element.getAsJsonObject();
+            String block = machine.get("block").getAsString();
+            assertFalse(machine.has("outputs") || machine.has("power"), "stocked only: " + machine);
+            JsonArray lines = machine.getAsJsonArray(machine.has("fuel") ? "fuel" : "inputs");
+            assertEquals(1, lines.size(), block);
+            JsonObject line = lines.get(0).getAsJsonObject();
+            assertEquals(stock.get(block), line.get("item").getAsString(), block);
+            int keep = line.get("keep").getAsInt();
+            assertTrue(keep >= 1 && keep <= 64, "keep " + keep);
+            int budget = machine.get("budget").getAsInt();
+            assertTrue(budget >= 1 && budget <= 256, "budget " + budget);
             assertTrue(json.getAsJsonObject("palette").entrySet().stream()
-                    .anyMatch(e -> blockId(e.getValue().getAsString()).equals("nerospace:fuel_tank")),
-                    id + " places no Fuel Tank");
+                    .anyMatch(e -> blockId(e.getValue().getAsString()).equals(block)), building + " places no " + block);
         }
     }
 

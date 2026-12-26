@@ -88,7 +88,7 @@ class SolarSystemLayoutTest {
             { Destinations.URANUS, 44, 45 }, { Destinations.NYXARA, 127, 146 }, { Destinations.NEPTUNE, 78, 153 },
             { Destinations.PLUTO, 161, 31 }, { Destinations.LUNA, 66, 72 }, { Destinations.STATION, 84, 59 },
             { Destinations.EUROPA, 125, 37 }, { Destinations.GANYMEDE, 125, 59 }, { Destinations.CALLISTO, 105, 49 },
-            { Destinations.TITAN, 44, 113 } };
+            { Destinations.TITAN, 44, 113 }, { Destinations.ASTEROID_BELT, 138, 75 } };
         for (int[] row : table) {
             assertArrayEquals(new int[] { row[1], row[2] }, SolarSystemLayout.position(SolarSystemLayout.byIndex(row[0])),
                     "centre of destination " + row[0]);

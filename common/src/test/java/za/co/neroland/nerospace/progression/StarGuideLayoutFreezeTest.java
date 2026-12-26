@@ -170,7 +170,9 @@ class StarGuideLayoutFreezeTest {
         // 2.4.0: Europa is chapter 16; 2.7.0: Titan is chapter 17, so there are 18. The per-chapter mask (<= 16 steps) is what must fit a
         // 16-bit data slot; the chapter count only sizes the data array and the varint button id (chapter * 16 + step).
         // 2.15: the mod-gated Precursors chapter (shown only with NeroRuins) is appended as chapter 27.
-        assertEquals(28, StarGuide.CHAPTER_COUNT);
+        // 2.23.0: the Asteroid Belt is appended as chapter 28.
+        assertEquals(29, StarGuide.CHAPTER_COUNT);
+        assertEquals("asteroid_belt", StarGuide.CHAPTERS.get(28).id());
         for (int i = 0; i < WORLDS_ORDER.size(); i++) {
             assertEquals(WORLDS_ORDER.get(i), StarGuide.CHAPTERS.get(10 + i).id());
         }

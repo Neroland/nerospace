@@ -17,6 +17,7 @@ with nobody there, so unattended machines see the same day and storms as visitor
 | [Europa](Europa) | 85 200 ticks | 71 min (about 3.5 Overworld days) | the sun passes behind Jupiter at noon: a short *Eclipse* |
 | [Titan](Titan) | 192 000 ticks | 160 min (eight Overworld days) | the longest day: long dawns, a dim noon, Saturnshine at night |
 | [Orbital Station](Orbital-Stations) | fixed | — | permanent daylight |
+| [Asteroid Belt](Asteroid-Belt) | fixed | — | the sun never moves; light and shadow are places, not times |
 
 **What a clock drives:** the sky (sun, moons, stars, colours), the HUD clock dial, [solar panel](Solar-Panel) output,
 when weather may start (Glacira's diamond dust only forms at night or in twilight; Cindara's ash fall never starts near
@@ -86,6 +87,8 @@ holds at its peak for the time below, then fades. Each event rolls its own stren
 | [Europa](Europa) | **Plume fall** | up to about three times a Europa day (about every 25 min) | 2.5–7.5 min | Slow glittering ice flakes and a pale veil in the sky; open water under the sky skins over. Harmless. The HUD weather line calls it *Diamond dust* |
 | [Europa](Europa) | **Radiation storm** | about one every two Europa days, and it can only begin around noon | 1.5–3 min | Violet motes, a crackle and aurora curtains; radiation +1 on the open surface (level 3). The HUD weather line calls it *Solar flare* |
 | [Titan](Titan) | **Methane rain** | about once a Titan day (about every 2 h) | 5–10 min | Slow, heavy drops fall from the haze and the sky darkens to brown. Harmless |
+| [Asteroid Belt](Asteroid-Belt) | **Solar storm** | about every hour | 1.5–3 min | Radiation +1 in the sun. A rock or a Shield Panel between you and the sun keeps it off |
+| [Asteroid Belt](Asteroid-Belt) | **Debris stream** | about every 50 min | 1–2 min | Fast drifters come in from one side: 4 damage each, and a good catch for a Drift Catcher |
 | Orbital Station | — | — | — | No weather |
 
 "Outdoors" means at or above the surface of the ground below you and not inside a breathable zone (an oxygen field,
@@ -136,6 +139,7 @@ Tab completion only offers the states the chosen world has:
 | Nyxara | `dayside`, `band`, `nightside`, `galaxy_side`, `flare`; `noon`, `dawn`/`dusk` and `night` mean the dayside, the band and the nightside |
 | Europa | `dawn`, `noon`, `dusk`, `night`, `eclipse`, `plume_fall`, `radiation_storm` |
 | Titan | `dawn`, `noon`, `dusk`, `night`, `saturn`, `methane_sea`, `methane_rain` |
+| Asteroid Belt | `rock_field`, `solar_storm`, `debris_stream` |
 
 - Weather states (`spore_bloom`, `ash_fall`, `diamond_dust`, `dust_storm`, `flare`, `plume_fall`, `radiation_storm`) start the event at its peak; it
   then lasts its normal time and fades. Run the state again to restart it. If a world's weather is switched off in the
@@ -155,7 +159,7 @@ Server settings (in `config/nerospace.properties`, see [Configuration](Configura
 | `clock.enabled` | `true` | | `false` holds every planet clock at noon (Greenxertz keeps its real day) |
 | `solar.clockDriven` | `true` | | `false` = the 1.x flat double solar rate everywhere |
 | `weather.enabled` | `true` | | `false` = clear skies everywhere |
-| `weather.<planet>.enabled` | `true` | | per world: `mars`, `cindara`, `glacira`, `greenxertz`, `nyxara`, `europa` (one switch for both Europa events), `titan`, `mercury`, `venus`, `jupiter`, `saturn`, `uranus`, `neptune`, `pluto`, `ganymede`, `callisto` |
+| `weather.<planet>.enabled` | `true` | | per world: `mars`, `cindara`, `glacira`, `greenxertz`, `nyxara`, `europa` (one switch for both Europa events), `titan`, `mercury`, `venus`, `jupiter`, `saturn`, `uranus`, `neptune`, `pluto`, `ganymede`, `callisto`, `asteroid_belt` (one switch for both belt events) |
 | `weather.frequencyMultiplier` | `1.0` | 0.1–10 | higher = weather starts more often |
 | `weather.durationMultiplier` | `1.0` | 0.1–10 | higher = weather lasts longer |
 | `weather.emberStrikeIntervalTicks` | `100` | 40–12 000 | ticks between Cindara ember strikes near each player |

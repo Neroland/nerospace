@@ -101,4 +101,11 @@ class RefineryRulesTest {
         assertEquals(4, FuelRefineryBlockEntity.TITANIUM_SLOT);
         assertEquals(5, FuelRefineryBlockEntity.SIZE);
     }
+
+    @Test
+    void volatileIceMakesAFixedAmount() {
+        assertEquals(RefineryRules.VOLATILE_MB, RefineryRules.nextBatchMb(true, 2_000, false));
+        assertEquals(RefineryRules.VOLATILE_MB, RefineryRules.nextBatchMb(true, 2_000, true));
+        assertEquals(RefineryRules.batchMb(2_000, true), RefineryRules.nextBatchMb(false, 2_000, true));
+    }
 }

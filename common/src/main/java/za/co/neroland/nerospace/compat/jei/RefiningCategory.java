@@ -18,16 +18,18 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.level.material.Fluid;
 
+import za.co.neroland.nerolandcore.ore.CoreOres;
 import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.config.NerospaceConfig;
 import za.co.neroland.nerospace.fluid.ModFluids;
 import za.co.neroland.nerospace.machine.FuelRefineryBlockEntity;
+import za.co.neroland.nerospace.machine.RefineryRules;
 import za.co.neroland.nerospace.registry.ModBlocks;
 import za.co.neroland.nerospace.registry.ModItems;
 
 /**
- * JEI category for the Fuel Refinery's single in-code process: carbon (coal/charcoal) + blaze powder +
- * grid power → liquid rocket fuel. Inputs/outputs mirror {@link FuelRefineryBlockEntity}'s slot filters
+ * JEI category for the Fuel Refinery's in-code processes: carbon (coal/charcoal) + blaze powder + grid power → liquid
+ * rocket fuel, and a Volatile Ice Shard on its own for a smaller batch. Inputs/outputs mirror {@link FuelRefineryBlockEntity}'s slot filters
  * and batch maths; the FE cost and cycle time derive from the refinery's constants + the live
  * {@link NerospaceConfig} machine-speed multiplier.
  */
@@ -36,13 +38,19 @@ public class RefiningCategory extends AbstractRecipeCategory<RefiningCategory.Re
     public static final IRecipeType<RefiningRecipe> TYPE =
             IRecipeType.create(NerospaceCommon.MOD_ID, "refining", RefiningRecipe.class);
 
-    /** The refinery's one recipe: any carbon stack + any catalyst stack → one tank batch. */
-    public record RefiningRecipe(List<ItemStack> carbon, List<ItemStack> catalyst) {
+    /** One refinery process: any carbon stack + any catalyst stack (none for ice) → {@code mb} of fuel. */
+    public record RefiningRecipe(List<ItemStack> carbon, List<ItemStack> catalyst, int mb) {
         /** Mirrors {@link FuelRefineryBlockEntity}'s slot filters (coal/charcoal + blaze powder). */
         public static RefiningRecipe standard() {
             return new RefiningRecipe(
                     List.of(new ItemStack(Items.COAL), new ItemStack(Items.CHARCOAL)),
-                    List.of(new ItemStack(Items.BLAZE_POWDER)));
+                    List.of(new ItemStack(Items.BLAZE_POWDER)), FuelRefineryBlockEntity.MB_PER_BATCH);
+        }
+
+        /** The Asteroid Belt's ice, which needs no catalyst. */
+        public static RefiningRecipe volatileIce() {
+            return new RefiningRecipe(List.of(new ItemStack(CoreOres.VOLATILE_ICE_SHARD.get())), List.of(),
+                    RefineryRules.VOLATILE_MB);
         }
     }
 
@@ -53,9 +61,11 @@ public class RefiningCategory extends AbstractRecipeCategory<RefiningCategory.Re
 
     @Override
     public void setRecipe(IRecipeLayoutBuilder builder, RefiningRecipe recipe, IFocusGroup focuses) {
-        int mb = FuelRefineryBlockEntity.MB_PER_BATCH;
+        int mb = recipe.mb();
         builder.addInputSlot(1, 1).setStandardSlotBackground().addItemStacks(recipe.carbon());
-        builder.addInputSlot(1, 21).setStandardSlotBackground().addItemStacks(recipe.catalyst());
+        if (!recipe.catalyst().isEmpty()) {
+            builder.addInputSlot(1, 21).setStandardSlotBackground().addItemStacks(recipe.catalyst());
+        }
         Fluid fuel = ModFluids.ROCKET_FUEL.get();
         if (fuel.builtInRegistryHolder().areComponentsBound()) {
             builder.addOutputSlot(66, 11).setStandardSlotBackground()

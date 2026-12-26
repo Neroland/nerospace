@@ -11,7 +11,7 @@ import za.co.neroland.nerospace.network.SuitStatusPayload;
 class SuitStatusSyncTest {
 
     private static SuitStatusPayload status(int energy, int heat, int mode) {
-        return new SuitStatusPayload(energy, 250_000, 0, heat, mode, SuitStatusPayload.FLAG_SUIT, 38);
+        return new SuitStatusPayload(energy, 250_000, 0, heat, mode, SuitStatusPayload.FLAG_SUIT, 38, 0);
     }
 
     @Test

@@ -22,5 +22,7 @@ public enum PlanetArchetype {
     /** A tidally locked world with a habitable twilight band. */
     TWILIGHT,
     /** A gas giant flown as a solid metallic or ice crust, not empty sky. */
-    GAS_GIANT
+    GAS_GIANT,
+    /** 2.23.0: floating rock in open space, with no ground below it. */
+    ASTEROID_FIELD
 }

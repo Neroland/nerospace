@@ -12,7 +12,9 @@ import net.minecraft.world.level.material.Fluid;
 
 import za.co.neroland.nerospace.config.NerospaceConfig;
 import za.co.neroland.nerospace.fluid.ModFluids;
+import za.co.neroland.nerolandcore.ore.CoreOres;
 import za.co.neroland.nerospace.machine.FuelRefineryBlockEntity;
+import za.co.neroland.nerospace.machine.RefineryRules;
 import za.co.neroland.nerospace.registry.ModItems;
 
 /**
@@ -25,12 +27,22 @@ final class RefiningEmiRecipe extends BasicEmiRecipe {
     private static final int WIDTH = 90;
     private static final int HEIGHT = 60;
 
-    RefiningEmiRecipe() {
-        super(NerospaceEmiPlugin.REFINING, NerospaceEmiPlugin.syntheticId("refining/rocket_fuel"), WIDTH, HEIGHT);
-        this.inputs = List.of(
+    private RefiningEmiRecipe(String name, List<EmiIngredient> inputs, int mb) {
+        super(NerospaceEmiPlugin.REFINING, NerospaceEmiPlugin.syntheticId("refining/" + name), WIDTH, HEIGHT);
+        this.inputs = inputs;
+        this.outputs = List.of(fuelOutput(mb));
+    }
+
+    static RefiningEmiRecipe standard() {
+        return new RefiningEmiRecipe("rocket_fuel", List.of(
                 EmiIngredient.of(List.of(EmiStack.of(Items.COAL), EmiStack.of(Items.CHARCOAL))),
-                EmiStack.of(Items.BLAZE_POWDER));
-        this.outputs = List.of(fuelOutput());
+                EmiStack.of(Items.BLAZE_POWDER)), FuelRefineryBlockEntity.MB_PER_BATCH);
+    }
+
+    /** The Asteroid Belt's ice, which needs no catalyst. */
+    static RefiningEmiRecipe volatileIce() {
+        return new RefiningEmiRecipe("volatile_ice", List.of(EmiStack.of(CoreOres.VOLATILE_ICE_SHARD.get())),
+                RefineryRules.VOLATILE_MB);
     }
 
     /**
@@ -38,10 +50,10 @@ final class RefiningEmiRecipe extends BasicEmiRecipe {
      * from the fluid's registry holder, whose data components may not be bound yet when the recipe viewer
      * reloads on the recipes packet — in that case show the rocket-fuel bucket instead of failing.
      */
-    private static EmiStack fuelOutput() {
+    private static EmiStack fuelOutput(int mb) {
         Fluid fuel = ModFluids.ROCKET_FUEL.get();
         if (fuel.builtInRegistryHolder().areComponentsBound()) {
-            return EmiStack.of(fuel, EmiStats.fluidAmount(FuelRefineryBlockEntity.MB_PER_BATCH));
+            return EmiStack.of(fuel, EmiStats.fluidAmount(mb));
         }
         return EmiStack.of(ModItems.ROCKET_FUEL_BUCKET.get());
     }
@@ -52,7 +64,9 @@ final class RefiningEmiRecipe extends BasicEmiRecipe {
                 NerospaceConfig.machineSpeedMultiplier());
 
         widgets.addSlot(inputs.get(0), 4, 1);
-        widgets.addSlot(inputs.get(1), 4, 21);
+        if (inputs.size() > 1) {
+            widgets.addSlot(inputs.get(1), 4, 21);
+        }
         widgets.addFillingArrow(28, 11, ticks * 50);
         widgets.addSlot(outputs.get(0), 62, 7).large(true).recipeContext(this);
 

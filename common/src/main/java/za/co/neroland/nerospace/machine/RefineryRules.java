@@ -12,6 +12,8 @@ import za.co.neroland.nerospace.block.rules.OxidiserRules;
  * <p>Ilmenite: one Raw Ilmenite becomes one Titanium Ingot plus {@link #ILMENITE_OXYGEN_MB} mB of oxygen.</p>
  *
  * <p>Oxidant Crystal (Europa), in the same slot: {@link #OXIDANT_OXYGEN_MB} mB of oxygen and no ingot.</p>
+ *
+ * <p>Volatile Ice Shard, in the carbon slot: {@link #VOLATILE_MB} mB of fuel on its own.</p>
  */
 public final class RefineryRules {
 
@@ -24,12 +26,20 @@ public final class RefineryRules {
     /** Oxygen released per Oxidant Crystal refined (Europa); a crystal makes no ingot. */
     public static final int OXIDANT_OXYGEN_MB = za.co.neroland.nerospace.world.planet.europa.EuropaNumbers.OXIDANT_OXYGEN_MB;
 
+    /** Fuel per Volatile Ice Shard (Asteroid Belt): it needs neither a catalyst nor an oxidiser. */
+    public static final int VOLATILE_MB = 250;
+
     private RefineryRules() {
     }
 
     /** mB a batch adds to the tank: the base batch, raised by the oxidiser multiplier when boosted. */
     public static int batchMb(int baseBatchMb, boolean boosted) {
         return (int) Math.round(baseBatchMb * OxidiserRules.yieldMultiplier(boosted));
+    }
+
+    /** mB the next batch makes: a shard's fixed amount, or the carbon batch with its oxidiser boost. */
+    public static int nextBatchMb(boolean volatileIce, int baseBatchMb, boolean boosted) {
+        return volatileIce ? VOLATILE_MB : batchMb(baseBatchMb, boosted);
     }
 
     /** Whether a batch about to complete is boosted: coverage left, or a fresh oxidiser waiting in the slot. */

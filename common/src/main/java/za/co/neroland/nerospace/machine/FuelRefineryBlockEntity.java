@@ -183,7 +183,7 @@ public class FuelRefineryBlockEntity extends BlockEntity
 
     private static boolean slotAccepts(int index, ItemStack stack) {
         return switch (index) {
-            case CARBON_SLOT -> stack.is(Items.COAL) || stack.is(Items.CHARCOAL);
+            case CARBON_SLOT -> stack.is(Items.COAL) || stack.is(Items.CHARCOAL) || isVolatileIce(stack);
             case CATALYST_SLOT -> stack.is(Items.BLAZE_POWDER);
             case OXIDISER_SLOT -> stack.is(za.co.neroland.nerospace.world.planet.mars.MarsContent.PERCHLORATE_OXIDISER.get());
             case ILMENITE_SLOT -> stack.is(za.co.neroland.nerospace.world.planet.luna.LunaContent.RAW_ILMENITE.get())
@@ -218,15 +218,24 @@ public class FuelRefineryBlockEntity extends BlockEntity
 
     public boolean canRun() {
         return !this.items.get(CARBON_SLOT).isEmpty()
-                && !this.items.get(CATALYST_SLOT).isEmpty()
+                && (onVolatileIce() || !this.items.get(CATALYST_SLOT).isEmpty())
                 && this.energy.getAmount() >= energyPerTick()
                 && this.tank.getCapacity() - this.tank.getAmount() >= nextBatchMb();
     }
 
     /** The next batch's output: boosted while the oxidiser covers it, so the tank never overfills. */
     private int nextBatchMb() {
-        return RefineryRules.batchMb(MB_PER_BATCH,
+        return RefineryRules.nextBatchMb(onVolatileIce(), MB_PER_BATCH,
                 RefineryRules.boosted(this.oxidisedMb, !this.items.get(OXIDISER_SLOT).isEmpty()));
+    }
+
+    /** Whether the next batch runs on the belt's ice, which needs no catalyst and takes no oxidiser. */
+    private boolean onVolatileIce() {
+        return isVolatileIce(this.items.get(CARBON_SLOT));
+    }
+
+    private static boolean isVolatileIce(ItemStack stack) {
+        return stack.is(za.co.neroland.nerolandcore.ore.CoreOres.VOLATILE_ICE_SHARD.get());
     }
 
     private static boolean isOxidantCrystal(ItemStack stack) {
@@ -275,6 +284,12 @@ public class FuelRefineryBlockEntity extends BlockEntity
         this.progress++;
         if (this.progress >= NerospaceConfig.scaleInterval(WORK_TICKS, NerospaceConfig.machineSpeedMultiplier())) {
             this.progress = 0;
+            if (onVolatileIce()) {
+                this.items.get(CARBON_SLOT).shrink(1);
+                this.tank.fill(rocketFuel(), RefineryRules.VOLATILE_MB, false);
+                setChanged();
+                return;
+            }
             this.items.get(CARBON_SLOT).shrink(1);
             this.items.get(CATALYST_SLOT).shrink(1);
             if (RefineryRules.consumesOxidiser(this.oxidisedMb, !this.items.get(OXIDISER_SLOT).isEmpty())) {

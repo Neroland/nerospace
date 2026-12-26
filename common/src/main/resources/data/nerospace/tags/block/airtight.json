@@ -1,7 +1,18 @@
 {
   "replace": false,
   "values": [
-    {"id": "nerospace:hull_plating", "required": false},
-    {"id": "nerospace:hull_window", "required": false}
+    {
+      "id": "nerospace:hull_plating",
+      "required": false
+    },
+    {
+      "id": "nerospace:hull_window",
+      "required": false
+    },
+    "nerospace:shield_panel",
+    "nerospace:derelict_plating",
+    "nerospace:derelict_deck",
+    "nerospace:derelict_window",
+    "nerospace:derelict_lamp"
   ]
 }

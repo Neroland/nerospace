@@ -56,6 +56,7 @@ public final class ModDimensions {
     public static final ResourceKey<Level> PLUTO_LEVEL = level("pluto");
     public static final ResourceKey<Level> GANYMEDE_LEVEL = level("ganymede");
     public static final ResourceKey<Level> CALLISTO_LEVEL = level("callisto");
+    public static final ResourceKey<Level> ASTEROID_BELT_LEVEL = level("asteroid_belt");
 
     private static ResourceKey<LevelStem> stem(String name) {
         return ResourceKey.create(Registries.LEVEL_STEM, Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, name));

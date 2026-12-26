@@ -24,6 +24,7 @@
 - [Pluto](Pluto)
 - [Ganymede](Ganymede)
 - [Callisto](Callisto)
+- [Asteroid Belt](Asteroid-Belt)
 - [Orbital Stations](Orbital-Stations)
 - [Landing Pads](Landing-Pads)
 - [Shaders](Shaders)

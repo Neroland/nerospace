@@ -106,7 +106,7 @@ class PlanetWeatherTest {
         assertTrue(Planets.EUROPA.weatherMayStart(WeatherEvent.DIAMOND_DUST, 0.75));
         // Every other planet: no secondary, and the per-event gate is the old single-argument gate.
         for (PlanetDefinition p : Planets.ALL) {
-            if (p == Planets.EUROPA) {
+            if (p == Planets.EUROPA || p == Planets.ASTEROID_BELT) {
                 continue;
             }
             assertEquals(WeatherParams.NONE, p.secondaryWeather(), p.langId());

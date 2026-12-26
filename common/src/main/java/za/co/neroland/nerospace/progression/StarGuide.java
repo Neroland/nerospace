@@ -274,10 +274,24 @@ public final class StarGuide {
             worlds("pluto", "pluto", coreItem("raw_charonite"), "nitrogen_bricks", "nitrogen_ice"),
             worlds("ganymede", "ganymede", coreItem("raw_ganymedite"), "groove_bricks", "grooved_terrain"),
             worlds("callisto", "callisto", coreItem("raw_callistite"), "crater_bricks", "crater_regolith"),
-            // ---- 2.15 Precursors (chapter 27): shown only with NeroRuins. Mod-gated chapters go after every
-            // unconditional one. Each step reads one of NeroRuins' player-scope record gates by id through Core;
+            // ---- 2.15 Precursors (chapter 27): shown only with NeroRuins. Each step reads one of NeroRuins' player-scope record gates by id through Core;
             // Nerospace never opens them and never checks them for access to anything.
-            precursors());
+            precursors(),
+            // ---- 2.23 The Asteroid Belt (chapter 28), appended so that no earlier index moves.
+            asteroidBelt());
+
+    /** The Asteroid Belt chapter: arrive, live there, then take rocks and wrecks apart. */
+    private static Chapter asteroidBelt() {
+        return new Chapter("asteroid_belt", List.of(
+                step("belt_arrive", item("asteroid_belt_compass"), "asteroid_belt"),
+                step("belt_ice", coreItem("volatile_ice_shard"), "worlds/asteroid_belt/ice"),
+                step("belt_boots", item("mag_boots"), "worlds/asteroid_belt/boots"),
+                step("belt_iridium", coreItem("raw_iridium"), "worlds/asteroid_belt/iridium"),
+                step("belt_harpoon", item("rock_harpoon"), "worlds/asteroid_belt/harpoon"),
+                step("belt_core", item("drive_core"), "worlds/asteroid_belt/core"),
+                step("belt_dock", coreItem("field_repair_kit"), "worlds/asteroid_belt/dock"),
+                step("belt_catcher", item("drift_catcher"), "worlds/asteroid_belt/catcher")));
+    }
 
     /** The Precursors chapter: one step per trail world, then the finale ({@code neroruins:trail/complete}). */
     private static Chapter precursors() {

@@ -19,6 +19,8 @@ public final class PlanetTicks {
         PlanetClock.tick(server);
         PlanetWeather.tick(server);
         PlanetSync.tick(server);
+        za.co.neroland.nerospace.world.planet.belt.BeltWaystation.tick(server);
+        za.co.neroland.nerospace.world.planet.belt.BeltDrift.tick(server);
         za.co.neroland.nerospace.block.BlockTicks.serverTick(server);
         za.co.neroland.nerospace.world.planet.greenxertz.BioBarkHeal.tick(server);
         // Village Cores that loaded since last tick: apply saved pending erasures, refresh the owner index.

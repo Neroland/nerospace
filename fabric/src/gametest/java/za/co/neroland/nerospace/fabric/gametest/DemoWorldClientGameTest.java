@@ -28,8 +28,8 @@ import za.co.neroland.nerolandcore.demo.DemoPickerScreen;
  * DEV ONLY: drives the Neroland Core "Nero Mods Demo" flow end to end with Nerospace installed and screenshots it:
  * the button on the singleplayer world list, the picker, the built hub, both exhibits, and every Nerospace outpost
  * reached through its real walk-on travel pad (and back through the outpost's return pad). Run it with
- * {@code ./gradlew :fabric:26.3:captureDemo}; it only acts when that task sets {@code nerospace.gametest=demo}, and it
- * lives in the Fabric 26.3 {@code gametest} source set, so none of it is in the release jar.
+ * {@code ./gradlew :fabric:26.4.1:captureDemo}; it only acts when that task sets {@code nerospace.gametest=demo}, and it
+ * lives in the Fabric 26.4.1 {@code gametest} source set, so none of it is in the release jar.
  *
  * <p>The player is the gametest's placeholder dev account; the HUD, hand and chat are hidden and nothing about the
  * player is logged.
@@ -45,7 +45,7 @@ public final class DemoWorldClientGameTest implements FabricClientGameTest {
 
     /** Outposts in travel-pad order (Nerospace's NerospaceDemoModule.OUTPOSTS). */
     private static final String[] WORLDS = {"station", "luna", "mars", "cindara", "glacira", "greenxertz", "nyxara",
-        "europa", "titan"};
+        "europa", "titan", "asteroid_belt"};
 
     @Override
     public void runTest(ClientGameTestContext context) {
@@ -63,7 +63,7 @@ public final class DemoWorldClientGameTest implements FabricClientGameTest {
         report(context, "world list screen: ");
 
         // 2. The picker.
-        context.runOnClient(mc -> demoButton(mc.gui.screen()).onPress(new KeyEvent(KEY_ENTER, 0, 0)));
+        context.runOnClient(mc -> demoButton(mc.gui.screen()).onPress(new KeyEvent(KEY_ENTER, 0, 0, false)));
         context.waitForScreen(DemoPickerScreen.class);
         context.waitTicks(10);
         shot(context, out, "demo_02_picker");
@@ -98,7 +98,7 @@ public final class DemoWorldClientGameTest implements FabricClientGameTest {
         // 5. Every outpost through its real travel pad, and back through the return pad.
         for (int i = 0; i < WORLDS.length; i++) {
             String world = WORLDS[i];
-            // Eight pads a row, 4 apart; the ninth (Titan, 2.7.0) starts a second row 3 blocks further south.
+            // Eight pads a row, 4 apart; the ninth and tenth (Titan, the Asteroid Belt) stand on a second row 3 blocks further south.
             int padX = NEROSPACE_MIN_X + 4 + (i % 8) * 4;
             int padZ = NEROSPACE_MIN_Z + 25 + (i / 8) * 3;
             context.runOnClient(mc -> {
@@ -195,7 +195,7 @@ public final class DemoWorldClientGameTest implements FabricClientGameTest {
         if (b == null) {
             throw new AssertionError("button " + key + " not found on " + screen);
         }
-        b.onPress(new KeyEvent(KEY_ENTER, 0, 0));
+        b.onPress(new KeyEvent(KEY_ENTER, 0, 0, false));
     }
 
     private static void report(ClientGameTestContext context, String prefix) {

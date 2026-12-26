@@ -86,6 +86,12 @@ public final class ModSounds {
     public static final RegistryEntry<SoundEvent> AMBIENT_EUROPA_ADDITIONS = register("ambient.europa.additions");
     public static final RegistryEntry<SoundEvent> AMBIENT_EUROPA_STORM = register("ambient.europa.storm");
 
+    /** 2.23.0: the Asteroid Belt's rocks and the harpoon that catches them. */
+    public static final RegistryEntry<SoundEvent> DRIFTER_HIT = register("entity.drifter.hit");
+    public static final RegistryEntry<SoundEvent> DRIFTER_BREAK = register("entity.drifter.break");
+    public static final RegistryEntry<SoundEvent> ROCK_HARPOON_LATCH = register("item.rock_harpoon.latch");
+    public static final RegistryEntry<SoundEvent> ROCK_HARPOON_RELEASE = register("item.rock_harpoon.release");
+
     private static RegistryEntry<SoundEvent> register(String path) {
         Identifier id = Identifier.fromNamespaceAndPath(NerospaceCommon.MOD_ID, path);
         return SOUND_EVENTS.register(path, key -> SoundEvent.createVariableRangeEvent(id));

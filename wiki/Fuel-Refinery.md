@@ -42,6 +42,8 @@ N R N
   **2,000 mB** of rocket fuel — the same fuel two hand-crafted canisters give, without the iron or the
   clicking.
 
+- **Volatile ice:** a Volatile Ice Shard from the [Asteroid Belt](Asteroid-Belt) goes in the carbon slot and needs no
+  blaze powder: each shard gives **250 mB** of fuel.
 - **Oxygen line:** a third slot takes [Luna](Luna)'s Raw Ilmenite (a Titanium Ingot plus oxygen) or an
   **Oxidant Crystal** from [Europa](Europa): one crystal gives **400 mB of oxygen** and no ingot. A crystal is only
   used while the refinery's 1,000 mB oxygen store has 400 mB free, so none is wasted.

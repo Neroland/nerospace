@@ -20,6 +20,7 @@ A reference for Nerospace's non-block items. (Blocks have their own pages — se
 | **Brine Salt** | From Brine Salt Ore, Lineae Salt, a Brine Bucket and Europa's creatures; 4 + 1 Sulfur Dust → 2 Perchlorate Oxidiser. |
 | **Raw Vent Sulfide** | From Vent Sulfide Ore mined wet and from Smoker Chimneys; smelts into copper, grinds into Sulfur Dust. |
 | **Brine Bucket** | Picks up and places Brine (a block, not a fluid: pipes and dispensers do not move it); crafts into 3 Brine Salt. |
+| **Drive Core** | Taken from the engine room of a derelict ship in the [Asteroid Belt](Asteroid-Belt); builds a Drift Catcher. |
 | **Alien Fragment** | Common loot from a [Meteor Core](Meteor-Core); future scanner feedstock. |
 | **Alien Tech Scrap** | Uncommon meteor loot; future upgrade crafting. |
 | **Alien Core** | Rare meteor loot; high-value scanner/upgrade gate. |

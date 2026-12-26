@@ -66,9 +66,13 @@ progress in the older chapters is untouched.
 Ice, last two minutes under the open sky through a **plume fall or a radiation storm** (either one counts; under
 the ice shell there is no weather), and stand on ice your Terraformer has softened. See [Europa](Europa).
 
-**Worlds: Titan** (2.7.0) is the last chapter: land on Titan, mine Clathrate Ore for a Methane Clathrate, place
+**Worlds: Titan** (2.7.0): land on Titan, mine Clathrate Ore for a Methane Clathrate, place
 Tholin Bricks, last two minutes under the open sky through methane rain, and stand on ground your Terraformer has
 settled. See [Titan](Titan).
+
+**Asteroid Belt** (2.23.0) has eight steps: dock at the waystation, pick up a Volatile Ice Shard, fit Mag Boots, find
+iridium, reel in a drifter with a Rock Harpoon, take a Drive Core from a derelict ship, bring a dead Docking Ring back to
+life, and build a Drift Catcher. See [Asteroid Belt](Asteroid-Belt).
 
 With NeroQuests installed, the **Worlds Apart** quest chapter follows the same journey with a four-quest line
 for each world.

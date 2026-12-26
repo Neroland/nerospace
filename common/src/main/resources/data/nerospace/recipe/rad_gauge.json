@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "#c:ingots/ferronickel",
+    "G": "minecraft:glass_pane",
+    "Q": "minecraft:quartz",
+    "R": "minecraft:redstone"
+  },
+  "pattern": [
+    " F ",
+    "GQG",
+    " R "
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:rad_gauge"
+  }
+}

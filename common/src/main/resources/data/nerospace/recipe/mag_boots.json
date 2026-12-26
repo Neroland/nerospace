@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "F": "#c:ingots/ferronickel",
+    "N": "#c:ingots/nerosteel",
+    "R": "minecraft:redstone_block"
+  },
+  "pattern": [
+    "F F",
+    "NRN"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:mag_boots"
+  }
+}

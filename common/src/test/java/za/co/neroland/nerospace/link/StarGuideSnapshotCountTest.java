@@ -36,23 +36,23 @@ class StarGuideSnapshotCountTest {
     @Test
     void totalsIncludeEuropa() {
         // 2.15: the Precursors chapter (index 27) exists but counts only when NeroRuins is loaded.
-        assertEquals(28, StarGuide.CHAPTER_COUNT);
-        assertEquals(133, StarGuide.totalSteps());
-        assertEquals(133, StarGuide.totalSteps(0));
-        assertEquals(141, StarGuide.totalSteps(1));
+        assertEquals(29, StarGuide.CHAPTER_COUNT);
+        assertEquals(141, StarGuide.totalSteps());
+        assertEquals(141, StarGuide.totalSteps(0));
+        assertEquals(149, StarGuide.totalSteps(1));
     }
 
     /**
      * The planets section iterates {@code NerospacePlanets.all()}, so Europa appears with no schema change: eight
-     * entries (the station and seven worlds), Europa last, schema still 4.
+     * entries (the station and seven worlds), Europa in its place.
      */
     @Test
     void planetsSectionPicksUpEuropa() {
-        assertEquals(18, za.co.neroland.nerospace.api.NerospacePlanets.all().size());
+        assertEquals(19, za.co.neroland.nerospace.api.NerospacePlanets.all().size());
         assertEquals(za.co.neroland.nerospace.api.NerospacePlanets.EUROPA,
                 za.co.neroland.nerospace.api.NerospacePlanets.all().get(7));
         assertEquals(za.co.neroland.nerospace.api.NerospacePlanets.TITAN,
                 za.co.neroland.nerospace.api.NerospacePlanets.all().get(8));
-        assertEquals(4, NerospaceLinkModule.SCHEMA_VERSION);
+        assertEquals(5, NerospaceLinkModule.SCHEMA_VERSION);
     }
 }

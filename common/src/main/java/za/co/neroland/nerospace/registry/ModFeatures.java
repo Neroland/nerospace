@@ -12,6 +12,7 @@ import za.co.neroland.nerospace.world.HamletFeature;
 import za.co.neroland.nerospace.world.IceFractureFeature;
 import za.co.neroland.nerospace.world.MegaCityFeature;
 import za.co.neroland.nerospace.world.RuinFeature;
+import za.co.neroland.nerospace.world.planet.belt.DerelictShipFeature;
 import za.co.neroland.nerospace.world.planet.mars.worldgen.DerelictHabitatFeature;
 import za.co.neroland.nerospace.world.planet.mars.worldgen.RoverWreckFeature;
 
@@ -44,6 +45,9 @@ public final class ModFeatures {
     public static final RegistryEntry<com.mojang.serialization.MapCodec<DerelictHabitatFeature>> DERELICT_HABITAT =
             FEATURE_TYPES.register("derelict_habitat", key -> DerelictHabitatFeature.CODEC);
 
+    public static final RegistryEntry<com.mojang.serialization.MapCodec<DerelictShipFeature>> DERELICT_SHIP =
+            FEATURE_TYPES.register("derelict_ship", key -> DerelictShipFeature.CODEC);
+
     public static final RegistryEntry<com.mojang.serialization.MapCodec<IceFractureFeature>> ICE_FRACTURE =
             FEATURE_TYPES.register("ice_fracture", key -> IceFractureFeature.CODEC);
 
@@ -65,6 +69,9 @@ public final class ModFeatures {
 
     public static final RegistryEntry<DerelictHabitatFeature> DERELICT_HABITAT =
             FEATURES.register("derelict_habitat", key -> new DerelictHabitatFeature(NoneFeatureConfiguration.CODEC));
+
+    public static final RegistryEntry<DerelictShipFeature> DERELICT_SHIP =
+            FEATURES.register("derelict_ship", key -> new DerelictShipFeature(NoneFeatureConfiguration.CODEC));
 
     public static final RegistryEntry<IceFractureFeature> ICE_FRACTURE =
             FEATURES.register("ice_fracture", key -> new IceFractureFeature(NoneFeatureConfiguration.CODEC));

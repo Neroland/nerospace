@@ -1,0 +1,11 @@
+{
+  "replace": false,
+  "values": [
+    "nerospace:asteroid_rock",
+    "nerospace:asteroid_regolith",
+    "nerospace:chondrite",
+    "nerolandcore:ferronickel_ore",
+    "nerolandcore:iridium_ore",
+    "nerolandcore:volatile_ice"
+  ]
+}

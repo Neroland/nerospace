@@ -40,6 +40,13 @@ public final class SuitIds {
     public static final String MAG_CLAMPS = "nerospace:mag_clamps";
     public static final String GLIDE_FINS = "nerospace:glide_fins";
 
+    /** Holds the wearer to rock and plate in low gravity. */
+    public static final String MAG_BOOTS = "nerospace:mag_boots";
+    /** Short pushes of thrust where gravity is weak. */
+    public static final String MANOEUVRING_THRUSTER = "nerospace:manoeuvring_thruster";
+    /** Shows the radiation level and whether the wearer stands in shadow. */
+    public static final String RAD_GAUGE = "nerospace:rad_gauge";
+
     public static final String PLATING_MK2 = "nerospace:frame_plating_mk2";
     public static final String PLATING_MK3 = "nerospace:frame_plating_mk3";
     public static final String PLATING_MK4 = "nerospace:frame_plating_mk4";

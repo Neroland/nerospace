@@ -44,6 +44,7 @@ public final class SuitModules {
     private static final class State {
         boolean visor;
         boolean glide;
+        boolean mag;
         int jumps = -1;
         long scanReadyAt;
     }
@@ -212,9 +213,47 @@ public final class SuitModules {
                 && player.fallDistance > SuitModuleMath.GLIDE_MIN_FALL;
         applyGlide(player, state, glide);
 
-        if (!full && !state.visor && !state.glide && state.scanReadyAt <= player.level().getGameTime()) {
+        // Mag Boots: full weight in low gravity while there is something solid underfoot, 2 FE a tick.
+        boolean mag = full && SuitModuleMath.activeCount(boots, SuitIds.MAG_BOOTS) > 0
+                && live.mode == SuitFlightMath.Mode.GROUNDED && !player.getAbilities().flying && magGrip(player)
+                && draw(live, SuitEnergyMath.cost(SuitEnergyMath.MAG_BOOTS_PER_TICK, use), floor);
+        if (mag != state.mag) {
+            state.mag = mag;
+            GravityManager.refresh(player);
+        }
+
+        if (!full && !state.visor && !state.glide && !state.mag && state.scanReadyAt <= player.level().getGameTime()) {
             STATE.remove(player);
         }
+    }
+
+    /** Whether {@code living} is a player whose Mag Boots grip right now (they stand in normal gravity). */
+    public static boolean magBooted(LivingEntity living) {
+        if (!(living instanceof ServerPlayer player)) {
+            return false;
+        }
+        State state = STATE.get(player);
+        return state != null && state.mag;
+    }
+
+    /** Low gravity here and a solid surface within {@link SuitModuleMath#MAG_REACH} blocks below the feet. */
+    private static boolean magGrip(ServerPlayer player) {
+        ServerLevel level = player.level();
+        BlockPos feet = player.blockPosition();
+        if (!SuitModuleMath.lowGravity(GravityManager.factorAt(level, feet))) {
+            return false;
+        }
+        BlockPos.MutableBlockPos cursor = new BlockPos.MutableBlockPos();
+        for (int down = 0; down <= SuitModuleMath.MAG_REACH; down++) {
+            cursor.set(feet.getX(), feet.getY() - down, feet.getZ());
+            if (!level.hasChunkAt(cursor)) {
+                return false;
+            }
+            if (!level.getBlockState(cursor).getCollisionShape(level, cursor).isEmpty()) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Logout: drop the in-memory state. Transient effects and modifiers are not saved by the game. */

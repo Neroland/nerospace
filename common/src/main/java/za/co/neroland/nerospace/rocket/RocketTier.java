@@ -44,14 +44,14 @@ public enum RocketTier {
     TIER_3(3, 12_000, 4_000, 8_000, 16_000, ModDimensions.CINDARA_LEVEL, List.of(
             ModDimensions.STATION_LEVEL, ModDimensions.GREENXERTZ_LEVEL, ModDimensions.CINDARA_LEVEL,
             ModDimensions.LUNA_LEVEL, ModDimensions.MARS_LEVEL, ModDimensions.MERCURY_LEVEL,
-            ModDimensions.CALLISTO_LEVEL)),
+            ModDimensions.CALLISTO_LEVEL, ModDimensions.ASTEROID_BELT_LEVEL)),
     TIER_4(4, 24_000, 8_000, 16_000, 30_000, ModDimensions.GLACIRA_LEVEL, List.of(
             ModDimensions.STATION_LEVEL, ModDimensions.GREENXERTZ_LEVEL, ModDimensions.CINDARA_LEVEL,
             ModDimensions.GLACIRA_LEVEL, ModDimensions.NYXARA_LEVEL, ModDimensions.LUNA_LEVEL,
             ModDimensions.MARS_LEVEL, ModDimensions.EUROPA_LEVEL, ModDimensions.TITAN_LEVEL,
             ModDimensions.MERCURY_LEVEL, ModDimensions.CALLISTO_LEVEL, ModDimensions.VENUS_LEVEL,
             ModDimensions.JUPITER_LEVEL, ModDimensions.SATURN_LEVEL, ModDimensions.URANUS_LEVEL,
-            ModDimensions.NEPTUNE_LEVEL, ModDimensions.PLUTO_LEVEL, ModDimensions.GANYMEDE_LEVEL));
+            ModDimensions.NEPTUNE_LEVEL, ModDimensions.PLUTO_LEVEL, ModDimensions.GANYMEDE_LEVEL, ModDimensions.ASTEROID_BELT_LEVEL));
 
     private final int level;
     private final int fuelCapacity;

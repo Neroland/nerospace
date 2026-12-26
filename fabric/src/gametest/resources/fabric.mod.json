@@ -3,7 +3,7 @@
   "id": "nerospace_gallery",
   "version": "0.0.0",
   "name": "Nerospace Gallery Capture (dev only)",
-  "description": "Dev-only client gametests: the Nerospace gallery capture and the Nero Mods Demo walkthrough. Lives in the Fabric 26.3 gametest source set and is never part of the release jar.",
+  "description": "Dev-only client gametests: the Nerospace gallery capture and the Nero Mods Demo walkthrough. Lives in the Fabric 26.4.1 gametest source set and is never part of the release jar.",
   "license": "All Rights Reserved",
   "environment": "client",
   "entrypoints": {

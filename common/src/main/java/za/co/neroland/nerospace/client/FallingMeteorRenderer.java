@@ -67,7 +67,7 @@ public class FallingMeteorRenderer extends EntityRenderer<FallingMeteorEntity, F
 
         RenderType renderType = this.model.renderType(TEXTURE);
         //? if >=26.3 {
-        collector.order(0).submitModel(this.model, state, poseStack, renderType, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1);
+        collector.order(0).submitModel(this.model, state, poseStack, renderType, FULL_BRIGHT, OverlayTexture.NO_OVERLAY, state.outlineColor);
         //?} else {
         /*collector.order(0).submitModel(this.model, state, poseStack, renderType,
                 FULL_BRIGHT, OverlayTexture.NO_OVERLAY, -1, null, 0, null);

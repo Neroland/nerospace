@@ -3,7 +3,7 @@ package za.co.neroland.nerospace.machine;
 import java.util.List;
 
 /**
- * The grinder's Europa and Titan rows as plain ids (no Minecraft types, JUnit-tested). {@link GrinderRecipes} resolves them
+ * The grinder's Europa, Titan and Asteroid Belt rows as plain ids (no Minecraft types, JUnit-tested). {@link GrinderRecipes} resolves them
  * after its older rows, so nothing that ground before grinds differently. Each row gives the block's or item's
  * smallest ordinary yield, so grinding never beats mining.
  */
@@ -30,10 +30,14 @@ public final class GrinderRows {
             new Row("nerospace:tholin_sand", "nerospace:tholin_resin", 1),
             new Row("nerolandcore:clathrate_ore", "nerolandcore:methane_clathrate", 1));
 
+    /** Appended in 2.23.0: the Asteroid Belt's ice. Two shards, one more than a plain pick gets, for carrying the block home. */
+    public static final List<Row> BELT = List.of(
+            new Row("nerolandcore:volatile_ice", "nerolandcore:volatile_ice_shard", 2));
+
     private GrinderRows() {
     }
 
-    /** The row for an input id, or null. Europa's rows first, then Titan's. */
+    /** The row for an input id, or null. Europa's rows first, then Titan's, then the belt's. */
     public static Row find(String inputId) {
         for (Row r : EUROPA) {
             if (r.input().equals(inputId)) {
@@ -41,6 +45,11 @@ public final class GrinderRows {
             }
         }
         for (Row r : TITAN) {
+            if (r.input().equals(inputId)) {
+                return r;
+            }
+        }
+        for (Row r : BELT) {
             if (r.input().equals(inputId)) {
                 return r;
             }

@@ -96,6 +96,9 @@ public final class SuitItems {
             za.co.neroland.nerospace.registry.ModBlocks.SUIT_FABRICATOR);
     public static final RegistryEntry<Item> DOCK = blockItem("suit_dock",
             za.co.neroland.nerospace.registry.ModBlocks.SUIT_DOCK);
+    public static final RegistryEntry<Item> MAG_BOOTS = module("mag_boots");
+    public static final RegistryEntry<Item> MANOEUVRING_THRUSTER = module("manoeuvring_thruster");
+    public static final RegistryEntry<Item> RAD_GAUGE = module("rad_gauge");
 
     private SuitItems() {
     }
@@ -110,6 +113,7 @@ public final class SuitItems {
                 LIFE_SUPPORT_TANK, O2_RECLAIMER, POWER_CELL, SOLAR_SKIN, KINETIC_SHIELD,
                 JUMP_JET, FLIGHT_HARNESS, NIGHT_VISOR, SURVEY_SCANNER, SPORE_FILTER,
                 STRIDE_SERVOS, LEAP_SERVOS, SHOCK_ABSORBERS, GLIDE_FINS,
+                MAG_BOOTS, MANOEUVRING_THRUSTER, RAD_GAUGE,
                 FABRICATOR, DOCK);
     }
 

@@ -59,9 +59,10 @@ public final class NerospaceLinkModule {
     /**
      * The snapshot schema revision. Bump on any change to a section's shape. v3 (2.1): rockets rows gain
      * {@code crew_count} (additive). v4 (2.1): the rockets section gains a {@code rovers} array — only the requester's
-     * own rovers, in the same proximity scan (additive).
+     * own rovers, in the same proximity scan (additive). v5 (2.23.0): planets rows gain {@code radiation}, launch pad
+     * rows {@code kind}, and life_support {@code radiation}, {@code in_shadow} and {@code weather} (additive).
      */
-    public static final int SCHEMA_VERSION = 4;
+    public static final int SCHEMA_VERSION = 5;
 
     /** Rockets the player can see from where they stand, with tier/fuel/state + pad readiness. */
     public static final String SECTION_ROCKETS = "rockets";

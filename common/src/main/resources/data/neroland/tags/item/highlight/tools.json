@@ -55,6 +55,8 @@
     "nerospace:neptune_compass",
     "nerospace:pluto_compass",
     "nerospace:ganymede_compass",
-    "nerospace:callisto_compass"
+    "nerospace:callisto_compass",
+    "nerospace:asteroid_belt_compass",
+    "nerospace:rock_harpoon"
   ]
 }

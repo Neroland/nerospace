@@ -1,0 +1,126 @@
+{
+  "shaderDimension": "end",
+  "background": {
+    "zenith": "#000000",
+    "horizon": "#000000",
+    "nightZenith": "#000000",
+    "nightHorizon": "#000000",
+    "blend": "constant",
+    "rampTopDeg": 72.0,
+    "rampTexture": "nerospace:textures/sky/horizon_ramp_soft.png"
+  },
+  "fog": {
+    "color": "#000000",
+    "nightColor": "#000000",
+    "start": 0.95,
+    "end": 1.0
+  },
+  "stars": {
+    "count": 3000,
+    "brightness": 1.0,
+    "alwaysVisible": true,
+    "tint": "#FFFFFF",
+    "palette": "natural",
+    "twinkle": 0.0,
+    "sizeScale": 0.75
+  },
+  "sun": [
+    {
+      "id": "sol",
+      "texture": "nerospace:textures/sky/sun_white.png",
+      "size": 5.0,
+      "color": "#FFFFFF",
+      "glow": 4.0,
+      "orbitPeriodDays": 0.0,
+      "phaseOffset": 0.0,
+      "inclination": 0.0,
+      "glowTexture": "nerospace:textures/sky/sun_aureole.png",
+      "fixedAngle": {
+        "yaw": 270.0,
+        "pitch": 35.0
+      }
+    }
+  ],
+  "moons": [],
+  "bodies": [
+    {
+      "id": "jupiter",
+      "texture": "nerospace:textures/sky/solar_jupiter.png",
+      "size": 7.0,
+      "color": "#FFFFFF",
+      "glow": 0.0,
+      "orbitPeriodDays": 0.0,
+      "phaseOffset": 0.0,
+      "inclination": 0.0,
+      "fixedAngle": {
+        "yaw": 95.0,
+        "pitch": 24.0
+      }
+    }
+  ],
+  "galaxy": {
+    "texture": "nerospace:textures/sky/galaxy.png",
+    "opacity": 0.45,
+    "yaw": 20.0,
+    "pitch": 35.0
+  },
+  "clouds": "none",
+  "weatherTints": {
+    "FLARE": {
+      "color": "#FFC46A",
+      "strength": 0.25
+    },
+    "DEBRIS_STREAM": {
+      "color": "#8C8378",
+      "strength": 0.18
+    }
+  },
+  "gradient": [
+    {
+      "phase": 0.0,
+      "zenith": "#000000",
+      "horizon": "#000000",
+      "fog": "#000000"
+    },
+    {
+      "phase": 1.0,
+      "zenith": "#000000",
+      "horizon": "#000000",
+      "fog": "#000000"
+    }
+  ],
+  "decals": [
+    {
+      "id": "nebula_rose",
+      "texture": "nerospace:textures/sky/nebula_a.png",
+      "anchor": "fixed",
+      "yaw": 120.0,
+      "pitch": 30.0,
+      "size": 80.0,
+      "color": "#FFFFFF",
+      "opacity": 0.55,
+      "additive": true
+    },
+    {
+      "id": "nebula_teal",
+      "texture": "nerospace:textures/sky/nebula_b.png",
+      "anchor": "fixed",
+      "yaw": 150.0,
+      "pitch": 4.0,
+      "size": 60.0,
+      "color": "#FFFFFF",
+      "opacity": 0.45,
+      "additive": true
+    }
+  ],
+  "shootingStars": {
+    "ratePerMinute": 3.0,
+    "maxConcurrent": 2,
+    "texture": "nerospace:textures/sky/meteor_streak.png",
+    "color": "#FFFFFF",
+    "lengthDeg": 10.0,
+    "durationTicks": 12,
+    "nightOnly": false,
+    "minPitch": -40.0
+  }
+}

@@ -63,7 +63,8 @@ class SurvivalSources270Test {
                 SuitIds.O2_RECLAIMER, SuitIds.POWER_CELL, SuitIds.SOLAR_SKIN, SuitIds.KINETIC_SHIELD, SuitIds.JUMP_JET,
                 SuitIds.FLIGHT_HARNESS, SuitIds.NIGHT_VISOR, SuitIds.SURVEY_SCANNER, SuitIds.SPORE_FILTER,
                 SuitIds.STRIDE_SERVOS, SuitIds.LEAP_SERVOS, SuitIds.SHOCK_ABSORBERS, SuitIds.GLIDE_FINS,
-                SuitIds.ACID_LINING, SuitIds.PRESSURE_LINING)) {
+                SuitIds.ACID_LINING, SuitIds.PRESSURE_LINING,
+                SuitIds.MAG_BOOTS, SuitIds.MANOEUVRING_THRUSTER, SuitIds.RAD_GAUGE)) {
             source(id, "recipe:" + id.substring(id.indexOf(':') + 1));
         }
         // Titan: natural blocks drop themselves, building blocks are crafted, resin is ground or dropped.

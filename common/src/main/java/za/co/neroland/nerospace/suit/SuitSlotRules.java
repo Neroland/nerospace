@@ -52,6 +52,9 @@ public final class SuitSlotRules {
         module(SuitIds.SHOCK_ABSORBERS, SuitPiece.BOOTS, SuitFrame.MK1, 2, List.of(), false, false);
         module(SuitIds.MAG_CLAMPS, SuitPiece.BOOTS, SuitFrame.MK2, 1, List.of(), true, true);
         module(SuitIds.GLIDE_FINS, SuitPiece.BOOTS, SuitFrame.MK2, 1, List.of(), false, false);
+        module(SuitIds.MAG_BOOTS, SuitPiece.BOOTS, SuitFrame.MK1, 1, List.of(), false, false);
+        module(SuitIds.MANOEUVRING_THRUSTER, SuitPiece.CHEST, SuitFrame.MK1, 1, List.of(), false, false);
+        module(SuitIds.RAD_GAUGE, SuitPiece.HELMET, SuitFrame.MK1, 1, List.of(), false, false);
     }
 
     private SuitSlotRules() {

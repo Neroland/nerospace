@@ -41,6 +41,7 @@ public final class Destinations {
     public static final int PLUTO = 16;
     public static final int GANYMEDE = 17;
     public static final int CALLISTO = 18;
+    public static final int ASTEROID_BELT = 19;
 
     private static final List<ResourceKey<Level>> ORDER = List.of(
             ModDimensions.OVERWORLD,
@@ -61,7 +62,8 @@ public final class Destinations {
             ModDimensions.NEPTUNE_LEVEL,
             ModDimensions.PLUTO_LEVEL,
             ModDimensions.GANYMEDE_LEVEL,
-            ModDimensions.CALLISTO_LEVEL);
+            ModDimensions.CALLISTO_LEVEL,
+            ModDimensions.ASTEROID_BELT_LEVEL);
 
     private Destinations() {
     }

@@ -32,6 +32,13 @@ public final class SuitModuleMath {
         public static final Absorb NONE = new Absorb(0.0F, 0);
     }
 
+    /** Gravity factor below which Mag Boots grip and the Manoeuvring Thruster pushes. */
+    public static final double LOW_GRAVITY = 0.5D;
+    /** Blocks below the feet the Mag Boots still reach: a normal jump stays inside it. */
+    public static final int MAG_REACH = 2;
+    /** Manoeuvring Thruster speed, blocks a tick. */
+    public static final double THRUST_SPEED = 0.25D;
+
     private SuitModuleMath() {
     }
 
@@ -185,5 +192,27 @@ public final class SuitModuleMath {
         int low = index == 0 ? 0 : toggles & ((1 << index) - 1);
         int high = index >= 31 ? 0 : (toggles >>> (index + 1)) << index;
         return low | high;
+    }
+
+    /** A weak pull, but still a pull: zero-gravity and Gravity Shard ground are left alone. */
+    public static boolean lowGravity(double factor) {
+        return factor > 0.0D && factor < LOW_GRAVITY;
+    }
+
+    /**
+     * The thruster's velocity for the held keys: up, down and along the look, combined and brought to
+     * {@link #THRUST_SPEED}. {@code null} when they cancel out.
+     */
+    public static double[] thrust(double lookX, double lookY, double lookZ, boolean up, boolean down,
+            boolean forward) {
+        double x = forward ? lookX : 0.0D;
+        double y = (forward ? lookY : 0.0D) + (up ? 1.0D : 0.0D) - (down ? 1.0D : 0.0D);
+        double z = forward ? lookZ : 0.0D;
+        double length = Math.sqrt(x * x + y * y + z * z);
+        if (length < 1.0E-3D) {
+            return null;
+        }
+        double k = THRUST_SPEED / length;
+        return new double[] {x * k, y * k, z * k};
     }
 }

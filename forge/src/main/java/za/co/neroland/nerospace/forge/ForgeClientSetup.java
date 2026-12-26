@@ -110,6 +110,7 @@ public final class ForgeClientSetup {
             GalleryCaptureHarness.tick();
             za.co.neroland.nerospace.client.WeatherAmbience.tick();
             za.co.neroland.nerospace.client.ThickAtmosphereClient.tick();
+            za.co.neroland.nerospace.client.LegacyGravityClient.tick();
             za.co.neroland.nerospace.client.SuitClient.tick();
         });
         // World fog follows the planet sky profile (phase, position, weather, eclipse) on every Forge line; the
@@ -292,6 +293,7 @@ public final class ForgeClientSetup {
         screen(ModMenuTypes.TUNNEL_BORE.get(), TunnelBoreScreen::new);
         screen(ModMenuTypes.TERRAFORMER.get(), TerraformerScreen::new);
         screen(ModMenuTypes.HYDRATION_MODULE.get(), HydrationModuleScreen::new);
+        screen(ModMenuTypes.DRIFT_CATCHER.get(), za.co.neroland.nerospace.client.DriftCatcherScreen::new);
         screen(ModMenuTypes.TERRAFORM_MONITOR.get(), TerraformMonitorScreen::new);
         screen(ModMenuTypes.STAR_GUIDE.get(), StarGuideScreen::new);
         screen(ModMenuTypes.LAUNCH_CONTROLLER.get(), za.co.neroland.nerospace.client.LaunchControllerScreen::new);
@@ -313,6 +315,7 @@ public final class ForgeClientSetup {
         MenuScreens.register(ModMenuTypes.TUNNEL_BORE.get(), TunnelBoreScreen::new);
         MenuScreens.register(ModMenuTypes.TERRAFORMER.get(), TerraformerScreen::new);
         MenuScreens.register(ModMenuTypes.HYDRATION_MODULE.get(), HydrationModuleScreen::new);
+        MenuScreens.register(ModMenuTypes.DRIFT_CATCHER.get(), za.co.neroland.nerospace.client.DriftCatcherScreen::new);
         MenuScreens.register(ModMenuTypes.TERRAFORM_MONITOR.get(), TerraformMonitorScreen::new);
         MenuScreens.register(ModMenuTypes.STAR_GUIDE.get(), StarGuideScreen::new);
         MenuScreens.register(ModMenuTypes.LAUNCH_CONTROLLER.get(), za.co.neroland.nerospace.client.LaunchControllerScreen::new);

@@ -162,7 +162,8 @@ Fees go to NeroEconomy's Reserve. Without NeroEconomy these keys do nothing.
 
 The clock, weather, particle and HUD keys are listed on [Planet Clock and Weather](Planet-Clock-and-Weather#configuration).
 Each world with weather has its own switch, `weather.<planet>.enabled`; on [Europa](Europa) one switch,
-`weather.europa.enabled` (default `true`), turns both the plume fall and the radiation storm on or off.
+`weather.europa.enabled` (default `true`), turns both the plume fall and the radiation storm on or off, and
+`weather.asteroid_belt.enabled` (default `true`) does the same for the [Asteroid Belt](Asteroid-Belt)'s two events.
 
 ### Sky (client-side)
 

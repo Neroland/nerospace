@@ -133,6 +133,7 @@ public final class NeoForgeClientSetup {
             GalleryCaptureHarness.tick();
             za.co.neroland.nerospace.client.WeatherAmbience.tick();
             za.co.neroland.nerospace.client.ThickAtmosphereClient.tick();
+            za.co.neroland.nerospace.client.LegacyGravityClient.tick();
             za.co.neroland.nerospace.client.SuitClient.tick();
         });
         // World fog follows the planet sky profile (phase, position, weather, eclipse) on every NeoForge line; the
@@ -313,6 +314,7 @@ public final class NeoForgeClientSetup {
         event.register(ModMenuTypes.TUNNEL_BORE.get(), TunnelBoreScreen::new);
         event.register(ModMenuTypes.TERRAFORMER.get(), TerraformerScreen::new);
         event.register(ModMenuTypes.HYDRATION_MODULE.get(), HydrationModuleScreen::new);
+        event.register(ModMenuTypes.DRIFT_CATCHER.get(), za.co.neroland.nerospace.client.DriftCatcherScreen::new);
         event.register(ModMenuTypes.TERRAFORM_MONITOR.get(), TerraformMonitorScreen::new);
         event.register(ModMenuTypes.STAR_GUIDE.get(), StarGuideScreen::new);
         event.register(ModMenuTypes.LAUNCH_CONTROLLER.get(), za.co.neroland.nerospace.client.LaunchControllerScreen::new);

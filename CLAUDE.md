@@ -7,7 +7,7 @@
 ## The mod
 
 - **nerospace** — a space-tech Minecraft mod: rockets + tiered launch pads, planets/dimensions
-  (Greenxertz, Cindara, Glacira, orbital Station void), oxygen survival + space/hazard suits, power
+  (Greenxertz, Cindara, Glacira, the Asteroid Belt, orbital Station void), oxygen survival + space/hazard suits, power
   machines (generators, grinder, refinery, fuel tank, oxygen generator, terraformer, hydration),
   universal pipes (energy/fluid/gas/item), quarry, terraforming + meteors, alien village, Star Guide
   progression. Author: **Neroland** (Dario). Repo: github.com/Neroland/nerospace.
@@ -322,6 +322,14 @@
   `oxygenCapacity`, `addOxygen(player, air, simulate)` and `MB_PER_AIR`; the rule is the pure `SuitOxygenMath.accepted`
   and the write is `OxygenManager.addSuitOxygen`. `OxygenManager.tick` sizes the tank with `maxOxygenFor`, so Life
   Support Tanks count everywhere; never size it from `OXYGEN_SUIT_MAX` again.
+- **Asteroid Belt: 2026-12-25 for 2.23.0** (Core pin 1.38.0). `world/planet/belt/`: `BeltPlanet` (Tier 3, gravity 0.04, fixed
+  sun; below about 0.038 vanilla drops the fall speed to nothing and players hang in the air), `BeltSun` (the shade rule: rock within 16 blocks towards the sun), `BeltWaystation` (built on first arrival, also
+  where a fall ends), `DrifterEntity` + pure `DrifterRules`/`BeltDrift` (never saved to a player, capped per level),
+  `RockHarpoonItem`/`HarpoonHeadEntity`, `DriftCatcherBlockEntity`, `DerelictShipFeature` (three hulls; the dead ring takes
+  Core's Field Repair Kit). Data and lang come from `tools/gen_asteroid_belt.py`, art from `tools/gen_belt_art.py`: edit
+  the Python, never the output. The ores, shards, ingots and Field Repair Kit are Core's (its `CoreOres`); never
+  register them here. Record gate `nerospace:reached_belt`. No player data is stored. Spaceport III tends a Fuel Refinery
+  with Volatile Ice (`tending/spaceport_3.json`). The gallery and demo client captures run on `:fabric:26.4.1`.
 
 ## Wiki — keep `wiki/` updated
 

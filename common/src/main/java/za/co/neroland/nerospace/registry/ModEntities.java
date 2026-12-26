@@ -108,6 +108,20 @@ public final class ModEntities {
                             za.co.neroland.nerospace.entity.RoverEntity::new, MobCategory.MISC)
                             .sized(1.8F, 1.45F).clientTrackingRange(10).updateInterval(2).build(key));
 
+    /** 2.23.0: a rock drifting through the Asteroid Belt. */
+    public static final RegistryEntry<EntityType<za.co.neroland.nerospace.world.planet.belt.DrifterEntity>> DRIFTER =
+            ENTITY_TYPES.register("drifter",
+                    key -> EntityType.Builder.<za.co.neroland.nerospace.world.planet.belt.DrifterEntity>of(
+                            za.co.neroland.nerospace.world.planet.belt.DrifterEntity::new, MobCategory.MISC)
+                            .sized(1.6F, 1.6F).clientTrackingRange(8).updateInterval(2).build(key));
+
+    /** 2.23.0: the head of a fired Rock Harpoon. */
+    public static final RegistryEntry<EntityType<za.co.neroland.nerospace.world.planet.belt.HarpoonHeadEntity>>
+            HARPOON_HEAD = ENTITY_TYPES.register("harpoon_head",
+                    key -> EntityType.Builder.<za.co.neroland.nerospace.world.planet.belt.HarpoonHeadEntity>of(
+                            za.co.neroland.nerospace.world.planet.belt.HarpoonHeadEntity::new, MobCategory.MISC)
+                            .sized(0.4F, 0.4F).clientTrackingRange(6).updateInterval(1).build(key));
+
     private ModEntities() {
     }
 

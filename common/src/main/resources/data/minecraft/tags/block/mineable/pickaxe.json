@@ -146,6 +146,18 @@
     "nerospace:callisto_ice",
     "nerospace:crater_regolith",
     "nerospace:callisto_rock",
-    "nerospace:crater_bricks"
+    "nerospace:crater_bricks",
+    "nerospace:asteroid_rock",
+    "nerospace:chondrite",
+    "nerospace:asteroid_bricks",
+    "nerospace:shield_panel",
+    "nerospace:derelict_plating",
+    "nerospace:derelict_deck",
+    "nerospace:derelict_window",
+    "nerospace:derelict_lamp",
+    "nerospace:derelict_hatch",
+    "nerospace:drive_core",
+    "nerospace:drift_catcher",
+    "nerospace:derelict_docking_ring"
   ]
 }

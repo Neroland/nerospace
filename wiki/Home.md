@@ -67,6 +67,7 @@ In the order you usually reach them:
 - **[Venus](Venus)**: acid heat over basalt. Tier 4. Thermal Weave and Acid Lining.
 - **[Jupiter](Jupiter)**, **[Saturn](Saturn)**, **[Uranus](Uranus)**, **[Neptune](Neptune)**: solid crusts (metallic hydrogen or ice), not empty gas. Tier 4. Pressure Lining, plus radiation or cryo gear as the world demands.
 - **[Ganymede](Ganymede)** and **[Pluto](Pluto)**: grooved ice in Jupiter's belt (Cryo Weave and Rad Lining), and frozen nitrogen at the edge (Cryo Weave). Tier 4.
+- **[Asteroid Belt](Asteroid-Belt)**: floating rock in a black void; iridium, Volatile Ice, drifters to harpoon and derelict ships to salvage. Tier 3. A sealed suit with Rad Lining.
 - **[Orbital Stations](Orbital-Stations)**: your own habitats in orbit, with classes, members and modules. Found one
   [where you stand](Orbital-Stations#placing-your-own-station), or land on a hand-placed
   [free dock](Orbital-Stations#free-docks).
@@ -153,6 +154,7 @@ land centred on a pad, or on an automatic Landing Pod: see **[Landing Pads](Land
 | **[Pluto](Pluto)** | Tier 4 rocket | dim sun, nitrogen snow | `0.07×` | Frozen nitrogen. **Frigid cold** (Cryo Weave). |
 | **[Ganymede](Ganymede)** | Tier 4 rocket | Jupiter fixed overhead | `0.15×` | Grooved ice, inside Jupiter's radiation belt. **Frigid cold** and **radiation** (Cryo Weave + Rad Lining). |
 | **[Callisto](Callisto)** | Tier 3 rocket | cratered dark ice | `0.13×` | Ancient craters outside the worst of the belt. **Mild cold** (any Tier 2 suit). |
+| **[Asteroid Belt](Asteroid-Belt)** | Tier 3 rocket | black, a sun that never moves | `0.04×` | Floating rock with no ground below; Ferronickel, Iridium and Volatile Ice, drifters, derelict ships. **Radiation** in the sun, less in a rock's shadow (Rad Lining). |
 
 Full skies are drawn on Minecraft 26.1, 26.1.1, 26.1.2, 26.2 and 26.3 (NeoForge, Fabric and Forge) and 26.4 (NeoForge and Fabric); the 1.21 versions show each world's sky colours.
 

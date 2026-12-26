@@ -46,7 +46,8 @@ class GallerySkyStatesTest {
             Map.entry("neptune", List.of("dark_storm")),
             Map.entry("pluto", List.of("nitrogen_snow")),
             Map.entry("ganymede", List.of("rad_belt")),
-            Map.entry("callisto", List.of("crater_dust")));
+            Map.entry("callisto", List.of("crater_dust")),
+            Map.entry("asteroid_belt", List.of("rock_field", "solar_storm", "debris_stream")));
 
     @Test
     @DisplayName("every world has a row, with dawn, noon, dusk, night and its own states, no duplicates")

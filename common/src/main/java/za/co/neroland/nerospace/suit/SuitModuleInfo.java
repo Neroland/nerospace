@@ -35,6 +35,7 @@ public final class SuitModuleInfo {
             SuitIds.POWER_CELL, SuitIds.SOLAR_SKIN, SuitIds.KINETIC_SHIELD, SuitIds.JUMP_JET, SuitIds.FLIGHT_HARNESS,
             SuitIds.HARDPOINT, SuitIds.NIGHT_VISOR, SuitIds.SURVEY_SCANNER, SuitIds.SPORE_FILTER,
             SuitIds.STRIDE_SERVOS, SuitIds.LEAP_SERVOS, SuitIds.SHOCK_ABSORBERS, SuitIds.GLIDE_FINS,
+            SuitIds.MAG_BOOTS, SuitIds.MANOEUVRING_THRUSTER, SuitIds.RAD_GAUGE,
             SuitIds.PLATING_MK2, SuitIds.PLATING_MK3, SuitIds.PLATING_MK4);
 
     /**

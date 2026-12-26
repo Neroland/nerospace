@@ -1,0 +1,7 @@
+{
+  "parent": "nerospace:block/docking_ring_plate",
+  "textures": {
+    "top": "nerospace:block/derelict_docking_ring_corner",
+    "side": "nerospace:block/derelict_docking_ring_side"
+  }
+}

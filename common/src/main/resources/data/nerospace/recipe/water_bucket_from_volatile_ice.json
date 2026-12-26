@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "V": "nerolandcore:volatile_ice_shard",
+    "B": "minecraft:bucket"
+  },
+  "pattern": [
+    "VVV",
+    "VBV",
+    "VVV"
+  ],
+  "result": {
+    "count": 1,
+    "id": "minecraft:water_bucket"
+  }
+}

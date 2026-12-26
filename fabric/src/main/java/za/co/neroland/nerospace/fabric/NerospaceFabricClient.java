@@ -80,6 +80,7 @@ public final class NerospaceFabricClient implements ClientModInitializer {
         menuScreen(ModMenuTypes.TUNNEL_BORE.get(), TunnelBoreScreen::new);
         menuScreen(ModMenuTypes.TERRAFORMER.get(), TerraformerScreen::new);
         menuScreen(ModMenuTypes.HYDRATION_MODULE.get(), HydrationModuleScreen::new);
+        menuScreen(ModMenuTypes.DRIFT_CATCHER.get(), za.co.neroland.nerospace.client.DriftCatcherScreen::new);
         menuScreen(ModMenuTypes.TERRAFORM_MONITOR.get(), TerraformMonitorScreen::new);
         menuScreen(ModMenuTypes.STAR_GUIDE.get(), StarGuideScreen::new);
         menuScreen(ModMenuTypes.LAUNCH_CONTROLLER.get(), za.co.neroland.nerospace.client.LaunchControllerScreen::new);
@@ -101,6 +102,7 @@ public final class NerospaceFabricClient implements ClientModInitializer {
         MenuScreens.register(ModMenuTypes.TUNNEL_BORE.get(), TunnelBoreScreen::new);
         MenuScreens.register(ModMenuTypes.TERRAFORMER.get(), TerraformerScreen::new);
         MenuScreens.register(ModMenuTypes.HYDRATION_MODULE.get(), HydrationModuleScreen::new);
+        MenuScreens.register(ModMenuTypes.DRIFT_CATCHER.get(), za.co.neroland.nerospace.client.DriftCatcherScreen::new);
         MenuScreens.register(ModMenuTypes.TERRAFORM_MONITOR.get(), TerraformMonitorScreen::new);
         MenuScreens.register(ModMenuTypes.STAR_GUIDE.get(), StarGuideScreen::new);
         MenuScreens.register(ModMenuTypes.LAUNCH_CONTROLLER.get(), za.co.neroland.nerospace.client.LaunchControllerScreen::new);
@@ -188,6 +190,7 @@ public final class NerospaceFabricClient implements ClientModInitializer {
             GalleryCaptureHarness.tick();
             za.co.neroland.nerospace.client.WeatherAmbience.tick();
             za.co.neroland.nerospace.client.ThickAtmosphereClient.tick();
+            za.co.neroland.nerospace.client.LegacyGravityClient.tick();
             za.co.neroland.nerospace.client.SuitClient.tick();
         });
         // Client-side /nsgallery capture command tree (drives the local camera; separate dispatcher

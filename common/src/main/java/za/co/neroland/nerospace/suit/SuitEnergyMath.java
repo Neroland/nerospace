@@ -9,6 +9,10 @@ public final class SuitEnergyMath {
     public static final int NIGHT_VISOR_PER_TICK = 1;
     public static final int STRIDE_PER_TICK = 4;
     public static final int LEAP_PER_JUMP = 200;
+    /** Mag Boots, only while they grip in low gravity. */
+    public static final int MAG_BOOTS_PER_TICK = 2;
+    /** Manoeuvring Thruster, only while it pushes. */
+    public static final int THRUSTER_PER_TICK = 10;
     public static final int SHOCK_PER_HEART = 50;
     public static final int SHIELD_PER_POINT = 400;
     public static final int SCANNER_PER_PULSE = 500;

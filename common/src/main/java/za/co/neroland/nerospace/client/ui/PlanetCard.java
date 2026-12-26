@@ -212,7 +212,9 @@ public final class PlanetCard {
 
     private static void skyStrip(GuiGraphicsExtractor g, int x, int y, int w, int h, PlanetCardData d, int accent,
             long nowMs) {
-        boolean station = d.dimension().equals(ModDimensions.STATION_LEVEL);
+        // Black space with stars: the station, and the belt.
+        boolean station = d.dimension().equals(ModDimensions.STATION_LEVEL)
+                || d.dimension().equals(ModDimensions.ASTEROID_BELT_LEVEL);
         int left = station ? 0xFF02040A : PlanetAccents.dark(d.dimension());
         int right = station ? 0xFF060A14 : mix(accent, 0xFF0D1119, 0.45F);
         for (int i = 0; i < w; i++) {

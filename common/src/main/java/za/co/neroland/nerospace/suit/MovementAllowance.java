@@ -49,7 +49,17 @@ public final class MovementAllowance {
 
     /** Whether vanilla's airborne counters may be zeroed this tick. Only while a grant is live. */
     public static boolean suppressFlyingKick(Object player) {
-        return active(player);
+        return active(player) || driftsInBelt(player);
+    }
+
+    /** Before 1.20.5 vanilla allows any fall 80 ticks, and a hop in the Asteroid Belt lasts longer than that. */
+    private static boolean driftsInBelt(Object player) {
+        //? if <1.20.5 {
+        /*return player instanceof net.minecraft.server.level.ServerPlayer wearer
+                && za.co.neroland.nerospace.registry.ModDimensions.ASTEROID_BELT_LEVEL.equals(wearer.level().dimension());
+        *///?} else {
+        return false;
+        //?}
     }
 
     /**

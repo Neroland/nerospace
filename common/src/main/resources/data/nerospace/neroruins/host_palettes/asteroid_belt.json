@@ -1,0 +1,15 @@
+{
+  "dimension": "nerospace:asteroid_belt",
+  "blocks": {
+    "minecraft:polished_andesite": "nerospace:asteroid_bricks",
+    "minecraft:smooth_stone": "nerospace:asteroid_bricks",
+    "minecraft:polished_tuff": "nerospace:asteroid_rock",
+    "minecraft:mossy_stone_bricks": "nerospace:asteroid_rock",
+    "minecraft:polished_deepslate": "nerospace:chondrite",
+    "minecraft:deepslate_tiles": "nerospace:chondrite",
+    "minecraft:smooth_red_sandstone": "nerospace:asteroid_rock",
+    "minecraft:coarse_dirt": "nerospace:asteroid_regolith",
+    "minecraft:gravel": "nerospace:asteroid_regolith",
+    "minecraft:podzol": "nerospace:asteroid_regolith"
+  }
+}

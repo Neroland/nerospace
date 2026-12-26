@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "I": "#c:ingots/iridium",
+    "H": "nerospace:rock_harpoon",
+    "F": "#c:ingots/ferronickel",
+    "D": "nerospace:drive_core",
+    "R": "minecraft:redstone_block"
+  },
+  "pattern": [
+    "IHI",
+    "FDF",
+    "FRF"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:drift_catcher"
+  }
+}
