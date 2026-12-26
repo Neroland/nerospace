@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "#c:ingots/titanium",
+    "U": "nerospace:truss",
+    "F": "nerospace:fuel_tank"
+  },
+  "pattern": [
+    "TUT",
+    "UFU",
+    "TUT"
+  ],
+  "result": {
+    "count": 2,
+    "id": "nerospace:fuel_depot_tank"
+  }
+}

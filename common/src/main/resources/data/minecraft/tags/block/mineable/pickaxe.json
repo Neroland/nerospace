@@ -158,6 +158,8 @@
     "nerospace:derelict_hatch",
     "nerospace:drive_core",
     "nerospace:drift_catcher",
+    "nerospace:shipyard_fabricator",
+    "nerospace:fuel_depot_tank",
     "nerospace:derelict_docking_ring"
   ]
 }

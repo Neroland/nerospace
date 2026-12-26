@@ -34,6 +34,9 @@ public final class NerospaceCommon {
         // NeoForge this builds DeferredRegisters (the loader entry point then
         // attaches them to the mod bus); on Fabric it registers eagerly.
         ModRegistries.init();
+        // 2.24.0: a Ground Station in a powered Control Room reaches every world its viewer has visited.
+        za.co.neroland.nerospace.satellite.GroundReach.setControlRoomRule(
+                za.co.neroland.nerospace.world.station.StationServices::controlRoomAt);
         // Planet weather effects: idempotent, the registered hooks resolve blocks lazily.
         // Planet ore behaviours on Core's ore blocks (the ores moved to Neroland Core in 1.25.0).
         za.co.neroland.nerospace.block.MagneticOre.register();

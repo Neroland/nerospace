@@ -41,7 +41,8 @@ public final class Glyphs {
         GANTRY(14, 2),
         // row 3: station modules (ModuleKind tile order 0..6), then resources
         MOD_CORE(0, 3), MOD_HABITAT(1, 3), MOD_DOCKING(2, 3), MOD_SOLAR(3, 3), MOD_HYDRO(4, 3), MOD_GRAVITY(5, 3),
-        MOD_OBSERVATORY(6, 3), FUEL(7, 3), O2(8, 3), POWER(9, 3);
+        MOD_OBSERVATORY(6, 3), FUEL(7, 3), O2(8, 3), POWER(9, 3), MOD_SHIPYARD(10, 3), MOD_CONTROL(11, 3),
+        MOD_DEPOT(12, 3);
 
         private final int col;
         private final int row;
@@ -62,7 +63,7 @@ public final class Glyphs {
 
     private static final Glyph[] MODULES = {
         Glyph.MOD_CORE, Glyph.MOD_HABITAT, Glyph.MOD_DOCKING, Glyph.MOD_SOLAR, Glyph.MOD_HYDRO, Glyph.MOD_GRAVITY,
-        Glyph.MOD_OBSERVATORY };
+        Glyph.MOD_OBSERVATORY, Glyph.MOD_SHIPYARD, Glyph.MOD_CONTROL, Glyph.MOD_DEPOT };
 
     private Glyphs() {
     }

@@ -31,6 +31,7 @@ import za.co.neroland.nerospace.network.ModNetwork;
 import za.co.neroland.nerospace.network.RenameStationPayload;
 import za.co.neroland.nerospace.network.StationConsoleSyncPayload;
 import za.co.neroland.nerospace.network.StationMemberPayload;
+import za.co.neroland.nerospace.rocket.StationRegistry;
 import za.co.neroland.nerospace.world.station.DockingPolicy;
 import za.co.neroland.nerospace.world.station.ModuleBuildRules;
 import za.co.neroland.nerospace.world.station.ModuleCosts;
@@ -165,6 +166,7 @@ public class StationConsoleScreen extends TexturedContainerScreen<StationConsole
     }
 
     private void overviewWidgets(StationConsoleSyncPayload s, int l, int t, @Nullable String renameText) {
+        moduleChevrons(ConsoleLayout.OVERVIEW_UP, ConsoleLayout.OVERVIEW_DOWN);
         StationClass cls = StationClass.byOrdinal(this.menu.get(StationConsoleMenu.D_CLASS));
         Component trait = tr("class." + cls.id() + ".trait");
         button(114, 40, 104, 12, tr("class." + cls.id()), manage(), () -> click(StationConsoleMenu.BUTTON_CYCLE_CLASS),
@@ -268,6 +270,30 @@ public class StationConsoleScreen extends TexturedContainerScreen<StationConsole
         }, full ? tr("member_limit") : null);
     }
 
+    /** Scroll chevrons beside a module list's header, only when the list is longer than a page. */
+    private void moduleChevrons(int[] upRect, int[] downRect) {
+        int max = ConsoleLayout.maxModuleScroll(ModuleKind.TILE_COUNT);
+        if (max == 0) {
+            return;
+        }
+        IconButton up = new IconButton(this.leftPos + upRect[0], this.topPos + upRect[1], upRect[2], upRect[3],
+                Glyphs.Glyph.CHEV_UP, tr("scroll_up"), ACCENT, x -> scrollModules(-1));
+        up.active = this.scroll > 0;
+        addRenderableWidget(up);
+        IconButton down = new IconButton(this.leftPos + downRect[0], this.topPos + downRect[1], downRect[2],
+                downRect[3], Glyphs.Glyph.CHEV_DOWN, tr("scroll_down"), ACCENT, x -> scrollModules(1));
+        down.active = this.scroll < max;
+        addRenderableWidget(down);
+    }
+
+    private void scrollModules(int delta) {
+        int next = Math.max(0, Math.min(ConsoleLayout.maxModuleScroll(ModuleKind.TILE_COUNT), this.scroll + delta));
+        if (next != this.scroll) {
+            this.scroll = next;
+            rebuild();
+        }
+    }
+
     /** Scroll chevrons under the member list, only when it is longer than a page. */
     private void memberChevrons(int size) {
         if (size <= ROWS) {
@@ -326,26 +352,28 @@ public class StationConsoleScreen extends TexturedContainerScreen<StationConsole
         int builtMask = this.menu.get(StationConsoleMenu.D_BUILT_MASK);
         int poweredMask = this.menu.get(StationConsoleMenu.D_POWERED_MASK);
         StationClass cls = StationClass.byOrdinal(this.menu.get(StationConsoleMenu.D_CLASS));
-        for (int tile = 1; tile < ModuleKind.TILE_COUNT; tile++) {
+        moduleChevrons(ConsoleLayout.BUILD_UP, ConsoleLayout.BUILD_DOWN);
+        for (int line = 0; line < ConsoleLayout.MODULE_ROWS; line++) {
+            int tile = line + this.scroll;
             ModuleKind kind = ModuleKind.byTile(tile);
             if (kind == null) {
-                continue;
+                continue; // the core: nothing to build
             }
-            int[] row = ConsoleLayout.buildRow(tile);
+            int[] row = ConsoleLayout.buildRow(line);
             boolean built = (builtMask & (1 << tile)) != 0;
-            boolean full = kind == ModuleKind.SOLAR_WING ? s.solarWings() >= 2 : built;
+            boolean full = kind == ModuleKind.SOLAR_WING ? s.solarWings() >= kind.maxCount() : built;
             final int id = StationConsoleMenu.BUILD_BASE + tile;
             boolean affordable = ModuleCosts.satisfiable(kind, have) || creative();
             boolean classOk = kind != ModuleKind.OBSERVATORY || cls.traits().observatoryAllowed();
             boolean requiresOk = kind.requires() == null || (builtMask & (1 << kind.requires().tile())) != 0;
-            boolean capOk = count < 8;
+            boolean capOk = count < StationRegistry.MAX_MODULES;
             boolean active = manage() && (full || (affordable && classOk && requiresOk && capOk));
             button(row[0] + ConsoleLayout.BUILD_BUTTON_DX, row[1] + 2, ConsoleLayout.BUILD_BUTTON_W, 12, full ? tr("repair") : tr("build"), active,
                     () -> {
                         this.buildClickAt = System.currentTimeMillis();
                         click(id);
                     }, costTooltip(kind, have));
-            if (built && (kind == ModuleKind.SOLAR_WING || kind == ModuleKind.GRAVITY_DECK)) {
+            if (built && kind.switchable()) {
                 boolean on = (poweredMask & (1 << tile)) != 0;
                 SpaceButton toggle = button(row[0] + ConsoleLayout.TOGGLE_BUTTON_DX, row[1] + 2, ConsoleLayout.TOGGLE_BUTTON_W, 12,
                         on ? tr("on") : tr("off"), use(),
@@ -441,6 +469,10 @@ public class StationConsoleScreen extends TexturedContainerScreen<StationConsole
                 this.scroll = next;
                 rebuild();
             }
+            return true;
+        }
+        if ((this.tab == TAB_BUILD || this.tab == TAB_OVERVIEW) && sync() != null) {
+            scrollModules(-(int) Math.signum(scrollY));
             return true;
         }
         return super.mouseScrolled(x, y, scrollX, scrollY);
@@ -618,16 +650,17 @@ public class StationConsoleScreen extends TexturedContainerScreen<StationConsole
             fitLabel(g, tr("card.observatory", s.revealCount()), 124, 154, 106, ACCENT);
         }
 
-        label(g, tr("modules", this.menu.get(StationConsoleMenu.D_MODULE_COUNT)), 10, ConsoleLayout.MODULE_HEADER_Y,
-                TITLE);
-        for (int tile = 0; tile < ModuleKind.TILE_COUNT; tile++) {
+        fitLabel(g, tr("modules", this.menu.get(StationConsoleMenu.D_MODULE_COUNT), StationRegistry.MAX_MODULES), 10,
+                ConsoleLayout.MODULE_HEADER_Y, ConsoleLayout.OVERVIEW_UP[0] - 12, TITLE);
+        for (int line = 0; line < ConsoleLayout.MODULE_ROWS; line++) {
+            int tile = line + this.scroll;
             boolean has = (built & (1 << tile)) != 0;
             boolean on = (powered & (1 << tile)) != 0;
             ModuleKind kind = tile == 0 ? ModuleKind.CORE : ModuleKind.byTile(tile);
             if (kind == null) {
                 continue;
             }
-            int y = ConsoleLayout.moduleRowY(tile);
+            int y = ConsoleLayout.moduleRowY(line);
             glyph(g, Glyphs.module(tile), 10, y, has ? ACCENT : SUBTLE);
             glyph(g, has ? Glyphs.Glyph.DOT_FILLED : Glyphs.Glyph.DOT_HOLLOW, 19, y, has ? ACCENT : SUBTLE);
             Component name = tr("module." + kind.id());
@@ -750,16 +783,18 @@ public class StationConsoleScreen extends TexturedContainerScreen<StationConsole
         int l = this.leftPos;
         int t = this.topPos;
         int count = this.menu.get(StationConsoleMenu.D_MODULE_COUNT);
-        label(g, tr("modules", count), 10, 40, count >= 8 ? WARN : TITLE);
+        label(g, tr("modules", count, StationRegistry.MAX_MODULES), 10, 40,
+                count >= StationRegistry.MAX_MODULES ? WARN : TITLE);
         int builtMask = this.menu.get(StationConsoleMenu.D_BUILT_MASK);
         StationClass cls = StationClass.byOrdinal(this.menu.get(StationConsoleMenu.D_CLASS));
         Map<String, Integer> have = inventoryCounts();
-        for (int tile = 0; tile < ModuleKind.TILE_COUNT; tile++) {
+        for (int line = 0; line < ConsoleLayout.MODULE_ROWS; line++) {
+            int tile = line + this.scroll;
             ModuleKind kind = tile == 0 ? ModuleKind.CORE : ModuleKind.byTile(tile);
             if (kind == null) {
                 continue;
             }
-            int[] row = ConsoleLayout.buildRow(tile);
+            int[] row = ConsoleLayout.buildRow(line);
             boolean built = (builtMask & (1 << tile)) != 0;
             boolean missing = !ModuleCosts.satisfiable(kind, have) && !creative();
             int x0 = l + row[0];
@@ -775,9 +810,9 @@ public class StationConsoleScreen extends TexturedContainerScreen<StationConsole
 
             // State / cost column.
             int cx = row[0] + ConsoleLayout.BUILD_STATE_DX;
-            boolean toggle = built && (kind == ModuleKind.SOLAR_WING || kind == ModuleKind.GRAVITY_DECK);
+            boolean toggle = built && kind.switchable();
             int colW = toggle ? ConsoleLayout.BUILD_STATE_W_TOGGLE : ConsoleLayout.BUILD_STATE_W;
-            boolean wingsLeft = kind == ModuleKind.SOLAR_WING && s.solarWings() < 2;
+            boolean wingsLeft = kind == ModuleKind.SOLAR_WING && s.solarWings() < kind.maxCount();
             if (tile == 0) {
                 fitLabel(g, tr("tile.core"), cx, row[1] + 4, colW + 44, SUBTLE);
             } else if (built && !wingsLeft) {
@@ -792,10 +827,10 @@ public class StationConsoleScreen extends TexturedContainerScreen<StationConsole
                 fitLabel(g, tr("tile.research_only"), cx, row[1] + 4, colW, WARN);
             } else if (kind.requires() != null && (builtMask & (1 << kind.requires().tile())) == 0) {
                 fitLabel(g, tr("tile.requires_habitat"), cx, row[1] + 4, colW, WARN);
-            } else if (count >= 8) {
+            } else if (count >= StationRegistry.MAX_MODULES) {
                 fitLabel(g, tr("tile.max"), cx, row[1] + 4, colW, WARN);
             } else {
-                drawCost(g, kind, have, wingsLeft ? s.solarWings() + " / 2 · " : "", cx, row[1] + 4, colW);
+                drawCost(g, kind, have, wingsLeft ? s.solarWings() + " / " + kind.maxCount() + " · " : "", cx, row[1] + 4, colW);
                 hoverTip(cx, row[1] + 4, colW, 9, costTooltip(kind, have));
             }
         }

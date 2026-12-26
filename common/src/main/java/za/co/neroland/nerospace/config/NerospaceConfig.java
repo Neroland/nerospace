@@ -219,7 +219,7 @@ public final class NerospaceConfig {
     private static final ConfigValue<Integer> STATIONS_MAX_MEMBERS = SCHEMA.intRange("stations.maxMembers",
             16, 0, 16, true, "members a station owner may add (0..16)");
     private static final ConfigValue<Integer> STATIONS_MAX_MODULES = SCHEMA.intRange("stations.maxModules",
-            8, 0, 8, true, "modules a station may have (0..8)");
+            10, 0, 10, true, "modules a station may have (0..10)");
     private static final ConfigValue<Integer> STATIONS_MIN_SPACING = SCHEMA.intRange("stations.minSpacing",
             512, 128, 4096, true, "least distance (blocks, on each axis) between a station placed with a charter in "
             + "the station dimension and every other station centre or the origin platform (128..4096)");
@@ -300,6 +300,14 @@ public final class NerospaceConfig {
     private static final ConfigValue<Integer> TUNNEL_BORE_MAX_LENGTH = SCHEMA.intRange("tunnelBoreMaxLength",
             128, 8, 128, true, "max tunnel length a Tunnel Bore digs, in blocks; each tier's own limit "
             + "(32/64/128) is clamped to this (8..128, default 128)");
+    private static final ConfigValue<Integer> SHIPYARD_DISCOUNT = SCHEMA.intRange("shipyardDiscountPercent",
+            25, 0, 75, true, "how much less material a Shipyard Fabricator needs than the crafting grid, in percent, "
+            + "rounded up to whole items (0..75)");
+    private static final ConfigValue<Integer> FUEL_DEPOT_CAPACITY = SCHEMA.intRange("fuelDepotCapacityMb",
+            64000, 1000, 256000, true, "rocket fuel one Fuel Depot Tank holds, in mB (1000..256000)");
+    private static final ConfigValue<Integer> FUEL_DEPOT_REFUEL = SCHEMA.intRange("fuelDepotRefuelPerTick",
+            200, 0, 10000, true, "rocket fuel a powered Fuel Depot pumps into rockets docked at its station, in mB per "
+            + "tick for all of them together; 0 turns it off (0..10000)");
 
     private static ConfigValue<Double> particleRate(String type, double def, String what) {
         return SCHEMA.doubleRange("particles." + type + ".perPlayerPerTick", def, 0.0D, 8.0D, false,
@@ -714,6 +722,21 @@ public final class NerospaceConfig {
     /** Configured quarry footprint side, clamped to a practical 4..64 block range. */
     public static int quarryMaxSide() {
         return QUARRY_MAX_SIDE.get();
+    }
+
+    /** Percent a Shipyard Fabricator saves on materials ({@code shipyardDiscountPercent}). */
+    public static int shipyardDiscountPercent() {
+        return SHIPYARD_DISCOUNT.get();
+    }
+
+    /** Rocket fuel one Fuel Depot Tank holds, mB ({@code fuelDepotCapacityMb}). */
+    public static int fuelDepotCapacityMb() {
+        return FUEL_DEPOT_CAPACITY.get();
+    }
+
+    /** Rocket fuel a powered Fuel Depot pumps per tick, mB ({@code fuelDepotRefuelPerTick}). */
+    public static int fuelDepotRefuelPerTick() {
+        return FUEL_DEPOT_REFUEL.get();
     }
 
     /** Configured Tunnel Bore length cap (8..128); each tier's own maximum is clamped to it. */

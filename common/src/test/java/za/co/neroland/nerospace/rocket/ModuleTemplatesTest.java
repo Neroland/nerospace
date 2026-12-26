@@ -4,12 +4,16 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import java.util.ArrayDeque;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 
 import org.junit.jupiter.api.Test;
 
@@ -74,7 +78,45 @@ class ModuleTemplatesTest {
         }
         assertEquals(9, ModuleTemplates.count(ModuleTemplates.template(ModuleKind.DOCKING_RING, 0, C), Cell.DOCK_RING));
         assertEquals(1, ModuleTemplates.count(ModuleTemplates.template(ModuleKind.OBSERVATORY, 0, C), Cell.TELESCOPE));
+        assertEquals(1, ModuleTemplates.count(ModuleTemplates.template(ModuleKind.SHIPYARD, 0, C), Cell.FABRICATOR));
+        assertEquals(1, ModuleTemplates.count(ModuleTemplates.template(ModuleKind.CONTROL_ROOM, 0, C),
+                Cell.GROUND_STATION));
+        assertTrue(ModuleKind.CONTROL_ROOM.airtight(), "the Control Room has air");
+        assertEquals(8, ModuleTemplates.count(ModuleTemplates.template(ModuleKind.FUEL_DEPOT, 0, C), Cell.DEPOT_TANK));
         assertTrue(ModuleTemplates.template(ModuleKind.CORE_LEGACY, 0, C).isEmpty(), "the legacy room is never built");
+    }
+
+    /** The new rooms are walked into from the airlock: the doorway is open and has the module's floor behind it. */
+    @Test
+    void newModulesOpenOntoTheAirlock() {
+        for (ModuleKind kind : List.of(ModuleKind.SHIPYARD, ModuleKind.CONTROL_ROOM)) {
+            int side = kind == ModuleKind.SHIPYARD ? 1 : -1;
+            List<ModuleTemplates.Placement> cells = ModuleTemplates.template(kind, 0, C);
+            Map<BlockPos, Cell> at = new HashMap<>();
+            cells.forEach(p -> at.put(p.pos(), p.cell()));
+            for (int y = 1; y <= 2; y++) {
+                assertEquals(Cell.AIR, at.get(C.offset(6, y, side)), kind + " doorway");
+            }
+            BlockPos start = C.offset(6, 1, side);
+            Set<BlockPos> seen = new HashSet<>(Set.of(start));
+            ArrayDeque<BlockPos> open = new ArrayDeque<>(seen);
+            while (!open.isEmpty()) {
+                BlockPos p = open.poll();
+                for (Direction d : Direction.Plane.HORIZONTAL) {
+                    BlockPos q = p.relative(d);
+                    Cell floor = at.get(q.below());
+                    boolean free = at.getOrDefault(q, Cell.AIR) == Cell.AIR
+                            && at.getOrDefault(q.above(), Cell.AIR) == Cell.AIR;
+                    if (free && floor != null && floor != Cell.AIR && seen.add(q)) {
+                        open.add(q);
+                    }
+                }
+            }
+            Cell machine = kind == ModuleKind.SHIPYARD ? Cell.FABRICATOR : Cell.GROUND_STATION;
+            BlockPos pos = cells.stream().filter(p -> p.cell() == machine).findFirst().orElseThrow().pos();
+            assertTrue(Direction.Plane.HORIZONTAL.stream().anyMatch(d -> seen.contains(pos.relative(d))
+                    || seen.contains(pos.relative(d, 2))), kind + ": the machine can be reached on foot");
+        }
     }
 
     @Test

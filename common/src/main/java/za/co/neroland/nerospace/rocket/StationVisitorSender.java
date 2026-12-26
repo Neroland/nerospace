@@ -105,7 +105,8 @@ public final class StationVisitorSender {
         return sent;
     }
 
-    private static boolean onDock(ServerLevel level, BlockPos feet) {
+    /** Whether a rocket whose feet are at {@code feet} stands on a Docking Ring or a launch pad. */
+    public static boolean onDock(ServerLevel level, BlockPos feet) {
         return isLanding(level.getBlockState(feet)) || isLanding(level.getBlockState(feet.below()));
     }
 

@@ -83,16 +83,30 @@ class ModuleBuildRulesTest {
     }
 
     @Test
-    void ninthModuleIsRefused() {
-        List<ModuleEntry> eight = new ArrayList<>();
-        eight.add(entry(ModuleKind.CORE_LEGACY, 0));
-        for (int i = 0; i < 8; i++) {
-            eight.add(new ModuleEntry(ModuleKind.SOLAR_WING, 10 + i, C)); // eight capped entries
+    void eleventhModuleIsRefused() {
+        List<ModuleEntry> full = new ArrayList<>();
+        full.add(entry(ModuleKind.CORE_LEGACY, 0));
+        for (int i = 0; i < StationRegistry.MAX_MODULES; i++) {
+            full.add(new ModuleEntry(ModuleKind.SOLAR_WING, 10 + i, C)); // ten capped entries
         }
-        assertEquals(Verdict.REFUSE_MAX, ModuleBuildRules.plan(eight, StationClass.WAYSTATION,
+        assertEquals(Verdict.REFUSE_MAX, ModuleBuildRules.plan(full, StationClass.WAYSTATION,
                 ModuleKind.HABITAT_RING, 0, C, p -> CellSample.AIR, true).verdict());
-        assertEquals(ModuleBuildRules.RESULT_MAX, ModuleBuildRules.plan(eight, StationClass.WAYSTATION,
+        assertEquals(ModuleBuildRules.RESULT_MAX, ModuleBuildRules.plan(full, StationClass.WAYSTATION,
                 ModuleKind.HABITAT_RING, 0, C, p -> CellSample.AIR, true).resultCode());
+    }
+
+    @Test
+    void repairNeverHandsOutAMachineASecondTime() {
+        for (ModuleKind kind : List.of(ModuleKind.SHIPYARD, ModuleKind.CONTROL_ROOM, ModuleKind.FUEL_DEPOT)) {
+            ModuleBuildRules.Plan first = ModuleBuildRules.plan(List.of(), StationClass.WAYSTATION, kind, 0, C,
+                    p -> CellSample.AIR, true);
+            assertEquals(Verdict.BUILD, first.verdict());
+            assertTrue(first.placements().stream().anyMatch(p -> p.cell().fixture()), kind + " comes with a machine");
+            ModuleBuildRules.Plan repair = ModuleBuildRules.plan(List.of(entry(kind, 0)), StationClass.WAYSTATION,
+                    kind, 0, C, p -> CellSample.AIR, false);
+            assertEquals(Verdict.REPAIR, repair.verdict());
+            assertTrue(repair.placements().stream().noneMatch(p -> p.cell().fixture()), kind + " repair is free");
+        }
     }
 
     @Test

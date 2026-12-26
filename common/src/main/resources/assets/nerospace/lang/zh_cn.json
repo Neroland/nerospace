@@ -992,7 +992,7 @@
   "gui.nerospace.station_console.pressurised": "%s / %s 已增压",
   "gui.nerospace.station_console.members_count": "成员 %s / %s",
   "gui.nerospace.station_console.routes": "航线 %s / %s",
-  "gui.nerospace.station_console.modules": "模块 %s / 8",
+  "gui.nerospace.station_console.modules": "模块 %s / %s",
   "gui.nerospace.station_console.module.core_legacy": "核心（原始）",
   "gui.nerospace.station_console.module.core": "核心",
   "gui.nerospace.station_console.module.habitat_ring": "居住环",
