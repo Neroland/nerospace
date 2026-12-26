@@ -26,6 +26,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Volatile Ice Shards refine into rocket fuel without blaze powder, melt into a bucket of water and feed the Hydration
   Module.
 - Colony Spaceport III has its own Fuel Refinery, and the colony's Engineer keeps it stocked with Volatile Ice Shards.
+- The NeroLink app can show each world's radiation, the radiation and weather around you, whether a rock is shading you
+  in the belt, and which nearby pads are Docking Rings.
 - A Star Guide chapter, a gallery bay, an outpost in the Nero Mods Demo world and a wiki page for the belt.
 
 ### Fixed

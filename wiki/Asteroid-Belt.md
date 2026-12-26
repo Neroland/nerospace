@@ -30,7 +30,7 @@ Place your own **Docking Ring** outside a claim and it becomes a [free dock](Orb
 
 The sun stands still, so every rock has a bright side and a dark side. Stand where a rock within 16 blocks blocks the
 sun and the radiation drops from 2 to 1. A **Rad Gauge** in your helmet shows the level and tells you whether you are in the
-sun or in shadow. **Shield Panels** stop radiation too, so a roof of them on the sunny side makes a storm shelter.
+sun or in shadow, and the NeroLink app shows both too. **Shield Panels** stop radiation too, so a roof of them on the sunny side makes a storm shelter.
 
 ## Rock, ice and metal
 

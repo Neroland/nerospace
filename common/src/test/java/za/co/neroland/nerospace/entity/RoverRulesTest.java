@@ -261,7 +261,7 @@ class RoverRulesTest {
     @Test
     @DisplayName("link rovers rows: only the requester's own rovers, in the proximity scan, counts only")
     void linkScope() throws Exception {
-        assertEquals(4, za.co.neroland.nerospace.link.NerospaceLinkModule.SCHEMA_VERSION);
+        assertTrue(za.co.neroland.nerospace.link.NerospaceLinkModule.SCHEMA_VERSION >= 4, "v4 added rovers");
         String snap = source("link/NerospaceLinkSnapshots.java");
         assertTrue(snap.contains("r -> r.isOwnedBy(playerId)"), "own rovers only, never a roster");
         String row = body(snap, "private static JsonObject roverRow(");

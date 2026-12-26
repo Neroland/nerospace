@@ -132,7 +132,7 @@ your own data to your paired companion client: your rockets and the launch pads 
 (with how many players are aboard each rocket — a number, never who), the Mars rovers **you**
 placed that are near you,
 the stations you own or are a member of, planet traits and which worlds you have reached, your
-life support, and your Star Guide progress. Every section is filtered by the requesting player's
+life support (with the radiation, shadow and weather where you stand, read at that moment and never stored), and your Star Guide progress. Every section is filtered by the requesting player's
 UUID — a station you neither own nor belong to, and another player's oxygen or progress, can
 never appear in a response, and operator status is deliberately not honoured. Rockets and
 pads have no owner in Nerospace, so that section reports only what you could already see

@@ -5,6 +5,7 @@ import java.util.Map;
 import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.BooleanSupplier;
 
 import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
@@ -20,6 +21,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 
 import za.co.neroland.nerolandcore.link.LinkSnapshotProvider;
+import za.co.neroland.nerolandcore.radiation.Radiation;
 
 import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.api.NerospacePlanets;
@@ -36,6 +38,9 @@ import za.co.neroland.nerospace.rocket.RocketEntity;
 import za.co.neroland.nerospace.rocket.RocketTier;
 import za.co.neroland.nerospace.rocket.StationRegistry;
 import za.co.neroland.nerospace.world.OxygenManager;
+import za.co.neroland.nerospace.world.planet.PlanetWeather;
+import za.co.neroland.nerospace.world.planet.WeatherEvent;
+import za.co.neroland.nerospace.world.planet.belt.BeltSun;
 
 /**
  * Nerospace's read side of the NeroLink SPI. Every section is player-scoped by construction — see the
@@ -244,6 +249,8 @@ public final class NerospaceLinkSnapshots implements LinkSnapshotProvider {
         row.addProperty("id", pad.id());
         row.addProperty("name", pad.name());
         row.addProperty("dimension", pad.dim());
+        // Schema v5 (2.23.0): LAUNCH_PAD, DOCK (a Docking Ring) or POD.
+        row.addProperty("kind", pad.kind().name());
         row.add("position", position(pad.pos()));
         // Readiness is a block scan, so it is only answerable for a loaded pad. An unloaded pad simply
         // omits the field rather than loading a chunk to satisfy a phone.
@@ -349,6 +356,7 @@ public final class NerospaceLinkSnapshots implements LinkSnapshotProvider {
             row.addProperty("default_gravity", traits.defaultGravity());
             row.addProperty("airless", traits.airless());
             row.addProperty("hazard", traits.hazard().name());
+            row.addProperty("radiation", traits.radiation()); // schema v5 (2.23.0): 0..3
             // 2.7.0, additive (no schema bump): Titan's dense air, where falls are slow.
             row.addProperty("thick_atmosphere",
                     za.co.neroland.nerospace.world.planet.titan.ThickAtmosphereRules.thickAir(planet.asString()));
@@ -428,7 +436,28 @@ public final class NerospaceLinkSnapshots implements LinkSnapshotProvider {
         root.addProperty("hazard_countered",
                 OxygenManager.hazardFor(dimension) == OxygenManager.HazardShield.NONE
                         || OxygenManager.hazardShield(player) == OxygenManager.hazardFor(dimension));
+        if (player.level() instanceof ServerLevel level) {
+            BlockPos here = player.blockPosition();
+            surroundings(root, Radiation.levelAt(level, here), BeltSun.isBelt(dimension),
+                    () -> BeltSun.shaded(level, here), PlanetWeather.event(level));
+        }
         return root;
+    }
+
+    /**
+     * Schema v5 (2.23.0): what is around the requester right now. {@code radiation} is the level the Rad Gauge shows;
+     * {@code in_shadow} is sent only where a rock's shadow counts (the Asteroid Belt), and {@code weather} only while
+     * an event runs.
+     */
+    static void surroundings(JsonObject root, int radiation, boolean shadowCounts, BooleanSupplier inShadow,
+            WeatherEvent weather) {
+        root.addProperty("radiation", Math.max(0, Math.min(3, radiation)));
+        if (shadowCounts) {
+            root.addProperty("in_shadow", inShadow.getAsBoolean());
+        }
+        if (weather != WeatherEvent.NONE) {
+            root.addProperty("weather", weather.name());
+        }
     }
 
     // --- star_guide ---------------------------------------------------------
