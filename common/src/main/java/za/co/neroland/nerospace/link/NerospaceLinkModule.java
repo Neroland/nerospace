@@ -96,6 +96,8 @@ public final class NerospaceLinkModule {
     public static final String TOPIC_ROCKET_LANDED = "rocket_landed";
     /** Owner-scoped: one of the player's satellites reached orbit, or was refuelled there. */
     public static final String TOPIC_SATELLITE_LAUNCHED = "satellite_launched";
+    /** Owner-scoped: one of the player's satellites reached the end of its life. */
+    public static final String TOPIC_SATELLITE_BURNED_UP = "satellite_burned_up";
     /** BROADCAST: a station slot changed state. Carries a slot number, a dimension and a state — nothing else. */
     public static final String TOPIC_STATION_STATE = "station_state";
 

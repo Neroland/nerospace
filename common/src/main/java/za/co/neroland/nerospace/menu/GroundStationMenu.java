@@ -24,6 +24,7 @@ import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerolandcore.map.MapEvents;
 import za.co.neroland.nerolandcore.progression.ProgressionGates;
+import za.co.neroland.nerolandcore.protection.ClaimChecks;
 import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.api.NerospaceVisits;
 import za.co.neroland.nerospace.config.NerospaceConfig;
@@ -53,6 +54,7 @@ import za.co.neroland.nerospace.satellite.SurveyRules;
 import za.co.neroland.nerospace.satellite.SurveyStore;
 import za.co.neroland.nerospace.satellite.WatchRules;
 import za.co.neroland.nerospace.suit.SuitRateLimit;
+import za.co.neroland.nerospace.world.station.StationServices;
 
 /**
  * The Ground Station: one slot for the next satellite, and buttons that only ask. The server keeps which world and which
@@ -71,7 +73,7 @@ public class GroundStationMenu extends AbstractContainerMenu {
 
     public static final int TRAY_X = 9;
     public static final int TRAY_Y = 112;
-    public static final int INVENTORY_X = 50;
+    public static final int INVENTORY_X = 74;
     public static final int INVENTORY_Y = 144;
 
     private static final Identifier FIRST_SATELLITE_GATE =
@@ -86,7 +88,8 @@ public class GroundStationMenu extends AbstractContainerMenu {
     @Nullable
     private final ServerPlayer viewer;
     private final SuitRateLimit presses = new SuitRateLimit();
-    private int ticks;
+    private long refreshedAt;
+    private boolean lookOnly;
     private int selected;
     @Nullable
     private SatelliteType lastTray;
@@ -113,7 +116,7 @@ public class GroundStationMenu extends AbstractContainerMenu {
         this.container = container;
         this.station = station;
         this.viewer = viewer;
-        this.addSlot(new TraySlot(container, 0, TRAY_X, TRAY_Y));
+        this.addSlot(new TraySlot(this, container, 0, TRAY_X, TRAY_Y));
         this.addStandardInventorySlots(playerInventory, INVENTORY_X, INVENTORY_Y);
     }
 
@@ -147,12 +150,33 @@ public class GroundStationMenu extends AbstractContainerMenu {
     public void broadcastChanges() {
         if (this.viewer != null) {
             SatelliteType tray = SatelliteContent.typeOf(this.container.getItem(0));
-            if (++this.ticks % REFRESH_TICKS == 0 || tray != this.lastTray) {
+            ServerLevel level = level();
+            if (tray != this.lastTray
+                    || level != null && Math.abs(now(level.getServer()) - this.refreshedAt) >= REFRESH_TICKS) {
                 this.lastTray = tray;
                 refresh(false);
             }
         }
         super.broadcastChanges();
+    }
+
+    // --- who may change things --------------------------------------------------------------------
+
+    /** Client: what the server last answered, so the slot does not pretend to work. */
+    public void setLookOnly(boolean lookOnly) {
+        this.lookOnly = lookOnly;
+    }
+
+    private boolean mayChange() {
+        ServerLevel level = level();
+        return level == null || this.viewer == null ? !this.lookOnly : access(level, this.viewer).ready();
+    }
+
+    private SatelliteRules.Launch access(ServerLevel level, ServerPlayer player) {
+        BlockPos pos = this.station.getBlockPos();
+        return SatelliteRules.access(StationServices.mayUse(level, pos, player),
+                level.dimension().equals(ModDimensions.STATION_LEVEL) || !ClaimChecks.isProtected(level, pos)
+                        || ClaimChecks.mayInteract(player, level, pos));
     }
 
     // --- server: what this station can do --------------------------------------------------------
@@ -228,8 +252,8 @@ public class GroundStationMenu extends AbstractContainerMenu {
             @Nullable SatelliteRecord picked) {
         SatelliteType type = SatelliteContent.typeOf(this.container.getItem(0));
         SatelliteLift.Found pad = SatelliteLift.find(level, this.station.getBlockPos(), player);
-        return new Plan(SatelliteRules.decide(NerospaceConfig.satellitesEnabled(), this.world != null, type != null,
-                picked != null && picked.type() == type, owned.size(), NerospaceConfig.satellitesPerPlayer(),
+        return new Plan(SatelliteRules.decide(access(level, player), NerospaceConfig.satellitesEnabled(),
+                this.world != null, type != null, picked != null && picked.type() == type, owned.size(), NerospaceConfig.satellitesPerPlayer(),
                 pad.answer()), pad, type);
     }
 
@@ -247,6 +271,7 @@ public class GroundStationMenu extends AbstractContainerMenu {
         this.selected = picked == null ? 0 : picked.id();
         Plan plan = plan(level, player, owned, picked);
         long now = now(server);
+        this.refreshedAt = now;
         List<GroundStationViewPayload.Row> rows = new ArrayList<>();
         for (SatelliteRecord satellite : owned) {
             if (rows.size() < GroundStationViewPayload.MAX_ROWS) {
@@ -339,7 +364,7 @@ public class GroundStationMenu extends AbstractContainerMenu {
     public boolean clickMenuButton(Player player, int id) {
         ServerLevel level = level();
         if (level == null || !(player instanceof ServerPlayer sp) || sp != this.viewer || !sp.isAlive()
-                || sp.isSpectator() || !stillValid(sp) || !this.presses.allow(this.ticks, PRESSES_PER_SECOND)) {
+                || sp.isSpectator() || !stillValid(sp) || !this.presses.allow((int) now(level.getServer()), PRESSES_PER_SECOND)) {
             return false;
         }
         boolean handled = press(level, sp, id);
@@ -377,6 +402,9 @@ public class GroundStationMenu extends AbstractContainerMenu {
         }
         if (picked == null || picked.type() != SatelliteType.SURVEY) {
             return false;
+        }
+        if (!access(level, player).ready()) {
+            return true; // the refresh that follows shows the reason
         }
         if (id == BUTTON_SCAN_HERE) {
             int[] centre = centre(level, player);
@@ -445,19 +473,27 @@ public class GroundStationMenu extends AbstractContainerMenu {
                 satellite.centreZ(), NerospaceConfig.surveyRadiusChunks());
     }
 
-    /** Takes satellites only. */
+    /** Takes satellites only, and only from somebody who may change things here. */
     private static class TraySlot extends Slot {
-        TraySlot(Container container, int slot, int x, int y) {
+        private final GroundStationMenu menu;
+
+        TraySlot(GroundStationMenu menu, Container container, int slot, int x, int y) {
             //? if >=26.4 {
             super(container, slot, x, y, Slot.Section.CONTAINER);
             //?} else {
             /*super(container, slot, x, y);
             *///?}
+            this.menu = menu;
         }
 
         @Override
         public boolean mayPlace(ItemStack stack) {
-            return SatelliteContent.typeOf(stack) != null;
+            return SatelliteContent.typeOf(stack) != null && this.menu.mayChange();
+        }
+
+        @Override
+        public boolean mayPickup(Player player) {
+            return this.menu.mayChange();
         }
     }
 }

@@ -43,14 +43,15 @@ public class GroundStationScreen extends TexturedContainerScreen<GroundStationMe
     private static final int WARN = 0xFFF5C542;
     private static final int BAD = 0xFFF06060;
     private static final int UNKNOWN_CELL = 0xFF141C28;
-    private static final int W = 262;
+    private static final int W = 310;
     private static final int H = 228;
     private static final int DETAIL_X = 124;
-    private static final int DETAIL_W = 130;
+    private static final int DETAIL_W = 178;
     private static final int GRID_X = 126;
     private static final int GRID_Y = 30;
     private static final int GRID_MAX = 70;
     private static final int SIDE_X = 200;
+    private static final int SIDE_W = 100;
 
     private record Tip(int x, int y, int w, int h, Component text) {
     }
@@ -107,6 +108,7 @@ public class GroundStationScreen extends TexturedContainerScreen<GroundStationMe
         clearWidgets();
         GroundStationViewPayload view = view();
         this.built = view;
+        this.menu.setLookOnly(view != null && launch(view).lookOnly());
         if (view == null) {
             return;
         }
@@ -126,13 +128,14 @@ public class GroundStationScreen extends TexturedContainerScreen<GroundStationMe
             addRenderableWidget(button);
         }
         if (view.survey().isPresent()) {
-            icon(SIDE_X + 21, 32, Glyphs.Glyph.CHEV_UP, tr("survey.north"), GroundStationMenu.BUTTON_NUDGE);
-            icon(SIDE_X + 35, 45, Glyphs.Glyph.ARROW_R, tr("survey.east"), GroundStationMenu.BUTTON_NUDGE + 1);
-            icon(SIDE_X + 21, 58, Glyphs.Glyph.CHEV_DOWN, tr("survey.south"), GroundStationMenu.BUTTON_NUDGE + 2);
-            icon(SIDE_X + 7, 45, Glyphs.Glyph.ARROW_L, tr("survey.west"), GroundStationMenu.BUTTON_NUDGE + 3);
-            SpaceButton here = new SpaceButton(this.leftPos + SIDE_X, this.topPos + 75, 54, 12, tr("survey.here"),
+            icon(SIDE_X + 44, 32, Glyphs.Glyph.CHEV_UP, tr("survey.north"), GroundStationMenu.BUTTON_NUDGE);
+            icon(SIDE_X + 58, 45, Glyphs.Glyph.ARROW_R, tr("survey.east"), GroundStationMenu.BUTTON_NUDGE + 1);
+            icon(SIDE_X + 44, 58, Glyphs.Glyph.CHEV_DOWN, tr("survey.south"), GroundStationMenu.BUTTON_NUDGE + 2);
+            icon(SIDE_X + 30, 45, Glyphs.Glyph.ARROW_L, tr("survey.west"), GroundStationMenu.BUTTON_NUDGE + 3);
+            SpaceButton here = new SpaceButton(this.leftPos + SIDE_X, this.topPos + 75, SIDE_W, 12, tr("survey.here"),
                     SatelliteType.SURVEY.accent(), b -> click(GroundStationMenu.BUTTON_SCAN_HERE));
-            here.setTooltip(Tooltip.create(tr("survey.here.tooltip")));
+            here.active = !launch(view).lookOnly();
+            here.setTooltip(Tooltip.create(here.active ? tr("survey.here.tooltip") : launchText(view)));
             addRenderableWidget(here);
         }
         SatelliteRules.Launch launch = launch(view);
@@ -171,7 +174,7 @@ public class GroundStationScreen extends TexturedContainerScreen<GroundStationMe
     }
 
     private static Component time(int minutes) {
-        return minutes >= 60 ? tr("time.hours", minutes / 60, minutes % 60) : tr("time.minutes", minutes);
+        return minutes >= 6_000 ? tr("time.long", minutes / 60) : minutes >= 60 ? tr("time.hours", minutes / 60, minutes % 60) : tr("time.minutes", minutes);
     }
 
     // --- drawing ---------------------------------------------------------------------------------
@@ -204,7 +207,7 @@ public class GroundStationScreen extends TexturedContainerScreen<GroundStationMe
 
         well(g, 7, 17, 112, 14);
         well(g, 7, 32, 112, 74);
-        well(g, DETAIL_X - 1, 17, DETAIL_W + 1, 89);
+        well(g, DETAIL_X - 1, 17, DETAIL_W + 2, 89);
         well(g, 7, 109, W - 14, 22);
         slot(g, GroundStationMenu.TRAY_X, GroundStationMenu.TRAY_Y, ACCENT);
         for (int row = 0; row < 4; row++) {
@@ -294,8 +297,8 @@ public class GroundStationScreen extends TexturedContainerScreen<GroundStationMe
             return;
         }
         ResourceKey<Level> key = world(view);
-        Component name = key == null ? Component.empty() : key.equals(Level.OVERWORLD) || Planets.get(key) != null
-                ? Destinations.displayName(key) : Component.literal(key.identifier().getPath());
+        Component name = key == null ? Component.empty() : key.equals(Level.OVERWORLD) ? tr("world.overworld")
+                : Planets.get(key) != null ? Destinations.displayName(key) : Component.literal(key.identifier().getPath());
         Component shown = SpaceButton.fit(this.font, name, 82);
         labelCentered(g, shown, 21, 84, 20, PlanetAccents.of(key));
         if (shown != name) {
@@ -340,8 +343,8 @@ public class GroundStationScreen extends TexturedContainerScreen<GroundStationMe
             }
         }
         int percent = survey.known() * 100 / Math.max(1, side * side);
-        fitted(g, tr("survey.progress", percent), SIDE_X, 92, 54, VALUE);
-        this.tips.add(new Tip(SIDE_X, 90, 54, 12, tr("survey.progress.tooltip", survey.known(), side * side)));
+        fitted(g, tr("survey.progress", percent), SIDE_X, 92, SIDE_W, VALUE);
+        this.tips.add(new Tip(SIDE_X, 90, SIDE_W, 12, tr("survey.progress.tooltip", survey.known(), side * side)));
         for (int i = 0; i < survey.counts().size(); i++) {
             int dx = i % side * cell;
             int dy = i / side * cell;
@@ -395,11 +398,14 @@ public class GroundStationScreen extends TexturedContainerScreen<GroundStationMe
             int y = 42 + i * 9;
             Component place = tr(dish.uplink() ? "relay.uplink" : "relay.receiver", dish.pos().getX(),
                     dish.pos().getY(), dish.pos().getZ());
+            Glyphs.draw(g, dish.uplink() ? Glyphs.Glyph.CHEV_UP : Glyphs.Glyph.CHEV_DOWN, this.leftPos + x,
+                    this.topPos + y, dish.loaded() ? SatelliteType.RELAY.accent() : SUBTLE);
             Component state = dish.loss() < 0 ? tr("relay.far") : !dish.loaded() ? tr("relay.asleep")
                     : tr("relay.loss", dish.loss());
             int right = this.font.width(state);
             label(g, state, x + w - right, y, dish.loss() < 0 ? BAD : dish.loaded() ? VALUE : SUBTLE);
-            label(g, SpaceButton.fit(this.font, place, w - right - 4), x, y, dish.loaded() ? VALUE : SUBTLE);
+            label(g, SpaceButton.fit(this.font, tr("relay.place", dish.pos().getX(), dish.pos().getZ()), w - right - 13),
+                    x + 10, y, dish.loaded() ? VALUE : SUBTLE);
             this.tips.add(new Tip(x, y, w, 9, dish.loss() < 0 ? tr("relay.far.tooltip", place)
                     : !dish.loaded() ? tr("relay.asleep.tooltip", place) : tr("relay.loss.tooltip", place, dish.loss())));
         }

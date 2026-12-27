@@ -1,5 +1,6 @@
 package za.co.neroland.nerospace.menu;
 
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -45,7 +46,8 @@ public class FuelDepotMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return this.container.stillValid(player);
+        return this.container.stillValid(player) && (!(player instanceof ServerPlayer serverPlayer)
+                || !(this.container instanceof FuelDepotTankBlockEntity tank) || tank.mayUse(serverPlayer));
     }
 
     @Override

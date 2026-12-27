@@ -11,6 +11,7 @@ import za.co.neroland.nerospace.api.NerospacePlanets;
 import za.co.neroland.nerospace.api.PlanetId;
 import za.co.neroland.nerospace.api.route.RouteQuote;
 import za.co.neroland.nerospace.config.NerospaceConfig;
+import za.co.neroland.nerospace.rocket.RocketEntity;
 
 /**
  * The cargo-rocket cost model — travel time and fuel as functions of the planet registry, in one place
@@ -105,6 +106,11 @@ public final class CargoFormulas {
         }
         return new RouteQuote(travelTicks(originGravity, destinationGravity, sameDimension), fuel,
                 !sameDimension, mass);
+    }
+
+    /** Whole canisters in {@code mb} of fuel: never more fuel than there was. */
+    public static int canisters(int mb) {
+        return Math.max(0, mb) / RocketEntity.CANISTER_MB;
     }
 
     // --- Planet registry lookup -----------------------------------------------------------

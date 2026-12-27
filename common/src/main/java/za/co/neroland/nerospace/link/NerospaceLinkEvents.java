@@ -33,7 +33,8 @@ import za.co.neroland.nerospace.world.OxygenManager;
  * rather than waiting for it to poll.
  *
  * <p>Scoping follows the ecosystem rule. {@link NerospaceLinkModule#TOPIC_OXYGEN_LOW},
- * {@link NerospaceLinkModule#TOPIC_ROCKET_LANDED} and {@link NerospaceLinkModule#TOPIC_SATELLITE_LAUNCHED} are the player's own state and go only to that player
+ * {@link NerospaceLinkModule#TOPIC_ROCKET_LANDED}, {@link NerospaceLinkModule#TOPIC_SATELLITE_LAUNCHED} and
+ * {@link NerospaceLinkModule#TOPIC_SATELLITE_BURNED_UP} are the player's own state and go only to that player
  * ({@link LinkEvent#forPlayer}). {@link NerospaceLinkModule#TOPIC_STATION_STATE} is a broadcast, so it
  * carries the absolute minimum that still means something — a slot number, a dimension and a state. Not
  * the station's name, not its owner, not its position.</p>
@@ -199,6 +200,26 @@ public final class NerospaceLinkEvents {
                     NerospaceLinkModule.TOPIC_SATELLITE_LAUNCHED, owner, payload));
         } catch (RuntimeException e) {
             warn(NerospaceLinkModule.TOPIC_SATELLITE_LAUNCHED, e);
+        }
+    }
+
+    // --- satellite_burned_up (owner-scoped) --------------------------------
+
+    /** Called once a player's satellite reached the end of its life: its type and world, never a place. */
+    public static void satelliteBurnedUp(UUID owner, SatelliteType type, String dimension) {
+        if (owner == null || !enabled()) {
+            return;
+        }
+        try {
+            JsonObject payload = new JsonObject();
+            payload.addProperty("schema_version", NerospaceLinkModule.SCHEMA_VERSION);
+            payload.addProperty("type", type.name());
+            NerospaceLinkSnapshots.addWorld(payload, dimension);
+            payload.addProperty("timestamp", System.currentTimeMillis());
+            publish(LinkEvent.forPlayer(NerospaceLinkModule.MODULE_ID,
+                    NerospaceLinkModule.TOPIC_SATELLITE_BURNED_UP, owner, payload));
+        } catch (RuntimeException e) {
+            warn(NerospaceLinkModule.TOPIC_SATELLITE_BURNED_UP, e);
         }
     }
 

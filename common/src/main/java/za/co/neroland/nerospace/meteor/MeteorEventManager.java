@@ -158,12 +158,13 @@ public final class MeteorEventManager extends SavedData {
 
     private boolean advanceSites(ServerLevel level) {
         boolean dirty = false;
+        boolean playersPresent = !level.players().isEmpty();
         Iterator<MeteorSite> it = this.sites.iterator();
         while (it.hasNext()) {
             MeteorSite site = it.next();
             switch (site.state) {
                 case MeteorSite.SCHEDULED -> {
-                    if (--site.timer <= 0) {
+                    if (WatchRules.timerRuns(playersPresent, site.timer) && --site.timer <= 0) {
                         FallingMeteorEntity.spawn(level, site.blockPos(), level.getRandom().nextLong());
                         site.state = MeteorSite.FALLING;
                         site.timer = FALLING_TIMEOUT_TICKS;

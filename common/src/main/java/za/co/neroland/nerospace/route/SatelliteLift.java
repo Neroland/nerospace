@@ -1,6 +1,7 @@
 package za.co.neroland.nerospace.route;
 
 import java.util.List;
+import java.util.Set;
 import java.util.UUID;
 
 import net.minecraft.core.BlockPos;
@@ -11,6 +12,7 @@ import net.minecraft.server.level.ServerPlayer;
 import org.jetbrains.annotations.Nullable;
 
 import za.co.neroland.nerospace.config.NerospaceConfig;
+import za.co.neroland.nerospace.rocket.LaunchPadMultiblock;
 import za.co.neroland.nerospace.satellite.SatelliteRules;
 import za.co.neroland.nerospace.telemetry.NerospaceTelemetry;
 
@@ -109,6 +111,24 @@ public final class SatelliteLift {
         NerospaceTelemetry.breadcrumb("satellite", "launch flight=" + flight.id());
         RouteEventDispatch.departed(flight.view());
         return true;
+    }
+
+    /** Whether {@code pad} is kept for a satellite lift other than {@code arriving} that is still on its way home. */
+    static boolean keepsPad(ServerLevel level, RouteRegistry registry, FlightRecord arriving, BlockPos pad) {
+        Set<BlockPos> cluster = null;
+        for (FlightRecord flight : registry.liveFlights()) {
+            if (flight.id() == arriving.id() || !isLift(flight) || flight.landed()
+                    || !flight.destDim().equals(RouteRegistry.dimId(level.dimension()))) {
+                continue;
+            }
+            if (cluster == null) {
+                cluster = LaunchPadMultiblock.connectedPads(level, pad);
+            }
+            if (flight.destPos().equals(pad) || cluster.contains(flight.destPos())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** Whether this is a satellite launch coming home to its own pad. */

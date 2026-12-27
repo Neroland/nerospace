@@ -97,6 +97,7 @@ There is no action to launch or refuel a satellite. That takes a rocket, fuel an
 | `oxygen_low` | That player | `oxygen`, `oxygen_max`, `oxygen_percent`, `dimension`, `airless`, `suit_tier` |
 | `rocket_landed` | That player | `dimension`, `planet`, `tier`, `tier_level`, `fuel_remaining`, `oxygen_reserve`, position |
 | `satellite_launched` | The satellite's owner | `type`, `dimension`, `planet`, `world`, `refuelled` |
+| `satellite_burned_up` | The satellite's owner | `type`, `dimension`, `planet`, `world` |
 | `station_state` | Everybody | `station` (slot number), `dimension`, `state` |
 
 Each payload also has `schema_version` and `timestamp`. `satellite_launched` is sent when the rocket sets off with a
@@ -113,6 +114,9 @@ satellite, and with `"refuelled": true` when it carries one up to renew a satell
   "timestamp": 1798300800000
 }
 ```
+
+`satellite_burned_up` is sent once when a satellite's time is over, whether or not its owner is online. It has the same
+fields without `refuelled`.
 
 ## Changing the module
 

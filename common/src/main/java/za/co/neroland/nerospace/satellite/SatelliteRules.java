@@ -22,10 +22,19 @@ public final class SatelliteRules {
         NO_ROCKET,
         PAD_TOO_SMALL,
         NOT_ENOUGH_FUEL,
-        TOO_MANY_FLIGHTS;
+        TOO_MANY_FLIGHTS,
+        /** The Ground Station stands in a station the player is not a member of. */
+        MEMBERS_ONLY,
+        /** The Ground Station stands on claimed land the player may not use. */
+        CLAIMED;
 
         public boolean ready() {
             return this == READY || this == READY_REFUEL;
+        }
+
+        /** Whether the player may only look: the slot, the launch and the survey's controls are closed to them. */
+        public boolean lookOnly() {
+            return this == MEMBERS_ONLY || this == CLAIMED;
         }
 
         public String key() {
@@ -56,16 +65,30 @@ public final class SatelliteRules {
     }
 
     /**
+     * Whether a player may change anything at a Ground Station. Everybody may open it and look at their own satellites.
+     *
+     * @param stationLets the space station's own rule: a member, or not in a station at all
+     * @param groundLets  the land claim's rule: allowed to act here, or nothing is claimed
+     */
+    public static Launch access(boolean stationLets, boolean groundLets) {
+        return !stationLets ? Launch.MEMBERS_ONLY : groundLets ? Launch.READY : Launch.CLAIMED;
+    }
+
+    /**
      * The checks the station can make by itself, in the order a player would fix them.
      *
+     * @param access   what {@link #access} answered
      * @param world    there is a world to send it to
      * @param loaded   a satellite sits in the slot
      * @param refuels  the selected satellite is of the same type
      * @param owned    the player's satellites over that world
      * @param pad      the best answer the Cargo Pads nearby gave
      */
-    public static Launch decide(boolean enabled, boolean world, boolean loaded, boolean refuels, int owned, int limit,
-            Launch pad) {
+    public static Launch decide(Launch access, boolean enabled, boolean world, boolean loaded, boolean refuels, int owned,
+            int limit, Launch pad) {
+        if (!access.ready()) {
+            return access;
+        }
         if (!enabled) {
             return Launch.DISABLED;
         }

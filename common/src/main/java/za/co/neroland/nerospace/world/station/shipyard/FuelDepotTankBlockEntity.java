@@ -13,6 +13,7 @@ import net.minecraft.core.NonNullList;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerLevel;
+import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.ContainerHelper;
@@ -100,7 +101,7 @@ public class FuelDepotTankBlockEntity extends BlockEntity implements WorldlyCont
             }
             long left = max;
             for (FuelDepotTankBlockEntity tank : group()) {
-                int moved = (int) Math.min(left, Math.max(0, NerospaceConfig.fuelDepotCapacityMb() - tank.amount));
+                int moved = (int) Math.min(left, DepotRules.room(NerospaceConfig.fuelDepotCapacityMb(), tank.amount));
                 if (!simulate) {
                     tank.setAmount(tank.amount + moved);
                 }
@@ -123,6 +124,15 @@ public class FuelDepotTankBlockEntity extends BlockEntity implements WorldlyCont
                 left -= moved;
             }
             return max - left;
+        }
+
+        /** The exact earlier amount, also when the tanks held more than a lowered capacity setting allows. */
+        @Override
+        public void restore(Fluid fluid, long total) {
+            List<FuelDepotTankBlockEntity> tanks = group();
+            for (int i = 0; i < tanks.size(); i++) {
+                tanks.get(i).setAmount(DepotRules.share(total, tanks.size(), i));
+            }
         }
     };
 
@@ -226,6 +236,11 @@ public class FuelDepotTankBlockEntity extends BlockEntity implements WorldlyCont
         return List.copyOf(found);
     }
 
+    /** Whether {@code player} may work this depot: anywhere outside a station, or as its member. */
+    public boolean mayUse(ServerPlayer player) {
+        return this.level instanceof ServerLevel server && StationServices.mayUse(server, this.worldPosition, player);
+    }
+
     // --- Ticking --------------------------------------------------------------------------------
 
     public void tick(Level level, BlockPos pos, BlockState state) {
@@ -282,13 +297,12 @@ public class FuelDepotTankBlockEntity extends BlockEntity implements WorldlyCont
                 r -> r.isAlive() && !r.isLaunching() && !r.isDescending() && r.getFuel() < r.fuelCapacity()
                         && StationRegistry.inClaimBox(home, r.blockPosition())
                         && StationVisitorSender.onDock(level, r.blockPosition()))) {
-            int drawn = (int) this.depot.drain(budget, false);
-            int left = rocket.addFuel(drawn);
-            if (left > 0) {
-                this.depot.fill(ModFluids.ROCKET_FUEL.get(), left, false);
-            }
-            budget -= drawn - left;
-            if (drawn > left) {
+            // Only what the rocket took leaves the tanks: nothing has to be put back.
+            int offered = DepotRules.pumped(budget, this.depot.getAmount(), rocket.fuelCapacity() - rocket.getFuel());
+            int taken = offered - rocket.addFuel(offered);
+            this.depot.drain(taken, false);
+            budget -= taken;
+            if (taken > 0) {
                 result = Status.REFUELLING;
                 level.sendParticles(ParticleTypes.CLOUD, rocket.getX(), rocket.getY() + 0.3D, rocket.getZ(), 2,
                         0.3D, 0.1D, 0.3D, 0.0D);

@@ -30,6 +30,7 @@ import za.co.neroland.nerolandcore.map.MapEvents;
 import za.co.neroland.nerolandcore.map.MapLabel;
 import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.config.NerospaceConfig;
+import za.co.neroland.nerospace.link.NerospaceLinkEvents;
 import za.co.neroland.nerospace.map.NerospaceMapLayers;
 import za.co.neroland.nerospace.network.ModNetwork;
 import za.co.neroland.nerospace.network.SatelliteNoticePayload;
@@ -77,6 +78,7 @@ public final class SatelliteTicker {
             if (second) {
                 for (SatelliteRecord gone : registry.sweep(now)) {
                     notifyOwner(server, gone.owner(), SatelliteNoticePayload.expired(gone.type()));
+                    NerospaceLinkEvents.satelliteBurnedUp(uuid(gone.owner()), gone.type(), gone.dim());
                 }
             }
             if (!NerospaceConfig.satellitesEnabled()) {
@@ -292,8 +294,14 @@ public final class SatelliteTicker {
 
     @Nullable
     private static ServerPlayer player(MinecraftServer server, String owner) {
+        UUID id = uuid(owner);
+        return id == null ? null : server.getPlayerList().getPlayer(id);
+    }
+
+    @Nullable
+    private static UUID uuid(String owner) {
         try {
-            return server.getPlayerList().getPlayer(UUID.fromString(owner));
+            return UUID.fromString(owner);
         } catch (IllegalArgumentException e) {
             return null;
         }

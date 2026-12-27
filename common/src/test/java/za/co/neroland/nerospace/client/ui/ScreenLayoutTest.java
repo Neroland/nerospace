@@ -1,5 +1,6 @@
 package za.co.neroland.nerospace.client.ui;
 
+import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
@@ -124,12 +125,14 @@ class ScreenLayoutTest {
     @DisplayName("Station Console: module rows on a 9 px pitch, inside the page, above the button row")
     void consoleModuleRows() {
         List<int[]> rows = new ArrayList<>();
-        int[] header = { 10, ConsoleLayout.MODULE_HEADER_Y, 66, 9 };
+        int[] header = { 10, ConsoleLayout.MODULE_HEADER_Y, 82, 9 };
         rows.add(header);
         rows.add(ConsoleLayout.OVERVIEW_UP);
         rows.add(ConsoleLayout.OVERVIEW_DOWN);
         for (int t = 0; t < ConsoleLayout.MODULE_ROWS; t++) {
-            int[] r = { 10, ConsoleLayout.moduleRowY(t), 96, 9 };
+            int[] r = { 10, ConsoleLayout.moduleRowY(t),
+                    ConsoleLayout.OVERVIEW_NAME_X - 10 + ConsoleLayout.OVERVIEW_NAME_W, 9 };
+            assertTrue(r[0] + r[2] < ConsoleLayout.OVERVIEW_RIGHT_X, "module row " + t + " beside the right column");
             assertTrue(inside(r, ConsoleLayout.PAGE_WELL), "module row " + t);
             assertTrue(r[1] + r[3] <= ConsoleLayout.BUTTON_ROW_Y, "module row " + t + " above the buttons");
             rows.add(r);
@@ -141,8 +144,12 @@ class ScreenLayoutTest {
     @DisplayName("Station Console Build: one row per module, buttons and the cost column never collide")
     void consoleBuildRows() {
         List<int[]> rows = new ArrayList<>();
-        for (int t = 0; t < ConsoleLayout.MODULE_ROWS; t++) {
-            int[] r = ConsoleLayout.buildRow(t);
+        int[] heights = buildHeights();
+        int[][] shown = ConsoleLayout.buildRows(heights, 0);
+        assertTrue(shown.length >= 3, "a useful part of the list shows");
+        for (int t = 0; t < shown.length; t++) {
+            int[] r = shown[t];
+            assertEquals(heights[t], r[3]);
             assertTrue(inside(r, ConsoleLayout.PAGE_WELL), "build row " + t);
             assertTrue(r[1] + r[3] <= ConsoleLayout.BUILD_RESULT_Y, "build row " + t + " above the result line");
             int[] build = { r[0] + ConsoleLayout.BUILD_BUTTON_DX, r[1] + 2, ConsoleLayout.BUILD_BUTTON_W, 12 };
@@ -154,7 +161,19 @@ class ScreenLayoutTest {
             assertFalse(overlap(build, cost), "build button vs cost");
             assertFalse(overlap(build, toggle), "build vs toggle");
             assertFalse(overlap(toggle, costShort), "toggle vs short state column");
-            assertFalse(overlap(name, cost), "name vs cost");
+            assertFalse(overlap(name, cost), "name vs state");
+            int[] nameAlone = { r[0] + 16, r[1] + 4, ConsoleLayout.BUILD_NAME_W_ALONE, 9 };
+            assertFalse(overlap(nameAlone, build), "a lone name vs the build button");
+            int[] core = { r[0] + ConsoleLayout.BUILD_STATE_DX, r[1] + 4, ConsoleLayout.BUILD_STATE_W_CORE, 9 };
+            assertTrue(inside(core, r), "the core's state");
+            int details = r[3] == ConsoleLayout.BUILD_ROW_H ? 0
+                    : (r[3] - ConsoleLayout.BUILD_ROW_H) / ConsoleLayout.BUILD_DETAIL_PITCH;
+            if (details > 0) {
+                int[] text = { r[0] + ConsoleLayout.BUILD_DETAIL_DX, r[1] + ConsoleLayout.BUILD_DETAIL_DY,
+                        ConsoleLayout.BUILD_DETAIL_W, details * ConsoleLayout.BUILD_DETAIL_PITCH };
+                assertTrue(inside(text, r), "cost lines inside the row");
+                assertFalse(overlap(text, build), "cost lines vs the build button");
+            }
             rows.add(r);
         }
         for (int[] chevron : List.of(ConsoleLayout.BUILD_UP, ConsoleLayout.BUILD_DOWN)) {
@@ -172,6 +191,13 @@ class ScreenLayoutTest {
         assertEquals(modules, max + ConsoleLayout.MODULE_ROWS, "the last module is the last row");
         assertEquals(0, ConsoleLayout.maxModuleScroll(ConsoleLayout.MODULE_ROWS));
         assertEquals(0, ConsoleLayout.maxModuleScroll(1));
+        int[] heights = buildHeights();
+        int last = ConsoleLayout.maxBuildScroll(heights);
+        int[][] tail = ConsoleLayout.buildRows(heights, last);
+        assertEquals(heights.length, last + tail.length, "the last Build row is reached");
+        assertTrue(tail[tail.length - 1][1] + tail[tail.length - 1][3] <= ConsoleLayout.BUILD_END_Y, "and is whole");
+        assertTrue(last == 0 || last - 1 + ConsoleLayout.buildRows(heights, last - 1).length < heights.length);
+        assertEquals(0, ConsoleLayout.maxBuildScroll(new int[] { 16, 16 }));
     }
 
     @Test
@@ -187,5 +213,24 @@ class ScreenLayoutTest {
             cards.add(withBorder);
         }
         assertNoOverlap(cards, "dock cards");
+    }
+
+    @Test
+    @DisplayName("Station Console Build: costs wrap between items and never pass the row's width")
+    void consoleCostWrap() {
+        assertArrayEquals(new int[] { 0, 0, 1, 1 }, ConsoleLayout.wrap(new int[] { 90, 90, 100, 40 }, 10, 200));
+        assertArrayEquals(new int[] { 0, 0 }, ConsoleLayout.wrap(new int[] { 95, 95 }, 10, 200), "an exact fit");
+        assertArrayEquals(new int[] { 0, 1, 2 }, ConsoleLayout.wrap(new int[] { 300, 20, 190 }, 10, 200));
+        assertArrayEquals(new int[0], ConsoleLayout.wrap(new int[0], 10, 200));
+    }
+
+    /** Row heights of a new station: the core, then modules with up to four lines of cost. */
+    private static int[] buildHeights() {
+        int[] details = { 0, 2, 2, 1, 1, 1, 4, 3, 3, 2 };
+        int[] heights = new int[details.length];
+        for (int i = 0; i < heights.length; i++) {
+            heights[i] = ConsoleLayout.buildRowHeight(details[i]);
+        }
+        return heights;
     }
 }

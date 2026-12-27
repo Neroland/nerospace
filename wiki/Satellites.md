@@ -35,6 +35,9 @@ again with its full time.
 
 Only you see your satellites. Another player who opens the same Ground Station sees their own.
 
+Anybody may open a Ground Station to look. Using the slot, launching, refuelling and moving a survey is for members of the
+space station it stands in, or on claimed land for the people the claim lets in.
+
 ## Survey
 
 ![The Ground Station screen with a finished survey](images/ground_station_screen.jpg)
@@ -62,7 +65,8 @@ your Relay Satellite overhead, energy goes from one to the other. No cables, no 
 
 With a Watch Satellite over a world, you hear about a [meteor](Meteor-Events) up to 120 seconds before it lands, with how
 far away and in which direction it will fall. The Ground Station counts down to the impact, and a map mod marks the spot
-for you. Nobody else gets the warning.
+for you. Nobody else gets the warning. The countdown waits while
+nobody is in that world.
 
 ## Recipes
 
@@ -91,4 +95,4 @@ Server owners can switch satellites off or change every number above: see
 The world keeps a row for each satellite and dish you own, so it can show them to you and to nobody else. A satellite's
 row goes when it burns up, a dish's row when you remove the dish. `/nerospace privacy export` shows you yours, and
 `/neroland data eraseme` deletes them. The NeroLink app lists your satellites with the world they are over and the time
-they have left.
+they have left, and tells you when one reaches orbit and when one burns up.

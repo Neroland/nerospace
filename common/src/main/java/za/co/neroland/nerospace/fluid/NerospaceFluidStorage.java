@@ -22,4 +22,19 @@ public interface NerospaceFluidStorage {
 
     /** Drain the stored fluid. @return mB drained. */
     long drain(long amount, boolean simulate);
+
+    /**
+     * Puts back contents this storage held before, when a transaction that changed it is undone. A storage that may
+     * hold more than it now takes in overrides this, so undoing never loses fluid.
+     */
+    default void restore(Fluid fluid, long amount) {
+        // Emptied first: the undone change may have changed the fluid, and a tank refuses a second kind.
+        long held = getAmount();
+        if (held > 0) {
+            drain(held, false);
+        }
+        if (amount > 0) {
+            fill(fluid, amount, false);
+        }
+    }
 }

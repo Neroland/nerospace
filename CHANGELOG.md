@@ -22,7 +22,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   rocket fuel in tanks that join up, and refuels the rockets docked at your station by itself.
 - **Mission Displays**, wall screens for your control room.
 - With a map mod, your ore surveys are a map field, and your Watch Satellite marks where the next meteor will fall.
-- The NeroLink app can list your satellites, and hears when one reaches orbit.
+- The NeroLink app can list your satellites, and hears when one reaches orbit or burns up.
 - A ground control bay in the gallery and in the Nero Mods Demo world, and wiki pages for satellites and the new modules.
 - Ten server settings for satellites, and three for the Shipyard and the Fuel Depot.
 

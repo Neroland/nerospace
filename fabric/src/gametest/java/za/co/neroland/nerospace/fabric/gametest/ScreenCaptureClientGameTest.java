@@ -237,6 +237,7 @@ public final class ScreenCaptureClientGameTest implements FabricClientGameTest {
     private void console(ClientGameTestContext context, TestSingleplayerContext world, BlockPos core, String name) {
         near(context, core);
         open(context, world, core);
+        shot(context, name.replace("_build", "_overview"));
         // The Build tab is the last of the four: three steps right from Overview.
         context.runOnClient(mc -> {
             for (var child : mc.gui.screen().children()) {

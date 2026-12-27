@@ -1,5 +1,6 @@
 package za.co.neroland.nerospace.menu;
 
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
@@ -12,6 +13,7 @@ import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.ItemStack;
 
 import za.co.neroland.nerospace.registry.ModMenuTypes;
+import za.co.neroland.nerospace.suit.SuitRateLimit;
 import za.co.neroland.nerospace.world.station.shipyard.ShipyardCosts.Part;
 import za.co.neroland.nerospace.world.station.shipyard.ShipyardCosts.Product;
 import za.co.neroland.nerospace.world.station.shipyard.ShipyardFabricatorBlockEntity;
@@ -28,12 +30,14 @@ public class ShipyardFabricatorMenu extends AbstractContainerMenu {
     public static final int OUTPUT_Y = 91;
     public static final int INV_Y = 150;
 
+    private static final int PRESSES_PER_SECOND = 8;
     private static final int INPUTS = ShipyardFabricatorBlockEntity.INPUTS;
     private static final int PLAYER_INV_START = ShipyardFabricatorBlockEntity.SIZE;
     private static final int PLAYER_INV_END = PLAYER_INV_START + 36;
 
     private final Container container;
     private final ContainerData data;
+    private final SuitRateLimit presses = new SuitRateLimit();
 
     public ShipyardFabricatorMenu(int containerId, Inventory playerInventory) {
         this(containerId, playerInventory, new SimpleContainer(ShipyardFabricatorBlockEntity.SIZE),
@@ -58,15 +62,17 @@ public class ShipyardFabricatorMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
-        return this.container.stillValid(player);
+        return this.container.stillValid(player) && (!(player instanceof ServerPlayer serverPlayer)
+                || !(this.container instanceof ShipyardFabricatorBlockEntity machine) || machine.mayUse(serverPlayer));
     }
 
-    /** Every press is checked again: the machine still stands in reach and the presser may work it. */
+    /** Every press is checked again: the machine still stands in reach, the presser may work it, not too often. */
     @Override
     public boolean clickMenuButton(Player player, int id) {
-        if (!(player instanceof ServerPlayer serverPlayer)
+        if (!(player instanceof ServerPlayer) || player.isSpectator()
                 || !(this.container instanceof ShipyardFabricatorBlockEntity machine)
-                || !machine.stillValid(player) || !machine.mayUse(serverPlayer)) {
+                || !(machine.getLevel() instanceof ServerLevel level) || !stillValid(player)
+                || !this.presses.allow((int) level.getServer().overworld().getGameTime(), PRESSES_PER_SECOND)) {
             return false;
         }
         switch (id) {

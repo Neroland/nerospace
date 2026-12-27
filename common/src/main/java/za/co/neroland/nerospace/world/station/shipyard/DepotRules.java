@@ -16,6 +16,16 @@ public final class DepotRules {
         return (int) (total / tanks + (index < total % tanks ? 1 : 0));
     }
 
+    /** What one work step pumps into a rocket: never more than the budget, the depot's fuel or the rocket's room. */
+    public static int pumped(long budget, long held, long room) {
+        return (int) Math.max(0, Math.min(Integer.MAX_VALUE, Math.min(budget, Math.min(held, room))));
+    }
+
+    /** What a tank holding {@code held} still takes in. One above a lowered capacity takes nothing and loses nothing. */
+    public static int room(int capacity, int held) {
+        return Math.max(0, capacity - held);
+    }
+
     /** The shown level: 0 only when empty, 4 only when full. */
     public static int level(long amount, long capacity) {
         if (amount <= 0 || capacity <= 0) {

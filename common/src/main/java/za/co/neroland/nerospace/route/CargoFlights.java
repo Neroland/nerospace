@@ -136,7 +136,8 @@ public final class CargoFlights {
             return;
         }
         if (!flight.landed()) {
-            if (pad.isOccupied()) {
+            if (pad.isOccupied() || !SatelliteLift.isLift(flight)
+                    && SatelliteLift.keepsPad(level, registry, flight, pad.getBlockPos())) {
                 hold(level, pos, registry, flight, now);
                 return;
             }
@@ -253,12 +254,24 @@ public final class CargoFlights {
             // A satellite launch never costs the rocket: with no pad to land on, the rocket comes down as an item.
             Containers.dropItemStack(level, pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D,
                     new ItemStack(ModItems.CARGO_ROCKET.get()));
+            giveFuelBack(level, pos, flight.fuel());
         }
         flight.items().clear();
         flight.complete(FlightState.DROPPED, now);
         registry.flightChanged();
         NerospaceTelemetry.breadcrumb("cargo", "dropped flight=" + flight.id() + " why=" + why);
         RouteEventDispatch.dropped(flight.view());
+    }
+
+    /** What the rocket still carried goes into the pad's tank, and what does not fit comes down in canisters. */
+    private static void giveFuelBack(ServerLevel level, BlockPos pos, int fuel) {
+        CargoPadBlockEntity pad = findPad(level, pos, 0);
+        int left = pad == null ? fuel : fuel - pad.takeFuel(fuel);
+        ItemStack canisters = new ItemStack(ModItems.ROCKET_FUEL_CANISTER.get());
+        for (int count = CargoFormulas.canisters(left); count > 0; count -= canisters.getMaxStackSize()) {
+            Containers.dropItemStack(level, pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D,
+                    canisters.copyWithCount(Math.min(count, canisters.getMaxStackSize())));
+        }
     }
 
     // --- Helpers -----------------------------------------------------------------------------

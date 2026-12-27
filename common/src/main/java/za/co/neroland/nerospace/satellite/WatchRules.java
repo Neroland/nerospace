@@ -29,6 +29,14 @@ public final class WatchRules {
         return timer <= ORDINARY_WARNING_TICKS;
     }
 
+    /**
+     * Whether a scheduled site's timer runs. A site picked early waits, like the meteor cooldown does, while the world is
+     * empty: nobody would see the warning. Once inside the ordinary warning it always falls.
+     */
+    public static boolean timerRuns(boolean playersPresent, int timer) {
+        return playersPresent || publicWarning(timer);
+    }
+
     /** One of eight directions, clockwise from north (0). South is +z and east is +x, as on a map. */
     public static int direction(double dx, double dz) {
         double degrees = Math.toDegrees(Math.atan2(dx, -dz));

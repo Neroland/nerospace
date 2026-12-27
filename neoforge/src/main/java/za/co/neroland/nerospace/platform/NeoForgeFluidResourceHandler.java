@@ -174,16 +174,7 @@ public final class NeoForgeFluidResourceHandler extends SnapshotJournal<NeoForge
 
     @Override
     protected void revertToSnapshot(Contents snapshot) {
-        // NerospaceFluidStorage has no "set contents" operation, so restore = empty it, then re-fill. The
-        // drain is unconditional because the aborted transaction may have changed the FLUID, not just the
-        // amount, and a tank refuses a fill of a fluid different from the one it currently holds.
-        long held = this.tank.getAmount();
-        if (held > 0) {
-            this.tank.drain(held, false);
-        }
-        if (snapshot.fluid() != Fluids.EMPTY && snapshot.amount() > 0) {
-            this.tank.fill(snapshot.fluid(), snapshot.amount(), false);
-        }
+        this.tank.restore(snapshot.fluid(), snapshot.fluid() == Fluids.EMPTY ? 0L : snapshot.amount());
     }
 }
 //?} else {

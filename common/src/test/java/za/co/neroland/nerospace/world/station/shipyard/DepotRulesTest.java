@@ -24,6 +24,27 @@ class DepotRulesTest {
     }
 
     @Test
+    void aTankAboveALoweredCapacityTakesNothingAndKeepsItsFuel() {
+        assertEquals(0, DepotRules.room(1000, 64000));
+        assertEquals(0, DepotRules.room(1000, 1000));
+        assertEquals(400, DepotRules.room(1000, 600));
+        // Undoing a transaction gives each tank its share of the earlier sum, whatever the capacity is now.
+        long earlier = 3 * 64000L + 1;
+        assertEquals(earlier, DepotRules.share(earlier, 3, 0) + DepotRules.share(earlier, 3, 1)
+                + DepotRules.share(earlier, 3, 2));
+    }
+
+    @Test
+    void pumpsOnlyWhatTheRocketTakes() {
+        assertEquals(500, DepotRules.pumped(500, 64000, 9000), "the budget");
+        assertEquals(120, DepotRules.pumped(500, 120, 9000), "the depot runs dry");
+        assertEquals(30, DepotRules.pumped(500, 64000, 30), "the rocket is nearly full");
+        assertEquals(0, DepotRules.pumped(500, 64000, 0));
+        assertEquals(0, DepotRules.pumped(500, 64000, -5), "a rocket above a lowered tank size");
+        assertEquals(0, DepotRules.pumped(-1, 64000, 30));
+    }
+
+    @Test
     void levelIsEmptyOnlyWhenEmptyAndFullOnlyWhenFull() {
         assertEquals(0, DepotRules.level(0, 64000));
         assertEquals(1, DepotRules.level(1, 64000));

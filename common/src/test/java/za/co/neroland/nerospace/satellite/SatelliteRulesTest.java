@@ -29,17 +29,42 @@ class SatelliteRulesTest {
 
     @Test
     void launchChecksInTheOrderAPlayerFixesThem() {
-        assertEquals(Launch.DISABLED, SatelliteRules.decide(false, true, true, true, 0, 4, Launch.READY));
-        assertEquals(Launch.NO_WORLD, SatelliteRules.decide(true, false, true, false, 0, 4, Launch.READY));
-        assertEquals(Launch.NO_SATELLITE, SatelliteRules.decide(true, true, false, false, 0, 4, Launch.READY));
-        assertEquals(Launch.LIMIT, SatelliteRules.decide(true, true, true, false, 4, 4, Launch.READY));
-        assertEquals(Launch.READY_REFUEL, SatelliteRules.decide(true, true, true, true, 4, 4, Launch.READY));
+        assertEquals(Launch.DISABLED, SatelliteRules.decide(Launch.READY, false, true, true, true, 0, 4, Launch.READY));
+        assertEquals(Launch.NO_WORLD, SatelliteRules.decide(Launch.READY, true, false, true, false, 0, 4, Launch.READY));
+        assertEquals(Launch.NO_SATELLITE, SatelliteRules.decide(Launch.READY, true, true, false, false, 0, 4, Launch.READY));
+        assertEquals(Launch.LIMIT, SatelliteRules.decide(Launch.READY, true, true, true, false, 4, 4, Launch.READY));
+        assertEquals(Launch.READY_REFUEL, SatelliteRules.decide(Launch.READY, true, true, true, true, 4, 4, Launch.READY));
         assertEquals(Launch.NOT_ENOUGH_FUEL,
-                SatelliteRules.decide(true, true, true, true, 4, 4, Launch.NOT_ENOUGH_FUEL));
-        assertEquals(Launch.READY, SatelliteRules.decide(true, true, true, false, 3, 4, Launch.READY));
+                SatelliteRules.decide(Launch.READY, true, true, true, true, 4, 4, Launch.NOT_ENOUGH_FUEL));
+        assertEquals(Launch.READY, SatelliteRules.decide(Launch.READY, true, true, true, false, 3, 4, Launch.READY));
         assertEquals(Launch.NOT_ENOUGH_FUEL, SatelliteRules.further(Launch.NO_ROCKET, Launch.NOT_ENOUGH_FUEL));
         assertEquals(Launch.READY, SatelliteRules.further(Launch.TOO_MANY_FLIGHTS, Launch.READY));
         assertEquals(Launch.DISABLED, Launch.byOrdinal(99));
+    }
+
+    @Test
+    void strangersMayOnlyLook() {
+        assertEquals(Launch.READY, SatelliteRules.access(true, true));
+        assertEquals(Launch.MEMBERS_ONLY, SatelliteRules.access(false, true));
+        assertEquals(Launch.MEMBERS_ONLY, SatelliteRules.access(false, false));
+        assertEquals(Launch.CLAIMED, SatelliteRules.access(true, false));
+        for (Launch answer : Launch.values()) {
+            assertEquals(answer == Launch.MEMBERS_ONLY || answer == Launch.CLAIMED, answer.lookOnly());
+            assertFalse(answer.ready() && answer.lookOnly());
+        }
+        // Nothing else that is wrong hides why a stranger may not launch, and nothing that is right lets them.
+        assertEquals(Launch.CLAIMED, SatelliteRules.decide(Launch.CLAIMED, true, true, true, false, 0, 4, Launch.READY));
+        assertEquals(Launch.MEMBERS_ONLY,
+                SatelliteRules.decide(Launch.MEMBERS_ONLY, false, false, false, true, 9, 4, Launch.NO_PAD));
+    }
+
+    @Test
+    void anEarlyPickWaitsWhileTheWorldIsEmpty() {
+        int warning = WatchRules.ORDINARY_WARNING_TICKS;
+        assertFalse(WatchRules.timerRuns(false, warning + 1));
+        assertTrue(WatchRules.timerRuns(true, warning + 1));
+        assertTrue(WatchRules.timerRuns(false, warning), "inside the ordinary warning it falls as it always did");
+        assertTrue(WatchRules.timerRuns(false, 1));
     }
 
     @Test
