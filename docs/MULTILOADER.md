@@ -284,6 +284,7 @@ NeoForge tests (`.github/workflows/pr-build.yml`) and do not publish.
 Open `nerospace.code-workspace`, run `./gradlew eclipse` after dependency changes, then reload VS Code.
 
 - Run: `ML: Run <loader> Client - <mc>`
+- Run, Debug and Server tasks go through `tools/launch.py`, which first builds the Neroland mods the cell needs
 - Debug: `Debug: <loader> <mc>` attaches to JDWP `:5005`
 - Fabric debug uses `--debug-jvm`
 - NeoForge and Forge debug use `-PnerospaceDebug`
