@@ -85,6 +85,38 @@ position. Cargo is never deleted. Right-click a crate to unpack it.
 
 Comparator output follows the hold's fill level.
 
+## Freight for other mods
+
+Since 2.24.0 other mods can send goods by Cargo Rocket too. NeroColonies, for example, can ship goods from one of your
+colonies to another. There is nothing to set up on the pad itself:
+
+1. Put a Cargo Pad in each colony, inside its claim. A [Spaceport](Colony-Buildings#the-cargo-bays-cargo-pad) of level II
+   or higher already has one.
+2. Stand a fuelled [Cargo Rocket](Cargo-Rocket) on the pad the goods leave from, on a full 3×3 pad. To ship both ways,
+   give each pad its own rocket.
+
+The rocket takes off with the goods, sets them down at the other pad and flies home empty. The fuel for both ways is
+burned at launch. The far pad may be busy or empty, because the rocket never stays there. Time passes even when nobody is
+near, but a rocket takes off only while its own pad is loaded.
+
+**Which pads are used.** Only a pad with **no owner**, or one its owner has marked **Public**. A request for freight does
+not say which player is behind it, so Nerospace cannot check whether a private pad's owner would agree. A private pad is
+never used, not even when it stands on the colony's land or is shared with the colony's owner. If you claimed your
+Spaceport's pad, mark it Public to let the colony ship from it.
+
+**Your own cargo goes first.** Freight leaves the rocket alone while anything lies in the pad's hold, while one of your
+flights is on its way to that pad, or while another Cargo Pad on the same launch pad is private. A rocket out on a freight
+run is back after one round trip, and its pad is kept free for it until then.
+
+**Nothing gets lost.** The goods are kept safe from the moment they are handed over until they are collected, whatever
+happens to the rocket, the pads or the server. Goods that cannot be flown go back to the sender:
+
+- when no rocket could take them within an hour of play (three Minecraft days);
+- when no usable pad is left at either end;
+- when the server turns `cargoPadFreight` off while they wait.
+
+Freight costs fuel only. The optional NeroEconomy launch fee is not charged, because no player is launching.
+
 In a creative world, `/nerospace gallery` builds a ready-made freight line (two routed pads, a fuelled
 rocket, a loaded hold) north of the rocket row — open pad A and press Launch to watch a delivery.
 
@@ -93,7 +125,7 @@ rocket, a loaded hold) north of the rocket row — open pad A and press Launch t
 The pad stores its owner's UUID, and optionally the UUIDs of players the owner shared it with, in the
 world save only. `/neroland data eraseme` removes your routes, unlinks your pads (they stay as shared
 world content), takes you off every access list and detaches you from your flights — the cargo itself
-is still delivered or crated. Nothing here is logged or sent anywhere. See `PRIVACY.md`.
+is still delivered or crated. Freight for other mods stores goods, places and times, never a player. Nothing here is logged or sent anywhere. See `PRIVACY.md`.
 
 ---
 

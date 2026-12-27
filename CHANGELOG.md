@@ -24,12 +24,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - With a map mod, your ore surveys are a map field, and your Watch Satellite marks where the next meteor will fall.
 - The NeroLink app can list your satellites, and hears when one reaches orbit or burns up.
 - A ground control bay in the gallery and in the Nero Mods Demo world, and wiki pages for satellites and the new modules.
+- **Freight by Cargo Rocket.** Other mods, such as NeroColonies, can send goods between Cargo Pads that are public or have
+  no owner. The docked rocket carries them over and flies home, your own cargo always goes first, and goods that cannot be
+  flown come back (`cargoPadFreight`).
 - Ten server settings for satellites, and three for the Shipyard and the Fuel Depot.
 
 ### Changed
 
 - The Star Chart now shows every world: Mercury, Venus, Uranus, Neptune, Pluto, Ganymede and Callisto have joined it.
 - Minecraft 1.21.1 on NeoForge is built against NeoForge 21.1.269.
+- Requires Neroland Core 1.39.0.
 
 ### Fixed
 

@@ -339,6 +339,13 @@
   exhibit for the gallery bay and the demo world. Link schema 6 (`satellites` section, owner-only `satellite_launched`
   event): contract in `USING-NEROLINK.md`; bump `SCHEMA_VERSION` and that page together. `:fabric:26.4.1:captureScreens`
   shoots the gallery bay, the modules and every new screen to `build/screen-capture/`; the wiki images come from it.
+- **Freight by Cargo Rocket: 2026-12-27 for 2.24.0** (Core pin 1.39.0). `route/freight/`: `CargoPadFreight` is Core's
+  `FreightProvider` (`nerospace:cargo_rocket`) over the `FreightYard` seam (`ServerYard` live) and the pure `FreightRules`.
+  Goods live only in `FreightStore` (SavedData `nerospace:freight`, Core's `FreightHold`; no player data): never put them on
+  a `FlightRecord`. The rocket flies `SatelliteLift.sendRound`, an ownerless empty round trip to its own pad, so the far pad
+  need not be free. Usable pads are unowned or public ones, never private (the contract names no player), and a player's
+  cargo or flight goes first. Setting `cargoPadFreight`. After a change run `./gradlew :fabric:26.4.1:testFreight` (Core's
+  `FreightConformance` with real pads and goods).
 
 ## Wiki — keep `wiki/` updated
 

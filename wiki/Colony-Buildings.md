@@ -138,6 +138,10 @@ not rebuild a finished level, and it never repairs over a block that is not the 
 upgrade to Spaceport III lays the Cargo Pad there, or you can place one yourself. A Cargo Pad you placed in the
 bay under 2.10.0 stays yours and stays where it is.
 
+Since 2.24.0 colonies can also ship their own goods by rocket. Leave the pad unclaimed, or mark it **Public**, and stand a
+fuelled Cargo Rocket on it: see [Freight for other mods](Cargo-Pad#freight-for-other-mods). This needs a NeroColonies
+version that sends freight.
+
 ### Keeping the tanks fuelled
 
 Spaceport II and III ship a NeroColonies tending file: the colony's **Engineer** (or, when no Engineer is at

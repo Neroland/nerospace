@@ -97,23 +97,33 @@ public final class SatelliteLift {
         if (record == null || !answer(pad, found.fuelNeeded()).answer().ready()) {
             return false;
         }
-        MinecraftServer server = level.getServer();
         CargoRocketEntity rocket = pad.dockedRocket();
-        rocket.burnFuel(found.fuelNeeded());
-        int carried = Math.max(0, rocket.getFuel());
         deploy.run();
-        RouteRegistry.Endpoint home = new RouteRegistry.Endpoint(level.dimension(), record.pos(), false);
         double gravity = CargoFormulas.gravityOf(level.dimension());
-        FlightRecord flight = RouteRegistry.get(server).createFlight(NO_ROUTE, record.id(), record.id(),
-                player.getUUID().toString(), true, home, home, carried, List.of(),
-                server.overworld().getGameTime(), CargoFormulas.travelTicks(gravity, gravity, true));
-        rocket.liftOff();
+        FlightRecord flight = sendRound(level, record, rocket, found.fuelNeeded(),
+                CargoFormulas.travelTicks(gravity, gravity, true), player.getUUID().toString());
         NerospaceTelemetry.breadcrumb("satellite", "launch flight=" + flight.id());
-        RouteEventDispatch.departed(flight.view());
         return true;
     }
 
-    /** Whether {@code pad} is kept for a satellite lift other than {@code arriving} that is still on its way home. */
+    /**
+     * Sends a docked rocket up on a flight that ends on its own pad, with an empty hold. The fuel is burned here.
+     *
+     * @param owner the player's UUID, or {@code ""} for freight, which belongs to nobody
+     */
+    public static FlightRecord sendRound(ServerLevel level, PadRecord record, CargoRocketEntity rocket, int fuel,
+            int ticks, String owner) {
+        MinecraftServer server = level.getServer();
+        rocket.burnFuel(fuel);
+        RouteRegistry.Endpoint home = new RouteRegistry.Endpoint(level.dimension(), record.pos(), false);
+        FlightRecord flight = RouteRegistry.get(server).createFlight(NO_ROUTE, record.id(), record.id(), owner, true,
+                home, home, Math.max(0, rocket.getFuel()), List.of(), server.overworld().getGameTime(), ticks);
+        rocket.liftOff();
+        RouteEventDispatch.departed(flight.view());
+        return flight;
+    }
+
+    /** Whether {@code pad} is kept for a round trip other than {@code arriving} that is still on its way home. */
     static boolean keepsPad(ServerLevel level, RouteRegistry registry, FlightRecord arriving, BlockPos pad) {
         Set<BlockPos> cluster = null;
         for (FlightRecord flight : registry.liveFlights()) {
@@ -131,8 +141,8 @@ public final class SatelliteLift {
         return false;
     }
 
-    /** Whether this is a satellite launch coming home to its own pad. */
-    static boolean isLift(FlightRecord flight) {
+    /** Whether this rocket comes home to its own pad: a satellite launch or a freight run. */
+    public static boolean isLift(FlightRecord flight) {
         return flight.routeId() == NO_ROUTE && flight.originPadId() == flight.destinationPadId();
     }
 }

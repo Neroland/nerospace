@@ -339,6 +339,9 @@ public final class NerospaceConfig {
     private static final ConfigValue<Integer> FUEL_DEPOT_REFUEL = SCHEMA.intRange("fuelDepotRefuelPerTick",
             200, 0, 10000, true, "rocket fuel a powered Fuel Depot pumps into rockets docked at its station, in mB per "
             + "tick for all of them together; 0 turns it off (0..10000)");
+    private static final ConfigValue<Boolean> CARGO_PAD_FREIGHT = SCHEMA.bool("cargoPadFreight", true, true,
+            "whether other mods, such as NeroColonies, may send goods by Cargo Rocket between Cargo Pads that are public "
+            + "or have no owner; false returns goods still waiting, and rockets already flying finish");
 
     private static ConfigValue<Double> particleRate(String type, double def, String what) {
         return SCHEMA.doubleRange("particles." + type + ".perPlayerPerTick", def, 0.0D, 8.0D, false,
@@ -377,6 +380,10 @@ public final class NerospaceConfig {
 
     public static int cargoMaxFlightsPerOwner() {
         return CARGO_MAX_FLIGHTS_PER_OWNER.get();
+    }
+
+    public static boolean cargoPadFreight() {
+        return CARGO_PAD_FREIGHT.get();
     }
 
     public static int cargoMaxPads() {

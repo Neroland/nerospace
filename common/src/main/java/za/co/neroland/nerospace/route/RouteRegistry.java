@@ -147,7 +147,7 @@ public final class RouteRegistry extends SavedData {
         return r;
     }
 
-    static String dimId(ResourceKey<Level> dim) {
+    public static String dimId(ResourceKey<Level> dim) {
         return dim.identifier().toString();
     }
 

@@ -65,6 +65,9 @@ public final class CargoFlights {
     public static void tick(MinecraftServer server) {
         za.co.neroland.nerospace.satellite.SatelliteTicker.tick(server);
         tick++;
+        if (tick % ARRIVAL_INTERVAL == 0) {
+            za.co.neroland.nerospace.route.freight.CargoPadFreight.tick(server);
+        }
         RouteRegistry registry = RouteRegistry.get(server);
         List<FlightRecord> live = registry.liveFlights();
         if (live.isEmpty()) {
@@ -251,7 +254,7 @@ public final class CargoFlights {
             Containers.dropItemStack(level, pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D, crate);
         }
         if (SatelliteLift.isLift(flight) && !flight.landed()) {
-            // A satellite launch never costs the rocket: with no pad to land on, the rocket comes down as an item.
+            // A round trip (satellite or freight) never costs the rocket: with no pad to land on, the rocket comes down as an item.
             Containers.dropItemStack(level, pos.getX() + 0.5D, pos.getY() + 1.0D, pos.getZ() + 0.5D,
                     new ItemStack(ModItems.CARGO_ROCKET.get()));
             giveFuelBack(level, pos, flight.fuel());
@@ -307,7 +310,8 @@ public final class CargoFlights {
         return best;
     }
 
-    private static void arrivalEffect(ServerLevel level, BlockPos pad) {
+    /** The smoke and sound of a rocket setting down. */
+    public static void arrivalEffect(ServerLevel level, BlockPos pad) {
         double x = pad.getX() + 0.5D;
         double y = pad.getY() + 0.4D;
         double z = pad.getZ() + 0.5D;

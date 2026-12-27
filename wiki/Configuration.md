@@ -136,6 +136,7 @@ Settings for [Cargo Pads](Cargo-Pad) and cargo flights. The server decides all o
 | `cargoFlightRetentionDays` | `7` | 1–90 | In-game days a finished flight record is kept. |
 | `cargoMaxFlightsPerOwner` | `16` | 1–128 | Live flights one player may have at once. |
 | `cargoMaxPads` | `256` | 8–4,096 | Most Cargo Pads that can be registered. |
+| `cargoPadFreight` | `true` | | Other mods, such as NeroColonies, may send goods by Cargo Rocket between [Cargo Pads](Cargo-Pad#freight-for-other-mods) that are public or have no owner. `false` gives waiting goods back; rockets already flying finish their trip. |
 
 `fuelCostMultiplier` also scales cargo fuel.
 

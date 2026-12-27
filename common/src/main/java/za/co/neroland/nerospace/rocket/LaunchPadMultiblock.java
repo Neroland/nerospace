@@ -317,6 +317,9 @@ public final class LaunchPadMultiblock {
     }
 
     private static boolean isPad(Level level, BlockPos pos) {
+        if (!level.hasChunk(pos.getX() >> 4, pos.getZ() >> 4)) {
+            return false; // a pad cluster never loads the chunk next door
+        }
         BlockState state = level.getBlockState(pos);
         return state.getBlock() instanceof RocketLaunchPadBlock;
     }
