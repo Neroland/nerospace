@@ -24,7 +24,7 @@ import za.co.neroland.nerospace.registry.ModDimensions;
  * Nerospace's system chart (Star Chart), pure (2.12.0): which body each world is, what it circles and in which
  * slot. The table follows the skies the mod draws: the Overworld, Luna, Mars, Europa (under Jupiter) and Titan
  * (under Saturn) share the Sun; the orbital station level circles the Earth; Greenxertz has its twin suns, Cindara
- * its red giant, Glacira its pale sun and Nyxara its own sun. Jupiter, Saturn and the suns have no dimension.
+ * its red giant, Glacira its pale sun and Nyxara its own sun. The suns have no dimension.
  *
  * <p>Every body here is public world data, the same for every viewer (the planet names the Star Guide and the
  * link module's planets section already show everyone). Only {@code visited} is the viewer's own, read from the
@@ -55,15 +55,22 @@ public final class StarChart {
     /** The whole table, parents before children. */
     public static final List<Row> ROWS = List.of(
             star("sol", 14),
+            new Row(id("mercury"), MapBody.Kind.PLANET, ModDimensions.MERCURY_LEVEL, SOL, 1, 3),
+            new Row(id("venus"), MapBody.Kind.PLANET, ModDimensions.VENUS_LEVEL, SOL, 2, 5),
             new Row(EARTH, MapBody.Kind.PLANET, ModDimensions.OVERWORLD, SOL, 3, 6),
             new Row(ORBIT, MapBody.Kind.OTHER, ModDimensions.STATION_LEVEL, EARTH, 0, 1),
             new Row(id("luna"), MapBody.Kind.MOON, ModDimensions.LUNA_LEVEL, EARTH, 1, 2),
             new Row(id("mars"), MapBody.Kind.PLANET, ModDimensions.MARS_LEVEL, SOL, 4, 4),
             new Row(id("asteroid_belt"), MapBody.Kind.OTHER, ModDimensions.ASTEROID_BELT_LEVEL, SOL, 5, 3),
-            new Row(id("jupiter"), MapBody.Kind.PLANET, null, SOL, 6, 12),
+            new Row(id("jupiter"), MapBody.Kind.PLANET, ModDimensions.JUPITER_LEVEL, SOL, 6, 12),
             new Row(id("europa"), MapBody.Kind.MOON, ModDimensions.EUROPA_LEVEL, id("jupiter"), 2, 2),
-            new Row(id("saturn"), MapBody.Kind.PLANET, null, SOL, 7, 10),
+            new Row(id("ganymede"), MapBody.Kind.MOON, ModDimensions.GANYMEDE_LEVEL, id("jupiter"), 3, 3),
+            new Row(id("callisto"), MapBody.Kind.MOON, ModDimensions.CALLISTO_LEVEL, id("jupiter"), 4, 3),
+            new Row(id("saturn"), MapBody.Kind.PLANET, ModDimensions.SATURN_LEVEL, SOL, 7, 10),
             new Row(id("titan"), MapBody.Kind.MOON, ModDimensions.TITAN_LEVEL, id("saturn"), 6, 3),
+            new Row(id("uranus"), MapBody.Kind.PLANET, ModDimensions.URANUS_LEVEL, SOL, 8, 8),
+            new Row(id("neptune"), MapBody.Kind.PLANET, ModDimensions.NEPTUNE_LEVEL, SOL, 9, 8),
+            new Row(id("pluto"), MapBody.Kind.PLANET, ModDimensions.PLUTO_LEVEL, SOL, 10, 2),
             star("xertz_suns", 12),
             new Row(id("greenxertz"), MapBody.Kind.PLANET, ModDimensions.GREENXERTZ_LEVEL, id("xertz_suns"), 1, 6),
             star("red_giant", 16),
@@ -88,6 +95,8 @@ public final class StarChart {
             if (row.dimension() == null || ModDimensions.OVERWORLD.equals(row.dimension())
                     || available.test(row.dimension())) {
                 kept.put(row.id(), row);
+            } else if (hasMoons(row)) {
+                kept.put(row.id(), new Row(row.id(), row.kind(), null, row.parent(), row.orbit(), row.size()));
             }
         }
         // Drop a body without a dimension (a sun, a gas giant) once nothing with a dimension is left under it.
@@ -113,6 +122,16 @@ public final class StarChart {
                     icon(row.kind()), label(row.id()), isVisited(row, visited)));
         }
         return out;
+    }
+
+    /** Whether another body circles this one: such a body stays on the chart, as scenery, without its own world. */
+    private static boolean hasMoons(Row row) {
+        for (Row other : ROWS) {
+            if (row.id().equals(other.parent())) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** The body standing for {@code dimension}, if the chart has one. */

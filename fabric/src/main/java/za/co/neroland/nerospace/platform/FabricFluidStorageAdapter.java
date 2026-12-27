@@ -172,17 +172,9 @@ public final class FabricFluidStorageAdapter extends SnapshotParticipant<Resourc
 
     @Override
     protected void readSnapshot(ResourceAmount<FluidVariant> snapshot) {
-        // NerospaceFluidStorage has no "set contents" operation, so restore = empty it, then re-fill. The
-        // drain is unconditional because the aborted transaction may have changed the FLUID, not just the
-        // amount, and a tank refuses a fill of a fluid different from the one it currently holds.
         // This is exact only for an invertible tank — see the precondition in the class javadoc.
-        long held = this.tank.getAmount();
-        if (held > 0) {
-            this.tank.drain(held, false);
-        }
-        if (!snapshot.resource().isBlank() && snapshot.amount() > 0) {
-            this.tank.fill(snapshot.resource().getFluid(), snapshot.amount(), false);
-        }
+        boolean empty = snapshot.resource().isBlank() || snapshot.amount() <= 0;
+        this.tank.restore(empty ? Fluids.EMPTY : snapshot.resource().getFluid(), empty ? 0L : snapshot.amount());
     }
 
     private static FluidVariant variantOf(@Nullable Fluid fluid) {

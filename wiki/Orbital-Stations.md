@@ -63,7 +63,7 @@ Right-click the [Station Core](Station-Core) to open the console. It has four ta
 | Overview | name, class, modules, Solar Wing power, how many sealed modules have air, members, routes |
 | Members | the owner and up to 16 members (only the owner, members and operators see the list) |
 | Docking | who may dock, where rockets arrive, cards for the pads on other worlds named after the station, routes and inbound cargo |
-| Build | one row per module: its cost (missing materials in red), Build or Repair, and an On/Off switch for Solar Wings and the Gravity Deck |
+| Build | one row per module: its cost (missing materials in red), Build or Repair, and an On/Off switch for the modules that have one. The list scrolls with the mouse wheel or the arrows |
 
 Anyone may open the console; a player who is not the owner or a member sees a read-only *Visitor* view with
 the member count only.
@@ -101,8 +101,9 @@ Changing class never removes a module: an Observatory on a station that leaves R
 
 ## Modules
 
-Built from the Build tab with materials taken from your inventory. Up to eight modules (the core room does not
-count). Building a module that already exists only **repairs** its missing blocks, for free. A build never
+Built from the Build tab with materials taken from your inventory. Up to ten modules (the core room does not
+count). Building a module that already exists only **repairs** its missing blocks, for free; the machines a module came with (a fabricator, a Ground Station, displays, tanks) are not
+replaced by a repair. A build never
 replaces a block you placed: if anything is in the way, nothing is built and the console tells you where.
 
 | Module | Needs | Cost |
@@ -113,13 +114,54 @@ replaces a block you placed: if anything is in the way, nothing is built and the
 | Hydroponics Bay | Habitat Ring | 32 Hull Plating, 16 Hull Window, 12 Hydroponics Tray, 8 Station Floor |
 | Gravity Deck | Habitat Ring | 24 Hull Plating, 8 Hull Window, 9 Gravity Plate, 4 Gravity Shard |
 | Observatory | Research class | 16 Hull Window, 8 Hull Plating, 4 Truss, 8 Titanium Ingot, 1 Voidglass Lens, 2 Void Crystal Cluster |
+| Shipyard | — | 48 Truss, 24 Hull Plating, 32 Station Floor, 8 Titanium Ingot, 1 Shipyard Fabricator |
+| Control Room | — | 48 Hull Plating, 12 Hull Window, 24 Station Floor, 10 Mission Display, 1 Ground Station |
+| Fuel Depot | — | 24 Station Floor, 24 Truss, 4 Titanium Ingot, 8 Fuel Depot Tank |
 
-Modules grow west, north, south and up from the core room; the airlock side stays free for docking. Building the
-Docking Ring on an older station replaces its 3×3 launch pad.
+Modules grow west, north, south and up from the core room. The Shipyard and the Control Room open off the two sides of
+the airlock, and the Fuel Depot stands beside the dock; the way in for rockets stays free. Building the Docking Ring on
+an older station replaces its 3×3 launch pad. A station that already stands is not changed by an update: the new
+modules are simply there to build.
+
+The Shipyard, the Control Room and the Fuel Depot work only while they are **powered**: the module is switched on in
+the Build tab and the station has a Solar Wing that is switched on and making power.
+
+## The Shipyard
+
+![The station with its Shipyard, Control Room and Fuel Depot](images/station_modules.jpg)
+
+Pictures, screens and recipes for these three modules are on [Shipyard and Fuel Depot](Shipyard-and-Fuel-Depot).
+
+An open truss slipway with a **Shipyard Fabricator** at its end. It is open to space, so keep your suit on. The
+fabricator builds rockets of every tier, cargo rockets and satellites from the parts of their crafting recipes, for
+about a quarter less material (whole items, rounded up, so a single part is still a single part).
+
+1. Pick a build with the arrows. The screen lists each part and how many you still need.
+2. Put the parts in the slots, by hand or with pipes. Pipes bring only what the chosen build still needs.
+3. Give the block power. It takes 100 FE a tick from its own buffer, on top of the station's Solar Wing.
+4. Press **Build**. The parts stay in the slots until the build is done, and pausing never loses them.
+
+The fabricator works only inside a Shipyard module, and the owner and members decide what it builds. The finished
+build can be taken out by hand or by pipes. A comparator reads how far the build is.
+
+## The Control Room
+
+An airtight room with a wall of **Mission Displays** around a **Ground Station**. While the room is powered, the Ground
+Station in it reaches satellites over every world you have visited. A Ground Station on the ground reaches its own
+planet and its moons. See [Satellites](Satellites).
+
+## The Fuel Depot
+
+Eight **Fuel Depot Tanks** beside the dock. Each holds 64,000 mB of rocket fuel, and tanks that touch share one content,
+so filling or emptying any of them works for all (up to 64 together). Fill them with pipes or with Rocket Fuel
+Canisters in the slot. While the module is powered the depot refuels rockets docked at this station by itself, 200 mB
+a tick for all of them together.
+
+The tanks also work as plain storage anywhere else, without refuelling. Breaking a tank loses its share of the fuel.
 
 ## Life support, power and gravity
 
-- **Air:** each sealed module (core, Habitat Ring, Hydroponics Bay, Gravity Deck, Observatory) gets its own
+- **Air:** each sealed module (core, Habitat Ring, Hydroponics Bay, Gravity Deck, Observatory, Control Room) gets its own
   oxygen supply when built. Hull Plating and Hull Window are airtight; break the hull and the air leaks into the
   void. An existing station's room gets breathable air the first time it loads in 2.0, unless something
   already supplies it.
@@ -149,6 +191,9 @@ telescope shows one more world, up to three.
 | Gravity Plate | Normal gravity in the six blocks above it |
 | Hydroponics Tray | Grows crops under a Hull Window inside breathable air, no water needed |
 | Telescope | The Observatory's eyepiece (see above) |
+| Shipyard Fabricator | Builds rockets and satellites for less inside a powered Shipyard (see above) |
+| Fuel Depot Tank | Stores 64,000 mB of rocket fuel and joins with its neighbours (see above) |
+| Mission Display | Wall screen of the Control Room |
 | Docking Ring | 3×3 landing plate; see [Landing Pads](Landing-Pads) |
 
 ## Sky, clock and weather
@@ -173,7 +218,10 @@ farm under the station roof.
 | Key | Default | Range | Effect |
 |---|---|---|---|
 | `stations.maxMembers` | `16` | 0–16 | members an owner may add |
-| `stations.maxModules` | `8` | 0–8 | modules a station may have |
+| `stations.maxModules` | `10` | 0–10 | modules a station may have |
+| `shipyardDiscountPercent` | `25` | 0–75 | how much less material the Shipyard Fabricator needs than the crafting grid |
+| `fuelDepotCapacityMb` | `64000` | 1,000–256,000 | rocket fuel one Fuel Depot Tank holds, in mB |
+| `fuelDepotRefuelPerTick` | `200` | 0–10,000 | rocket fuel a powered Fuel Depot pumps per tick into all docked rockets together, in mB; `0` turns it off |
 | `stations.minSpacing` | `512` | 128–4,096 | blocks (on each axis) a placed station keeps from every other station and the shared platform |
 | `stations.maxRadius` | `30000` | 1,024–1,000,000 | how far from 0,0 (on each axis) a station may be placed |
 | `stations.freeDockRadius` | `2048` | 0–8,192 | how close a free dock must be to where a rocket last stood in the station dimension to be listed; `0` turns free docks off |

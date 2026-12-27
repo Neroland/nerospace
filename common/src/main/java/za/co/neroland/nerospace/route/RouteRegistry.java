@@ -109,7 +109,7 @@ public final class RouteRegistry extends SavedData {
      * {@code listOf()} fails the list, then the store: Core's recovery then reports the file as undecodable and keeps
      * whatever vanilla made of it. Encodes exactly like {@code listOf()}, so the file format does not change.
      */
-    static <E> Codec<List<E>> lenientList(Codec<E> element) {
+    public static <E> Codec<List<E>> lenientList(Codec<E> element) {
         Codec<List<E>> strict = element.listOf();
         return new Codec<>() {
             @Override
@@ -147,7 +147,7 @@ public final class RouteRegistry extends SavedData {
         return r;
     }
 
-    static String dimId(ResourceKey<Level> dim) {
+    public static String dimId(ResourceKey<Level> dim) {
         return dim.identifier().toString();
     }
 

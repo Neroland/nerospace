@@ -79,6 +79,7 @@ your own server** (plus two short-lived in-memory entries) — nothing here leav
 | Star Guide "seen" markers | which guide steps you have dismissed | cleared |
 | Planet visits | your UUID and the set of planets you have reached (no timestamps, no coordinates) | the row is dropped and the backup rewritten at once |
 | Cargo routes | the owner UUID of each Cargo Pad, route and cargo flight, plus the UUIDs a pad owner shared their pad with; retention: completed flight records are pruned after 7 in-game days (`cargoFlightRetentionDays`) | your routes are removed, your pads and flights are unlinked from you (a pad stays as shared world content, cargo in the air is still delivered or crated — never deleted), and you are removed from every access list; the backup is rewritten at once |
+| Satellites and relay dishes | for each satellite you launched: your UUID, its type, the world it is over, when it went up and runs out, and the chunk a survey is centred on; for each Relay Uplink and Relay Receiver you placed: your UUID, its world and position. Used only to show you your own satellites and to join your own dishes; no other player is shown them. Retention: a satellite's row is deleted when it runs out (14 in-game days, `satelliteLifetimeDays`), a dish's row when the dish is removed | your satellites are deleted and your dishes are unlinked from you (the blocks stay, idle, for anyone to claim); the backup is rewritten at once |
 | Launch cooldown (memory only) | your UUID and the game time you may launch again, for 5 seconds after a launch; never saved | dropped |
 | Crew rejoin spot (memory only) | if you were crew on a rocket and disconnected during the flight: your UUID, a dimension and the block where the rocket touched down (or the launch pad, if you left during lift-off), so you rejoin beside the rocket instead of in the sky. Used once when you next join, then deleted; at most 256 entries; never saved, so a server restart or opening another world forgets it | dropped |
 | Mars rover owner | the UUID of the player who placed a rover, inside that rover's entity data, used only to decide who may pack it up and whose companion app lists it. Anyone may ride any rover. No trip history, odometer or record of who drove is kept; the per-player rover limit is counted from the rovers that are loaded, not stored | cleared from every loaded rover at once (the rover stays and becomes unowned); a rover in an unloaded chunk drops your id when it loads — in the same server session, or for up to 30 days afterwards (after a restart too) through the erasure key in the Village Core index row |
@@ -89,7 +90,8 @@ and free docks (they never record who built them), a rocket's chosen dock, pad o
 last station position it left from (stored on the rocket, not on any player), station
 classes, modules and founding day, terraformers and their overlays, oxygen fields and external
 oxygen contributions (including air other mods supply through Neroland Core's breathable-air
-contract, named after the machine and never a player), and meteor events. Short-lived in-memory state (who is asleep near
+contract, named after the machine and never a player), the number of ore blocks a Survey Satellite counted
+in each chunk (never who launched it), and meteor events. Short-lived in-memory state (who is asleep near
 Bio-Bark, the last planet synced to your client, magnetic-ore pulls, geyser grace) refers to
 online players only, is never saved and disappears when you log out.
 All of these are registered with Neroland Core's shared erasure hook, so one
@@ -104,7 +106,8 @@ time you log in during that same server session.
 **See your data:** `/nerospace privacy export` shows you — and only you — everything above that
 Nerospace holds about you, as JSON you can copy: the planets you have reached, the stations you own
 and the ones you are a member of, your Village Cores, Cargo Pads, routes and cargo flights, your oxygen and Star
-Guide markers, your reputation with loaded Alien Villagers, and the loaded Mars rovers you placed. Positions and dimensions of your own
+Guide markers, your reputation with loaded Alien Villagers, the loaded Mars rovers you placed,
+and your satellites and relay dishes. Positions and dimensions of your own
 things are included; nothing about another player is (a station you own shows how many members it
 has, never who they are).
 
@@ -131,7 +134,8 @@ If the **NeroLink companion bridge** is installed, Nerospace exposes a read-only
 your own data to your paired companion client: your rockets and the launch pads around you
 (with how many players are aboard each rocket — a number, never who), the Mars rovers **you**
 placed that are near you,
-the stations you own or are a member of, planet traits and which worlds you have reached, your
+the stations you own or are a member of, your own satellites (type, the world they are over, whether they are
+working and the time left, never a position), planet traits and which worlds you have reached, your
 life support (with the radiation, shadow and weather where you stand, read at that moment and never stored), and your Star Guide progress. Every section is filtered by the requesting player's
 UUID — a station you neither own nor belong to, and another player's oxygen or progress, can
 never appear in a response, and operator status is deliberately not honoured. Rockets and
@@ -139,7 +143,8 @@ pads have no owner in Nerospace, so that section reports only what you could alr
 from where you are standing (a 128-block radius, while online) rather than a server-wide
 list; rovers use the same radius and only ever show your own. The only two things a companion client can change are the name of a station you own
 and the acknowledgement of your own alerts; nothing can launch a rocket, move a player or
-edit the world remotely. The companion app can also read the Nerospace wiki pages bundled with
+edit the world remotely. When one of your satellites reaches orbit or is refuelled, your own paired app is told its
+type and world; nobody else is. The companion app can also read the Nerospace wiki pages bundled with
 the mod; they are the same for every player and the request uses nothing about you.
 
 The companion view of stations covers the stations you own or are a member of; member lists

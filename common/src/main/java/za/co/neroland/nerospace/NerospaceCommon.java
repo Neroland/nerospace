@@ -34,6 +34,9 @@ public final class NerospaceCommon {
         // NeoForge this builds DeferredRegisters (the loader entry point then
         // attaches them to the mod bus); on Fabric it registers eagerly.
         ModRegistries.init();
+        // 2.24.0: a Ground Station in a powered Control Room reaches every world its viewer has visited.
+        za.co.neroland.nerospace.satellite.GroundReach.setControlRoomRule(
+                za.co.neroland.nerospace.world.station.StationServices::controlRoomAt);
         // Planet weather effects: idempotent, the registered hooks resolve blocks lazily.
         // Planet ore behaviours on Core's ore blocks (the ores moved to Neroland Core in 1.25.0).
         za.co.neroland.nerospace.block.MagneticOre.register();
@@ -58,6 +61,8 @@ public final class NerospaceCommon {
         // Core's breathable-air contract (Core 1.36.0): other mods' oxygen machines and air checks reach
         // Nerospace's atmosphere rules through Core, without naming Nerospace. Stores nothing per player.
         za.co.neroland.nerospace.world.NerospaceBreathableAir.register();
+        // Core's freight contract (Core 1.39.0): Cargo Rockets carry goods for mods that ask, such as NeroColonies.
+        za.co.neroland.nerospace.route.freight.CargoPadFreight.register();
         // Core's radiation reading (Core 1.38.0): Nerospace's 0..3 in quarters of a hundred, so its harmful level 2 is
         // Core's harmful 50. About the place only; reads loaded chunks only.
         za.co.neroland.nerolandcore.radiation.Radiation.register((level, pos) ->

@@ -12,6 +12,8 @@ import com.google.gson.JsonObject;
 
 import net.minecraft.advancements.AdvancementHolder;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.ServerAdvancementManager;
@@ -27,6 +29,7 @@ import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.api.NerospacePlanets;
 import za.co.neroland.nerospace.api.PlanetId;
 import za.co.neroland.nerospace.api.PlanetTraits;
+import za.co.neroland.nerospace.config.NerospaceConfig;
 import za.co.neroland.nerospace.entity.RoverEntity;
 import za.co.neroland.nerospace.platform.Services;
 import za.co.neroland.nerospace.progression.StarGuide;
@@ -37,6 +40,9 @@ import za.co.neroland.nerospace.rocket.PadRegistry;
 import za.co.neroland.nerospace.rocket.RocketEntity;
 import za.co.neroland.nerospace.rocket.RocketTier;
 import za.co.neroland.nerospace.rocket.StationRegistry;
+import za.co.neroland.nerospace.satellite.SatelliteRecord;
+import za.co.neroland.nerospace.satellite.SatelliteRegistry;
+import za.co.neroland.nerospace.satellite.SatelliteRules;
 import za.co.neroland.nerospace.world.OxygenManager;
 import za.co.neroland.nerospace.world.planet.PlanetWeather;
 import za.co.neroland.nerospace.world.planet.WeatherEvent;
@@ -61,6 +67,7 @@ public final class NerospaceLinkSnapshots implements LinkSnapshotProvider {
             NerospaceLinkModule.SECTION_LIFE_SUPPORT,
             NerospaceLinkModule.SECTION_STAR_GUIDE,
             NerospaceLinkModule.SECTION_ROUTE,
+            NerospaceLinkModule.SECTION_SATELLITES,
             NerospaceLinkModule.SECTION_WIKI);
 
     @Override
@@ -98,6 +105,7 @@ public final class NerospaceLinkSnapshots implements LinkSnapshotProvider {
                 case NerospaceLinkModule.SECTION_LIFE_SUPPORT -> lifeSupport(server, playerId);
                 case NerospaceLinkModule.SECTION_STAR_GUIDE -> starGuide(server, playerId);
                 case NerospaceLinkModule.SECTION_ROUTE -> route(server, playerId);
+                case NerospaceLinkModule.SECTION_SATELLITES -> satellites(server, playerId);
                 default -> new JsonObject();   // Unknown section: nothing to say.
             };
         } catch (RuntimeException e) {
@@ -608,6 +616,57 @@ public final class NerospaceLinkSnapshots implements LinkSnapshotProvider {
         root.add("flights", flights);
         root.addProperty("now", now);
         return root;
+    }
+
+    // --- satellites ---------------------------------------------------------
+
+    /** The requester's own live satellites. A stranger's never appear, nor does the place one was launched over. */
+    private static JsonObject satellites(MinecraftServer server, UUID playerId) {
+        JsonObject root = envelope(server, playerId);
+        long now = server.overworld().getGameTime();
+        boolean working = NerospaceConfig.satellitesEnabled();
+        JsonArray rows = new JsonArray();
+        for (SatelliteRecord satellite : SatelliteRegistry.get(server).satellitesOwnedBy(playerId)) {
+            if (satellite.liveAt(now)) {
+                rows.add(satelliteRow(satellite, now, working));
+            }
+        }
+        root.addProperty("count", rows.size());
+        root.addProperty("limit_per_world", NerospaceConfig.satellitesPerPlayer());
+        root.add("satellites", rows);
+        return root;
+    }
+
+    /** One satellite. The owner and the survey centre stay out of the row: the centre is where the player launched. */
+    static JsonObject satelliteRow(SatelliteRecord satellite, long now, boolean working) {
+        JsonObject row = new JsonObject();
+        row.addProperty("id", satellite.id());
+        row.addProperty("type", satellite.type().name());
+        addWorld(row, satellite.dim());
+        row.addProperty("state", working ? "WORKING" : "PAUSED");
+        row.addProperty("ticks_remaining", Math.max(0L, satellite.expiresAt() - now));
+        row.addProperty("minutes_remaining", SatelliteRules.minutesLeft(satellite.expiresAt(), now));
+        return row;
+    }
+
+    /** The world a satellite is over: its dimension id, the planet id where it has one, and a readable name. */
+    static void addWorld(JsonObject row, String dim) {
+        row.addProperty("dimension", dim);
+        Identifier id = Identifier.tryParse(dim);
+        if (id == null) {
+            return;
+        }
+        NerospacePlanets.byDimension(ResourceKey.create(Registries.DIMENSION, id))
+                .map(PlanetId::asString)
+                .ifPresent(planet -> row.addProperty("planet", planet));
+        StringBuilder name = new StringBuilder();
+        for (String word : id.getPath().split("[_/]")) {
+            if (!word.isEmpty()) {
+                name.append(name.isEmpty() ? "" : " ").append(Character.toUpperCase(word.charAt(0)))
+                        .append(word.substring(1));
+            }
+        }
+        row.addProperty("world", name.toString());
     }
 
     private static JsonObject envelope(MinecraftServer server, UUID playerId) {

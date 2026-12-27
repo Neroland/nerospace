@@ -19,10 +19,17 @@ public enum ModuleKind {
     SOLAR_WING(2, null, false, true),
     HYDROPONICS_BAY(1, HABITAT_RING, true, true),
     GRAVITY_DECK(1, HABITAT_RING, true, true),
-    OBSERVATORY(1, null, true, true);
+    OBSERVATORY(1, null, true, true),
+    /** 2.24.0: an open truss gantry with a Shipyard Fabricator, reached from the airlock's south side. */
+    SHIPYARD(1, null, false, true),
+    /** 2.24.0: a sealed room of screens around a Ground Station, reached from the airlock's north side. */
+    CONTROL_ROOM(1, null, true, true),
+    /** 2.24.0: a platform of Fuel Depot Tanks on the far side of the pad. */
+    FUEL_DEPOT(1, null, false, true);
 
-    /** Console tiles: Core, Habitat, Docking, Solar Wing, Hydroponics, Gravity Deck, Observatory. */
-    public static final int TILE_COUNT = 7;
+    /** Console tiles: Core, Habitat, Docking, Solar Wing, Hydroponics, Gravity Deck, Observatory, Shipyard, Control
+     *  Room, Fuel Depot. */
+    public static final int TILE_COUNT = 10;
 
     private final int maxCount;
     @Nullable
@@ -58,7 +65,15 @@ public enum ModuleKind {
         return this.buildable;
     }
 
-    /** Whether it counts toward the eight-module cap (the core kinds do not). */
+    /** Whether the console offers an On/Off switch for it. Hull modules have nothing to switch. */
+    public boolean switchable() {
+        return switch (this) {
+            case SOLAR_WING, GRAVITY_DECK, SHIPYARD, CONTROL_ROOM, FUEL_DEPOT -> true;
+            default -> false;
+        };
+    }
+
+    /** Whether it counts toward the module cap (the core kinds do not). */
     public boolean countsTowardCap() {
         return this != CORE_LEGACY && this != CORE;
     }
@@ -73,7 +88,7 @@ public enum ModuleKind {
         return name().toLowerCase(Locale.ROOT);
     }
 
-    /** The buildable kind on console tile {@code tile} (1..6), or {@code null}. */
+    /** The buildable kind on console tile {@code tile} (1 to {@link #TILE_COUNT} - 1), or {@code null}. */
     @Nullable
     public static ModuleKind byTile(int tile) {
         if (tile < 1 || tile >= TILE_COUNT) {

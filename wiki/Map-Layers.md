@@ -58,6 +58,16 @@ The chart shows the systems you can fly to: Sol (Earth and its Moon, Mars, and J
 
 Another player sees their own stations and routes, never yours.
 
+## Ore survey field
+
+The field `nerospace:survey_ores` colours each chunk by how many ore blocks a [Survey Satellite](Satellites#survey)
+counted in it. You see only the chunks your own satellites have surveyed.
+
+## Meteor alerts
+
+When you have a [Watch Satellite](Satellites#watch) over a world, the map marks where the next meteor there will fall
+and takes the mark away afterwards. Only the satellite's owner sees it.
+
 ## Terraform stage field
 
 The field `nerospace:terraform` colours each chunk by its [terraforming](Terraformer) stage, from 0 (untouched) to 3:

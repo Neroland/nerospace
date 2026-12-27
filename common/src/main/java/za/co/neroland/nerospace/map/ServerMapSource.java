@@ -185,6 +185,15 @@ final class ServerMapSource implements NerospaceMapSource {
     }
 
     @Override
+    public void surveyCounts(@Nullable MinecraftServer server, ResourceKey<Level> dimension, SurveySink sink) {
+        if (server != null) {
+            za.co.neroland.nerospace.satellite.SurveyStore.get(server).forEach(
+                    dimension.identifier().toString(), (chunk, count) -> sink.chunk(
+                            (int) chunk.longValue(), (int) (chunk >> 32), count));
+        }
+    }
+
+    @Override
     public Collection<TerraformStageField.Reach> terraformReaches(@Nullable MinecraftServer server,
             ResourceKey<Level> dimension) {
         ServerLevel level = server == null ? null : server.getLevel(dimension);

@@ -5,6 +5,8 @@ import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.inventory.MenuType;
 
 import za.co.neroland.nerospace.NerospaceCommon;
+import za.co.neroland.nerospace.menu.FuelDepotMenu;
+import za.co.neroland.nerospace.menu.ShipyardFabricatorMenu;
 import za.co.neroland.nerospace.menu.AdvancedFilterMenu;
 import za.co.neroland.nerospace.menu.CombustionGeneratorMenu;
 import za.co.neroland.nerospace.menu.NerosiumGrinderMenu;
@@ -85,6 +87,13 @@ public final class ModMenuTypes {
             MENUS.register("drift_catcher",
                     key -> new MenuType<>(za.co.neroland.nerospace.menu.DriftCatcherMenu::new, FeatureFlags.VANILLA_SET));
 
+    public static final RegistryEntry<MenuType<ShipyardFabricatorMenu>> SHIPYARD_FABRICATOR =
+            MENUS.register("shipyard_fabricator",
+                    key -> new MenuType<>(ShipyardFabricatorMenu::new, FeatureFlags.VANILLA_SET));
+
+    public static final RegistryEntry<MenuType<FuelDepotMenu>> FUEL_DEPOT =
+            MENUS.register("fuel_depot", key -> new MenuType<>(FuelDepotMenu::new, FeatureFlags.VANILLA_SET));
+
     public static final RegistryEntry<MenuType<TerraformMonitorMenu>> TERRAFORM_MONITOR =
             MENUS.register("terraform_monitor",
                     key -> new MenuType<>(TerraformMonitorMenu::new, FeatureFlags.VANILLA_SET));
@@ -113,6 +122,10 @@ public final class ModMenuTypes {
     public static final RegistryEntry<MenuType<za.co.neroland.nerospace.menu.StationConsoleMenu>> STATION_CONSOLE =
             MENUS.register("station_console",
                     key -> new MenuType<>(za.co.neroland.nerospace.menu.StationConsoleMenu::new, FeatureFlags.VANILLA_SET));
+
+    public static final RegistryEntry<MenuType<za.co.neroland.nerospace.menu.GroundStationMenu>> GROUND_STATION =
+            MENUS.register("ground_station",
+                    key -> new MenuType<>(za.co.neroland.nerospace.menu.GroundStationMenu::new, FeatureFlags.VANILLA_SET));
 
     private ModMenuTypes() {
     }

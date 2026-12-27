@@ -50,8 +50,9 @@ public final class ModNetwork {
      * 1 = up to 2.1.0-beta.1, 2 = from the release after it.
      * 3 = the Pathfinder Suit payloads (suit_status, suit_toggle, suit_input, suit_pulse, suit_scan).
      * 4 = suit_status carries the Rad Gauge reading (2.23.0).
+     * 5 = the Ground Station view and satellite notices (2.24.0).
      */
-    public static final int PROTOCOL_VERSION = 4;
+    public static final int PROTOCOL_VERSION = 5;
 
     private static final List<Clientbound<?>> CLIENTBOUND = new ArrayList<>();
     private static final List<Serverbound<?>> SERVERBOUND = new ArrayList<>();
@@ -136,6 +137,12 @@ public final class ModNetwork {
         // at most 24). ClientScanMarks is a pure hand-off; the client outlines them for the marking window.
         clientbound(SuitScanPayload.TYPE, SuitScanPayload.STREAM_CODEC,
                 za.co.neroland.nerospace.client.ClientScanMarks::accept);
+        // Ground Station: server -> the viewer only, what the open screen shows (their own satellites and dishes).
+        clientbound(GroundStationViewPayload.TYPE, GroundStationViewPayload.STREAM_CODEC,
+                za.co.neroland.nerospace.client.ClientGroundStation::accept);
+        // Satellites: server -> the owner only, one short on-screen notice (launched, ran out, meteor on its way).
+        clientbound(SatelliteNoticePayload.TYPE, SatelliteNoticePayload.STREAM_CODEC,
+                za.co.neroland.nerospace.client.ClientSatelliteNotices::accept);
         // Pathfinder Suit: client -> server held flight inputs, module toggles and the scanner pulse. Rate limited,
         // then forwarded to suit.SuitControl, which owns every rule.
         serverbound(SuitInputPayload.TYPE, SuitInputPayload.STREAM_CODEC, SuitPayloadGate::input);

@@ -423,7 +423,7 @@ public class StationConsoleMenu extends AbstractContainerMenu {
         }
         if (id >= TOGGLE_MODULE_BASE && id < TOGGLE_MODULE_BASE + ModuleKind.TILE_COUNT) {
             ModuleKind kind = ModuleKind.byTile(id - TOGGLE_MODULE_BASE);
-            if (kind != ModuleKind.SOLAR_WING && kind != ModuleKind.GRAVITY_DECK) {
+            if (kind == null || !kind.switchable()) {
                 return false; // trays have no power switch; hull modules have nothing to switch
             }
             if (!use) {

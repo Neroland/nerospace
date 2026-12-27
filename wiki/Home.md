@@ -70,7 +70,7 @@ In the order you usually reach them:
 - **[Asteroid Belt](Asteroid-Belt)**: floating rock in a black void; iridium, Volatile Ice, drifters to harpoon and derelict ships to salvage. Tier 3. A sealed suit with Rad Lining.
 - **[Orbital Stations](Orbital-Stations)**: your own habitats in orbit, with classes, members and modules. Found one
   [where you stand](Orbital-Stations#placing-your-own-station), or land on a hand-placed
-  [free dock](Orbital-Stations#free-docks).
+  [free dock](Orbital-Stations#free-docks). Add a [Shipyard, a Control Room and a Fuel Depot](Shipyard-and-Fuel-Depot).
 
 Every world keeps its own time and weather: see **[Planet Clock and Weather](Planet-Clock-and-Weather)**. Rockets
 land centred on a pad, or on an automatic Landing Pod: see **[Landing Pads](Landing-Pads)**.
@@ -104,13 +104,17 @@ land centred on a pad, or on an automatic Landing Pod: see **[Landing Pads](Land
 - **[Mars Rover](Rover)** — a two-seat electric buggy with a cargo bay for driving around any world.
 - **[Cargo Pad](Cargo-Pad)** and **[Cargo Rocket](Cargo-Rocket)** — automated freight between pads and
   stations: load a hold, pick a destination, and cargo flies with nobody at either end.
+- **[Satellites](Satellites)** — launch satellites that survey ore, relay energy and watch for meteors, and run them
+  from a Ground Station.
+- **[Shipyard, Control Room and Fuel Depot](Shipyard-and-Fuel-Depot)** — station modules that build rockets, reach your
+  satellites and refuel what docks.
 - **[Star Guide](Star-Guide)** — the in-game progression guide.
 - **[Public Integration API](Public-API)** — for mod developers: the supported surface for querying
   planets, environment and visits, contributing oxygen, and applying reversible terraforming overlays.
 - **[Mod Compatibility](Mod-Compatibility)** — what Nerospace shares with the other mods in your pack:
   energy, fluids and items cross the mod boundary; gas stays Nerospace-side.
 - **[Map Layers](Map-Layers)** — what a map mod (such as NeroMaps) shows from Nerospace: stations, pads, cargo
-  routes, the oxygen Lifeline, the Star Chart and the terraform field, each only for the player looking.
+  routes, the oxygen Lifeline, the Star Chart, the terraform field and your ore surveys, each only for the player looking.
 - **[Create Compatibility](Create-Compatibility)** — optional Crushing Wheel and Millstone recipes and the blocks a
   Create contraption leaves in place; loads only when Create is installed.
 - **[NeroRuins](NeroRuins)** — with NeroRuins installed: the Star Guide's Precursors chapter and a Starlog Shard

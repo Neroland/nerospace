@@ -348,6 +348,11 @@ public class CargoPadBlockEntity extends BlockEntity implements WorldlyContainer
         return (int) this.fuel.getAmount();
     }
 
+    /** Puts up to {@code amount} mB of rocket fuel in the tank and returns how much went in. */
+    int takeFuel(int amount) {
+        return (int) this.fuel.fill(ModFluids.ROCKET_FUEL.get(), amount, false);
+    }
+
     public int fuelCapacity() {
         return (int) this.fuel.getCapacity();
     }

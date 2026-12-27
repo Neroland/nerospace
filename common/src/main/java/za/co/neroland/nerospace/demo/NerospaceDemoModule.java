@@ -23,6 +23,7 @@ import za.co.neroland.nerolandcore.demo.DemoModule;
 import za.co.neroland.nerolandcore.demo.DemoRegistry;
 import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.command.GallerySkyStates;
+import za.co.neroland.nerospace.command.GroundControlDisplay;
 import za.co.neroland.nerospace.config.NerospaceConfig;
 import za.co.neroland.nerospace.item.CompassLanding;
 import za.co.neroland.nerospace.machine.CombustionGeneratorBlockEntity;
@@ -52,8 +53,8 @@ import za.co.neroland.nerospace.world.planet.belt.BeltWaystation;
 
 /**
  * Nerospace's exhibit in a Neroland Core <b>Nero Mods Demo</b> world: a launch row with every rocket tier on the pad
- * footprint it needs, a compact working machine line, and a row of walk-on travel pads, one per Nerospace world. Each
- * pad leads to a small viewing outpost on that world, held in the world's signature sky state from the
+ * footprint it needs, a compact working machine line, a ground control stop with the satellites, and a row of walk-on
+ * travel pads, one per Nerospace world. Each pad leads to a small viewing outpost on that world, held in the world's signature sky state from the
  * {@code /nerospace gallery sky} table ({@link GallerySkyStates}), with a pad back to the hub.
  *
  * <p>Everything is placed at fixed offsets and fixed world coordinates, so the same seed always gives the same
@@ -159,6 +160,7 @@ public final class NerospaceDemoModule implements DemoModule {
         buildLaunchRow(ctx);
         buildMachineLine(ctx);
         buildSuitRow(ctx);
+        buildGroundControl(ctx);
         buildTravelPads(ctx);
         buildBeltStand(ctx);
     }
@@ -307,6 +309,22 @@ public final class NerospaceDemoModule implements DemoModule {
                 pipe.setMode(face, type, mode);
             }
         }
+    }
+
+    // --- ground control and shipyard -------------------------------------------------------------------------
+
+    /**
+     * East of the machine line and the suits: a Ground Station with its displays, dishes and satellites, then the
+     * shipyard pieces, which are low so that the travel pad behind them stays in view. There is no Cargo Pad here, so nothing can be launched, and the dishes belong to nobody.
+     */
+    private static void buildGroundControl(DemoBuildContext ctx) {
+        ServerLevel level = ctx.level();
+        GroundControlDisplay.fabricator(level, ctx.at(30, 1, SUIT_Z));
+        GroundControlDisplay.tank(level, ctx.at(32, 1, SUIT_Z), 2);
+        GroundControlDisplay.tank(level, ctx.at(34, 1, SUIT_Z), 4);
+        ctx.label(ctx.at(32, 3, SUIT_Z), Component.translatable("demo.nerospace.label.shipyard"));
+        GroundControlDisplay.control(level, ctx.at(30, 1, MACHINE_Z));
+        ctx.label(ctx.at(32, 5, MACHINE_Z), Component.translatable("demo.nerospace.label.ground_control"));
     }
 
     // --- Asteroid Belt stand ---------------------------------------------------------------------------------

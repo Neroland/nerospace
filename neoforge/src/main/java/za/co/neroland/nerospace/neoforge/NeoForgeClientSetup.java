@@ -315,6 +315,9 @@ public final class NeoForgeClientSetup {
         event.register(ModMenuTypes.TERRAFORMER.get(), TerraformerScreen::new);
         event.register(ModMenuTypes.HYDRATION_MODULE.get(), HydrationModuleScreen::new);
         event.register(ModMenuTypes.DRIFT_CATCHER.get(), za.co.neroland.nerospace.client.DriftCatcherScreen::new);
+        event.register(ModMenuTypes.GROUND_STATION.get(), za.co.neroland.nerospace.client.GroundStationScreen::new);
+        event.register(ModMenuTypes.SHIPYARD_FABRICATOR.get(), za.co.neroland.nerospace.client.ShipyardFabricatorScreen::new);
+        event.register(ModMenuTypes.FUEL_DEPOT.get(), za.co.neroland.nerospace.client.FuelDepotScreen::new);
         event.register(ModMenuTypes.TERRAFORM_MONITOR.get(), TerraformMonitorScreen::new);
         event.register(ModMenuTypes.STAR_GUIDE.get(), StarGuideScreen::new);
         event.register(ModMenuTypes.LAUNCH_CONTROLLER.get(), za.co.neroland.nerospace.client.LaunchControllerScreen::new);

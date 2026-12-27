@@ -83,6 +83,16 @@ public interface NerospaceMapSource {
         return List.of();
     }
 
+    /** One surveyed chunk and its ore blocks. */
+    @FunctionalInterface
+    interface SurveySink {
+        void chunk(int chunkX, int chunkZ, int count);
+    }
+
+    /** Every surveyed chunk of {@code dimension}, from saved world data only. */
+    default void surveyCounts(@Nullable MinecraftServer server, ResourceKey<Level> dimension, SurveySink sink) {
+    }
+
     /** Terraformer reach and overlay regions in {@code dimension}, from saved world data only. */
     default Collection<TerraformStageField.Reach> terraformReaches(@Nullable MinecraftServer server,
             ResourceKey<Level> dimension) {

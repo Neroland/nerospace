@@ -75,10 +75,30 @@ Settings for [Orbital Stations](Orbital-Stations). The server decides all of the
 | Key | Default | Range | Meaning |
 | --- | --- | --- | --- |
 | `stations.maxMembers` | `16` | 0–16 | Members a station owner may add. |
-| `stations.maxModules` | `8` | 0–8 | Modules a station may have. |
+| `stations.maxModules` | `10` | 0–10 | Modules a station may have. |
+| `shipyardDiscountPercent` | `25` | 0–75 | How much less material a [Shipyard Fabricator](Shipyard-and-Fuel-Depot#the-shipyard) needs than the crafting grid, in percent, rounded up to whole items. |
+| `fuelDepotCapacityMb` | `64000` | 1,000–256,000 | Rocket fuel one [Fuel Depot Tank](Shipyard-and-Fuel-Depot#the-fuel-depot) holds, in mB. |
+| `fuelDepotRefuelPerTick` | `200` | 0–10,000 | Rocket fuel a powered Fuel Depot pumps per tick into all rockets docked at its station together, in mB. `0` turns it off. |
 | `stations.minSpacing` | `512` | 128–4,096 | Blocks (on each axis) a station [placed where you stand](Orbital-Stations#placing-your-own-station) must keep from every other station and from the shared platform at 0,0. |
 | `stations.maxRadius` | `30000` | 1,024–1,000,000 | How far from 0,0 (on each axis) a station may be placed. |
 | `stations.freeDockRadius` | `2048` | 0–8,192 | How close a [free dock](Orbital-Stations#free-docks) must be to where a rocket last stood in the station dimension to appear in its dock list. `0` turns free docks off. |
+
+### Satellites
+
+Settings for [Satellites](Satellites). The server decides all of them.
+
+| Key | Default | Range | Meaning |
+| --- | --- | --- | --- |
+| `satellitesEnabled` | `true` | | Satellites may be launched and do their work. `false` lets the ones in orbit rest. |
+| `satelliteLifetimeDays` | `14` | 1–365 | Minecraft days one satellite works before it burns up. |
+| `satellitesPerPlayer` | `4` | 1–6 | Satellites one player may have over each world. |
+| `surveyRadiusChunks` | `8` | 1–16 | How far a Survey Satellite looks from its centre, in chunks. |
+| `surveyChunksPerSecond` | `4` | 1–32 | Loaded chunks one Survey Satellite counts each second. |
+| `relayMaxPerTick` | `2000` | 1–100,000 | Energy one Relay Satellite sends each tick over all its dishes together, in FE. |
+| `relayBaseLossPercent` | `10` | 0–75 | Energy lost on every link, in percent. |
+| `relayLossPercentPer100Blocks` | `5` | 0–75 | Energy lost for each 100 blocks between two dishes, in percent. A link never loses more than 75% in all. |
+| `relayRange` | `2000` | 16–100,000 | Blocks between two dishes that can still reach each other. |
+| `watchWarningSeconds` | `120` | 30–600 | Seconds before an impact at which a Watch Satellite warns its owner. |
 
 ### Rockets
 
@@ -100,7 +120,7 @@ Settings for [Orbital Stations](Orbital-Stations). The server decides all of the
 
 | Key | Default | Meaning |
 | --- | --- | --- |
-| `linkModuleEnabled` | `true` | Share Nerospace data with the NeroLink companion app: your own rockets, stations, planets, life support and Star Guide progress (never another player's). Set `false` and the app shows Nerospace as absent. The server decides. |
+| `linkModuleEnabled` | `true` | Share Nerospace data with the NeroLink companion app: your own rockets, stations, satellites, planets, life support and Star Guide progress (never another player's). Set `false` and the app shows Nerospace as absent. The server decides. |
 
 ### Cargo rockets
 
@@ -116,6 +136,7 @@ Settings for [Cargo Pads](Cargo-Pad) and cargo flights. The server decides all o
 | `cargoFlightRetentionDays` | `7` | 1–90 | In-game days a finished flight record is kept. |
 | `cargoMaxFlightsPerOwner` | `16` | 1–128 | Live flights one player may have at once. |
 | `cargoMaxPads` | `256` | 8–4,096 | Most Cargo Pads that can be registered. |
+| `cargoPadFreight` | `true` | | Other mods, such as NeroColonies, may send goods by Cargo Rocket between [Cargo Pads](Cargo-Pad#freight-for-other-mods) that are public or have no owner. `false` gives waiting goods back; rockets already flying finish their trip. |
 
 `fuelCostMultiplier` also scales cargo fuel.
 

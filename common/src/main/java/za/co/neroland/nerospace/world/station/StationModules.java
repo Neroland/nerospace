@@ -26,9 +26,11 @@ import za.co.neroland.nerospace.registry.ModBlocks;
 import za.co.neroland.nerospace.registry.ModTags;
 import za.co.neroland.nerospace.rocket.StationRegistry;
 import za.co.neroland.nerospace.rocket.StationRegistry.StationEntry;
+import za.co.neroland.nerospace.satellite.SatelliteContent;
 import za.co.neroland.nerospace.world.OxygenField;
 import za.co.neroland.nerospace.world.OxygenFieldManager;
 import za.co.neroland.nerospace.world.station.block.SolarWingBlockEntity;
+import za.co.neroland.nerospace.world.station.shipyard.ShipyardContent;
 
 /**
  * The level side of station modules: runs a {@link ModuleBuildRules} plan against the world,
@@ -144,8 +146,16 @@ public final class StationModules {
             case PLATE -> StationContent.GRAVITY_PLATE.get().defaultBlockState();
             case TELESCOPE -> StationContent.TELESCOPE.get().defaultBlockState();
             case AIR -> Blocks.AIR.defaultBlockState();
+            case FABRICATOR -> facing(ShipyardContent.SHIPYARD_FABRICATOR.get(), Direction.NORTH);
+            case DEPOT_TANK -> ShipyardContent.FUEL_DEPOT_TANK.get().defaultBlockState();
+            case GROUND_STATION -> facing(SatelliteContent.GROUND_STATION.get(), Direction.SOUTH);
+            case MISSION_DISPLAY -> facing(SatelliteContent.MISSION_DISPLAY.get(), Direction.SOUTH);
             case DOCK_RING, CORE -> null;
         };
+    }
+
+    private static BlockState facing(Block block, Direction facing) {
+        return withValue(block.defaultBlockState(), "facing", facing.getSerializedName());
     }
 
     /** What the level holds at one cell, for {@link ObstructionRules}. */
@@ -198,10 +208,11 @@ public final class StationModules {
     private static void place(ServerLevel level, StationEntry entry, ModuleKind kind,
             List<ModuleTemplates.Placement> cells, boolean fresh) {
         boolean dock = false;
-        // Two passes: structure first, then cells that need support (wings on their truss).
+        // Two passes: structure first, then cells that need support (wings on their truss, screens on their wall).
         for (int pass = 0; pass < 2; pass++) {
             for (ModuleTemplates.Placement p : cells) {
-                boolean late = p.cell() == ModuleTemplates.Cell.SOLAR_WING;
+                boolean late = p.cell() == ModuleTemplates.Cell.SOLAR_WING
+                        || p.cell() == ModuleTemplates.Cell.MISSION_DISPLAY;
                 if ((pass == 0) == late) {
                     continue;
                 }

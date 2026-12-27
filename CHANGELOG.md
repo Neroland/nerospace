@@ -7,6 +7,39 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.24.0] - 2026-12-26
+
+### Added
+
+- **Satellites.** Craft a Satellite Frame, give it a payload and launch it with a Cargo Rocket, which flies home again
+  afterwards. A satellite works for 14 Minecraft days, and you can refuel it before it burns up.
+  - The **Survey Satellite** counts the ore in every chunk around a point you pick and draws it as a map.
+  - The **Relay Satellite** carries energy from your **Relay Uplinks** to your **Relay Receivers**, with no cables.
+  - The **Watch Satellite** warns you about two minutes before a meteor lands, and tells you where.
+- The **Ground Station**, the one block you run them all from. On the ground it reaches its own planet and moons.
+- Three new station modules. The **Shipyard** builds rockets, Cargo Rockets and satellites for about a quarter less
+  material. The **Control Room** reaches your satellites over every world you have visited. The **Fuel Depot** stores
+  rocket fuel in tanks that join up, and refuels the rockets docked at your station by itself.
+- **Mission Displays**, wall screens for your control room.
+- With a map mod, your ore surveys are a map field, and your Watch Satellite marks where the next meteor will fall.
+- The NeroLink app can list your satellites, and hears when one reaches orbit or burns up.
+- A ground control bay in the gallery and in the Nero Mods Demo world, and wiki pages for satellites and the new modules.
+- **Freight by Cargo Rocket.** Other mods, such as NeroColonies, can send goods between Cargo Pads that are public or have
+  no owner. The docked rocket carries them over and flies home, your own cargo always goes first, and goods that cannot be
+  flown come back (`cargoPadFreight`).
+- Ten server settings for satellites, and three for the Shipyard and the Fuel Depot.
+
+### Changed
+
+- The Star Chart now shows every world: Mercury, Venus, Uranus, Neptune, Pluto, Ganymede and Callisto have joined it.
+- Minecraft 1.21.1 on NeoForge is built against NeoForge 21.1.269.
+- Requires Neroland Core 1.39.0.
+
+### Fixed
+
+- The Asteroid Belt has its name on the Star Chart.
+- The Suit Dock and the Suit Fabricator drop themselves when you break them on Minecraft 26.3 and newer.
+
 ## [2.23.1] - 2026-12-26
 
 ### Changed

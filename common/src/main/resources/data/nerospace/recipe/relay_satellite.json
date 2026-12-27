@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "E": "minecraft:ender_pearl",
+    "F": "nerospace:satellite_frame",
+    "L": "minecraft:lightning_rod",
+    "N": "#c:ingots/nerosteel"
+  },
+  "pattern": [
+    "NLN",
+    "NFN",
+    "NEN"
+  ],
+  "result": {
+    "id": "nerospace:relay_satellite"
+  }
+}

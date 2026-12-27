@@ -16,6 +16,8 @@
     "nerospace:solar_panel_t3",
     "nerospace:fuel_refinery",
     "nerospace:fuel_tank",
+    "nerospace:shipyard_fabricator",
+    "nerospace:fuel_depot_tank",
     "nerospace:launch_controller",
     "nerospace:launch_gantry",
     "nerospace:rocket_launch_pad",
@@ -35,6 +37,10 @@
     "nerospace:hydration_module",
     "nerospace:xertz_resonator",
     "nerospace:meteor_caller",
-    "nerospace:docking_ring"
+    "nerospace:docking_ring",
+    "nerospace:ground_station",
+    "nerospace:relay_uplink",
+    "nerospace:relay_receiver",
+    "nerospace:mission_display"
   ]
 }

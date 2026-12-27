@@ -14,6 +14,7 @@ You start with a pickaxe and one strange ore. From there you build machines, sew
 - 🌧️ **Bring a dead planet to life.** Set up a Terraformer and watch bare ground turn to grass, then water, then trees, rain and livestock.
 - 👩‍🚀 **One suit that grows with you.** Upgrade your Pathfinder Suit for heat, cold and vacuum, then add a jump jet, night visor or shield.
 - 🛰️ **Found your own space station.** Name it, dock at it, add modules and invite your crew.
+- 📡 **Launch your own satellites.** Map the ore below, beam energy across a planet and get a warning before a meteor lands.
 - 📦 **Put cargo on a schedule.** Cargo Rockets fly between your pads without a pilot, so your mining outpost can feed your home base.
 - 👽 **Meet the neighbours.** Trade with alien villagers, chase meteors across the Overworld, and face the Ruin Warden guarding the Mega-City.
 
@@ -53,7 +54,7 @@ All of these are optional:
 - [Discord](https://discord.gg/ArPXvYUzJG)
 - [Issues](https://github.com/Neroland/nerospace/issues)
 - [Changelog](https://github.com/Neroland/nerospace/blob/main/CHANGELOG.md)
-- [NeroLink app](https://nerolandmc.net/nerolink/): check your rockets, stations and life support from your phone.
+- [NeroLink app](https://nerolandmc.net/nerolink/): check your rockets, stations, satellites and life support from your phone.
 
 **Privacy:** Nerospace sends anonymous crash reports, session counts and performance timings: the error, game and system versions, installed mods, balance settings and recent mod actions, never your name, IP or coordinates. Turn it all off with `telemetryEnabled=false` in `config/nerospace.properties`. Your world save keeps what the mod needs, such as who owns a station or cargo pad and which planets you visited; `/neroland data eraseme` erases your data. Details: [PRIVACY.md](https://github.com/Neroland/nerospace/blob/main/PRIVACY.md).
 

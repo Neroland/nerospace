@@ -68,6 +68,9 @@ class GlyphsTest {
             assertNotNull(Glyphs.module(k));
         }
         assertEquals(Glyphs.Glyph.MOD_OBSERVATORY, Glyphs.module(ModuleKind.OBSERVATORY));
+        assertEquals(Glyphs.Glyph.MOD_SHIPYARD, Glyphs.module(ModuleKind.SHIPYARD));
+        assertEquals(Glyphs.Glyph.MOD_CONTROL, Glyphs.module(ModuleKind.CONTROL_ROOM));
+        assertEquals(Glyphs.Glyph.MOD_DEPOT, Glyphs.module(ModuleKind.FUEL_DEPOT));
         assertEquals(Glyphs.Glyph.MOD_CORE, Glyphs.module(ModuleKind.CORE_LEGACY));
         assertEquals(Glyphs.Glyph.GRAVITY_1, Glyphs.gravity(0.1));
         assertEquals(Glyphs.Glyph.GRAVITY_2, Glyphs.gravity(0.38));

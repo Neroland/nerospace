@@ -60,6 +60,7 @@ public final class SuitClient {
             ModNetwork.sendToServer(SuitPulsePayload.INSTANCE);
         }
         SuitScanHighlights.tick(mc);
+        SatelliteNoticeHud.tick();
         int send = INPUT.sample(flightFitted(player), mc.options.keyJump.isDown(), mc.options.keyShift.isDown(),
                 mc.options.keySprint.isDown(), SuitKeys.BRAKE.isDown());
         if (send != SuitInputState.NO_SEND) {

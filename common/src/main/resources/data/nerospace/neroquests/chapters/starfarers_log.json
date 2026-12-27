@@ -97,6 +97,11 @@
       "quest": "nerospace:starfarers_log/hundred_flights",
       "x": 8,
       "y": 1
+    },
+    {
+      "quest": "nerospace:starfarers_log/first_satellite",
+      "x": 8,
+      "y": 2
     }
   ]
 }

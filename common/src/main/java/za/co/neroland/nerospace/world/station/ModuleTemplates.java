@@ -11,7 +11,8 @@ import net.minecraft.core.BlockPos;
  * {@code C = (cx, PLATFORM_Y, cz)}, the exact cells the console places. No {@code Level}, no block states — a
  * {@link Cell} names what goes where and {@code StationModules} maps it to a block. The legacy room occupies
  * {@code x,z ∈ [−3, +3]} (walls {@code +1..+4}, roof {@code +5}), the airlock {@code x ∈ [+4, +7]} and the pad
- * {@code x ∈ [+8, +10]}; modules therefore grow west, north, south and up. Every module box is disjoint from every
+ * {@code x ∈ [+8, +10]}; modules therefore grow west, north, south and up, and past the pad to
+ * the east. Every module box is disjoint from every
  * other; doorways are cut deliberately into a neighbour's wall and are listed as {@link Cell#AIR} cells.
  */
 public final class ModuleTemplates {
@@ -19,7 +20,15 @@ public final class ModuleTemplates {
     /** What a template cell holds. {@code AIR} = a doorway cut (the cell is cleared, never filled). */
     public enum Cell {
         FLOOR, STATION_WALL, GLASS, LAMP, PLATING, WINDOW, TRUSS_X, TRUSS_Y, TRUSS_Z, SOLAR_WING, DOCK_RING, TRAY,
-        PLATE, TELESCOPE, CORE, AIR
+        PLATE, TELESCOPE, CORE, AIR, FABRICATOR, GROUND_STATION, MISSION_DISPLAY, DEPOT_TANK;
+
+        /**
+         * A machine the station was built with, not part of its hull. A free repair never brings one back: it was
+         * paid for once, and a player may have carried it off.
+         */
+        public boolean fixture() {
+            return this == FABRICATOR || this == GROUND_STATION || this == MISSION_DISPLAY || this == DEPOT_TANK;
+        }
     }
 
     /** One template cell at an absolute position. */
@@ -63,6 +72,9 @@ public final class ModuleTemplates {
             case HYDROPONICS_BAY -> c.offset(-10, 0, -8);
             case GRAVITY_DECK -> c.offset(-10, 0, 8);
             case OBSERVATORY -> c.offset(0, 6, 0);
+            case SHIPYARD -> c.offset(6, 0, 10);
+            case CONTROL_ROOM -> c.offset(6, 0, -7);
+            case FUEL_DEPOT -> c.offset(12, 0, 0);
         };
     }
 
@@ -88,6 +100,9 @@ public final class ModuleTemplates {
             case HYDROPONICS_BAY -> Box.rel(c, -13, 0, -11, -7, 3, -5);
             case GRAVITY_DECK -> Box.rel(c, -12, 0, 5, -8, 5, 10);
             case OBSERVATORY -> Box.rel(c, -2, 5, -2, 2, 9, 2);
+            case SHIPYARD -> Box.rel(c, 3, 0, 2, 9, 9, 15);
+            case CONTROL_ROOM -> Box.rel(c, 3, 0, -13, 9, 8, -2);
+            case FUEL_DEPOT -> Box.rel(c, 11, 0, -3, 15, 4, 3);
         };
     }
 
@@ -145,6 +160,9 @@ public final class ModuleTemplates {
             case HYDROPONICS_BAY -> hydroponics(out, c);
             case GRAVITY_DECK -> gravityDeck(out, c);
             case OBSERVATORY -> observatory(out, c);
+            case SHIPYARD -> shipyard(out, c);
+            case CONTROL_ROOM -> controlRoom(out, c);
+            case FUEL_DEPOT -> fuelDepot(out, c);
         }
         return out;
     }
@@ -297,6 +315,121 @@ public final class ModuleTemplates {
         // so it opens into the cupola's interior rather than its wall.
         for (int h = 1; h <= 5; h++) {
             put(out, c, 1, h, 1, Cell.TRUSS_Y);
+        }
+    }
+
+    /** A plated passage from the airlock's side wall: x 5..7, three cells long from z = 2 * {@code s} outwards. */
+    private static void airlockPassage(List<Placement> out, BlockPos c, int s) {
+        put(out, c, 6, 1, s, Cell.AIR);
+        put(out, c, 6, 2, s, Cell.AIR);
+        for (int k = 2; k <= 4; k++) {
+            for (int dx = 5; dx <= 7; dx++) {
+                put(out, c, dx, 0, k * s, Cell.FLOOR);
+                put(out, c, dx, 3, k * s, Cell.PLATING);
+            }
+            for (int dx = 5; dx <= 7; dx += 2) {
+                put(out, c, dx, 1, k * s, Cell.PLATING);
+                put(out, c, dx, 2, k * s, k == 3 ? Cell.WINDOW : Cell.PLATING);
+            }
+        }
+    }
+
+    /**
+     * The Shipyard: a slipway under three stepped truss arches joined by a ridge and two shoulder rails, with a hoist
+     * hanging over the berth and the Shipyard Fabricator at its far end. Open to space: nobody breathes here.
+     */
+    private static void shipyard(List<Placement> out, BlockPos c) {
+        airlockPassage(out, c, 1);
+        for (int dz = 5; dz <= 15; dz++) {
+            boolean arch = dz % 5 == 0;
+            put(out, c, 3, 0, dz, Cell.TRUSS_Z);
+            put(out, c, 9, 0, dz, Cell.TRUSS_Z);
+            for (int dx = 4; dx <= 8; dx++) {
+                put(out, c, dx, 0, dz, dx == 6 ? Cell.PLATING : Cell.FLOOR);
+            }
+            put(out, c, 6, 9, dz, Cell.TRUSS_Z);
+            for (int dx = 3; dx <= 9; dx += 6) {
+                if (arch) {
+                    for (int h = 1; h <= 6; h++) {
+                        put(out, c, dx, h, dz, Cell.TRUSS_Y);
+                    }
+                } else {
+                    put(out, c, dx, 1, dz, Cell.TRUSS_Z);
+                }
+                put(out, c, dx, 7, dz, arch ? Cell.TRUSS_X : Cell.TRUSS_Z);
+            }
+            if (arch) {
+                put(out, c, 4, 7, dz, Cell.TRUSS_X);
+                put(out, c, 8, 7, dz, Cell.TRUSS_X);
+                for (int dx = 4; dx <= 8; dx++) {
+                    put(out, c, dx, 8, dz, dx == 6 ? Cell.LAMP : Cell.TRUSS_X);
+                }
+            }
+        }
+        put(out, c, 6, 8, 12, Cell.TRUSS_Y);
+        put(out, c, 6, 7, 12, Cell.TRUSS_Y);
+        put(out, c, 6, 6, 12, Cell.PLATING);
+        put(out, c, 6, 1, 14, Cell.FABRICATOR);
+    }
+
+    /** The Control Room: a sealed room with a wall of screens over a Ground Station, and a mast on its roof. */
+    private static void controlRoom(List<Placement> out, BlockPos c) {
+        airlockPassage(out, c, -1);
+        for (int dx = 3; dx <= 9; dx++) {
+            for (int dz = -13; dz <= -5; dz++) {
+                put(out, c, dx, 0, dz, Cell.FLOOR);
+                boolean lamp = Math.abs(dx - 6) == 2 && (dz == -11 || dz == -7);
+                put(out, c, dx, 5, dz, lamp ? Cell.LAMP : Cell.PLATING);
+                boolean side = dx == 3 || dx == 9;
+                if (!side && dz != -13 && dz != -5) {
+                    continue;
+                }
+                for (int h = 1; h <= 4; h++) {
+                    boolean window = side && dz >= -11 && dz <= -7 && (h == 2 || h == 3);
+                    boolean door = dx == 6 && dz == -5 && h <= 2;
+                    put(out, c, dx, h, dz, door ? Cell.AIR : window ? Cell.WINDOW : Cell.PLATING);
+                }
+            }
+        }
+        for (int dx = 4; dx <= 8; dx++) {
+            put(out, c, dx, 2, -12, Cell.MISSION_DISPLAY);
+            put(out, c, dx, 3, -12, Cell.MISSION_DISPLAY);
+        }
+        put(out, c, 6, 1, -10, Cell.GROUND_STATION);
+        for (int h = 6; h <= 8; h++) {
+            put(out, c, 6, h, -9, Cell.TRUSS_Y);
+        }
+        put(out, c, 5, 7, -9, Cell.TRUSS_X);
+        put(out, c, 7, 7, -9, Cell.TRUSS_X);
+    }
+
+    /** The Fuel Depot: a deck that joins the pad's outer edge, eight tanks in a truss cage. */
+    private static void fuelDepot(List<Placement> out, BlockPos c) {
+        for (int dx = 11; dx <= 15; dx++) {
+            for (int dz = -3; dz <= 3; dz++) {
+                put(out, c, dx, 0, dz, Cell.FLOOR);
+            }
+        }
+        for (int dx = 13; dx <= 14; dx++) {
+            for (int dz = -1; dz <= 1; dz++) {
+                put(out, c, dx, 1, dz, Cell.DEPOT_TANK);
+            }
+            put(out, c, dx, 2, 0, Cell.DEPOT_TANK);
+        }
+        for (int dx = 12; dx <= 15; dx += 3) {
+            for (int dz = -3; dz <= 3; dz += 6) {
+                for (int h = 1; h <= 3; h++) {
+                    put(out, c, dx, h, dz, Cell.TRUSS_Y);
+                }
+                put(out, c, dx, 4, dz, Cell.LAMP);
+            }
+            for (int dz = -2; dz <= 2; dz++) {
+                put(out, c, dx, 4, dz, Cell.TRUSS_Z);
+            }
+        }
+        for (int dx = 13; dx <= 14; dx++) {
+            put(out, c, dx, 4, -3, Cell.TRUSS_X);
+            put(out, c, dx, 4, 3, Cell.TRUSS_X);
         }
     }
 

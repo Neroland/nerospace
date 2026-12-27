@@ -34,6 +34,11 @@ R C R
 
 `N` = Nerosteel Ingot · `R` = Redstone · `C` = Compass
 
+## The Watch Satellite
+
+A [Watch Satellite](Satellites#watch) does the waiting for you. While yours is over a world, you hear about the next
+meteor there up to two minutes before it lands, with its distance and direction, wherever you are.
+
 ## Loot
 
 Breaking the [Meteor Core](Meteor-Core) spills the meteor's contents (break-to-loot). The loot is

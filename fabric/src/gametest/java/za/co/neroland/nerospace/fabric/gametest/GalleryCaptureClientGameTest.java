@@ -214,8 +214,8 @@ public final class GalleryCaptureClientGameTest implements FabricClientGameTest 
 
     @Override
     public void runTest(ClientGameTestContext context) {
-        if ("demo".equals(System.getProperty("nerospace.gametest"))) {
-            return; // a captureDemo run: only DemoWorldClientGameTest acts
+        if (System.getProperty("nerospace.gametest") != null) {
+            return; // a captureDemo or captureScreens run: only that task's own test acts
         }
         // Creative + cheats: /nerospace gallery is player-only, so its commands are sent by the client player.
         try (TestSingleplayerContext world = context.worldBuilder()

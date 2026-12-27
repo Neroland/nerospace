@@ -15,7 +15,7 @@ import za.co.neroland.nerospace.platform.Services;
  * {@code NerospaceCommon.init()} calls last.
  *
  * <p>Nerospace backs the companion app's "space" screen: rockets and pad readiness, the player's own
- * orbital stations, planet traits and which worlds they have reached, life support, and Star Guide
+ * orbital stations and satellites, planet traits and which worlds they have reached, life support, and Star Guide
  * progress, plus the public in-app wiki. Until this module existed the bridge reported
  * {@code nerospace: absent} and that screen had nothing to draw.</p>
  *
@@ -38,6 +38,8 @@ import za.co.neroland.nerospace.platform.Services;
  *   <li>{@link #SECTION_ROUTE} lists only Cargo Pads whose stored owner UUID equals the requester's, and
  *       only flights they own. Pads on someone else's access list are not listed — that would name the
  *       granter's base. No new actions in this release.</li>
+ *   <li>{@link #SECTION_SATELLITES} lists only satellites whose stored owner UUID equals the requester's: type,
+ *       world, state and time left. Not the place a satellite was launched over, and no dishes.</li>
  *   <li>{@link #SECTION_WIKI} is public: the bundled {@code wiki/} pages, the same for every player. It
  *       ignores the requester's UUID and holds no personal data.</li>
  * </ul>
@@ -61,8 +63,10 @@ public final class NerospaceLinkModule {
      * {@code crew_count} (additive). v4 (2.1): the rockets section gains a {@code rovers} array — only the requester's
      * own rovers, in the same proximity scan (additive). v5 (2.23.0): planets rows gain {@code radiation}, launch pad
      * rows {@code kind}, and life_support {@code radiation}, {@code in_shadow} and {@code weather} (additive).
+     * v6 (2.24.0): the new {@link #SECTION_SATELLITES} section, and the stations section's {@code modules} can hold the
+     * kinds {@code SHIPYARD}, {@code CONTROL_ROOM} and {@code FUEL_DEPOT} (additive).
      */
-    public static final int SCHEMA_VERSION = 5;
+    public static final int SCHEMA_VERSION = 6;
 
     /** Rockets the player can see from where they stand, with tier/fuel/state + pad readiness. */
     public static final String SECTION_ROCKETS = "rockets";
@@ -76,6 +80,8 @@ public final class NerospaceLinkModule {
     public static final String SECTION_STAR_GUIDE = "star_guide";
     /** The requester's own Cargo Pads and cargo flights, by owner UUID. Never another player's pad. */
     public static final String SECTION_ROUTE = "route";
+    /** The requester's own satellites, by owner UUID: type, world, state and time left. Never a position. */
+    public static final String SECTION_SATELLITES = "satellites";
     /** PUBLIC: the wiki page index, or one page's markdown with {@code page=<slug>}. Ignores the requester. */
     public static final String SECTION_WIKI = "wiki";
 
@@ -88,6 +94,10 @@ public final class NerospaceLinkModule {
     public static final String TOPIC_OXYGEN_LOW = "oxygen_low";
     /** Owner-scoped: the player's rocket completed a trip and set down. */
     public static final String TOPIC_ROCKET_LANDED = "rocket_landed";
+    /** Owner-scoped: one of the player's satellites reached orbit, or was refuelled there. */
+    public static final String TOPIC_SATELLITE_LAUNCHED = "satellite_launched";
+    /** Owner-scoped: one of the player's satellites reached the end of its life. */
+    public static final String TOPIC_SATELLITE_BURNED_UP = "satellite_burned_up";
     /** BROADCAST: a station slot changed state. Carries a slot number, a dimension and a state — nothing else. */
     public static final String TOPIC_STATION_STATE = "station_state";
 
@@ -109,7 +119,7 @@ public final class NerospaceLinkModule {
             }
             LinkModuleInfo info = new LinkModuleInfo(MODULE_ID, modVersion(), SCHEMA_VERSION,
                     List.of(SECTION_ROCKETS, SECTION_STATIONS, SECTION_PLANETS, SECTION_LIFE_SUPPORT,
-                            SECTION_STAR_GUIDE, SECTION_ROUTE, SECTION_WIKI),
+                            SECTION_STAR_GUIDE, SECTION_ROUTE, SECTION_SATELLITES, SECTION_WIKI),
                     List.of(ACTION_RENAME_STATION, ACTION_ACKNOWLEDGE_ALERT));
             // One provider and one handler cover the whole module; Core keys both on the module id.
             NeroLinkRegistry.registerSnapshotProvider(new NerospaceLinkSnapshots(), info);

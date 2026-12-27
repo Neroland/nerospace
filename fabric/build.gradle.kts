@@ -101,12 +101,41 @@ if (mc == "26.4.1") {
         description = "Opens the game (Fabric 26.4.1) and walks through the Nero Mods Demo with screenshots. Local only."
         dependsOn(prepareGalleryRun, "runClientGameTest")
     }
+    // Satellite and shipyard screens, their gallery bay and the station modules (DEV ONLY, LOCAL ONLY), with only
+    // ScreenCaptureClientGameTest acting. Writes screenshots to build/screen-capture/.
+    //   ./gradlew :fabric:26.4.1:captureScreens
+    tasks.register("captureScreens") {
+        group = "gallery"
+        description = "Opens the game (Fabric 26.4.1) and captures the satellite and shipyard screens. Local only."
+        dependsOn(prepareGalleryRun, "runClientGameTest")
+    }
+    // Freight by Cargo Rocket against real pads and goods, with Neroland Core's FreightConformance (DEV ONLY, LOCAL
+    // ONLY); only FreightClientGameTest acts.
+    //   ./gradlew :fabric:26.4.1:testFreight
+    tasks.register("testFreight") {
+        group = "gallery"
+        description = "Opens the game (Fabric 26.4.1) and checks freight by Cargo Rocket. Local only."
+        dependsOn(prepareGalleryRun, "runClientGameTest")
+    }
+    val testFreightPath = "${project.path}:testFreight"
+    val captureScreensPath = "${project.path}:captureScreens"
     val captureDemoPath = "${project.path}:captureDemo"
     gradle.taskGraph.whenReady {
         if (hasTask(captureDemoPath)) {
             tasks.named<JavaExec>("runClientGameTest").configure {
                 systemProperty("nerospace.gametest", "demo")
                 systemProperty("nerospace.demo.outDir", rootProject.file("build/demo-capture").absolutePath)
+            }
+        }
+        if (hasTask(testFreightPath)) {
+            tasks.named<JavaExec>("runClientGameTest").configure {
+                systemProperty("nerospace.gametest", "freight")
+            }
+        }
+        if (hasTask(captureScreensPath)) {
+            tasks.named<JavaExec>("runClientGameTest").configure {
+                systemProperty("nerospace.gametest", "screens")
+                systemProperty("nerospace.demo.outDir", rootProject.file("build/screen-capture").absolutePath)
             }
         }
     }

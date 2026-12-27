@@ -58,8 +58,8 @@ public final class StationRegistry extends SavedData {
     /** The Y level every platform is built at (matches the origin public platform). */
     public static final int PLATFORM_Y = 64;
 
-    /** Most modules a station holds, the two core kinds excluded. */
-    public static final int MAX_MODULES = 8;
+    /** Most modules a station holds, the two core kinds excluded: room for every kind, both Solar Wings included. */
+    public static final int MAX_MODULES = 10;
 
     /** A station's claim box half-width around its centre (slots are 4096 apart). */
     public static final int CLAIM_RADIUS = 48;
@@ -550,7 +550,7 @@ public final class StationRegistry extends SavedData {
 
     /**
      * Whether the module covering {@code pos} (if any) is switched on: false only inside the box of a
-     * disabled module of the slot {@code pos} falls in. A cheap box test over at most eight entries.
+     * disabled module of the slot {@code pos} falls in. A cheap box test over a handful of entries.
      */
     public boolean moduleEnabledAt(ResourceKey<Level> dim, BlockPos pos) {
         StationEntry entry = entryAt(dim, pos);

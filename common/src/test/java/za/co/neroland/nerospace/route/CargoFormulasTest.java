@@ -67,4 +67,12 @@ class CargoFormulasTest {
         assertEquals(CargoFormulas.rawTravelTicks(1.0, 1.0, false), CargoFormulas.travelTicks(1.0, 1.0, false));
         assertEquals(CargoFormulas.rawFuelMb(4, 1.0), CargoFormulas.fuelMb(4, 1.0));
     }
+
+    @Test
+    void canistersNeverMakeFuel() {
+        assertEquals(0, CargoFormulas.canisters(-5));
+        assertEquals(0, CargoFormulas.canisters(999));
+        assertEquals(1, CargoFormulas.canisters(1_999));
+        assertEquals(12, CargoFormulas.canisters(12_000));
+    }
 }

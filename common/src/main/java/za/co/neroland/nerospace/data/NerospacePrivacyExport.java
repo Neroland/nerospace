@@ -29,6 +29,9 @@ import za.co.neroland.nerospace.route.PadRecord;
 import za.co.neroland.nerospace.route.RouteRecord;
 import za.co.neroland.nerospace.route.RouteRegistry;
 import za.co.neroland.nerospace.village.VillageCoreBlockEntity;
+import za.co.neroland.nerospace.satellite.DishRecord;
+import za.co.neroland.nerospace.satellite.SatelliteRecord;
+import za.co.neroland.nerospace.satellite.SatelliteRegistry;
 import za.co.neroland.nerospace.village.VillageCoreLedger;
 
 /**
@@ -117,7 +120,39 @@ public final class NerospacePrivacyExport {
                 player == null ? null : Services.PLATFORM.getOxygen(player),
                 player == null ? null : Services.PLATFORM.getStarGuideSeen(player), reputation);
         doc.add("rovers_owned_loaded", rovers(rovers));
+        SatelliteRegistry satellites = SatelliteRegistry.get(server);
+        doc.add("satellites_owned", satellites(satellites.satellitesOwnedBy(me)));
+        doc.add("relay_dishes_owned", dishes(satellites.dishesOwnedBy(me, null)));
         return doc;
+    }
+
+    /** Pure (2.24): the requester's own satellites. */
+    public static JsonArray satellites(Collection<SatelliteRecord> satellites) {
+        JsonArray rows = new JsonArray();
+        for (SatelliteRecord s : satellites) {
+            JsonObject row = new JsonObject();
+            row.addProperty("type", s.type().id());
+            row.addProperty("dimension", s.dim());
+            row.addProperty("launched_game_time", s.launchedAt());
+            row.addProperty("expires_game_time", s.expiresAt());
+            row.addProperty("centre_chunk_x", s.centreX());
+            row.addProperty("centre_chunk_z", s.centreZ());
+            rows.add(row);
+        }
+        return rows;
+    }
+
+    /** Pure (2.24): the requester's own relay dishes. */
+    public static JsonArray dishes(Collection<DishRecord> dishes) {
+        JsonArray rows = new JsonArray();
+        for (DishRecord d : dishes) {
+            JsonObject row = new JsonObject();
+            row.addProperty("kind", d.uplink() ? "uplink" : "receiver");
+            row.addProperty("dimension", d.dim());
+            row.add("pos", pos(d.pos()));
+            rows.add(row);
+        }
+        return rows;
     }
 
     /** Pure (2.1): the requester's own rovers. Nothing about riders or other owners exists to include. */

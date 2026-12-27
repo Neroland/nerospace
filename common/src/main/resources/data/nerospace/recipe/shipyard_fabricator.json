@@ -1,0 +1,20 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "key": {
+    "T": "#c:ingots/titanium",
+    "S": "minecraft:smithing_table",
+    "R": "minecraft:redstone_block",
+    "C": "nerospace:launch_controller",
+    "B": "#c:storage_blocks/nerosteel"
+  },
+  "pattern": [
+    "TST",
+    "RCR",
+    "TBT"
+  ],
+  "result": {
+    "count": 1,
+    "id": "nerospace:shipyard_fabricator"
+  }
+}

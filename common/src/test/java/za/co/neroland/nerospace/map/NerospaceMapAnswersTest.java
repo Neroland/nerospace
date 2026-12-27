@@ -127,7 +127,7 @@ class NerospaceMapAnswersTest {
     @Test
     void hiddenWorldsLeaveTheChart() {
         NerospaceMapLayersTest.Seeded seeded = NerospaceMapLayersTest.seeded();
-        seeded.hidden = Set.of(ModDimensions.TITAN_LEVEL);
+        seeded.hidden = Set.of(ModDimensions.TITAN_LEVEL, ModDimensions.SATURN_LEVEL);
         MapSystem chart = new NerospaceMapLayers(seeded).system(at(OWNER, 0, 0));
         assertTrue(chart.bodies().stream().noneMatch(b -> b.id().getPath().equals("titan")));
         assertTrue(chart.bodies().stream().noneMatch(b -> b.id().getPath().equals("saturn")),
@@ -197,7 +197,9 @@ class NerospaceMapAnswersTest {
     @Test
     void terraformFieldIsDeclaredOnce() {
         NerospaceMapLayers layers = new NerospaceMapLayers(NerospaceMapLayersTest.seeded());
-        assertEquals(1, layers.fields().size());
+        assertEquals(2, layers.fields().size());
+        assertEquals(NerospaceMapLayers.SURVEY_FIELD, layers.fields().get(1).id());
+        assertTrue(layers.fields().get(1).measuredOnly(), "survey counts go only to players who surveyed the chunk");
         var field = layers.fields().get(0);
         assertEquals(NerospaceMapLayers.TERRAFORM_FIELD, field.id());
         assertEquals(0.0F, field.min());

@@ -29,6 +29,8 @@ import za.co.neroland.nerospace.progression.PlanetVisitState;
 import za.co.neroland.nerospace.rocket.LaunchCooldowns;
 import za.co.neroland.nerospace.rocket.StationRegistry;
 import za.co.neroland.nerospace.route.RouteRegistry;
+import za.co.neroland.nerospace.satellite.SatelliteRegistry;
+import za.co.neroland.nerospace.satellite.SatelliteTicker;
 import za.co.neroland.nerospace.village.VillageCoreBlockEntity;
 import za.co.neroland.nerospace.village.VillageCoreLedger;
 import za.co.neroland.nerospace.world.OxygenManager;
@@ -72,6 +74,9 @@ import za.co.neroland.nerospace.world.planet.Planets;
  *       player's salted key (at most {@value VillageCoreLedger#MAX_LEGACY}, {@value VillageCoreLedger#LEGACY_TTL_DAYS}
  *       days) when they owned a loaded rover or had reached Mars ({@link #keepsRoverKey}). No counter or index of
  *       rovers exists, so there is nothing else to clear.</li>
+ *   <li><b>Satellites and relay dishes</b> ({@code SatelliteRegistry}, 2.24) — every satellite of the player is
+ *       removed, and their relay dishes lose their owner: the blocks stay, idle and free to claim. Survey counts are
+ *       world data and name nobody. Backup rewritten immediately.</li>
  * </ol>
  *
  * <p>The two API-facing stores added alongside the visit history — external oxygen contributions and
@@ -212,6 +217,12 @@ public final class NerospaceErasure {
             ledger.keepErasureKey(uuid, today());
             VillageCoreLedger.backupNow(server, ledger);
         }
+
+        // 11. Satellites and relay dishes (2.24): the rows go, a dish block stays and can be claimed again.
+        SatelliteRegistry satellites = SatelliteRegistry.get(server);
+        satellites.forgetPlayer(uuid);
+        SatelliteRegistry.backupNow(server, satellites);
+        SatelliteTicker.forgetPlayer(uuid);
 
         // The link module's in-memory event bookkeeping (never persisted).
         NerospaceLinkEvents.forgetPlayer(uuid);

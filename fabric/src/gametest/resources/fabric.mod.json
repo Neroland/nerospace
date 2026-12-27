@@ -3,13 +3,15 @@
   "id": "nerospace_gallery",
   "version": "0.0.0",
   "name": "Nerospace Gallery Capture (dev only)",
-  "description": "Dev-only client gametests: the Nerospace gallery capture and the Nero Mods Demo walkthrough. Lives in the Fabric 26.4.1 gametest source set and is never part of the release jar.",
+  "description": "Dev-only client gametests: the Nerospace gallery capture, the Nero Mods Demo walkthrough, the screen capture and the freight test. Lives in the Fabric 26.4.1 gametest source set and is never part of the release jar.",
   "license": "All Rights Reserved",
   "environment": "client",
   "entrypoints": {
     "fabric-client-gametest": [
       "za.co.neroland.nerospace.fabric.gametest.GalleryCaptureClientGameTest",
-      "za.co.neroland.nerospace.fabric.gametest.DemoWorldClientGameTest"
+      "za.co.neroland.nerospace.fabric.gametest.DemoWorldClientGameTest",
+      "za.co.neroland.nerospace.fabric.gametest.ScreenCaptureClientGameTest",
+      "za.co.neroland.nerospace.fabric.gametest.FreightClientGameTest"
     ]
   },
   "depends": {
