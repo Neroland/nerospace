@@ -17,6 +17,8 @@ import za.co.neroland.nerospace.satellite.SatelliteType;
 /** The schema v6 satellites rows: type, world, state and time left, and nothing about the owner or the place. */
 class SatelliteSnapshotTest {
 
+    // 1.20.2 can't name a dimension without a running game.
+    //? if >=1.20.3 {
     private static final UUID OWNER = new UUID(7, 9);
 
     private static SatelliteRecord over(String dim) {
@@ -54,4 +56,5 @@ class SatelliteSnapshotTest {
         assertTrue(Set.of("id", "type", "dimension", "planet", "world", "state", "ticks_remaining",
                 "minutes_remaining").containsAll(row.keySet()));
     }
+    //?}
 }

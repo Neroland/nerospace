@@ -10,10 +10,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
-//? if <1.20.3 {
-/*import net.minecraft.SharedConstants;
-import net.minecraft.server.Bootstrap;
-*///?}
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.Identifier;
@@ -35,13 +31,8 @@ import za.co.neroland.nerospace.route.freight.FreightRules.Berth;
  */
 class CargoPadFreightTest {
 
-    //? if <1.20.3 {
-    /*static {
-        SharedConstants.tryDetectVersion();
-        Bootstrap.bootStrap();
-    }
-    *///?}
-
+    // Older versions can't read an item stack's codec, which the hold needs, without a running game.
+    //? if >=26.1 {
     private static final ResourceKey<Level> HOME = dim("home");
     private static final ResourceKey<Level> MOON = dim("moon");
     private static final FreightPlace HERE = new FreightPlace(HOME, new BlockPos(0, 64, 0), 32);
@@ -174,4 +165,5 @@ class CargoPadFreightTest {
         public void setDown(PadRecord destination) {
         }
     }
+    //?}
 }
