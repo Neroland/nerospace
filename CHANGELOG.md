@@ -12,11 +12,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Changed
 
 - Block textures have new shading and are a little brighter. Every block keeps its own colours.
-- Most natural blocks (rock, ice, soil, sand, crystals, lichen, logs and vines), see-through glass and the alien
-  blocks look the same as before.
+- Alien Bricks, Cracked Alien Bricks, Alien Tile and the Alien Pillar are redrawn in more detail: raised bricks with lit
+  and shaded edges, real cracks and chipped corners, floor slabs with an engraved square, and a fluted pillar in the same
+  teal as the rest.
+- Most natural blocks (rock, ice, soil, sand, crystals, lichen, logs and vines), see-through glass, the Alien Lamp and the
+  Alien Crystal Block look the same as before.
 - The block pictures in the wiki show the new shading.
 - Requires Neroland Core 1.39.2.
 - For contributors: block textures are finished by `tools/neroland_style.py` (`--check`).
+- For contributors: the alien bricks, tile and pillar are drawn by `tools/gen_textures.py` (`--alien --force` repaints only
+  them), and `tools/render_blocks.py` now shows a 32x32 texture whole.
 - For contributors: the Run, Debug and Server tasks in the workspace now build the Neroland mods they need before the game
   starts, through `tools/launch.py`, and the Fabric jars Gradle asks for whichever loader you start. They also cover
   Minecraft 26.4.1.

@@ -147,7 +147,8 @@
   `save_block`, which finishes a texture once and marks it; `python3 -B tools/neroland_style.py --check` fails on an
   unfinished one. It keeps every pixel's hue and only changes the shading, with one fixed tone curve, so faces and on/off
   states still match. Natural blocks, `alien_*`, masks and see-through textures are left as drawn. Never run a hue change
-  over a block. After a texture change, redraw the wiki pictures with `tools/render_blocks.py --multiloader --only <ids>`
+  over a block. The alien bricks, cracked bricks, tile and pillar are 32x32 and drawn by `gen_alien_set` there
+  (`--alien --force` repaints only them). After a texture change, redraw the wiki pictures with `tools/render_blocks.py --multiloader --only <ids>`
   and `tools/gen_quarry_setup_gif.py`.
 - Creature entity models: `tools/model_sync.py --multiloader` keeps `art/blockbench/entity/<name>.bbmodel` ↔ Java
   `EntityModel.createBodyLayer()` in sync both ways (markers `// model_sync:begin`/`:end`; one cube per
