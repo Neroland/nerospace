@@ -7,8 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.25.0] - 2026-12-28
+
 ### Changed
 
+- Block textures have new shading and are a little brighter. Every block keeps its own colours.
+- Most natural blocks (rock, ice, soil, sand, crystals, lichen, logs and vines), see-through glass and the alien
+  blocks look the same as before.
+- The block pictures in the wiki show the new shading.
+- Requires Neroland Core 1.39.2.
+- For contributors: block textures are finished by `tools/neroland_style.py` (`--check`).
 - For contributors: the Run, Debug and Server tasks in the workspace now build the Neroland mods they need before the game
   starts, through `tools/launch.py`, and the Fabric jars Gradle asks for whichever loader you start. They also cover
   Minecraft 26.4.1.

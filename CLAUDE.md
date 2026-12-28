@@ -143,6 +143,12 @@
   `common/src/main/resources/assets/nerospace/textures/{block,item}/<id>.png`. Don't hand-paint textures
   pixel-by-pixel; let the generators own trivial model JSON. (Non-trivial models — solar housing, pipe
   glass, GUIs, per-node icon `*_item.json` — ARE hand-authored here.)
+- **Block textures go through `tools/neroland_style.py`** (2.25.0, Core pin 1.39.2): a generator writes them with
+  `save_block`, which finishes a texture once and marks it; `python3 -B tools/neroland_style.py --check` fails on an
+  unfinished one. It keeps every pixel's hue and only changes the shading, with one fixed tone curve, so faces and on/off
+  states still match. Natural blocks, `alien_*`, masks and see-through textures are left as drawn. Never run a hue change
+  over a block. After a texture change, redraw the wiki pictures with `tools/render_blocks.py --multiloader --only <ids>`
+  and `tools/gen_quarry_setup_gif.py`.
 - Creature entity models: `tools/model_sync.py --multiloader` keeps `art/blockbench/entity/<name>.bbmodel` ↔ Java
   `EntityModel.createBodyLayer()` in sync both ways (markers `// model_sync:begin`/`:end`; one cube per
   bone, `bb_y = 24 - java_y`; `./gradlew syncModels`). Edit either side and build to converge.

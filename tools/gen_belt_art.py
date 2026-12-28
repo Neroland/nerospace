@@ -60,6 +60,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import gen_gui_hull as hull  # noqa: E402
 import gen_solar_art as sol  # noqa: E402
 import gen_suit_art as suit  # noqa: E402
+from neroland_style import save_block  # noqa: E402
 from gen_solar_art import (CLEAR, Noise3, clamp, mix, new_img, pick, rgba, seed_for, shade, spread,  # noqa: E402
                            stone_body, tile_noise, voronoi)
 
@@ -2034,7 +2035,10 @@ def save(make, path, force, optimize=False):
         print("  keep   %s (exists; --force to overwrite)" % rel(path))
         return False
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    make().save(path, optimize=optimize)
+    if os.path.basename(os.path.dirname(path)) == "block":
+        save_block(make(), path, "nerospace")  # the Neroland block style, applied once and marked
+    else:
+        make().save(path, optimize=optimize)
     print("  wrote  %s" % rel(path))
     return True
 

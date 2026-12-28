@@ -39,6 +39,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 REPO_ROOT = os.path.dirname(HERE)
 sys.path.insert(0, HERE)
 import gen_gui_hull as hull  # noqa: E402  (the shared GUI hull painter and its colour tokens)
+from neroland_style import save_block  # noqa: E402
 
 ASSETS = os.path.join(REPO_ROOT, "common", "src", "main", "resources", "assets", "nerospace")
 BLOCKBENCH = os.path.join(REPO_ROOT, "art", "blockbench", "block")
@@ -1160,7 +1161,10 @@ def save(img, path, force):
         print("  keep   %s (exists; --force to overwrite)" % os.path.relpath(path, REPO_ROOT))
         return False
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    img.save(path, optimize=False)
+    if os.path.basename(os.path.dirname(path)) == "block":
+        save_block(img, path, "nerospace")  # the Neroland block style, applied once and marked
+    else:
+        img.save(path, optimize=False)
     print("  wrote  %s" % os.path.relpath(path, REPO_ROOT))
     return True
 

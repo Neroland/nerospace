@@ -47,6 +47,9 @@ except ModuleNotFoundError:  # mirrors gen_textures: committed art, Pillow optio
     print("gen_planet_textures: Pillow not installed; skipping (pip install pillow).")
     sys.exit(0)
 
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from neroland_style import save_block  # noqa: E402
+
 S = 16
 CLEAR = (0, 0, 0, 0)
 
@@ -1576,7 +1579,10 @@ def _save_png(img, path, force):
         print("skip (exists)", path)
         return False
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    img.save(path)
+    if os.path.basename(os.path.dirname(path)) == "block":
+        save_block(img, path, "nerospace")  # the Neroland block style, applied once and marked
+    else:
+        img.save(path)
     print("wrote", path)
     return True
 

@@ -13,10 +13,11 @@ or Java change). Kinds:
             a scan line sweeps, the status LED blinks. Only the screen interior is repainted; the
             bezel art is kept.
 
-Frame 0 of PULSE is the untouched original (idempotent, resting look unchanged). FUEL/GRAPH are
-fully generated each run.
+Frame 0 of PULSE is the untouched original (resting look unchanged). Every strip is written in the Neroland
+block style (tools/neroland_style.py). A strip that is already animated and finished is kept, unless --force.
+--force draws from the finished frame 0, so the lit frames come out a little different from the shipped ones.
 
-Usage: python tools/gen_animations.py --multiloader
+Usage: python tools/gen_animations.py --multiloader [--force]
 Deps: Pillow
 """
 import colorsys, json, math, os, sys
@@ -24,6 +25,7 @@ from PIL import Image
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nerospace_target import resolve  # noqa: E402
+from neroland_style import MARK, VERSION, is_finished, save_block  # noqa: E402
 
 def BLOCK(): return resolve("common/src/main/resources/assets/nerospace/textures/block")
 
@@ -54,6 +56,22 @@ def write_mcmeta(path, frametime, interpolate=False):
         anim["interpolate"] = True
     with open(path + ".mcmeta", "w", encoding="utf-8") as fh:
         json.dump({"animation": anim}, fh, indent=2); fh.write("\n")
+
+
+def keep(path, frames):
+    """True when the strip is already animated and carries the finished block style. Its own finished pixels are not
+    the art it was drawn from, so it is only drawn again with --force."""
+    if "--force" in sys.argv or not os.path.exists(path):
+        return False
+    with Image.open(path) as im:
+        return is_finished(im) and im.height == im.width * frames
+
+
+def save_strip(strip, path, finished):
+    """Writes a strip in the Neroland block style. One drawn from a finished texture has the style already."""
+    if finished:
+        strip.info[MARK] = VERSION
+    save_block(strip, path)
 
 
 # ---------------------------------------------------------------- FUEL
@@ -172,15 +190,23 @@ def pulse_strip(base, frames, amp, hue):
 def main():
     B = BLOCK(); made = []
     # fuel
-    dark, light, hi = fuel_palette(os.path.join(B, "rocket_fuel.png"))
-    fuel_strip(dark, light, hi, 16, bands=1.0).save(os.path.join(B, "rocket_fuel_still.png"))
+    source = os.path.join(B, "rocket_fuel.png")
+    dark, light, hi = fuel_palette(source)
+    with Image.open(source) as im:
+        finished = is_finished(im)
+    for name, bands in (("rocket_fuel_still", 1.0), ("rocket_fuel_flow", 2.0)):
+        p = os.path.join(B, name + ".png")
+        if not keep(p, 16):
+            save_strip(fuel_strip(dark, light, hi, 16, bands=bands), p, finished)
     write_mcmeta(os.path.join(B, "rocket_fuel_still.png"), 4, interpolate=True)
-    fuel_strip(dark, light, hi, 16, bands=2.0).save(os.path.join(B, "rocket_fuel_flow.png"))
     write_mcmeta(os.path.join(B, "rocket_fuel_flow.png"), 2, interpolate=True)
     made += ["rocket_fuel_still (scroll 16f @4)", "rocket_fuel_flow (scroll 16f @2)"]
     # monitor
     mp = os.path.join(B, "terraform_monitor_front.png")
-    monitor_strip(Image.open(mp).convert("RGBA")).save(mp)
+    if not keep(mp, 24):
+        with Image.open(mp) as im:
+            finished, base = is_finished(im), im.convert("RGBA")
+        save_strip(monitor_strip(base), mp, finished)
     write_mcmeta(mp, 3)
     made.append("terraform_monitor_front (graph 24f @3)")
     # pulse machines
@@ -188,8 +214,11 @@ def main():
         p = os.path.join(B, name + ".png")
         if not os.path.exists(p):
             print("  miss", name); continue
-        base = Image.open(p).convert("RGBA"); base = base.crop((0, 0, base.width, base.width))
-        pulse_strip(base, frames, amp, hue).save(p)
+        if not keep(p, frames):
+            with Image.open(p) as im:
+                finished, base = is_finished(im), im.convert("RGBA")
+            base = base.crop((0, 0, base.width, base.width))
+            save_strip(pulse_strip(base, frames, amp, hue), p, finished)
         write_mcmeta(p, ft)
         made.append(f"{name} (pulse {frames}f)")
     print(f"animated {len(made)} textures:")

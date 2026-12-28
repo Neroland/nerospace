@@ -24,6 +24,7 @@ except ModuleNotFoundError:
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nerospace_target import src_base, target_label
+from neroland_style import save_block
 
 # Target the root mod by default, or multiloader/common with --multiloader (NEROSPACE_TARGET=multiloader).
 ROOT = src_base()
@@ -152,7 +153,10 @@ def save(img, path):
     if os.path.exists(path) and "--force" not in sys.argv:
         print("skip (exists)", os.path.relpath(path, ROOT))
         return
-    img.save(path)
+    if os.path.dirname(path) == BLOCK_DIR:
+        save_block(img, path)  # the Neroland block style, applied once and marked
+    else:
+        img.save(path)
     print("wrote", os.path.relpath(path, ROOT))
 
 
@@ -1666,7 +1670,7 @@ def gen_rocket_fuel_fluid():
                         px[x, oy + y] = _mix(FUEL_D, FUEL, t * 0.85)
                 for (cx, cy) in [(4, 3), (11, 7), (6, 12), (13, 13)]:
                     px[(cx + shift) % S, oy + cy] = FUEL_HI
-            img.save(path)
+            save_block(img, path)
             print("wrote", os.path.relpath(path, ROOT))
         meta = path + ".mcmeta"
         if not os.path.exists(meta) or "--force" in sys.argv:
