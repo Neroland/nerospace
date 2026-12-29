@@ -4,14 +4,24 @@
   "size": 8,
   "targets": [
     {
-      "state": "nerolandcore:cindrite_ore",
+      "state": {
+        "id": "nerolandcore:cindrite_ore",
+        "properties": {
+          "host": "stone"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:tag_match",
         "tag": "minecraft:stone_ore_replaceables"
       }
     },
     {
-      "state": "nerolandcore:cindrite_ore",
+      "state": {
+        "id": "nerolandcore:cindrite_ore",
+        "properties": {
+          "host": "deepslate"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:tag_match",
         "tag": "minecraft:deepslate_ore_replaceables"

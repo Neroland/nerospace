@@ -160,10 +160,13 @@ def render(elements, textures, frame, yaw, bright, fit):
         src = framelist[frame % len(framelist)]
         O3, U3, V3, uv = face_geom(fname, f, t)
         u0, v0, u1, v1 = uv
-        crop = src.crop((int(round(u0)), int(round(v0)), int(round(u1)), int(round(v1))))
+        k = src.width / 16.0  # UVs are in 16ths of the texture, so a 32x32 texture shows whole
+        crop = src.crop((int(round(u0 * k)), int(round(v0 * k)), int(round(u1 * k)), int(round(v1 * k))))
         if crop.width == 0 or crop.height == 0:
             continue
-        face_img = crop.resize((crop.width * TEXEL, crop.height * TEXEL), Image.NEAREST)
+        fw = max(1, int(round(crop.width / k))) * TEXEL
+        fh = max(1, int(round(crop.height / k))) * TEXEL
+        face_img = crop.resize((fw, fh), Image.NEAREST)
         face_img = shade(face_img, SHADE.get(fname, 0.8), bright)
         def scr(p):
             x, y, _ = project(p, yaw); return (x * sc + ox, y * sc + oy)

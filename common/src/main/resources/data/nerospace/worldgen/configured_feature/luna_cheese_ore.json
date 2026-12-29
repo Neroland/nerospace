@@ -6,7 +6,10 @@
     "targets": [
       {
         "state": {
-          "Name": "nerolandcore:cheese_ore"
+          "Name": "nerolandcore:cheese_ore",
+          "Properties": {
+            "host": "regolith"
+          }
         },
         "target": {
           "predicate_type": "minecraft:block_match",
@@ -15,7 +18,10 @@
       },
       {
         "state": {
-          "Name": "nerolandcore:cheese_ore"
+          "Name": "nerolandcore:cheese_ore",
+          "Properties": {
+            "host": "anorthosite"
+          }
         },
         "target": {
           "predicate_type": "minecraft:block_match",

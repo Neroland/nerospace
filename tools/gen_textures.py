@@ -24,6 +24,7 @@ except ModuleNotFoundError:
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from nerospace_target import src_base, target_label
+from neroland_style import save_block
 
 # Target the root mod by default, or multiloader/common with --multiloader (NEROSPACE_TARGET=multiloader).
 ROOT = src_base()
@@ -152,7 +153,10 @@ def save(img, path):
     if os.path.exists(path) and "--force" not in sys.argv:
         print("skip (exists)", os.path.relpath(path, ROOT))
         return
-    img.save(path)
+    if os.path.dirname(path) == BLOCK_DIR:
+        save_block(img, path)  # the Neroland block style, applied once and marked
+    else:
+        img.save(path)
     print("wrote", os.path.relpath(path, ROOT))
 
 
@@ -1666,7 +1670,7 @@ def gen_rocket_fuel_fluid():
                         px[x, oy + y] = _mix(FUEL_D, FUEL, t * 0.85)
                 for (cx, cy) in [(4, 3), (11, 7), (6, 12), (13, 13)]:
                     px[(cx + shift) % S, oy + cy] = FUEL_HI
-            img.save(path)
+            save_block(img, path)
             print("wrote", os.path.relpath(path, ROOT))
         meta = path + ".mcmeta"
         if not os.path.exists(meta) or "--force" in sys.argv:
@@ -3204,7 +3208,164 @@ def gen_advanced_pipe_filter():
     save(img, dst)
 
 
+# ---------------------------------------------------------------------------------------------
+# Alien decoration set (2.25.0): Alien Bricks, Cracked Alien Bricks, Alien Tile, Alien Pillar.
+# 32x32, one shared teal ramp so the four read as one family. Every edge wraps, so walls tile
+# without seams. tools/neroland_style.py leaves `alien_*` as drawn, so what is painted here is
+# what ships. `--alien --force` repaints only these four.
+# ---------------------------------------------------------------------------------------------
+ALIEN_RAMP = [(22, 38, 36), (36, 66, 60), (52, 96, 84), (70, 128, 108),
+              (92, 160, 132), (124, 192, 158), (170, 224, 192), (214, 246, 226)]
+ALIEN_MORTAR = (26, 34, 36)
+ALIEN_VOID = (10, 18, 18)   # the inside of a crack: darker than mortar, so it reads apart from a joint
+ALIEN_S = 32
+
+
+def _alien_tone(t):
+    return ALIEN_RAMP[max(0, min(7, t))] + (255,)
+
+
+def _alien_slab(px, x0, y0, w, h, tone, rnd, marks=2):
+    """A bevelled slab: lit top and left edge, shaded bottom and right edge, a few soft wear marks."""
+    S = ALIEN_S
+    for y in range(h):
+        for x in range(w):
+            t = tone
+            if y == 0 or x == 0:
+                t = tone + 2
+            elif y == h - 1 or x == w - 1:
+                t = tone - 2
+            elif y == 1 and x < w - 2:
+                t = tone + 1
+            elif y == h - 2 and x > 1:
+                t = tone - 1
+            px[(x0 + x) % S, (y0 + y) % S] = _alien_tone(t)
+    for _ in range(marks):
+        x = rnd.randrange(2, w - 4)
+        y = rnd.randrange(2, h - 2)
+        dt = rnd.choice((-1, 1))
+        for i in range(2):
+            px[(x0 + x + i) % S, (y0 + y) % S] = _alien_tone(tone + dt)
+
+
+def _alien_bricks_img():
+    rnd = random.Random(7101)
+    img = Image.new("RGBA", (ALIEN_S, ALIEN_S), ALIEN_MORTAR + (255,))
+    px = img.load()
+    for row in range(4):
+        off = 0 if row % 2 == 0 else 8
+        for col in range(2):
+            _alien_slab(px, off + col * 16, row * 8, 15, 7, rnd.choice((3, 4, 4, 3, 4)), rnd)
+    return img
+
+
+def _alien_crack(px, path, wide):
+    """A crack along `path`: a dark core (two pixels where `wide`), a shadow on its left, a lit lip on its right."""
+    S = ALIEN_S
+    mortar = ALIEN_MORTAR + (255,)
+    void = ALIEN_VOID + (255,)
+    core = set()
+    for i, (x, y) in enumerate(path):
+        core.add((x % S, y % S))
+        if wide[i]:
+            core.add(((x + 1) % S, y % S))
+    for (x, y) in core:
+        px[x, y] = void
+    for (x, y) in sorted(core):
+        left = ((x - 1) % S, y)
+        right = ((x + 1) % S, y)
+        if left not in core and px[left] not in (mortar, void):
+            px[left] = _alien_tone(1)
+        if right not in core and px[right] not in (mortar, void):
+            px[right] = _alien_tone(6)
+
+
+def _alien_cracked_img():
+    img = _alien_bricks_img()   # the same courses as Alien Bricks, so the two mix in one wall
+    px = img.load()
+    rnd = random.Random(7102)
+    S = ALIEN_S
+    # Three long cracks, each running through two or three courses, plus a short branch.
+    for (x, y, length) in ((5, 30, 21), (21, 9, 19), (13, 20, 13)):
+        path, wide = [], []
+        for i in range(length):
+            path.append((x, y))
+            wide.append(length // 4 <= i < length - length // 4)
+            y += 1
+            x += rnd.choice((-1, 0, 0, 1))
+        _alien_crack(px, path, wide)
+        bx, by = path[length // 2]
+        side = rnd.choice((-1, 1))
+        branch = [(bx + side * (k + 1), by - (k + 1) // 2) for k in range(5)]
+        _alien_crack(px, branch, [False] * len(branch))
+    # Chipped corners: a small dark bite out of a brick, deepest at the corner.
+    for (x, y, sx, sy) in ((30, 0, -1, 1), (0, 14, 1, -1), (16, 16, 1, 1), (22, 30, -1, -1)):
+        for (dx, dy, t) in ((0, 0, -1), (1, 0, 0), (0, 1, 0), (2, 0, 1), (1, 1, 1), (0, 2, 1), (3, 0, 1)):
+            cx, cy = (x + sx * dx) % S, (y + sy * dy) % S
+            px[cx, cy] = ALIEN_VOID + (255,) if t < 0 else _alien_tone(t)
+    return img
+
+
+def _alien_tile_img():
+    rnd = random.Random(7103)
+    img = Image.new("RGBA", (ALIEN_S, ALIEN_S), ALIEN_MORTAR + (255,))
+    px = img.load()
+    for i, (x0, y0) in enumerate(((0, 0), (16, 0), (0, 16), (16, 16))):
+        _alien_slab(px, x0, y0, 15, 15, (3, 4, 4, 3)[i], rnd)
+        for k in range(4, 11):   # an engraved square with a lit inner lip
+            for (x, y) in ((k, 4), (k, 10), (4, k), (10, k)):
+                px[x0 + x, y0 + y] = _alien_tone(1)
+            if 4 < k < 10:
+                px[x0 + k, y0 + 5] = _alien_tone(5)
+                px[x0 + 5, y0 + k] = _alien_tone(5)
+        px[x0 + 7, y0 + 7] = _alien_tone(7)   # the bright stud in the middle
+        px[x0 + 8, y0 + 7] = _alien_tone(6)
+        px[x0 + 7, y0 + 8] = _alien_tone(6)
+        px[x0 + 8, y0 + 8] = _alien_tone(5)
+    return img
+
+
+def _alien_pillar_img():
+    rnd = random.Random(7104)
+    img = Image.new("RGBA", (ALIEN_S, ALIEN_S), ALIEN_MORTAR + (255,))
+    px = img.load()
+    S = ALIEN_S
+    flute = (1, 6, 5, 4, 4, 3, 2, 1)   # across one 8 px flute: groove, lit ridge, falling away to the next groove
+    for y in range(5, 27):
+        for x in range(S):
+            px[x, y] = _alien_tone(flute[x % 8])
+    for (x, y) in ((1, 5), (9, 5), (17, 5), (25, 5)):   # the cap's shadow falls on the top of each ridge
+        for k in range(6):
+            px[x + k, y] = _alien_tone(flute[(x + k) % 8] - 2)
+    for _ in range(6):   # soft wear on the ridges
+        x = rnd.randrange(4) * 8 + rnd.randrange(2, 5)
+        y = rnd.randrange(8, 24)
+        for k in range(2):
+            px[x, y + k] = _alien_tone(flute[x % 8] - 1)
+    for y0 in (0, 28):   # cap and base: one bevelled band right round, a joint between band and shaft
+        for x in range(S):
+            px[x, y0] = _alien_tone(6)
+            px[x, y0 + 1] = _alien_tone(5)
+            px[x, y0 + 2] = _alien_tone(4)
+            px[x, y0 + 3] = _alien_tone(2)
+    for x in range(S):
+        px[x, 4] = ALIEN_MORTAR + (255,)
+        px[x, 27] = ALIEN_MORTAR + (255,)
+    return img
+
+
+def gen_alien_set():
+    _save_block(_alien_bricks_img(), "alien_bricks")
+    _save_block(_alien_cracked_img(), "cracked_alien_bricks")
+    _save_block(_alien_tile_img(), "alien_tile")
+    _save_block(_alien_pillar_img(), "alien_pillar")
+
+
 if __name__ == "__main__":
+    if "--alien" in sys.argv:
+        # Only the alien decoration set (with --force: repaint just those).
+        gen_alien_set()
+        sys.exit(0)
     if "--tunnel-bore" in sys.argv:
         # Only the Tunnel Bore housing textures (with --force: repaint just those).
         gen_tunnel_bores()
@@ -3331,6 +3492,8 @@ if __name__ == "__main__":
     gen_meteor_tracker()
     gen_meteor_caller()
     gen_falling_meteor_entity()
+    # Alien decoration set (bricks, cracked bricks, tile, pillar).
+    gen_alien_set()
     # Planets & stations rework (2.0.0): the per-planet texture families + id table live in
     # tools/gen_planet_textures.py. Gated (ENABLED / --planets) until the ids are registered;
     # until then this call writes nothing. Additive-only like everything above.

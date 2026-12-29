@@ -6,7 +6,10 @@
     "targets": [
       {
         "state": {
-          "Name": "nerolandcore:nerosium_ore"
+          "Name": "nerolandcore:nerosium_ore",
+          "Properties": {
+            "host": "stone"
+          }
         },
         "target": {
           "predicate_type": "minecraft:tag_match",

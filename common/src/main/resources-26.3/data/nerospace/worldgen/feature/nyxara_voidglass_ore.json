@@ -4,28 +4,48 @@
   "size": 6,
   "targets": [
     {
-      "state": "nerolandcore:voidglass_ore",
+      "state": {
+        "id": "nerolandcore:voidglass_ore",
+        "properties": {
+          "host": "nyx_stone"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:nyx_stone"
       }
     },
     {
-      "state": "nerolandcore:voidglass_ore",
+      "state": {
+        "id": "nerolandcore:voidglass_ore",
+        "properties": {
+          "host": "blackstone"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "minecraft:blackstone"
       }
     },
     {
-      "state": "nerolandcore:voidglass_ore",
+      "state": {
+        "id": "nerolandcore:voidglass_ore",
+        "properties": {
+          "host": "stone"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:tag_match",
         "tag": "minecraft:stone_ore_replaceables"
       }
     },
     {
-      "state": "nerolandcore:voidglass_ore",
+      "state": {
+        "id": "nerolandcore:voidglass_ore",
+        "properties": {
+          "host": "deepslate"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:tag_match",
         "tag": "minecraft:deepslate_ore_replaceables"

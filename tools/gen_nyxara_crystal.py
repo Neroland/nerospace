@@ -32,6 +32,7 @@ import math
 import os
 import random
 import sys
+import tempfile
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
@@ -41,6 +42,7 @@ except ModuleNotFoundError:
     print("gen_nyxara_crystal: Pillow not installed; skipping (pip install pillow).")
     sys.exit(0)
 
+from neroland_style import save_block
 from gen_planet_textures import (S, CLEAR, hexc, mix, shade, seed_of, new_img, strip_of, mcmeta,
                                  _smooth_field, crystal_cluster)
 
@@ -615,6 +617,20 @@ def _png_bytes(img):
     return buf.getvalue()
 
 
+def _block_png_bytes(img, name):
+    """The bytes of a block texture in the Neroland block style, as save_block writes them."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, name + ".png")
+        save_block(img, path, "nerospace")
+        with open(path, "rb") as fh:
+            return fh.read()
+
+
+def _texture_bytes(img, rel):
+    kind, fname = rel.split("/", 1)
+    return _block_png_bytes(img, fname[:-len(".png")]) if kind == "block" else _png_bytes(img)
+
+
 def _mcmeta_text(meta):
     return json.dumps(meta, indent=2) + "\n"
 
@@ -626,10 +642,10 @@ def expected_files():
         for rel, art in outputs.items():
             if isinstance(art, tuple):
                 strip, meta, _still = art
-                out[rel] = _png_bytes(strip)
+                out[rel] = _texture_bytes(strip, rel)
                 out[rel + ".mcmeta"] = _mcmeta_text(meta).encode("utf-8")
             else:
-                out[rel] = _png_bytes(art)
+                out[rel] = _texture_bytes(art, rel)
     return out
 
 

@@ -56,6 +56,9 @@ except ModuleNotFoundError:
     sys.exit(0)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from neroland_style import save_block  # noqa: E402
+
 REPO_ROOT = os.path.dirname(HERE)
 ASSETS = os.path.join(REPO_ROOT, "common", "src", "main", "resources", "assets", "nerospace")
 CORE_DEFAULT = os.path.join(os.path.dirname(REPO_ROOT), "neroland-core", "common", "src", "main", "resources",
@@ -2071,12 +2074,15 @@ def rel(path):
         return path
 
 
-def save(make, path, force, optimize=False):
+def save(make, path, force, optimize=False, namespace="nerospace"):
     if os.path.exists(path) and not force:
         print("  keep   %s (exists; --force to overwrite)" % rel(path))
         return False
     os.makedirs(os.path.dirname(path), exist_ok=True)
-    make().save(path, optimize=optimize)
+    if os.path.basename(os.path.dirname(path)) == "block":
+        save_block(make(), path, namespace)  # the Neroland block style, applied once and marked
+    else:
+        make().save(path, optimize=optimize)
     print("  wrote  %s" % rel(path))
     return True
 
@@ -2127,7 +2133,7 @@ def main(argv=None):
         else:
             print("gen_solar_art: Neroland Core textures")
             for name, make in CORE.items():
-                save(make, os.path.join(core, *name.split("/")), force)
+                save(make, os.path.join(core, *name.split("/")), force, namespace="nerolandcore")
     return 0
 
 

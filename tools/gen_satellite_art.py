@@ -40,6 +40,7 @@ import math
 import os
 import random
 import sys
+import tempfile
 
 try:
     from PIL import Image
@@ -48,6 +49,9 @@ except ModuleNotFoundError:
     sys.exit(0)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
+sys.path.insert(0, HERE)
+from neroland_style import is_finished, save_block  # noqa: E402
+
 REPO_ROOT = os.path.dirname(HERE)
 ASSETS = os.path.join(REPO_ROOT, "common", "src", "main", "resources", "assets", "nerospace")
 S = 16
@@ -1179,6 +1183,27 @@ def png_bytes(img):
     return buf.getvalue()
 
 
+def block_png_bytes(img, name):
+    """The bytes of a block texture in the Neroland block style, as save_block writes them."""
+    with tempfile.TemporaryDirectory() as tmp:
+        path = os.path.join(tmp, name + ".png")
+        save_block(img, path, "nerospace")
+        with open(path, "rb") as fh:
+            return fh.read()
+
+
+def same_file(rel, have, data):
+    """True when the file on disk is what would be written. A PNG is compared by its pixels and its style mark,
+    because its bytes also depend on the zlib build."""
+    if have is None or have == data:
+        return have is not None
+    if not rel.endswith(".png"):
+        return False
+    with Image.open(io.BytesIO(have)) as a, Image.open(io.BytesIO(data)) as b:
+        return (is_finished(a) == is_finished(b) and a.size == b.size
+                and a.convert("RGBA").tobytes() == b.convert("RGBA").tobytes())
+
+
 def json_bytes(doc):
     return (json.dumps(doc, indent=2) + "\n").encode("utf-8")
 
@@ -1187,7 +1212,7 @@ def outputs():
     """Every file this script owns: path relative to the assets folder -> a function returning its bytes."""
     out = {}
     for name, make in BLOCK_TEX.items():
-        out["textures/block/%s.png" % name] = lambda make=make: png_bytes(make())
+        out["textures/block/%s.png" % name] = lambda make=make, name=name: block_png_bytes(make(), name)
     for name, make in BLOCK_META.items():
         out["textures/block/%s.png.mcmeta" % name] = lambda make=make: json_bytes(make())
     for name, make in ITEM_TEX.items():
@@ -1401,12 +1426,12 @@ def main(argv=None):
             with open(path, "rb") as f:
                 have = f.read()
         if args.check:
-            if have != data:
+            if not same_file(rel, have, data):
                 drift += 1
                 print("  %s  %s" % ("missing" if have is None else "differs", rel))
             continue
         if have is not None and not args.force:
-            if have != data:
+            if not same_file(rel, have, data):
                 print("  keep   %s (differs; --force to overwrite)" % rel)
             continue
         os.makedirs(os.path.dirname(path), exist_ok=True)

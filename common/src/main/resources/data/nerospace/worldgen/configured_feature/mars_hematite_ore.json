@@ -6,7 +6,10 @@
     "targets": [
       {
         "state": {
-          "Name": "nerolandcore:hematite_ore"
+          "Name": "nerolandcore:hematite_ore",
+          "Properties": {
+            "host": "stone"
+          }
         },
         "target": {
           "predicate_type": "minecraft:tag_match",
@@ -15,7 +18,10 @@
       },
       {
         "state": {
-          "Name": "nerolandcore:hematite_ore"
+          "Name": "nerolandcore:hematite_ore",
+          "Properties": {
+            "host": "deepslate"
+          }
         },
         "target": {
           "predicate_type": "minecraft:tag_match",
@@ -24,7 +30,10 @@
       },
       {
         "state": {
-          "Name": "nerolandcore:hematite_ore"
+          "Name": "nerolandcore:hematite_ore",
+          "Properties": {
+            "host": "martian_sandstone"
+          }
         },
         "target": {
           "predicate_type": "minecraft:block_match",
@@ -33,7 +42,10 @@
       },
       {
         "state": {
-          "Name": "nerolandcore:hematite_ore"
+          "Name": "nerolandcore:hematite_ore",
+          "Properties": {
+            "host": "red_regolith"
+          }
         },
         "target": {
           "predicate_type": "minecraft:block_match",

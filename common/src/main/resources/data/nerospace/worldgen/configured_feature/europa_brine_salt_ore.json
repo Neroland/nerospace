@@ -6,7 +6,10 @@
     "targets": [
       {
         "state": {
-          "Name": "nerolandcore:brine_salt_ore"
+          "Name": "nerolandcore:brine_salt_ore",
+          "Properties": {
+            "host": "shell_ice"
+          }
         },
         "target": {
           "predicate_type": "minecraft:block_match",

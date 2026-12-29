@@ -4,7 +4,12 @@
   "size": 8,
   "targets": [
     {
-      "state": "nerolandcore:brine_salt_ore",
+      "state": {
+        "id": "nerolandcore:brine_salt_ore",
+        "properties": {
+          "host": "shell_ice"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:shell_ice"

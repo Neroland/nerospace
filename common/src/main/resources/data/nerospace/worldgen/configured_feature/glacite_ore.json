@@ -6,7 +6,10 @@
     "targets": [
       {
         "state": {
-          "Name": "nerolandcore:glacite_ore"
+          "Name": "nerolandcore:glacite_ore",
+          "Properties": {
+            "host": "stone"
+          }
         },
         "target": {
           "predicate_type": "minecraft:tag_match",
@@ -15,7 +18,10 @@
       },
       {
         "state": {
-          "Name": "nerolandcore:glacite_ore"
+          "Name": "nerolandcore:glacite_ore",
+          "Properties": {
+            "host": "deepslate"
+          }
         },
         "target": {
           "predicate_type": "minecraft:tag_match",

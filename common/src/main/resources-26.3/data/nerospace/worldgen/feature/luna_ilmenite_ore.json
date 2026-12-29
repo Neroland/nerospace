@@ -4,21 +4,36 @@
   "size": 8,
   "targets": [
     {
-      "state": "nerolandcore:ilmenite_ore",
+      "state": {
+        "id": "nerolandcore:ilmenite_ore",
+        "properties": {
+          "host": "lunar_basalt"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:lunar_basalt"
       }
     },
     {
-      "state": "nerolandcore:ilmenite_ore",
+      "state": {
+        "id": "nerolandcore:ilmenite_ore",
+        "properties": {
+          "host": "anorthosite"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:anorthosite"
       }
     },
     {
-      "state": "nerolandcore:ilmenite_ore",
+      "state": {
+        "id": "nerolandcore:ilmenite_ore",
+        "properties": {
+          "host": "regolith"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:regolith"
