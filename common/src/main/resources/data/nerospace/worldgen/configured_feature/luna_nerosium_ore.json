@@ -6,7 +6,10 @@
     "targets": [
       {
         "state": {
-          "Name": "nerolandcore:nerosium_ore"
+          "Name": "nerolandcore:nerosium_ore",
+          "Properties": {
+            "host": "lunar_basalt"
+          }
         },
         "target": {
           "predicate_type": "minecraft:block_match",
@@ -15,7 +18,10 @@
       },
       {
         "state": {
-          "Name": "nerolandcore:nerosium_ore"
+          "Name": "nerolandcore:nerosium_ore",
+          "Properties": {
+            "host": "anorthosite"
+          }
         },
         "target": {
           "predicate_type": "minecraft:block_match",

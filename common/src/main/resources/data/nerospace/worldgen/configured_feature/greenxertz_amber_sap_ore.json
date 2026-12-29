@@ -6,7 +6,10 @@
     "targets": [
       {
         "state": {
-          "Name": "nerolandcore:amber_sap_ore"
+          "Name": "nerolandcore:amber_sap_ore",
+          "Properties": {
+            "host": "stone"
+          }
         },
         "target": {
           "predicate_type": "minecraft:tag_match",
@@ -15,7 +18,10 @@
       },
       {
         "state": {
-          "Name": "nerolandcore:amber_sap_ore"
+          "Name": "nerolandcore:amber_sap_ore",
+          "Properties": {
+            "host": "deepslate"
+          }
         },
         "target": {
           "predicate_type": "minecraft:tag_match",

@@ -4,14 +4,24 @@
   "size": 6,
   "targets": [
     {
-      "state": "nerolandcore:brine_salt_ore",
+      "state": {
+        "id": "nerolandcore:brine_salt_ore",
+        "properties": {
+          "host": "europa_ice"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:europa_ice"
       }
     },
     {
-      "state": "nerolandcore:brine_salt_ore",
+      "state": {
+        "id": "nerolandcore:brine_salt_ore",
+        "properties": {
+          "host": "lineae_salt"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:lineae_salt"

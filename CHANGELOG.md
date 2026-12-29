@@ -18,7 +18,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - Most natural blocks (rock, ice, soil, sand, crystals, lichen, logs and vines), see-through glass, the Alien Lamp and the
   Alien Crystal Block look the same as before.
 - The block pictures in the wiki show the new shading.
-- Requires Neroland Core 1.39.2.
+- Ores match the rock they are in. Nerosteel deep down shows deepslate, Nerosium on the Moon shows anorthosite or lunar
+  basalt, Hematite in martian sandstone shows its layers, and so on for every ore that generates in more than one rock.
+  This needs newly generated chunks: ores that are already in your world keep the look they had, and so do ores you place.
+- Requires Neroland Core 1.40.0.
 - For contributors: block textures are finished by `tools/neroland_style.py` (`--check`).
 - For contributors: the alien bricks, tile and pillar are drawn by `tools/gen_textures.py` (`--alien --force` repaints only
   them), and `tools/render_blocks.py` now shows a 32x32 texture whole.

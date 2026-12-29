@@ -4,14 +4,24 @@
   "size": 4,
   "targets": [
     {
-      "state": "nerolandcore:cheese_ore",
+      "state": {
+        "id": "nerolandcore:cheese_ore",
+        "properties": {
+          "host": "regolith"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:regolith"
       }
     },
     {
-      "state": "nerolandcore:cheese_ore",
+      "state": {
+        "id": "nerolandcore:cheese_ore",
+        "properties": {
+          "host": "anorthosite"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:anorthosite"

@@ -4,7 +4,12 @@
   "size": 9,
   "targets": [
     {
-      "state": "nerolandcore:nerosium_ore",
+      "state": {
+        "id": "nerolandcore:nerosium_ore",
+        "properties": {
+          "host": "stone"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:tag_match",
         "tag": "minecraft:stone_ore_replaceables"

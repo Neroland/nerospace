@@ -4,14 +4,24 @@
   "size": 9,
   "targets": [
     {
-      "state": "nerolandcore:nerosium_ore",
+      "state": {
+        "id": "nerolandcore:nerosium_ore",
+        "properties": {
+          "host": "lunar_basalt"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:lunar_basalt"
       }
     },
     {
-      "state": "nerolandcore:nerosium_ore",
+      "state": {
+        "id": "nerolandcore:nerosium_ore",
+        "properties": {
+          "host": "anorthosite"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:block_match",
         "block": "nerospace:anorthosite"

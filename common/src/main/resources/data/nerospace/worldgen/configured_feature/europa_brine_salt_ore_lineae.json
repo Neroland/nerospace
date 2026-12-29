@@ -6,7 +6,10 @@
     "targets": [
       {
         "state": {
-          "Name": "nerolandcore:brine_salt_ore"
+          "Name": "nerolandcore:brine_salt_ore",
+          "Properties": {
+            "host": "europa_ice"
+          }
         },
         "target": {
           "predicate_type": "minecraft:block_match",
@@ -15,7 +18,10 @@
       },
       {
         "state": {
-          "Name": "nerolandcore:brine_salt_ore"
+          "Name": "nerolandcore:brine_salt_ore",
+          "Properties": {
+            "host": "lineae_salt"
+          }
         },
         "target": {
           "predicate_type": "minecraft:block_match",

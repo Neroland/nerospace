@@ -4,14 +4,24 @@
   "size": 14,
   "targets": [
     {
-      "state": "nerolandcore:xertz_quartz_ore",
+      "state": {
+        "id": "nerolandcore:xertz_quartz_ore",
+        "properties": {
+          "host": "stone"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:tag_match",
         "tag": "minecraft:stone_ore_replaceables"
       }
     },
     {
-      "state": "nerolandcore:xertz_quartz_ore",
+      "state": {
+        "id": "nerolandcore:xertz_quartz_ore",
+        "properties": {
+          "host": "deepslate"
+        }
+      },
       "target": {
         "predicate_type": "minecraft:tag_match",
         "tag": "minecraft:deepslate_ore_replaceables"
