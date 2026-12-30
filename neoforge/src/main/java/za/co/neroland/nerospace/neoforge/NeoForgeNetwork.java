@@ -1,6 +1,7 @@
 package za.co.neroland.nerospace.neoforge;
 
 //? if >=1.20.5 {
+import net.minecraft.client.Minecraft;
 import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.server.level.ServerPlayer;
 import net.neoforged.bus.api.IEventBus;
@@ -56,11 +57,23 @@ public final class NeoForgeNetwork implements NetworkPlatform {
 
     @Override
     public void sendToPlayer(ServerPlayer player, CustomPacketPayload payload) {
+        // A player without Nerospace joined over the optional channel, and a fake player may have no connection at all:
+        // NeoForge throws for both.
+        if (player.connection == null || player.connection.getConnection() == null
+                || !player.connection.getConnection().isConnected()
+                || !player.connection.hasChannel(payload.type())) {
+            return;
+        }
         PacketDistributor.sendToPlayer(player, payload);
     }
 
     @Override
     public void sendToServer(CustomPacketPayload payload) {
+        // NeoForge throws when the server has no Nerospace, and a key can be pressed on any server.
+        var connection = Minecraft.getInstance().getConnection();
+        if (connection == null || !connection.hasChannel(payload.type())) {
+            return;
+        }
         //? if >=1.21.6 {
         ClientPacketDistributor.sendToServer(payload);
         //?} else {

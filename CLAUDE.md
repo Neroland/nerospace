@@ -116,6 +116,8 @@
   Nerospace-to-Nerospace behaviour is unchanged. Gas is deliberately NOT bridged (no cross-mod standard).
   **`common/` is effectively read-only for loader work — reuse the EXACT seams; don't add new common
   interfaces.**
+- **Client sends.** NeoForge throws when a payload goes to a server without the mod. `sendToServer` on NeoForge checks
+  `hasChannel` first (2.25.1, MC-NEROSPACE-1H), because keys work on any server; keep that check.
 - One RegistrationProvider DeferredRegister setup per content type. Menus are non-extended; renderers
   bake-direct; energy/fluid/gas via `EnergyBuffer`/`FluidTank`/`GasTank` + vanilla `WorldlyContainer`
   (simulate-then-commit, no transfer transactions); cross-loader BERs via
