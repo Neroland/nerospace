@@ -7,6 +7,19 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.25.1] - 2026-12-30
+
+### Fixed
+
+- Pressing the Survey Scanner key on a server without NeroSpace no longer crashes the game on NeoForge.
+- NeoForge servers no longer send NeroSpace data to players who joined without the mod.
+- Crash reports no longer blame NeroSpace when another mod stops the game from loading.
+
+### Changed
+
+- Requires Neroland Core 1.41.1.
+- Builds against NeroEconomy 0.16.0 and the latest Forge versions.
+
 ## [2.25.0] - 2026-12-28
 
 ### Changed
