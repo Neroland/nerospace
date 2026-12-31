@@ -284,7 +284,7 @@ public class GroundStationMenu extends AbstractContainerMenu {
                 : level.dimension().equals(ModDimensions.STATION_LEVEL) ? GroundStationViewPayload.REASON_CONTROL_ROOM
                 : GroundStationViewPayload.REASON_NO_SKY;
         GroundStationViewPayload view = new GroundStationViewPayload(this.containerId,
-                worlds.stream().map(SatelliteRegistry::dimId).toList(), Math.max(0, worlds.indexOf(this.world)), reason,
+                worlds.stream().map(SatelliteRegistry::dimId).toList(), SatelliteRules.worldIndex(worlds, this.world), reason,
                 List.copyOf(rows), this.selected, plan.answer().ordinal(), plan.pad().fuelNeeded(), plan.pad().fuel(),
                 NerospaceConfig.satellitesPerPlayer(),
                 type == SatelliteType.SURVEY ? Optional.of(survey(server, picked)) : Optional.empty(),
