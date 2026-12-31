@@ -118,6 +118,9 @@
   interfaces.**
 - **Client sends.** NeoForge throws when a payload goes to a server without the mod. `sendToServer` on NeoForge checks
   `hasChannel` first (2.25.1, MC-NEROSPACE-1H), because keys work on any server; keep that check.
+- **Energy blocks are listed by hand on each loader** (2.25.2): a block entity with an `EnergyBuffer` missing from
+  `NerospaceFabric`, `NeoForgeCapabilities` (both halves) or `ForgeCapabilities` compiles but never gets power.
+  `energy/EnergyRegistrationScanTest` fails on one; `:fabric:26.4.1:testEnergy` checks the suit blocks in the game.
 - One RegistrationProvider DeferredRegister setup per content type. Menus are non-extended; renderers
   bake-direct; energy/fluid/gas via `EnergyBuffer`/`FluidTank`/`GasTank` + vanilla `WorldlyContainer`
   (simulate-then-commit, no transfer transactions); cross-loader BERs via

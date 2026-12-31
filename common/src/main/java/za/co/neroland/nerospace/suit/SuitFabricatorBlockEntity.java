@@ -13,12 +13,12 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 
-import za.co.neroland.nerolandcore.energy.EnergyBuffer;
 import za.co.neroland.nerolandcore.sideconfig.Channel;
 import za.co.neroland.nerolandcore.sideconfig.SideConfig;
 import za.co.neroland.nerolandcore.sideconfig.SideConfigComponent;
 import za.co.neroland.nerolandcore.sideconfig.SideConfigured;
 import za.co.neroland.nerolandcore.sideconfig.SidePreset;
+import za.co.neroland.nerospace.energy.EnergyBuffer;
 import za.co.neroland.nerospace.config.NerospaceConfig;
 import za.co.neroland.nerospace.machine.MachineSideConfig;
 import za.co.neroland.nerospace.registry.ModBlockEntities;

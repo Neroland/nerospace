@@ -117,6 +117,15 @@ if (mc == "26.4.1") {
         description = "Opens the game (Fabric 26.4.1) and checks freight by Cargo Rocket. Local only."
         dependsOn(prepareGalleryRun, "runClientGameTest")
     }
+    // Every block that takes energy, next to a Creative Battery and behind a Universal Pipe (DEV ONLY, LOCAL ONLY); only
+    // EnergyClientGameTest acts.
+    //   ./gradlew :fabric:26.4.1:testEnergy
+    tasks.register("testEnergy") {
+        group = "gallery"
+        description = "Opens the game (Fabric 26.4.1) and checks that energy reaches the suit blocks. Local only."
+        dependsOn(prepareGalleryRun, "runClientGameTest")
+    }
+    val testEnergyPath = "${project.path}:testEnergy"
     val testFreightPath = "${project.path}:testFreight"
     val captureScreensPath = "${project.path}:captureScreens"
     val captureDemoPath = "${project.path}:captureDemo"
@@ -130,6 +139,11 @@ if (mc == "26.4.1") {
         if (hasTask(testFreightPath)) {
             tasks.named<JavaExec>("runClientGameTest").configure {
                 systemProperty("nerospace.gametest", "freight")
+            }
+        }
+        if (hasTask(testEnergyPath)) {
+            tasks.named<JavaExec>("runClientGameTest").configure {
+                systemProperty("nerospace.gametest", "energy")
             }
         }
         if (hasTask(captureScreensPath)) {

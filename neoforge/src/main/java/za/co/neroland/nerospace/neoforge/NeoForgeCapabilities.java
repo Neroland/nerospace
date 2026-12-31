@@ -322,6 +322,11 @@ public final class NeoForgeCapabilities {
                         : VanillaContainerWrapper.of(new RocketPadItemContainer(level, pos)),
                 ModBlocks.ROCKET_LAUNCH_PAD.get());
 
+        // Suit Fabricator and Suit Dock: grid power in. Solar Wing: power out.
+        event.registerBlockEntity(ENERGY, ModBlockEntities.SUIT_FABRICATOR.get(), (be, side) -> be.energy());
+        event.registerBlockEntity(ENERGY, ModBlockEntities.SUIT_DOCK.get(), (be, side) -> be.energy());
+        event.registerBlockEntity(ENERGY, za.co.neroland.nerospace.world.station.StationContent.SOLAR_WING_BE.get(), (be, side) -> be.getEnergy());
+
         registerCoreEnergy(event);
         registerCoreGas(event);
         registerStandardFluid(event);
@@ -371,6 +376,9 @@ public final class NeoForgeCapabilities {
         event.registerBlockEntity(core, za.co.neroland.nerospace.world.planet.belt.DerelictContent.DRIFT_CATCHER_BE.get(), (be, side) -> be.getEnergy());
         event.registerBlockEntity(core, za.co.neroland.nerospace.satellite.SatelliteContent.RELAY_DISH_BE.get(), (be, side) -> be.getEnergy());
         event.registerBlockEntity(core, za.co.neroland.nerospace.world.station.shipyard.ShipyardContent.SHIPYARD_FABRICATOR_BE.get(), (be, side) -> be.getEnergy());
+        event.registerBlockEntity(core, ModBlockEntities.SUIT_FABRICATOR.get(), (be, side) -> be.sideConfig().energyView(side));
+        event.registerBlockEntity(core, ModBlockEntities.SUIT_DOCK.get(), (be, side) -> be.sideConfig().energyView(side));
+        event.registerBlockEntity(core, za.co.neroland.nerospace.world.station.StationContent.SOLAR_WING_BE.get(), (be, side) -> be.sideConfig().energyView(side));
     }
 
     /**
@@ -587,6 +595,12 @@ public final class NeoForgeCapabilities {
             energy = machine::getEnergy;
         } else if (be instanceof za.co.neroland.nerospace.world.station.shipyard.FuelDepotTankBlockEntity tank) {
             fluid = tank::getTank;
+        } else if (be instanceof za.co.neroland.nerospace.suit.SuitFabricatorBlockEntity machine) {
+            energy = machine::energy;
+        } else if (be instanceof za.co.neroland.nerospace.suit.SuitDockBlockEntity dock) {
+            energy = dock::energy;
+        } else if (be instanceof za.co.neroland.nerospace.world.station.block.SolarWingBlockEntity wing) {
+            energy = wing::getEnergy;
         } else if (be instanceof za.co.neroland.nerospace.rocket.LaunchControllerBlockEntity controller) {
             energy = controller::getEnergy;
             fluid = controller::getTank;
