@@ -141,6 +141,12 @@ public final class ForgeCapabilities {
             energy = machine::getEnergy;
         } else if (be instanceof za.co.neroland.nerospace.world.station.shipyard.FuelDepotTankBlockEntity tank) {
             fluid = tank::getTank;
+        } else if (be instanceof za.co.neroland.nerospace.suit.SuitFabricatorBlockEntity machine) {
+            energy = machine::energy;
+        } else if (be instanceof za.co.neroland.nerospace.suit.SuitDockBlockEntity dock) {
+            energy = dock::energy;
+        } else if (be instanceof za.co.neroland.nerospace.world.station.block.SolarWingBlockEntity wing) {
+            energy = wing::getEnergy;
         } else if (be instanceof za.co.neroland.nerospace.rocket.LaunchControllerBlockEntity controller) {
             energy = controller::getEnergy;
             fluid = controller::getTank;

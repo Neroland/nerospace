@@ -7,6 +7,14 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.25.2] - 2026-12-31
+
+### Fixed
+
+- The Suit Fabricator and the Suit Dock take power again. Batteries, generators and Universal Pipes next to them did
+  nothing, on every Minecraft version and mod loader.
+- A Solar Wing gives its power to a rover parked beside it, and to pipes and machines that draw power by themselves.
+
 ## [2.25.1] - 2026-12-30
 
 ### Fixed

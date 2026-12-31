@@ -359,6 +359,11 @@ public final class NerospaceFabric implements ModInitializer {
                 (be, direction) -> ContainerStorage.of(be, direction),
                 ModBlockEntities.QUARRY_CONTROLLER.get());
 
+        // Suit Fabricator and Suit Dock: grid power in. Solar Wing: power out.
+        ENERGY.registerForBlockEntity((be, direction) -> be.energy(), ModBlockEntities.SUIT_FABRICATOR.get());
+        ENERGY.registerForBlockEntity((be, direction) -> be.energy(), ModBlockEntities.SUIT_DOCK.get());
+        ENERGY.registerForBlockEntity((be, direction) -> be.getEnergy(), za.co.neroland.nerospace.world.station.StationContent.SOLAR_WING_BE.get());
+
         // Tunnel Bore: grid power in, mined output + absorbed fluid out, upgrade modules in.
         ENERGY.registerForBlockEntity(
                 (be, direction) -> be.getEnergy(),
@@ -441,6 +446,9 @@ public final class NerospaceFabric implements ModInitializer {
         FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> be.getEnergy(), za.co.neroland.nerospace.world.planet.belt.DerelictContent.DRIFT_CATCHER_BE.get());
         FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> be.getEnergy(), za.co.neroland.nerospace.satellite.SatelliteContent.RELAY_DISH_BE.get());
         FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> be.getEnergy(), za.co.neroland.nerospace.world.station.shipyard.ShipyardContent.SHIPYARD_FABRICATOR_BE.get());
+        FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> be.sideConfig().energyView(dir), ModBlockEntities.SUIT_FABRICATOR.get());
+        FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> be.sideConfig().energyView(dir), ModBlockEntities.SUIT_DOCK.get());
+        FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> be.sideConfig().energyView(dir), za.co.neroland.nerospace.world.station.StationContent.SOLAR_WING_BE.get());
     }
 
     private static void addOverworldOre(String placedFeatureName) {
