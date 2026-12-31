@@ -1,5 +1,9 @@
 package za.co.neroland.nerospace.satellite;
 
+import java.util.List;
+
+import org.jetbrains.annotations.Nullable;
+
 /** The satellite clock and the launch decision. Pure; no Minecraft types. */
 public final class SatelliteRules {
 
@@ -116,5 +120,13 @@ public final class SatelliteRules {
             return b;
         }
         return a.ordinal() >= b.ordinal() ? a : b;
+    }
+
+    /**
+     * Where the picked world is in the list a Ground Station offers, or 0. With no world to work on (the Nether, a space
+     * station without a Control Room) nothing is picked, and an immutable list throws when it is asked for null.
+     */
+    public static <T> int worldIndex(List<T> worlds, @Nullable T picked) {
+        return picked == null ? 0 : Math.max(0, worlds.indexOf(picked));
     }
 }

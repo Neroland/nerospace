@@ -7,9 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.25.3] - 2026-12-31
+
 ### Fixed
 
+- The Ground Station opens again in places where it has no world to work on, such as the Nether or a space station
+  without a Control Room. It did nothing there; now its screen says what is missing.
 - For contributors: `tools/launch.py`, which the Run, Debug and Server tasks use, also starts on Python 3.8.
+
+### Changed
+
+- Builds against the latest NeoForge for Minecraft 26.4.1.
 
 ## [2.25.2] - 2026-12-31
 

@@ -173,6 +173,14 @@ class SatelliteRulesTest {
         assertTrue(RelayRules.share(new long[] {5}, new long[0], new int[1][0], 2_000, 7).isEmpty());
     }
 
+    @Test
+    void groundStationOpensWithNoWorldToWorkOn() {
+        assertEquals(0, SatelliteRules.worldIndex(List.of(), null));
+        assertEquals(0, SatelliteRules.worldIndex(List.of("a", "b"), null));
+        assertEquals(1, SatelliteRules.worldIndex(List.of("a", "b"), "b"));
+        assertEquals(0, SatelliteRules.worldIndex(List.of("a", "b"), "gone"));
+    }
+
     private static long received(List<RelayRules.Transfer> transfers, int to) {
         return transfers.stream().filter(t -> t.to() == to).mapToLong(RelayRules.Transfer::received).sum();
     }
