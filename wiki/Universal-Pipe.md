@@ -41,12 +41,14 @@ N N N
   [Gas Tank](Gas-Tank), [Item Store](Item-Store), and the void-sink [Trash Can](Trash-Can) — all
   now provided by [Neroland Core](Neroland-Core); the pipe bridges Core's
   `nerolandcore:fluid` (and energy/item) capabilities onto its own lookups, so it connects to them
-  exactly as before (point an **OUT** face at the Trash Can to dump a stream).
+  exactly as before (point an **OUT** face at the Trash Can to dump a stream). The fluid machines of the
+  other Neroland mods are on that same capability, such as a NeroAgriculture Bioreactor and its Grow Beds.
 
 - **Energy/fluid/gas:** the network pulls from providers, pushes to receivers and balances its own
 
   buffers — coloured pulse streams show what's flowing where. Each layer holds **8,000** (FE or mB)
-  and moves up to **1,000 per tick**.
+  and moves up to **1,000 per tick**. A new line therefore fills up first: an empty line of ten pipes can
+  hold 80,000 mB. Breaking a pipe loses the energy, fluid and gas inside it.
 
 - **Items:** pulling faces extract from inventories; packets physically travel through the tube,
 

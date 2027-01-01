@@ -118,6 +118,9 @@
   interfaces.**
 - **Client sends.** NeoForge throws when a payload goes to a server without the mod. `sendToServer` on NeoForge checks
   `hasChannel` first (2.25.1, MC-NEROSPACE-1H), because keys work on any server; keep that check.
+- **Fluid lookups ask Core too** (2.25.4): each loader's `FluidLookup` asks `nerospace:fluid`, then Core's `nerolandcore:fluid`
+  (the other Nero mods' machines are only there), then the platform standard. Without Core the pipe takes their fluid and never
+  gives it back (`pipe/CoreFluidLookupScanTest`). `pipe/PipeShares` spreads a line's contents by each pipe's capacity.
 - **Energy blocks are listed by hand on each loader** (2.25.2): a block entity with an `EnergyBuffer` missing from
   `NerospaceFabric`, `NeoForgeCapabilities` (both halves) or `ForgeCapabilities` compiles but never gets power.
   `energy/EnergyRegistrationScanTest` fails on one; `:fabric:26.4.1:testEnergy` checks the suit blocks in the game.

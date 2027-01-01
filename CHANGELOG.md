@@ -7,6 +7,16 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.25.4] - 2027-01-01
+
+### Fixed
+
+- Universal Pipes carry fluids to and from the machines of the other Neroland mods. A NeroAgriculture Bioreactor
+  emptied its Nutrient into the pipes, but the pipes never gave it to the Grow Beds, so it seemed to disappear.
+  Nutrient that is still in your pipes flows to the beds by itself after the update.
+- A pipe line no longer loses fluid or gas where pipes with Capacity Upgrades meet pipes without them.
+- What a pipe line holds is saved for every pipe, also where the line crosses into another chunk.
+
 ## [2.25.3] - 2026-12-31
 
 ### Fixed
