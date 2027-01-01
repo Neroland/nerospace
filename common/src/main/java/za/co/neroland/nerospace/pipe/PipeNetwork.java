@@ -186,7 +186,12 @@ public final class PipeNetwork {
         long base = total / n;
         long rem = total % n;
         for (int i = 0; i < n; i++) {
-            pipes.get(i).energy().setRaw((int) (base + (i < rem ? 1 : 0)));
+            UniversalPipeBlockEntity pipe = pipes.get(i);
+            int share = (int) (base + (i < rem ? 1 : 0));
+            if (pipe.energy().getAmount() != share) {
+                pipe.energy().setRaw(share);
+                level.blockEntityChanged(pipe.getBlockPos());
+            }
         }
     }
 
@@ -275,11 +280,13 @@ public final class PipeNetwork {
         if (matching.isEmpty()) {
             return;
         }
-        int n = matching.size();
-        long base = total / n;
-        long rem = total % n;
-        for (int i = 0; i < n; i++) {
-            matching.get(i).fluid().setRaw(networkFluid, (int) (base + (i < rem ? 1 : 0)));
+        int[] shares = PipeShares.split(total, matching.stream().mapToLong(p -> p.fluid().getCapacity()).toArray());
+        for (int i = 0; i < shares.length; i++) {
+            UniversalPipeBlockEntity pipe = matching.get(i);
+            if (pipe.fluid().getAmount() != shares[i]) {
+                pipe.fluid().setRaw(networkFluid, shares[i]);
+                level.blockEntityChanged(pipe.getBlockPos());
+            }
         }
     }
 
@@ -356,11 +363,13 @@ public final class PipeNetwork {
         if (matching.isEmpty()) {
             return;
         }
-        int n = matching.size();
-        long base = total / n;
-        long rem = total % n;
-        for (int i = 0; i < n; i++) {
-            matching.get(i).gas().setRaw(networkGas, (int) (base + (i < rem ? 1 : 0)));
+        int[] shares = PipeShares.split(total, matching.stream().mapToLong(p -> p.gas().getCapacity()).toArray());
+        for (int i = 0; i < shares.length; i++) {
+            UniversalPipeBlockEntity pipe = matching.get(i);
+            if (pipe.gas().getAmount() != shares[i]) {
+                pipe.gas().setRaw(networkGas, shares[i]);
+                level.blockEntityChanged(pipe.getBlockPos());
+            }
         }
     }
 

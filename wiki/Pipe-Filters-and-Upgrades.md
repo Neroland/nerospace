@@ -94,6 +94,8 @@ basic filter when applied (and vice versa).
 
   transit** at once.
 
+- Upgraded and plain segments can share a line: an upgraded one keeps what its neighbours have no room for.
+
 ## Removing upgrades
 
 Sneak-right-click the pipe with an **empty hand** — all installed upgrades pop back out.
