@@ -13,15 +13,19 @@ import net.neoforged.neoforge.transfer.fluid.FluidResource;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.fluid.NeroFluidStorage;
+
 import za.co.neroland.nerospace.fluid.NerospaceFluidStorage;
 import za.co.neroland.nerospace.neoforge.NeoForgeCapabilities;
+import za.co.neroland.nerospace.storage.CoreTankBridge;
 
 /**
- * NeoForge query of the mod's fluid capability, falling back to the PLATFORM-STANDARD one.
+ * NeoForge query of the mod's fluid capability, falling back to Core's and then to the PLATFORM-STANDARD one.
  *
  * <p>Order matters and is not negotiable: the mod-private {@code nerospace:fluid} capability is asked
  * first, so every Nerospace block keeps the exact behaviour it has today — including the side-config
- * gating that returns {@code null} on a DISABLED face. Only when that comes back {@code null} do we ask
+ * gating that returns {@code null} on a DISABLED face. Then Core's {@code nerolandcore:fluid} is asked, where the
+ * machines of the other Nero mods are, and only when both come back {@code null} do we ask
  * {@code Capabilities.Fluid.BLOCK} and wrap whatever a FOREIGN mod exposes there in
  * {@link NeoForgeFluidStorageAdapter}. That fallback is the half of the bridge that lets a Universal Pipe
  * fill another mod's tank; {@link NeoForgeFluidResourceHandler} is the half that lets another mod's pipe
@@ -44,6 +48,17 @@ public final class NeoForgeFluidLookup implements FluidLookup {
         *///?}
         if (own != null) {
             return own;
+        }
+        // Machines of the other Nero mods are on Core's capability only, as the gas lookup knows too (PipeGas).
+        //? if >=1.20.3 {
+        NeroFluidStorage core = level.getCapability(
+                za.co.neroland.nerolandcore.platform.NeoForgeFluidLookup.FLUID, pos, side);
+        //?} else {
+        /*NeroFluidStorage core = NeoForgeCapabilities.find(level, pos,
+                za.co.neroland.nerolandcore.platform.NeoForgeFluidLookup.FLUID, side);
+        *///?}
+        if (core != null) {
+            return CoreTankBridge.fluid(core);
         }
         // Five-arg query: the null state/block-entity let NeoForge resolve them itself.
         //? if >=1.21.9 {

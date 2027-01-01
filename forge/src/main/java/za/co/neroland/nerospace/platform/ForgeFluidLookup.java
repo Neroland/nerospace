@@ -11,12 +11,15 @@ import net.minecraftforge.fluids.capability.IFluidHandler;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.fluid.NeroFluidStorage;
+
 import za.co.neroland.nerospace.fluid.NerospaceFluidStorage;
 import za.co.neroland.nerospace.forge.ForgeCapabilities;
 import za.co.neroland.nerospace.registry.ModBlocks;
 import za.co.neroland.nerospace.rocket.RocketPadFluidProxy;
+import za.co.neroland.nerospace.storage.CoreTankBridge;
 
-/** Forge query of the mod's fluid capability, falling back to Forge's standard fluid handler. */
+/** Forge query of the mod's fluid capability, falling back to Core's and then to Forge's standard fluid handler. */
 public final class ForgeFluidLookup implements FluidLookup {
 
     @Nullable
@@ -29,6 +32,12 @@ public final class ForgeFluidLookup implements FluidLookup {
             NerospaceFluidStorage cap = be.getCapability(ForgeCapabilities.FLUID, side).orElse(null);
             if (cap != null) {
                 return cap;
+            }
+            // Machines of the other Nero mods are on Core's capability only, as the gas lookup knows too (PipeGas).
+            NeroFluidStorage core = be
+                    .getCapability(za.co.neroland.nerolandcore.platform.ForgeFluidLookup.FLUID, side).orElse(null);
+            if (core != null) {
+                return CoreTankBridge.fluid(core);
             }
             // Foreign machines speak only Forge's standard capability; adapt one so the Universal Pipe
             // can trade fluid with them.

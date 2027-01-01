@@ -14,14 +14,18 @@ import net.minecraft.world.level.material.Fluids;
 
 import org.jetbrains.annotations.Nullable;
 
+import za.co.neroland.nerolandcore.fluid.NeroFluidStorage;
+
 import za.co.neroland.nerospace.fabric.NerospaceFabric;
 import za.co.neroland.nerospace.fluid.NerospaceFluidStorage;
+import za.co.neroland.nerospace.storage.CoreTankBridge;
 
 /**
  * Fabric query of the mod's fluid block-api lookup, with a cross-mod fallback.
  *
  * <p>The mod-private {@code nerospace:fluid} lookup is asked FIRST and its answer is returned verbatim,
- * so every Nerospace block keeps exactly the behaviour it had. Only when that misses do we ask
+ * so every Nerospace block keeps exactly the behaviour it had. Then Core's {@code nerolandcore:fluid} is asked, where
+ * the machines of the other Nero mods are. Only when both miss do we ask
  * {@code FluidStorage.SIDED} — the Transfer API lookup foreign Fabric mods publish their tanks on — and
  * wrap the result. That is the IMPORT half of the fluid bridge; the export half is
  * {@link FabricFluidStorageAdapter}, registered on {@code FluidStorage.SIDED} in {@code NerospaceFabric}.</p>
@@ -34,6 +38,11 @@ public final class FabricFluidLookup implements FluidLookup {
         NerospaceFluidStorage own = NerospaceFabric.FLUID.find(level, pos, side);
         if (own != null) {
             return own;
+        }
+        // Machines of the other Nero mods are on Core's lookup only, as the gas lookup knows too (PipeGas).
+        NeroFluidStorage core = za.co.neroland.nerolandcore.platform.FabricFluidLookup.FLUID.find(level, pos, side);
+        if (core != null) {
+            return CoreTankBridge.fluid(core);
         }
         Storage<FluidVariant> foreign = FluidStorage.SIDED.find(level, pos, side);
         return foreign == null ? null : new TransferApiFluidStorage(foreign);
