@@ -15,6 +15,8 @@ name and why it is locked. The card on the right shows the selected world's grav
 gear it needs (ticked when you wear it) and where you will land or dock. Below sit the fuel, oxygen and power
 gauges with the fuel slot and the cost of one trip, your inventory, and the launch status with **Launch** and
 **Take seat**. Press Enter to launch when the rocket is ready.
+A launch needs fuel, not power: the power gauge fills from a battery or pipe beside the launch pad, or from a
+[Launch Controller](Launch-Controller), and an empty one never stops a rocket.
 You board as the engines light and arrive on the destination pad a few
 seconds later. Each tier reaches every destination of the tiers below it plus its own, so a Tier 3 or Tier 4
 rocket still flies to [Luna](Luna) and [Mars](Mars). Every rocket can fly home.

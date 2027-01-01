@@ -1432,6 +1432,12 @@ public class RocketEntity extends Entity implements MenuProvider {
         } else if (!level().isClientSide()) {
             // Idle on the pad: drain any fuel container the player dropped in the intake.
             consumeFuelInput();
+            if (this.tickCount % RocketPadPower.INTERVAL == 0 && level() instanceof ServerLevel server) {
+                BlockPos pad = validPadScanOrigin();
+                if (pad != null) {
+                    RocketPadPower.draw(server, this, pad);
+                }
+            }
         }
     }
 

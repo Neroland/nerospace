@@ -695,9 +695,12 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
                 GaugeTooltips.tr("rocket_oxygen"), Component.translatable("gas.nerospace.oxygen"), oxygen,
                 this.menu.getOxygenCapacity(), this.oxygenWindow.perTick()));
         hover = RocketConsoleLayout.gaugeHover(2);
-        gaugeTooltip(hover[0], hover[1], hover[2], hover[3], lines -> GaugeTooltips.energy(lines,
-                GaugeTooltips.tr("rocket_power"), power, this.menu.getPowerCapacity(), this.powerWindow.perTick(), -1,
-                -1));
+        gaugeTooltip(hover[0], hover[1], hover[2], hover[3], lines -> {
+            GaugeTooltips.energy(lines, GaugeTooltips.tr("rocket_power"), power, this.menu.getPowerCapacity(),
+                    this.powerWindow.perTick(), -1, -1);
+            lines.add(GaugeTooltips.tr("rocket_power.source"));
+            lines.add(GaugeTooltips.tr("rocket_power.optional"));
+        });
 
         // Fuel intake: the cost of one trip beside the slot.
         int cost = this.menu.getFuelCost();

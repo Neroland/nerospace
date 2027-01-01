@@ -23,6 +23,7 @@ import za.co.neroland.nerospace.platform.NeoForgeFluidResourceHandler;
 import za.co.neroland.nerospace.registry.ModBlockEntities;
 import za.co.neroland.nerospace.registry.ModBlocks;
 import za.co.neroland.nerospace.rocket.RocketPadFluidProxy;
+import za.co.neroland.nerospace.rocket.RocketPadEnergyProxy;
 import za.co.neroland.nerospace.rocket.RocketPadGasProxy;
 import za.co.neroland.nerospace.rocket.RocketPadItemContainer;
 
@@ -315,6 +316,11 @@ public final class NeoForgeCapabilities {
                 GAS,
                 (level, pos, state, blockEntity, side) -> new RocketPadGasProxy(level, pos),
                 ModBlocks.ROCKET_LAUNCH_PAD.get());
+        // Energy sink: a battery, generator or pipe beside the pad charges the docked rocket's power cell.
+        event.registerBlock(
+                ENERGY,
+                (level, pos, state, blockEntity, side) -> new RocketPadEnergyProxy(level, pos),
+                ModBlocks.ROCKET_LAUNCH_PAD.get());
         event.registerBlock(
                 Capabilities.Item.BLOCK,
                 (level, pos, state, blockEntity, side) -> side != null
@@ -359,6 +365,9 @@ public final class NeoForgeCapabilities {
      */
     private static void registerCoreEnergy(RegisterCapabilitiesEvent event) {
         BlockCapability<NeroEnergyStorage, Direction> core = NeoForgeEnergyLookup.ENERGY;
+        event.registerBlock(core,
+                (level, pos, state, blockEntity, side) -> new RocketPadEnergyProxy(level, pos),
+                ModBlocks.ROCKET_LAUNCH_PAD.get());
         // Side-config-integrated machines expose their energy through the gated side-config view so a
         // face set to DISABLED returns null (the Universal Pipe queries this Core capability via
         // Nerospace's delegating energy lookup). Machines not yet integrated keep the raw energy store.

@@ -1581,6 +1581,8 @@
   "gui.nerospace.gauge.rocket_fuel": "Rocket fuel tank",
   "gui.nerospace.gauge.rocket_oxygen": "Rocket oxygen tank",
   "gui.nerospace.gauge.rocket_power": "Rocket power cell",
+  "gui.nerospace.gauge.rocket_power.optional": "Not needed for a launch",
+  "gui.nerospace.gauge.rocket_power.source": "Charges from power beside the pad or a Launch Controller",
   "gui.nerospace.gauge.trip_cost": "This trip needs %s mB",
   "gui.nerospace.gauge.hub_fuel": "Hub fuel tank",
   "gui.nerospace.gauge.hub_oxygen": "Hub oxygen tank",

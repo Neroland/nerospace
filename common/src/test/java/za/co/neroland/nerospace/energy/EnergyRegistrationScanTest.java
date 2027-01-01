@@ -63,6 +63,26 @@ class EnergyRegistrationScanTest {
         assertEquals(List.of(), missing, "blocks that no battery or pipe can power");
     }
 
+    /** The pad has no block entity, so each loader needs its own way to reach the docked rocket (fixed in 2.25.5). */
+    @Test
+    @DisplayName("a launch pad passes energy to the docked rocket on every loader")
+    void launchPadTakesEnergy() throws IOException {
+        Path root = repoRoot();
+        String fabric = read(root.resolve("fabric").resolve(PACKAGE).resolve("fabric/NerospaceFabric.java"));
+        String neoforge = read(root.resolve("neoforge").resolve(PACKAGE).resolve("neoforge/NeoForgeCapabilities.java"));
+        String oldNeoforge = read(root.resolve("neoforge").resolve(PACKAGE).resolve("platform/NeoForgeEnergyLookup.java"));
+        String forge = read(root.resolve("forge").resolve(PACKAGE).resolve("platform/ForgeEnergyLookup.java"));
+
+        List<String> missing = new ArrayList<>();
+        String proxy = "[^;]*new RocketPadEnergyProxy\\([^;]*ROCKET_LAUNCH_PAD\\.get\\(\\)";
+        require(missing, fabric, "FabricEnergyLookup\\.ENERGY\\.registerForBlocks\\(" + proxy, "Fabric");
+        require(missing, neoforge, "registerBlock\\(\\s*core," + proxy, "NeoForge");
+        String lookup = "ROCKET_LAUNCH_PAD\\.get\\(\\)\\)\\) \\{[^}]*new (?:[a-z]+\\.)*RocketPadEnergyProxy\\(";
+        require(missing, oldNeoforge, lookup, "NeoForge below 1.20.3");
+        require(missing, forge, lookup, "Forge");
+        assertEquals(List.of(), missing, "loaders where a launch pad takes no energy");
+    }
+
     /** Block entity class to the name of the field that holds its registered type. */
     private static Map<String, String> fieldNames(List<String> sources, List<String> classes) {
         Map<String, String> names = new TreeMap<>();
