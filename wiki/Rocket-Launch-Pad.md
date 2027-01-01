@@ -66,9 +66,15 @@ N N N
   the rocket; empty-hand right-click any pad block for a **formation report** (cluster size, largest
   square, modules present, next missing piece). See [Launch Gantry](Launch-Gantry).
 
+- **Grand Launch Complex (optional):** a complete, aligned **7×7 pad** with a Launch Gantry on its edge. It launches the
+
+  same rockets as the 5×5 and refuels them **twice as fast**. No rocket needs it.
+
+  ![A Tier 4 rocket on a Grand Launch Complex](images/grand_launch_complex.jpg)
+
 - **Multiblock:** pads placed adjacently form a cluster. A full, aligned **3×3 pad** lets a
 
-  [Fuel Tank](Fuel-Tank) auto-fuel **4× faster** — and a Heavy complex **12× faster** (480 mB/t).
+  [Fuel Tank](Fuel-Tank) auto-fuel **4× faster** — and a Heavy complex **12× faster** (480 mB/t), a Grand complex **24×** (960 mB/t).
 
 - **Automation proxy:** while a rocket stands on the cluster, every pad block exposes the rocket's
 

@@ -47,7 +47,8 @@ N G N
 
   complete **3×3 launch pad** pumps **4× faster** (160 vs 40 mB/tick). On a
   **[Heavy Launch Complex](Launch-Gantry)** (5×5 + gantry) the rate rises to **480 mB/t** (12×),
-  filling a Tier 4's 24,000 mB tank in under a minute.
+  filling a Tier 4's 24,000 mB tank in a few seconds. On the optional
+  7×7 [Grand Launch Complex](Rocket-Launch-Pad) it is **960 mB/t**.
 
 - **Full automation:** the pad itself also proxies the rocket's **fuel-intake slot** as an item
 

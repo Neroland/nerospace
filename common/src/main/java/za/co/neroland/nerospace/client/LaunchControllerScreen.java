@@ -28,6 +28,7 @@ import za.co.neroland.nerospace.rocket.DestinationTrace;
 import za.co.neroland.nerospace.registry.ModDimensions;
 import za.co.neroland.nerospace.rocket.Destinations;
 import za.co.neroland.nerospace.rocket.DockSelection;
+import za.co.neroland.nerospace.rocket.LaunchControllerBlockEntity;
 import za.co.neroland.nerospace.rocket.PadSelection;
 import za.co.neroland.nerospace.rocket.RocketEntity;
 
@@ -104,10 +105,15 @@ public class LaunchControllerScreen extends TexturedContainerScreen<LaunchContro
     protected void init() {
         super.init();
         this.tierButtons.clear();
-        for (int i = 0; i < 4; i++) {
+        for (int i = 0; i < LaunchControllerBlockEntity.GRAND; i++) {
             final int tier = i + 1;
-            SpaceButton b = new SpaceButton(this.leftPos + 8 + i * 40, this.topPos + 18, 36, 14,
-                    Component.translatable("gui.nerospace.launch_controller.tier_button", tier), ACCENT, btn -> sendButton(tier));
+            boolean grand = tier == LaunchControllerBlockEntity.GRAND;
+            SpaceButton b = new SpaceButton(this.leftPos + 8 + i * 32, this.topPos + 18, 30, 14, grand
+                    ? Component.translatable("gui.nerospace.launch_controller.grand_button")
+                    : Component.translatable("gui.nerospace.launch_controller.tier_button", tier), ACCENT,
+                    btn -> sendButton(grand ? LaunchControllerMenu.BUTTON_GRAND : tier));
+            b.setTooltip(Tooltip.create(Component.translatable(
+                    "gui.nerospace.launch_controller.tier_button.tooltip." + (grand ? "grand" : tier))));
             this.addRenderableWidget(b);
             this.tierButtons.add(b);
         }
@@ -284,8 +290,10 @@ public class LaunchControllerScreen extends TexturedContainerScreen<LaunchContro
             label(g, Component.literal("x" + needed[i]), x + 10, 64, needed[i] > 0 ? LABEL : SUBTLE);
         }
         // The tier the pad actually forms, so a hand-built pad shows up here too.
-        label(g, SpaceButton.fit(this.font, Component.translatable("gui.nerospace.launch_controller.built_tier",
-                this.menu.builtTier()), 160), 8, 74, SUBTLE);
+        int built = this.menu.builtTier();
+        label(g, SpaceButton.fit(this.font, built == LaunchControllerBlockEntity.GRAND
+                ? Component.translatable("gui.nerospace.launch_controller.built_grand")
+                : Component.translatable("gui.nerospace.launch_controller.built_tier", built), 160), 8, 74, SUBTLE);
 
         // Resource hub levels (fed by pipes/cables → pumped into the docked rocket): glyph, bar, value.
         hubRow(g, 0, Glyphs.Glyph.FUEL, this.menu.fuelFrac(), FUEL);

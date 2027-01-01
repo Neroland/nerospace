@@ -52,7 +52,8 @@ import za.co.neroland.nerospace.storage.CoreTankBridge;
 /**
  * Block entity for the {@link FuelTankBlock}. It stores a large buffer of {@code rocket_fuel} and, each
  * server tick, automatically feeds a rocket standing on an adjacent launch pad — the multiblock-pad
- * machinery. A complete 3x3 pad pumps faster (4x), a Heavy Launch Complex faster still (12x).
+ * machinery. A complete 3x3 pad pumps faster (4x), a Heavy Launch Complex faster still (12x), and the
+ * 7x7 Grand Launch Complex twice as fast as that (24x).
  *
  * <p>Cross-loader port note: the root binds the tank and the canister intake to the NeoForge transfer
  * API. The multiloader rebuilds the tank on the shared {@link FluidTank} and the single canister slot
@@ -67,10 +68,11 @@ public class FuelTankBlockEntity extends BlockEntity implements WorldlyContainer
     /** Tank capacity, mB (base value; the root scales by the energy-rate multiplier). */
     public static final int CAPACITY = 32_000;
 
-    /** Pump rates by pad footprint (base / full 3x3 / Heavy complex). */
+    /** Pump rates by pad footprint (base / full 3x3 / Heavy complex / Grand complex). */
     private static final int PUMP_RATE = 40;
     private static final int PUMP_RATE_FULL_PAD = 160;
     private static final int PUMP_RATE_HEAVY_PAD = 480;
+    private static final int PUMP_RATE_GRAND_PAD = 960;
 
     private static final int FX_PARTICLE_INTERVAL = 8;
     private static final int FX_SOUND_INTERVAL = 24;
@@ -268,8 +270,11 @@ public class FuelTankBlockEntity extends BlockEntity implements WorldlyContainer
         this.items.set(CANISTER_SLOT, canister.isEmpty() ? ItemStack.EMPTY : canister);
     }
 
-    /** Pump rate by pad footprint: base on a partial cluster, 4x on the 3x3, 12x on a Heavy complex. */
+    /** Pump rate by pad footprint: base on a partial cluster, 4x on the 3x3, 12x on a Heavy complex, 24x on a Grand one. */
     public static int pumpRate(Level level, Set<BlockPos> pads) {
+        if (LaunchPadMultiblock.isGrandComplex(level, pads)) {
+            return PUMP_RATE_GRAND_PAD;
+        }
         if (LaunchPadMultiblock.isHeavyComplex(level, pads)) {
             return PUMP_RATE_HEAVY_PAD;
         }

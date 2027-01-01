@@ -7,6 +7,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.27.0] - 2027-01-01
+
+### Added
+
+- The rocket screen has a **Bring** list next to what a world needs: what to pack for the chosen trip, ticked off against
+  your inventory, with the reason for each item when you point at it. It counts the Rocket Fuel Canisters you need to
+  fly home. It is only advice and never stops a launch.
+- A **Packing** chapter in the Star Guide: what to take on a first flight, to a new station and to an airless world.
+- The **Grand Launch Complex**, an optional 7x7 launch pad with a Launch Gantry. It launches the same rockets as the 5x5
+  Heavy Launch Complex, but a Fuel Tank and a Launch Controller fill the rocket twice as fast. Every pad you have
+  already built keeps working, and no rocket needs the bigger one.
+- The Launch Controller builds the 7x7 too, and its tier buttons say what each pad is.
+- `/nerospace gallery` shows a Grand Launch Complex.
+
+### Fixed
+
+- A launch pad bigger than 5x5 counts as a Heavy Launch Complex wherever its Launch Gantry stands on the edge. Before, it
+  depended on which part of the pad the game looked at first.
+
 ## [2.25.5] - 2027-01-01
 
 ### Fixed

@@ -70,14 +70,17 @@ public final class RocketConsoleLayout {
     public static final int FACT_VALUE_MAX = 70;
     public static final int[] FACTS = { 214, 49, 126, 29 };
     public static final int[] DIVIDER = { 214, 80, 126, 1 };
-    public static final int REQ_HEADER_Y = 84;
-    public static final int REQ_HEADER_MAX = 90;
+    /** The two tabs over the list: what the trip needs, and what to bring along. */
+    public static final int[] TAB_NEEDS = { 214, 82, 62, 11 };
+    public static final int[] TAB_BRING = { 278, 82, 62, 11 };
     public static final int REQ_ROW_Y = 95;
     public static final int REQ_PITCH = 10;
     public static final int REQ_ROWS = 5;
+    /** The bring list has no note under it, so it runs down to the landing buttons. */
+    public static final int BRING_ROWS = 7;
     public static final int REQ_TEXT_X = 225;
     public static final int REQ_TEXT_MAX = 115;
-    public static final int[] REQUIREMENTS = { 214, 84, 126, 61 };
+    public static final int[] REQUIREMENTS = { 214, 82, 126, 63 };
     public static final int[] NOTE = { 214, 151, 126, 18 };
     public static final int[] LAND_BUTTON = { 214, 173, 110, 14 };
     public static final int[] CYCLE_BUTTON = { 326, 173, 14, 14 };
@@ -135,7 +138,7 @@ public final class RocketConsoleLayout {
         return new int[] { CARD_LEFT, FACT_Y + FACT_PITCH * i, CARD_RIGHT - CARD_LEFT, 9 };
     }
 
-    /** Requirement row {@code i} (0..4). */
+    /** Requirement row {@code i} (0..4), or row {@code i} of the bring list (0..6). */
     public static int[] requirementRow(int i) {
         return new int[] { CARD_LEFT, REQ_ROW_Y + REQ_PITCH * i, CARD_RIGHT - CARD_LEFT, REQ_PITCH };
     }

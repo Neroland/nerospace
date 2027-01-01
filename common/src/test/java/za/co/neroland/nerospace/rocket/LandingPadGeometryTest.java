@@ -35,6 +35,12 @@ class LandingPadGeometryTest {
     }
 
     @Test
+    void sevenBySevenWins() {
+        assertEquals(new BlockPos(3, 64, 3), LandingPadGeometry.centreOf(square(0, 0, 7), new BlockPos(0, 64, 6)));
+        assertEquals(3, LandingPadGeometry.halfSize(square(0, 0, 7), new BlockPos(3, 64, 3)));
+    }
+
+    @Test
     void loneBlockIsItself() {
         BlockPos p = new BlockPos(7, 64, 7);
         assertEquals(p, LandingPadGeometry.centreOf(Set.of(p), p));

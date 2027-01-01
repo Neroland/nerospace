@@ -19,26 +19,28 @@ public final class LandingPadGeometry {
     private LandingPadGeometry() {
     }
 
-    /** The centre of the full 5×5 (else 3×3) square in {@code cluster} containing {@code pos}; else {@code pos}. */
+    /** The square sizes looked for, biggest first. */
+    private static final int[] SIZES = { LaunchPadMultiblock.GRAND_SIZE, 5, 3 };
+
+    /** The centre of the full 7×7 (else 5×5, else 3×3) square in {@code cluster} containing {@code pos}; else {@code pos}. */
     public static BlockPos centreOf(Set<BlockPos> cluster, BlockPos pos) {
-        @Nullable BlockPos corner = cornerContaining(cluster, 5, pos);
-        int size = 5;
-        if (corner == null) {
-            corner = cornerContaining(cluster, 3, pos);
-            size = 3;
+        for (int size : SIZES) {
+            BlockPos corner = cornerContaining(cluster, size, pos);
+            if (corner != null) {
+                return new BlockPos(corner.getX() + size / 2, corner.getY(), corner.getZ() + size / 2);
+            }
         }
-        if (corner == null) {
-            return pos.immutable();
-        }
-        return new BlockPos(corner.getX() + size / 2, corner.getY(), corner.getZ() + size / 2);
+        return pos.immutable();
     }
 
-    /** Half-width of the square {@link #centreOf} found (2 for 5×5, 1 for 3×3, 0 for a lone block). */
+    /** Half-width of the square {@link #centreOf} found (3 for 7×7, 2 for 5×5, 1 for 3×3, 0 for a lone block). */
     public static int halfSize(Set<BlockPos> cluster, BlockPos pos) {
-        if (cornerContaining(cluster, 5, pos) != null) {
-            return 2;
+        for (int size : SIZES) {
+            if (cornerContaining(cluster, size, pos) != null) {
+                return size / 2;
+            }
         }
-        return cornerContaining(cluster, 3, pos) != null ? 1 : 0;
+        return 0;
     }
 
     /**

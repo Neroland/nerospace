@@ -42,6 +42,16 @@ cabin glows through the windows at night.
 The **hatch** on the south side stands open while nobody is aboard, with a ladder down to the pad, and
 seals the moment you launch. While it is open you can see straight into the cockpit through the doorway.
 
+### What to bring
+
+The list beside the map has two tabs. **Needs** is the rocket tier and suit the world asks for. **Bring** is what is worth
+packing for that trip, ticked off against your inventory. Point at a line to read what it is for.
+
+![The Bring tab for a first flight to the Orbital Station](images/rocket_bring_screen.jpg)
+
+The fuel line counts the canisters you need for the way home with the fuel that is in the tank now. The list is only
+advice: you can launch without any of it. The Star Guide's **Packing** chapter says the same in words.
+
 ## Flying with friends (crew)
 
 Every rocket seats **up to four players** (a server can lower this with `rockets.maxCrew`). All four tiers

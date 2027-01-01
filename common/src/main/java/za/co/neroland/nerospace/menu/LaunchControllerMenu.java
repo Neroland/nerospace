@@ -48,6 +48,8 @@ public class LaunchControllerMenu extends AbstractContainerMenu {
     public static final int BUTTON_CYCLE_STATION = 10;
     /** Cycle the docked rocket's landing pad like the Rocket screen's cycler (launch mode). */
     public static final int BUTTON_CYCLE_PAD = 11;
+    /** Pick the 7x7 Grand Launch Complex ({@link LaunchControllerBlockEntity#GRAND}) as the target. */
+    public static final int BUTTON_GRAND = 12;
     /** Select dock {@code slot} via {@link DockSelection#buttonFor} ({@code 200 + slot + 2}; New Station 200, origin 201). */
     public static final int SELECT_STATION_BASE = DockSelection.SELECT_BASE;
     /** Select landing pad {@code i} via {@link PadSelection#buttonFor} ({@code 300 + i + 1}; nearest 300). */
@@ -224,6 +226,10 @@ public class LaunchControllerMenu extends AbstractContainerMenu {
             current.setTargetTier(id);
             return true;
         }
+        if (id == BUTTON_GRAND) {
+            current.setTargetTier(LaunchControllerBlockEntity.GRAND);
+            return true;
+        }
         if (id == BUTTON_CYCLE_STATION) {
             reportPick(current.cycleRocketStation(player));
             return true;
@@ -253,7 +259,7 @@ public class LaunchControllerMenu extends AbstractContainerMenu {
         return this.data.get(0);
     }
 
-    /** The tier the pad in front of the controller actually forms (0 = no pad there). */
+    /** The tier the pad in front of the controller actually forms (0 = no pad there, 5 = the 7x7 Grand Launch Complex). */
     public int builtTier() {
         return this.data.get(21);
     }

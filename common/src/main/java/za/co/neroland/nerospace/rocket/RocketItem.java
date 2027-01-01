@@ -60,11 +60,14 @@ public class RocketItem extends Item {
                 return InteractionResult.SUCCESS;
             }
 
-            // Centre the rocket on the formed square (the 5x5 when present, else the 3x3) and stand it
+            // Centre the rocket on the formed square (the 7x7 or 5x5 when present, else the 3x3) and stand it
             // on the pad's plate surface (the pad is a 3px platform, not a cube).
-            BlockPos corner5 = LaunchPadMultiblock.fullSquareCorner(pads, 5);
-            BlockPos corner = corner5 != null ? corner5 : LaunchPadMultiblock.fullSquareCorner(pads, 3);
-            int size = corner5 != null ? 5 : 3;
+            BlockPos corner = null;
+            int size = LaunchPadMultiblock.GRAND_SIZE + 2;
+            while (corner == null && size > 3) {
+                size -= 2; // 7, 5, 3
+                corner = LaunchPadMultiblock.fullSquareCorner(pads, size);
+            }
             BlockPos centre = corner == null ? pos
                     : new BlockPos(corner.getX() + size / 2, corner.getY(), corner.getZ() + size / 2);
             RocketEntity rocket = new RocketEntity(

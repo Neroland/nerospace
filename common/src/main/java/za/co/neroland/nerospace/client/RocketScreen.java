@@ -13,12 +13,16 @@ import net.minecraft.client.gui.components.AbstractWidget;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.client.input.KeyEvent;
 import net.minecraft.client.input.MouseButtonEvent;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.tags.ItemTags;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.Level;
 
 import org.jetbrains.annotations.Nullable;
@@ -41,6 +45,7 @@ import za.co.neroland.nerospace.rocket.DestinationTrace;
 import za.co.neroland.nerospace.rocket.Destinations;
 import za.co.neroland.nerospace.rocket.DockSelection;
 import za.co.neroland.nerospace.rocket.GearRequirements;
+import za.co.neroland.nerospace.rocket.PackingList;
 import za.co.neroland.nerospace.rocket.PadSelection;
 import za.co.neroland.nerospace.rocket.RocketEntity;
 import za.co.neroland.nerospace.rocket.RocketMenu;
@@ -124,6 +129,10 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
     /** Optimistic dock / pad picks ({@link DockSelection#encode} / {@link PadSelection#encode} values). */
     private final PendingSelection dockPending = new PendingSelection();
     private final PendingSelection padPending = new PendingSelection();
+    /** The two tabs over the card's list, and whether "Bring" is the open one. */
+    private SpaceButton needsTab;
+    private SpaceButton bringTab;
+    private boolean bringOpen;
     /** One focusable, narrated stand-in over the destination card (keyboard and narrator users). */
     private PlanetCardFocus cardFocus;
 
@@ -189,6 +198,17 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
         this.addRenderableWidget(this.seatButton);
         this.seatShown = null;
         this.seatCrewShown = -1;
+
+        int[] needs = RocketConsoleLayout.TAB_NEEDS;
+        this.needsTab = new SpaceButton(this.leftPos + needs[0], this.topPos + needs[1], needs[2], needs[3],
+                Component.empty(), ACCENT, b -> this.bringOpen = false);
+        this.needsTab.setTooltip(Tooltip.create(Component.translatable("gui.nerospace.rocket.tab.needs.tooltip")));
+        this.addRenderableWidget(this.needsTab);
+        int[] bring = RocketConsoleLayout.TAB_BRING;
+        this.bringTab = new SpaceButton(this.leftPos + bring[0], this.topPos + bring[1], bring[2], bring[3],
+                Component.empty(), O2, b -> this.bringOpen = true);
+        this.bringTab.setTooltip(Tooltip.create(Component.translatable("gui.nerospace.rocket.tab.bring.tooltip")));
+        this.addRenderableWidget(this.bringTab);
 
         // Added last: a mouse click on a landing button reaches the button first (see mouseClicked).
         int[] card = RocketConsoleLayout.CARD;
@@ -582,6 +602,7 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
         ResourceKey<Level> key = index >= 0 ? Destinations.byIndex(index) : null;
         if (node == null || key == null) {
             this.cardFocus.show(null);
+            showTabs(false);
             return;
         }
         PlanetCardData data = cardData(index);
@@ -597,9 +618,77 @@ public class RocketScreen extends TexturedContainerScreen<RocketMenu> {
         } else if (data.chosenPad().isEmpty()) {
             note = Component.translatable("gui.nerospace.card.no_pad");
         }
+        List<PackingList.Need> bring = packing(index, planet);
+        showTabs(true);
+        label(this.needsTab, "gui.nerospace.rocket.tab.needs",
+                needs.stream().filter(GearRequirements.Need::met).count(), needs.size());
+        label(this.bringTab, "gui.nerospace.rocket.tab.bring",
+                bring.stream().filter(PackingList.Need::met).count(), bring.size());
+        this.needsTab.setSelected(!this.bringOpen);
+        this.bringTab.setSelected(this.bringOpen);
         DestinationPanel.draw(ink, new DestinationPanel.Model(data, node.icon(), previewShown, planet, needs, tier,
-                note));
+                this.bringOpen ? bring : null, note));
         this.cardFocus.show(listOpen ? null : data);
+    }
+
+    private void showTabs(boolean shown) {
+        //? if >=26.4 {
+        this.needsTab.setVisible(shown);
+        this.bringTab.setVisible(shown);
+        //?} else {
+        /*this.needsTab.visible = shown;
+        this.bringTab.visible = shown;
+        *///?}
+    }
+
+    /** "Needs 1/2", or the bare word when the list is empty; the label changes only with the numbers. */
+    private static void label(SpaceButton tab, String key, long met, int all) {
+        Component text = all == 0 ? Component.translatable(key)
+                : Component.translatable("gui.nerospace.rocket.tab.count", Component.translatable(key), met, all);
+        if (!text.equals(tab.getMessage())) {
+            tab.setMessage(text);
+        }
+    }
+
+    /** What to pack for the world at {@code index}, ticked off against the player's own inventory. */
+    private List<PackingList.Need> packing(int index, @Nullable PlanetDefinition planet) {
+        PackingList.Trip trip;
+        if (index == Destinations.HOME || planet == null) {
+            trip = PackingList.Trip.HOME;
+        } else if (index == Destinations.STATION) {
+            int dock = shownDock();
+            trip = dock == DockSelection.NEW_STATION || dock == DockSelection.ORIGIN ? PackingList.Trip.NEW_STATION
+                    : PackingList.Trip.STATION;
+        } else {
+            trip = planet.traits().airless() ? PackingList.Trip.AIRLESS_WORLD : PackingList.Trip.WORLD;
+        }
+        return PackingList.of(trip, this.menu.getFuel(), this.menu.getFuelCost(), this::carried);
+    }
+
+    /** How many of {@code kind} the player carries. */
+    private int carried(PackingList.Kind kind) {
+        if (this.minecraft == null || this.minecraft.player == null) {
+            return 0;
+        }
+        Inventory inventory = this.minecraft.player.getInventory();
+        int count = 0;
+        for (int i = 0; i < inventory.getContainerSize(); i++) {
+            ItemStack stack = inventory.getItem(i);
+            if (!stack.isEmpty() && counts(kind, stack)) {
+                count += stack.getCount();
+            }
+        }
+        return count;
+    }
+
+    private static boolean counts(PackingList.Kind kind, ItemStack stack) {
+        Item item = stack.getItem();
+        return switch (kind) {
+            case PICKAXE -> stack.is(ItemTags.PICKAXES);
+            case BED -> stack.is(ItemTags.BEDS);
+            case FOOD -> item.components().has(net.minecraft.core.component.DataComponents.FOOD);
+            default -> kind.items().contains(BuiltInRegistries.ITEM.getKey(item).toString());
+        };
     }
 
     /** The "Dock at" / "Land at" buttons: glyph and name only, the full sentence in the tooltip. */
