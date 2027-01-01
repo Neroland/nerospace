@@ -1,0 +1,13 @@
+{
+  "icon": "nerospace:rocket_tier_1",
+  "requires_mods": [
+    "nerospace"
+  ],
+  "deed": "nerospace:rocket_launched",
+  "steps": [
+    1,
+    4,
+    10
+  ],
+  "daily": 2
+}

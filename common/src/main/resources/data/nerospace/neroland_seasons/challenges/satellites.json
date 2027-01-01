@@ -1,0 +1,13 @@
+{
+  "icon": "nerospace:survey_satellite",
+  "requires_mods": [
+    "nerospace"
+  ],
+  "deed": "nerospace:satellite_launched",
+  "steps": [
+    1,
+    3,
+    6
+  ],
+  "daily": 1
+}

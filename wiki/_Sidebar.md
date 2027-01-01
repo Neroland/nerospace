@@ -5,6 +5,7 @@
 - [Upgrading to 2.0](Upgrading-to-2.0)
 - [Powering Machines](Powering-Machines)
 - [Star Guide](Star-Guide)
+- [Trophy Seasons](Trophy-Seasons)
 - [Planet Gravity](Planet-Gravity)
 - [Planet Clock and Weather](Planet-Clock-and-Weather)
 - [Luna](Luna)

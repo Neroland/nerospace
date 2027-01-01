@@ -21,10 +21,25 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - The Launch Controller builds the 7x7 too, and its tier buttons say what each pad is.
 - `/nerospace gallery` shows a Grand Launch Complex.
 
+### Changed
+
+- Needs Neroland Core 1.44.0.
+
 ### Fixed
 
 - A launch pad bigger than 5x5 counts as a Heavy Launch Complex wherever its Launch Gantry stands on the edge. Before, it
   depended on which part of the pad the game looked at first.
+
+## [2.26.0] - 2027-01-01
+
+### Added
+
+- Rocket launches, landings on other worlds and satellites count towards NeroTrophies' Trophy Seasons: three season
+  challenges.
+
+### Changed
+
+- Needs Neroland Core 1.42.0.
 
 ## [2.25.5] - 2027-01-01
 
