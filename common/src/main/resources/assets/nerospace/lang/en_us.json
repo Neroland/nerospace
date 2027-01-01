@@ -2582,5 +2582,8 @@
   "quest.nerospace.starfarers_log.first_satellite.title": "Eyes in Orbit",
   "quest.nerospace.starfarers_log.first_satellite.desc": "Your first satellite is up. Open the Ground Station to see what it has found.",
   "message.nerospace.relay.uplink": "Sending up %s a tick. %s of %s energy stored.",
-  "message.nerospace.relay.receiver": "Bringing down %s a tick. %s of %s energy stored."
+  "message.nerospace.relay.receiver": "Bringing down %s a tick. %s of %s energy stored.",
+  "season.nerospace.launches": "Launch in a rocket",
+  "season.nerospace.landings": "Land on other worlds",
+  "season.nerospace.satellites": "Launch satellites"
 }

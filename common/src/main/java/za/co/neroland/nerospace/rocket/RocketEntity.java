@@ -42,6 +42,7 @@ import net.minecraft.world.phys.Vec3;
 import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.fluid.FluidTank;
 import za.co.neroland.nerospace.menu.MenuOpener;
+import za.co.neroland.nerospace.progression.SpaceDeeds;
 import za.co.neroland.nerospace.telemetry.NerospaceTelemetry;
 import za.co.neroland.nerospace.fluid.ModFluids;
 import za.co.neroland.nerospace.registry.ModDimensions;
@@ -1622,6 +1623,7 @@ public class RocketEntity extends Entity implements MenuProvider {
                 arriving.beginDescent(decision, flight, crew,
                         arrivalMessage(decision, targetKey, entry, freeDock, this.arrivalFallThrough), getOxygen());
                 destination.addFreshEntity(arriving);
+                SpaceDeeds.launched(crew);
 
                 // Life support: the crew is in vacuum during the descent, so the reserve is granted now, shared out
                 // per seat (one rider keeps the whole reserve, as in 2.0). Pilot first, so the seat order holds.
@@ -2064,6 +2066,7 @@ public class RocketEntity extends Entity implements MenuProvider {
         za.co.neroland.nerospace.link.NerospaceLinkEvents.rocketLanded(player, dim, getTier(),
                 getFuel(), this.arrivalOxygen, blockPosition());
         arrivalDrives(level, player); // no-op when the descent already ran them
+        SpaceDeeds.landed(player);
         // The message fields are cleared by touchdown once every crew member has had them (2.1).
     }
 
