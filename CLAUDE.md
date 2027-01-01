@@ -366,6 +366,10 @@
   need not be free. Usable pads are unowned or public ones, never private (the contract names no player), and a player's
   cargo or flight goes first. Setting `cargoPadFreight`. After a change run `./gradlew :fabric:26.4.1:testFreight` (Core's
   `FreightConformance` with real pads and goods).
+- **Deeds and season challenges: 2027-01-01 for 2.26.0** (Core pin 1.42.0). `progression/SpaceDeeds` reports to Core's deeds
+  each time: a crewed launch and a landing on a planet (everyone aboard, never a cargo or demo rocket) and a satellite sent
+  from a Ground Station. Its ids are a public contract. NeroTrophies' season challenges over them are data in
+  `data/nerospace/neroland_seasons/` (`SeasonDataTest`).
 
 ## Wiki — keep `wiki/` updated
 

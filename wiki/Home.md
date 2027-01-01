@@ -109,6 +109,7 @@ land centred on a pad, or on an automatic Landing Pod: see **[Landing Pads](Land
 - **[Shipyard, Control Room and Fuel Depot](Shipyard-and-Fuel-Depot)** — station modules that build rockets, reach your
   satellites and refuel what docks.
 - **[Star Guide](Star-Guide)** — the in-game progression guide.
+- **[Trophy Seasons](Trophy-Seasons)** — what counts towards the season challenges of NeroTrophies.
 - **[Public Integration API](Public-API)** — for mod developers: the supported surface for querying
   planets, environment and visits, contributing oxygen, and applying reversible terraforming overlays.
 - **[Mod Compatibility](Mod-Compatibility)** — what Nerospace shares with the other mods in your pack:

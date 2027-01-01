@@ -7,6 +7,17 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [2.26.0] - 2027-01-01
+
+### Added
+
+- Rocket launches, landings on other worlds and satellites count towards NeroTrophies' Trophy Seasons: three season
+  challenges.
+
+### Changed
+
+- Needs Neroland Core 1.42.0.
+
 ## [2.25.5] - 2027-01-01
 
 ### Fixed
