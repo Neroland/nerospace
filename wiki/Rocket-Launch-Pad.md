@@ -76,6 +76,9 @@ N N N
   (item layer) at any pad block to feed in Rocket Fuel Buckets/Canisters (and pull out the empty
   buckets). A Fuel Tank + pipes on a 3×3 pad fully automates launch prep.
 
+- **Fuel, oxygen and power:** every pad block also passes these on to the docked rocket. Put a pipe with fuel, oxygen
+  or energy against any block of the pad, or a battery beside or under it. Power is a bonus: a launch needs fuel, not power.
+
 - **Safe zone:** within a few blocks of a pad you can breathe, so you won't suffocate the instant you
 
   land. Build an [Oxygen Generator](Oxygen-Generator) base for anything beyond the landing area.

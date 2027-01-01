@@ -49,7 +49,7 @@ The GUI has two modes (toggle top-right):
 
 - The controller carries onboard **Fuel**, **Oxygen**, and **Power** buffers — feed them with
   [Universal Pipes](Universal-Pipe) (fluid / gas / energy layers). It pumps them into a rocket docked
-  on the pad.
+  on the pad. Power can also come straight from a battery or pipe beside the pad.
 - Read the docked rocket's fuel/oxygen/power, pick its destination, choose where it docks or lands
   (**Dock at** / **Land at**, the same list as the rocket's own console; see [Landing Pads](Landing-Pads)),
   and **Launch** straight from the console (you board as it lifts off). Crew take their seats from the

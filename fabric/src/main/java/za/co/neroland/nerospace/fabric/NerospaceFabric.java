@@ -39,6 +39,7 @@ import za.co.neroland.nerospace.platform.FabricFluidStorageAdapter;
 import za.co.neroland.nerospace.registry.ModBlockEntities;
 import za.co.neroland.nerospace.registry.ModBlocks;
 import za.co.neroland.nerospace.rocket.RocketPadFluidProxy;
+import za.co.neroland.nerospace.rocket.RocketPadEnergyProxy;
 import za.co.neroland.nerospace.rocket.RocketPadGasProxy;
 import za.co.neroland.nerospace.rocket.RocketPadItemContainer;
 import za.co.neroland.nerospace.world.OxygenFieldEvents;
@@ -397,6 +398,10 @@ public final class NerospaceFabric implements ModInitializer {
         GAS.registerForBlocks(
                 (world, pos, state, blockEntity, side) -> new RocketPadGasProxy(world, pos),
                 ModBlocks.ROCKET_LAUNCH_PAD.get());
+        // Energy sink: a battery, generator or pipe beside the pad charges the docked rocket's power cell.
+        ENERGY.registerForBlocks(
+                (world, pos, state, blockEntity, side) -> new RocketPadEnergyProxy(world, pos),
+                ModBlocks.ROCKET_LAUNCH_PAD.get());
         ItemStorage.SIDED.registerForBlocks(
                 (world, pos, state, blockEntity, side) -> ContainerStorage.of(new RocketPadItemContainer(world, pos), side),
                 ModBlocks.ROCKET_LAUNCH_PAD.get());
@@ -430,6 +435,9 @@ public final class NerospaceFabric implements ModInitializer {
      * registered above for back-compat.
      */
     private static void registerCoreEnergy() {
+        FabricEnergyLookup.ENERGY.registerForBlocks(
+                (world, pos, state, blockEntity, side) -> new RocketPadEnergyProxy(world, pos),
+                ModBlocks.ROCKET_LAUNCH_PAD.get());
         // Side-config-integrated machines expose energy through the gated view (null on DISABLED faces);
         // the Universal Pipe queries this Core lookup via Nerospace's delegating energy lookup.
         FabricEnergyLookup.ENERGY.registerForBlockEntity((be, dir) -> be.sideConfig().energyView(dir), ModBlockEntities.COMBUSTION_GENERATOR.get());

@@ -18,6 +18,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 - Needs Neroland Core 1.42.0.
 
+## [2.25.5] - 2027-01-01
+
+### Fixed
+
+- A rocket takes power at its launch pad. Batteries and Universal Pipes beside or under any block of the pad now charge
+  the docked rocket, as they already did for fuel and oxygen. Until now only a Launch Controller could.
+
+### Changed
+
+- The rocket screen's power gauge says where the power comes from, and that a launch doesn't need it.
+- Builds against the latest NeoForge for Minecraft 26.1.2, 26.2, 26.3 and 26.4.1.
+
 ## [2.25.4] - 2027-01-01
 
 ### Fixed
