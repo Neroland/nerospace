@@ -4,6 +4,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -70,8 +71,13 @@ public class LaunchControllerBlockEntity extends BlockEntity implements MenuProv
     private static final int OXY_RATE = 40;
     private static final int POWER_RATE = 200;
 
+    /** How much faster the hub fills a rocket on the 7x7 Grand Launch Complex. */
+    private static final int GRAND_RATE = 2;
+    /** The target above Tier 4: the 7x7 Grand Launch Complex. Saved and synced in the tier's place. */
+    public static final int GRAND = 5;
+
     private int targetTier = 1;
-    /** The tier the formation in front of the controller actually forms right now (0 = none). */
+    /** The tier the formation in front of the controller actually forms right now (0 = none, {@link #GRAND} = the 7x7). */
     private int builtTier;
 
     /**
@@ -192,9 +198,9 @@ public class LaunchControllerBlockEntity extends BlockEntity implements MenuProv
         return this.targetTier;
     }
 
-    /** Set the target pad tier (1–4); server-side, from the menu. */
+    /** Set the target pad tier (1–4, or {@link #GRAND}); server-side, from the menu. */
     public void setTargetTier(int tier) {
-        this.targetTier = Math.max(1, Math.min(4, tier));
+        this.targetTier = Math.max(1, Math.min(GRAND, tier));
         this.cacheTick = -1L;
         markChangedAndSync();
     }
@@ -239,7 +245,7 @@ public class LaunchControllerBlockEntity extends BlockEntity implements MenuProv
         Direction facing = getBlockState().getValue(LaunchControllerBlock.FACING);
         Direction right = facing.getClockWise();
         Block pad = ModBlocks.ROCKET_LAUNCH_PAD.get();
-        int n = tier <= 1 ? 1 : (tier <= 3 ? 3 : 5);
+        int n = tier <= 1 ? 1 : (tier <= 3 ? 3 : (tier < GRAND ? 5 : LaunchPadMultiblock.GRAND_SIZE));
         int r = (n - 1) / 2;
         for (int dd = -r; dd <= r; dd++) {
             for (int ww = -r; ww <= r; ww++) {
@@ -256,8 +262,8 @@ public class LaunchControllerBlockEntity extends BlockEntity implements MenuProv
                 }
             }
         }
-        if (tier >= 4) { // Launch Gantry on the 5x5 border ring
-            map.put(cell(facing, right, PAD_OFFSET + 3, 0), ModBlocks.LAUNCH_GANTRY.get());
+        if (tier >= 4) { // Launch Gantry on the far side of the border ring
+            map.put(cell(facing, right, PAD_OFFSET + r + 1, 0), ModBlocks.LAUNCH_GANTRY.get());
         }
         return map;
     }
@@ -373,8 +379,9 @@ public class LaunchControllerBlockEntity extends BlockEntity implements MenuProv
         }
         Direction facing = getBlockState().getValue(LaunchControllerBlock.FACING);
         BlockPos centre = getBlockPos().relative(facing, PAD_OFFSET);
-        this.builtTier = LaunchPadMultiblock.padTierContaining(this.level,
-                LaunchPadMultiblock.connectedPads(this.level, centre), centre);
+        Set<BlockPos> pads = LaunchPadMultiblock.connectedPads(this.level, centre);
+        this.builtTier = LaunchPadMultiblock.isGrandComplexContaining(this.level, pads, centre) ? GRAND
+                : LaunchPadMultiblock.padTierContaining(this.level, pads, centre);
         if (this.builtTier > this.targetTier) {
             this.targetTier = this.builtTier;
             markChangedAndSync();
@@ -553,7 +560,9 @@ public class LaunchControllerBlockEntity extends BlockEntity implements MenuProv
         this.cacheTick = -1L;
         markChangedAndSync();
         if (placed > 0) {
-            player.sendSystemMessage(Component.translatable("block.nerospace.launch_controller.built", placed, this.targetTier));
+            player.sendSystemMessage(this.targetTier == GRAND
+                    ? Component.translatable("block.nerospace.launch_controller.built_grand", placed)
+                    : Component.translatable("block.nerospace.launch_controller.built", placed, this.targetTier));
         } else {
             player.sendSystemMessage(Component.translatable("block.nerospace.launch_controller.nothing"));
         }
@@ -588,21 +597,22 @@ public class LaunchControllerBlockEntity extends BlockEntity implements MenuProv
         if (rocket == null) {
             return;
         }
-        int fuel = (int) this.fuelTank.drain(FUEL_RATE, false);
+        int rate = this.builtTier == GRAND ? GRAND_RATE : 1;
+        int fuel = (int) this.fuelTank.drain(FUEL_RATE * rate, false);
         if (fuel > 0) {
             int overflow = rocket.addFuel(fuel);
             if (overflow > 0) {
                 this.fuelTank.fill(ModFluids.ROCKET_FUEL.get(), overflow, false);
             }
         }
-        int oxy = (int) this.oxygenTank.drain(OXY_RATE, false);
+        int oxy = (int) this.oxygenTank.drain(OXY_RATE * rate, false);
         if (oxy > 0) {
             int overflow = rocket.addOxygen(oxy);
             if (overflow > 0) {
                 this.oxygenTank.fill(GasResource.OXYGEN, overflow, false);
             }
         }
-        int power = (int) this.energy.extract(POWER_RATE, true);
+        int power = (int) this.energy.extract(POWER_RATE * rate, true);
         if (power > 0) {
             int used = power - rocket.addPower(power);
             if (used > 0) {
@@ -692,7 +702,7 @@ public class LaunchControllerBlockEntity extends BlockEntity implements MenuProv
         super.load(tag);
         ValueInput input = ValueInput.of(tag, level == null ? net.minecraft.core.RegistryAccess.EMPTY : level.registryAccess());
     *///?}
-        this.targetTier = Math.max(1, Math.min(4, input.getIntOr("TargetTier", 1)));
+        this.targetTier = Math.max(1, Math.min(GRAND, input.getIntOr("TargetTier", 1)));
         this.hologram = input.getBooleanOr("Hologram", false);
         this.mode = input.getIntOr("Mode", 0) == 1 ? 1 : 0;
         this.inputs.setItem(SLOT_PAD, input.read("Pad", ItemStack.OPTIONAL_CODEC).orElse(ItemStack.EMPTY));

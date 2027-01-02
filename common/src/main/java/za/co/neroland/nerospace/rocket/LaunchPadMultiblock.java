@@ -22,16 +22,21 @@ import net.minecraft.world.phys.AABB;
  * any horizontally-connected cluster of {@link RocketLaunchPadBlock} blocks (sharing one Y level)
  * forms the pad footprint a rocket is fuelled on. A complete {@code 3x3} square is the canonical pad,
  * recognised so adjacent machinery can reward it; a {@code 5x5} with a Launch Gantry on its ring is
- * the Heavy Launch Complex.
+ * the Heavy Launch Complex. The same with a {@code 7x7} is the Grand Launch Complex: an optional bigger pad that
+ * launches nothing more, but fuels faster.
  *
  * <p>This class is pure geometry: it never mutates the world, so it is safe to call from a tick.</p>
  */
 public final class LaunchPadMultiblock {
 
-    /** Cap on the flood fill so a pathological field of pads can't stall a tick (≥ a sloppy 5x5 field). */
+    /** Cap on the flood fill so a pathological field of pads can't stall a tick (≥ a sloppy 7x7 field). */
     private static final int MAX_PADS = 64;
     /** How far above the pad surface a rocket's feet may be and still count as "on the pad". */
     private static final double SCAN_HEIGHT = 8.0D;
+
+    /** Pads along one side of the Grand Launch Complex. */
+    public static final int GRAND_SIZE = 7;
+    private static final Predicate<BlockState> IS_GANTRY = state -> state.getBlock() instanceof LaunchGantryBlock;
 
     private LaunchPadMultiblock() {
     }
@@ -116,8 +121,7 @@ public final class LaunchPadMultiblock {
         if (pads.isEmpty()) {
             return 0;
         }
-        BlockPos corner5 = fullSquareCorner(pads, 5);
-        if (corner5 != null && ringHas(states, corner5, 5, state -> state.getBlock() instanceof LaunchGantryBlock)) {
+        if (hasGantrySquare(states, pads, 5, null)) {
             return 4;
         }
         for (BlockPos corner : pads) {
@@ -204,16 +208,46 @@ public final class LaunchPadMultiblock {
      * its border ring at pad level. A Heavy complex deploys/launches Tier 3 without the Station-Wall ring.
      */
     public static boolean isHeavyComplex(Level level, Set<BlockPos> pads) {
-        BlockPos corner = fullSquareCorner(pads, 5);
-        return corner != null && borderRingHas(level, corner, 5,
-                state -> state.getBlock() instanceof LaunchGantryBlock);
+        return hasGantrySquare(level::getBlockState, pads, 5, null);
     }
 
     /** {@link #isHeavyComplex} where the 5x5 must contain {@code pos} (launch gating). */
     public static boolean isHeavyComplexContaining(Level level, Set<BlockPos> pads, BlockPos pos) {
-        BlockPos corner = fullSquareCornerContaining(pads, 5, pos);
-        return corner != null && borderRingHas(level, corner, 5,
-                state -> state.getBlock() instanceof LaunchGantryBlock);
+        return hasGantrySquare(level::getBlockState, pads, 5, pos);
+    }
+
+    /**
+     * The Grand Launch Complex: a complete aligned 7x7 pad with a Launch Gantry on its border ring. It is a Heavy
+     * Launch Complex too (every ring cell of the 7x7 lies on the ring of a 5x5 inside it), so it launches every tier;
+     * all it adds is faster fuelling.
+     */
+    public static boolean isGrandComplex(Level level, Set<BlockPos> pads) {
+        return hasGantrySquare(level::getBlockState, pads, GRAND_SIZE, null);
+    }
+
+    /** {@link #isGrandComplex} where the 7x7 must contain {@code pos}. */
+    public static boolean isGrandComplexContaining(Level level, Set<BlockPos> pads, BlockPos pos) {
+        return hasGantrySquare(level::getBlockState, pads, GRAND_SIZE, pos);
+    }
+
+    /**
+     * Whether any complete {@code size x size} square in {@code pads} (containing {@code pos}, unless it is null) has a
+     * Launch Gantry on its border ring. Every square is tried: a bigger pad holds several, and the gantry touches
+     * only some of them.
+     */
+    static boolean hasGantrySquare(Function<BlockPos, BlockState> states, Set<BlockPos> pads, int size,
+            @Nullable BlockPos pos) {
+        if (pads.size() < size * size) {
+            return false;
+        }
+        for (BlockPos corner : pads) {
+            boolean inReach = pos == null || (pos.getX() >= corner.getX() && pos.getX() < corner.getX() + size
+                    && pos.getZ() >= corner.getZ() && pos.getZ() < corner.getZ() + size);
+            if (inReach && isSquareFrom(pads, corner, size) && ringHas(states, corner, size, IS_GANTRY)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /** {@link #hasStationWallRing} where the ringed 3x3 must contain {@code pos} (launch gating). */

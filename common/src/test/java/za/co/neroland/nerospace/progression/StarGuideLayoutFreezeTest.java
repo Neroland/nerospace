@@ -171,7 +171,9 @@ class StarGuideLayoutFreezeTest {
         // 16-bit data slot; the chapter count only sizes the data array and the varint button id (chapter * 16 + step).
         // 2.15: the mod-gated Precursors chapter (shown only with NeroRuins) is appended as chapter 27.
         // 2.23.0: the Asteroid Belt is appended as chapter 28.
-        assertEquals(29, StarGuide.CHAPTER_COUNT);
+        // 2.27.0: Packing is appended as chapter 29.
+        assertEquals(30, StarGuide.CHAPTER_COUNT);
+        assertEquals("packing", StarGuide.CHAPTERS.get(29).id());
         assertEquals("asteroid_belt", StarGuide.CHAPTERS.get(28).id());
         for (int i = 0; i < WORLDS_ORDER.size(); i++) {
             assertEquals(WORLDS_ORDER.get(i), StarGuide.CHAPTERS.get(10 + i).id());

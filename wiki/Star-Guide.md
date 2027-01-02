@@ -74,6 +74,10 @@ settled. See [Titan](Titan).
 iridium, reel in a drifter with a Rock Harpoon, take a Drive Core from a derelict ship, bring a dead Docking Ring back to
 life, and build a Drift Catcher. See [Asteroid Belt](Asteroid-Belt).
 
+**Packing** (2.27.0) has three steps on what to take along: for a first flight, for moving into your own station, and for a
+base on a world without air. Each is ticked off when you make that trip. The **Bring** tab on the
+[rocket screen](Rockets#what-to-bring) has the same advice for the trip you picked.
+
 With NeroQuests installed, the **Worlds Apart** quest chapter follows the same journey with a four-quest line
 for each world.
 

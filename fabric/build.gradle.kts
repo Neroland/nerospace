@@ -125,6 +125,15 @@ if (mc == "26.4.1") {
         description = "Opens the game (Fabric 26.4.1) and checks that energy reaches the suit blocks. Local only."
         dependsOn(prepareGalleryRun, "runClientGameTest")
     }
+    // The launch pads from 3x3 to 7x7 with their fuelling speeds, and the rocket console's two lists (DEV ONLY, LOCAL ONLY);
+    // only LaunchPadClientGameTest acts. Writes screenshots to build/screen-capture/.
+    //   ./gradlew :fabric:26.4.1:testLaunchPads
+    tasks.register("testLaunchPads") {
+        group = "gallery"
+        description = "Opens the game (Fabric 26.4.1) and checks the launch pads and the rocket console. Local only."
+        dependsOn(prepareGalleryRun, "runClientGameTest")
+    }
+    val testLaunchPadsPath = "${project.path}:testLaunchPads"
     val testEnergyPath = "${project.path}:testEnergy"
     val testFreightPath = "${project.path}:testFreight"
     val captureScreensPath = "${project.path}:captureScreens"
@@ -144,6 +153,12 @@ if (mc == "26.4.1") {
         if (hasTask(testEnergyPath)) {
             tasks.named<JavaExec>("runClientGameTest").configure {
                 systemProperty("nerospace.gametest", "energy")
+            }
+        }
+        if (hasTask(testLaunchPadsPath)) {
+            tasks.named<JavaExec>("runClientGameTest").configure {
+                systemProperty("nerospace.gametest", "pads")
+                systemProperty("nerospace.demo.outDir", rootProject.file("build/screen-capture").absolutePath)
             }
         }
         if (hasTask(captureScreensPath)) {

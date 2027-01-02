@@ -278,7 +278,12 @@ public final class StarGuide {
             // Nerospace never opens them and never checks them for access to anything.
             precursors(),
             // ---- 2.23 The Asteroid Belt (chapter 28), appended so that no earlier index moves.
-            asteroidBelt());
+            asteroidBelt(),
+            // ---- 2.27 Packing (chapter 29), appended: what to take along, read before the trip and ticked off by it.
+            new Chapter("packing", List.of(
+                    step("pack_flight", () -> ModItems.ROCKET_FUEL_CANISTER.get(), "station"),
+                    step("pack_station", () -> ModItems.STATION_CHARTER.get(), "guide/station_charter"),
+                    step("pack_world", () -> ModBlocks.OXYGEN_GENERATOR.get(), "luna"))));
 
     /** The Asteroid Belt chapter: arrive, live there, then take rocks and wrecks apart. */
     private static Chapter asteroidBelt() {

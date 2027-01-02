@@ -37,7 +37,8 @@ The GUI has two modes (toggle top-right):
 
 - Load building blocks into the three slots: **Launch Pad**, **Station Wall**, **Launch Gantry**.
 - Pick a target **tier (T1–T4)**. The footprint grows per tier — T1 single pad, T2 a 3×3, T3 a
-  3×3 ringed with Station Wall, T4 a Heavy Launch Complex with a gantry.
+  3×3 ringed with Station Wall, T4 a Heavy Launch Complex with a gantry. The **7x7** button picks the optional
+  [Grand Launch Complex](Rocket-Launch-Pad), which takes 49 pads and a gantry.
 - **Toggle Hologram** projects a ghost of the *actual blocks* that still need placing, beamed from the
   console's arms.
 - **Build Pad** lays the formation in the world **additively** — promoting an existing lower-tier pad
@@ -45,11 +46,13 @@ The GUI has two modes (toggle top-right):
 - A live readout shows how many Pads / Wall / Gantry are still needed, plus the controller's onboard
   **Fuel / O₂ / Power** levels.
 
+![Build mode with the 7x7 picked over a finished 5x5](images/launch_controller_screen.jpg)
+
 **Launch mode**
 
 - The controller carries onboard **Fuel**, **Oxygen**, and **Power** buffers — feed them with
   [Universal Pipes](Universal-Pipe) (fluid / gas / energy layers). It pumps them into a rocket docked
-  on the pad. Power can also come straight from a battery or pipe beside the pad.
+  on the pad, twice as fast when the pad is the 7×7. Power can also come straight from a battery or pipe beside the pad.
 - Read the docked rocket's fuel/oxygen/power, pick its destination, choose where it docks or lands
   (**Dock at** / **Land at**, the same list as the rocket's own console; see [Landing Pads](Landing-Pads)),
   and **Launch** straight from the console (you board as it lifts off). Crew take their seats from the

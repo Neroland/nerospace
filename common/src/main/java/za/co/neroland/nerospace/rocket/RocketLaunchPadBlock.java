@@ -147,12 +147,14 @@ public class RocketLaunchPadBlock extends Block {
             player.sendSystemMessage(Component.translatable("block.nerospace.rocket_launch_pad.report.ready",
                     tierLabel(tier)).withStyle(ChatFormatting.GREEN));
         }
-        // Next-tier build hint (or "max" once the Heavy Launch Complex is formed).
+        // Next-tier build hint; after the Heavy Launch Complex comes the optional 7x7, which only fuels faster.
         String hint = switch (tier) {
             case 1 -> "block.nerospace.rocket_launch_pad.report.next_t2";
             case 2 -> "block.nerospace.rocket_launch_pad.report.next_t3";
             case 3 -> "block.nerospace.rocket_launch_pad.report.next_t4";
-            default -> "block.nerospace.rocket_launch_pad.report.max";
+            default -> LaunchPadMultiblock.isGrandComplex(level, pads)
+                    ? "block.nerospace.rocket_launch_pad.report.max_grand"
+                    : "block.nerospace.rocket_launch_pad.report.max";
         };
         player.sendSystemMessage(Component.translatable(hint)
                 .withStyle(tier >= 4 ? ChatFormatting.GOLD : ChatFormatting.GRAY));

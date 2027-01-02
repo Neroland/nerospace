@@ -9,6 +9,10 @@ Use a **Station Charter** (name it in the charter screen) or pick *New Station* 
 charter. A new station is a 7×7 room with an airlock and a **Docking Ring** where rockets arrive. Stations
 founded before 2.0 keep their original room and their 3×3 landing pad exactly as they were.
 
+**What to bring:** the room has air, an airlock and a dock, and nothing else. Take at least 2 Rocket Fuel Canisters for a
+Tier 1 flight home, Solar Wings for power, Universal Pipes, 64 Hull Plating for a Habitat Ring, food, and a bed to set
+your respawn point. The **Bring** tab on the [rocket screen](Rockets#what-to-bring) ticks it off for you.
+
 ### Placing your own station
 
 Use a charter **while you are in the station dimension** and the station is founded **where you stand**, not in the

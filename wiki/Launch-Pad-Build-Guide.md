@@ -19,6 +19,8 @@ Each rocket tier needs a bigger pad. A bigger pad always works for a smaller roc
 | **3** | A 3×3 of Launch Pads, ringed with 16 Station Walls | Tier 1–3 rockets | Cindara |
 | **4** | A 5×5 of Launch Pads plus a Launch Gantry (the **Heavy Launch Complex**) | Every rocket | Glacira, Nyxara, Europa |
 
+Want more room around a big rocket? The optional [7×7](#optional-the-grand-launch-complex) also refuels twice as fast.
+
 1. Craft the parts for the tier you want.
 2. Lay them out on flat ground, **all at the same height**.
 3. Right-click a pad block with an **empty hand** to check which tier it reads as.
@@ -41,6 +43,7 @@ Each rocket tier needs a bigger pad. A bigger pad always works for a smaller roc
 | 2 | 9 pads | 72 | 81 | — |
 | 3 | 9 pads + 16 Station Walls | 88 | 81 | 2 Iron Ingots |
 | 4 | 25 pads + 1 Launch Gantry | 214 | 225 | 1 Iron Ingot, 1 Iron Bars |
+| 7×7 (optional) | 49 pads + 1 Launch Gantry | 406 | 441 | 1 Iron Ingot, 1 Iron Bars |
 
 > **Tip:** every tier reuses the one before it. Going from Tier 2 to Tier 3 only costs the 16 walls,
 > and when you upgrade to Tier 4 you can pick those walls back up (one of them goes into the gantry).
@@ -117,6 +120,14 @@ the square at pad level. No Station Walls are needed.
   5×5, then add the gantry.
 - A Fuel Tank on any other side of a Heavy complex pumps at the fastest rate.
 
+### Optional: the Grand Launch Complex
+
+![A Tier 4 rocket on a Grand Launch Complex](images/grand_launch_complex.jpg)
+
+A complete **7×7** of Launch Pads with a Launch Gantry against one side. It still reads as Tier 4 and launches the same
+rockets, but a Fuel Tank or Launch Controller fills the rocket **twice as fast** as on the 5×5. To upgrade a 5×5, take
+its gantry away, add a ring of 24 pads, and put the gantry back on the new edge. A Launch Controller does this for you.
+
 ## 4. Check it and deploy the rocket
 
 **The pad tells you when it's ready.** When the block you place completes a tier (the last pad of
@@ -137,8 +148,8 @@ and size, confirms it's ready for a rocket, and says what to build next:
 Don't sneak while you do this: sneaking with an empty hand on a pad you named as a travel stop
 removes it from the travel list.
 
-**Deploy:** right-click the pad with the rocket item. The rocket stands in the centre of the 5×5 (or
-the 3×3, if there's no 5×5). You can deploy on any pad, even a half-built one, and finish building
+**Deploy:** right-click the pad with the rocket item. The rocket stands in the centre of the biggest
+full square: 7×7, 5×5 or 3×3. You can deploy on any pad, even a half-built one, and finish building
 around the rocket. The size check only happens **at launch**. If the pad is too small, chat tells you
 the tier it reads as. Still, it's easiest to finish the pad first so the rocket lands in the centre.
 
@@ -149,6 +160,7 @@ the tier it reads as. Still, it's easiest to finish the pad first so the rocket 
 | Partial pad (not a full square) | 40 mB per tick |
 | Full 3×3 | 160 mB per tick (4× faster) |
 | Heavy Launch Complex | 480 mB per tick (12× faster) |
+| Grand Launch Complex (7×7) | 960 mB per tick (24× faster) |
 
 - **[Fuel Tank](Fuel-Tank):** place it beside any pad block, at pad level. It pumps into whichever
   rocket stands on the pad.
@@ -166,7 +178,7 @@ A [Launch Controller](Launch-Controller) builds the pad for you.
 1. Place the controller facing open, flat ground. It builds the pad **in front of it**, centred
    **6 blocks out**, at the controller's height.
 2. Load Launch Pads, Station Walls and Launch Gantries into its three slots.
-3. Pick a tier (T1–T4). The readout shows how many of each block are still needed.
+3. Pick a tier (T1–T4, or the optional 7x7). The readout shows how many of each block are still needed.
 4. Press **Toggle Hologram** to preview the layout, then **Build Pad**.
 
 It builds on top of what's there, so you can upgrade a pad tier by tier without tearing it down. For

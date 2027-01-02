@@ -61,6 +61,7 @@ import za.co.neroland.nerospace.registry.ModTags;
 import za.co.neroland.nerospace.world.gravity.GravityManager;
 import za.co.neroland.nerospace.rocket.LaunchControllerBlock;
 import za.co.neroland.nerospace.rocket.LaunchControllerBlockEntity;
+import za.co.neroland.nerospace.rocket.LaunchPadMultiblock;
 import za.co.neroland.nerospace.rocket.PadRegistry;
 import za.co.neroland.nerospace.rocket.RocketEntity;
 import za.co.neroland.nerospace.rocket.RocketLaunchPadBlock;
@@ -541,6 +542,23 @@ public final class NerospaceCommands {
         spawnRocket(level, rx + 26, fy + 1, rz0 + 1, RocketTier.TIER_4);
         spawnLabelStand(level, new BlockPos(rx + 26, fy + 7, rz0 + 1),
                 Component.translatable("command.nerospace.gallery.label.rocket_tier_4"));
+
+        // The optional 7x7 Grand Launch Complex, east of the row: nothing more to launch, but its Fuel Tank pumps twice
+        // as fast as on the 5x5.
+        int gx = rx + 35;
+        for (int dx = -2; dx <= 9; dx++) {
+            for (int dz = -4; dz <= 6; dz++) {
+                level.setBlockAndUpdate(new BlockPos(gx + dx, fy, rz0 + dz), floor);
+            }
+        }
+        fillPad(level, new BlockPos(gx, fy + 1, rz0 - 2), LaunchPadMultiblock.GRAND_SIZE, pad);
+        level.setBlockAndUpdate(new BlockPos(gx - 1, fy + 1, rz0 + 1),
+                ModBlocks.LAUNCH_GANTRY.get().defaultBlockState());
+        level.setBlockAndUpdate(new BlockPos(gx + 7, fy + 1, rz0 + 1),
+                ModBlocks.FUEL_TANK.get().defaultBlockState());
+        spawnRocket(level, gx + 3, fy + 1, rz0 + 1, RocketTier.TIER_4);
+        spawnLabelStand(level, new BlockPos(gx + 3, fy + 7, rz0 + 1),
+                Component.translatable("command.nerospace.gallery.label.grand_pad"));
 
         // ROCKET O2 FUELLING (Phase 2): an endless Gas Tank → gas pipe → launch pad charges a docked
         // rocket's onboard oxygen tank live (the rocket starts with empty O2 so the line visibly fills it).

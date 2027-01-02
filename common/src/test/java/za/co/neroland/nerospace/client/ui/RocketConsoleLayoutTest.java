@@ -73,6 +73,12 @@ class RocketConsoleLayoutTest {
             assertTrue(inside(RocketConsoleLayout.requirementRow(i), RocketConsoleLayout.REQUIREMENTS),
                     "requirement row " + i);
         }
+        assertTrue(inside(RocketConsoleLayout.TAB_NEEDS, RocketConsoleLayout.REQUIREMENTS));
+        assertTrue(inside(RocketConsoleLayout.TAB_BRING, RocketConsoleLayout.REQUIREMENTS));
+        assertFalse(intersects(RocketConsoleLayout.TAB_NEEDS, RocketConsoleLayout.TAB_BRING));
+        assertFalse(intersects(RocketConsoleLayout.TAB_BRING, RocketConsoleLayout.requirementRow(0)));
+        assertFalse(intersects(RocketConsoleLayout.LAND_BUTTON,
+                RocketConsoleLayout.requirementRow(RocketConsoleLayout.BRING_ROWS - 1)), "the last bring row");
         assertFalse(intersects(RocketConsoleLayout.LAND_BUTTON, RocketConsoleLayout.CYCLE_BUTTON));
         int[] sys = RocketConsoleLayout.SYSTEMS;
         for (int row = 0; row < 3; row++) {

@@ -21,6 +21,7 @@ import za.co.neroland.nerospace.NerospaceCommon;
 import za.co.neroland.nerospace.api.Hazard;
 import za.co.neroland.nerospace.client.SpaceButton;
 import za.co.neroland.nerospace.rocket.GearRequirements;
+import za.co.neroland.nerospace.rocket.PackingList;
 import za.co.neroland.nerospace.world.planet.PlanetDefinition;
 import za.co.neroland.nerospace.world.planet.WeatherEvent;
 
@@ -49,10 +50,12 @@ public final class DestinationPanel {
      * What the card shows: the world's card data (filled from client state), its icon id, whether this is an
      * Observatory preview, its planet definition (null for Home), the gear it asks for and the rocket's tier.
      *
-     * @param note the note under the requirements, or null for none
+     * @param bring the things to pack when that list is open, or null while the requirements are shown
+     * @param note  the note under the requirements, or null for none
      */
     public record Model(PlanetCardData data, String icon, boolean preview, @Nullable PlanetDefinition planet,
-            List<GearRequirements.Need> needs, int rocketTier, @Nullable Component note) {
+            List<GearRequirements.Need> needs, int rocketTier, @Nullable List<PackingList.Need> bring,
+            @Nullable Component note) {
     }
 
     private DestinationPanel() {
@@ -116,6 +119,12 @@ public final class DestinationPanel {
         }
 
         facts(ink, m);
+        int[] div = RocketConsoleLayout.DIVIDER;
+        ink.g.fill(ink.left + div[0], ink.top + div[1], ink.left + div[0] + div[2], ink.top + div[1] + div[3], DIVIDER);
+        if (m.bring() != null) {
+            bring(ink, m.bring());
+            return;
+        }
         requirements(ink, m);
 
         if (m.note() != null) {
@@ -160,28 +169,12 @@ public final class DestinationPanel {
     }
 
     private static void requirements(Ink ink, Model m) {
-        int[] div = RocketConsoleLayout.DIVIDER;
-        ink.g.fill(ink.left + div[0], ink.top + div[1], ink.left + div[0] + div[2], ink.top + div[1] + div[3], DIVIDER);
         int left = RocketConsoleLayout.CARD_LEFT;
-        int right = RocketConsoleLayout.CARD_RIGHT;
-        ink.fit(Component.translatable("gui.nerospace.rocket.requirements"), left, RocketConsoleLayout.REQ_HEADER_Y,
-                RocketConsoleLayout.REQ_HEADER_MAX, SUBTLE, false);
         List<GearRequirements.Need> needs = m.needs();
         if (needs.isEmpty()) {
-            int y = RocketConsoleLayout.REQ_ROW_Y;
-            Glyphs.draw(ink.g, Glyphs.Glyph.CHECK, ink.left + left, ink.top + y, GOOD);
-            ink.fit(Component.translatable("gui.nerospace.rocket.gear.none"), RocketConsoleLayout.REQ_TEXT_X, y,
-                    RocketConsoleLayout.REQ_TEXT_MAX, MET_TEXT, false);
+            nothing(ink, "gui.nerospace.rocket.gear.none");
             return;
         }
-        int met = 0;
-        for (GearRequirements.Need need : needs) {
-            if (need.met()) {
-                met++;
-            }
-        }
-        ink.fitRight(Component.literal(met + "/" + needs.size()), right, RocketConsoleLayout.REQ_HEADER_Y, 30,
-                met == needs.size() ? GOOD : WARN);
         int rows = RocketConsoleLayout.REQ_ROWS;
         boolean more = needs.size() > rows;
         for (int i = 0; i < Math.min(rows, needs.size()); i++) {
@@ -211,6 +204,45 @@ public final class DestinationPanel {
                         : Component.translatable(need.met() ? "gui.nerospace.rocket.gear.worn"
                                 : "gui.nerospace.rocket.gear.not_worn");
                 ink.tooltip(List.of(text, second.copy().withStyle(ChatFormatting.GRAY)));
+            }
+        }
+    }
+
+    private static void nothing(Ink ink, String key) {
+        int y = RocketConsoleLayout.REQ_ROW_Y;
+        Glyphs.draw(ink.g, Glyphs.Glyph.CHECK, ink.left + RocketConsoleLayout.CARD_LEFT, ink.top + y, GOOD);
+        ink.fit(Component.translatable(key), RocketConsoleLayout.REQ_TEXT_X, y, RocketConsoleLayout.REQ_TEXT_MAX,
+                MET_TEXT, false);
+    }
+
+    /** The things to pack, each with its reason on hover. Advice only: nothing here ever holds a launch back. */
+    private static void bring(Ink ink, List<PackingList.Need> bring) {
+        if (bring.isEmpty()) {
+            nothing(ink, "gui.nerospace.rocket.pack.none");
+            return;
+        }
+        for (int i = 0; i < Math.min(RocketConsoleLayout.BRING_ROWS, bring.size()); i++) {
+            PackingList.Need need = bring.get(i);
+            int[] row = RocketConsoleLayout.requirementRow(i);
+            Glyphs.draw(ink.g, need.met() ? Glyphs.Glyph.CHECK : Glyphs.Glyph.OPTIONAL, ink.left + row[0],
+                    ink.top + row[1], need.met() ? GOOD : WARN);
+            boolean aboard = need.count() <= 0;
+            Component text = aboard ? Component.translatable("gui.nerospace.rocket.pack.fuel.aboard")
+                    : need.count() == 1 ? Component.translatable(need.kind().nameKey())
+                    : Component.translatable("gui.nerospace.rocket.pack.count", need.count(),
+                            Component.translatable(need.kind().nameKey()));
+            ink.fit(text, RocketConsoleLayout.REQ_TEXT_X, row[1], RocketConsoleLayout.REQ_TEXT_MAX,
+                    need.met() ? MET_TEXT : UNMET_TEXT, false);
+            if (ink.hovered(row[0], row[1], row[2], row[3])) {
+                List<Component> lines = new ArrayList<>();
+                lines.add(text);
+                lines.add(Component.translatable(aboard ? "gui.nerospace.rocket.pack.fuel.aboard.why"
+                        : need.kind().whyKey()).withStyle(ChatFormatting.GRAY));
+                if (!aboard) {
+                    lines.add(Component.translatable(need.met() ? "gui.nerospace.rocket.pack.have"
+                            : "gui.nerospace.rocket.pack.missing").withStyle(ChatFormatting.GRAY));
+                }
+                ink.tooltip(lines);
             }
         }
     }

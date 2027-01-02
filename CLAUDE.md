@@ -370,6 +370,11 @@
   each time: a crewed launch and a landing on a planet (everyone aboard, never a cargo or demo rocket) and a satellite sent
   from a Ground Station. Its ids are a public contract. NeroTrophies' season challenges over them are data in
   `data/nerospace/neroland_seasons/` (`SeasonDataTest`).
+- **Packing lists and the 7x7 pad: 2027-01-01 for 2.27.0** (Core pin 1.44.0). `rocket/PackingList` (pure) is the rocket console's Bring
+  tab: advice only, never a launch condition, at most `RocketConsoleLayout.BRING_ROWS` rows. `LaunchPadMultiblock.isGrandComplex` is the
+  optional 7x7 with a Launch Gantry: still pad tier 4, only the fuelling rates differ (`FuelTankBlockEntity`,
+  `LaunchControllerBlockEntity.GRAND` = target 5). No rocket may ever need it. Star Guide chapter `packing` (index 29) reuses
+  existing advancements. After a change run `./gradlew :fabric:26.4.1:testLaunchPads` (builds every pad, measures the rates).
 
 ## Wiki — keep `wiki/` updated
 
